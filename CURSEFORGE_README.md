@@ -2,17 +2,10 @@
 
 Extensible magic system engine and framework for Hytale mods.
 
-[Leia em português](README-PTBR.md) | [API Guide](API_USAGE.md) | [API Reference](docs/API_REFERENCE.md) | [Technical Docs](docs/ELEMENTS.md) | [Manual](RuneCore_Manual.md)
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/banner.png" alt="RuneCore Banner" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo.png" alt="RuneCore Logo" height="180">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo-construction.png" alt="RuneCore Layered Logo" height="180">
-</p>
 
 > **Project Status: In Development**
 >
@@ -28,6 +21,12 @@ Extensible magic system engine and framework for Hytale mods.
 
 RuneCore expands Hytale's native foundation into a modular engine for elemental interactions, status effects, custom RPG attributes, and alchemy recipes. The mod offers both ready-to-use mechanics and an extensible API for integration with other mods.
 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo.png" alt="RuneCore Logo" height="180">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo-construction.png" alt="RuneCore Layered Logo" height="180">
+</p>
 ## 2. Visual Gallery
 
 ### Elemental Essences
@@ -501,4 +500,5 @@ Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples.
 
 Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 Icons located under `/icons` follow the same license terms.
+
 
