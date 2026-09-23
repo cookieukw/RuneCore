@@ -2,7 +2,7 @@
   "SchemaVersion": 1,
   "Name": "RuneCore",
   "Version": "1.0.12",
-  "Group": "com.cookie.runecore",
+  "Group": "Cookieukw",
   "Authors": [
     {
       "Name": "Cookieukw",
@@ -12,6 +12,7 @@
   "Main": "com.cookie.runecore.Main",
   "Url": "",
   "Website": "",
+  "ServerVersion": "0.6.8",
   "Permissions": [],
   "IncludesAssetPack": true
 }

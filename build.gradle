@@ -23,15 +23,16 @@ ext {
     if (localPropsFile.exists()) {
         localProps.load(localPropsFile.newDataInputStream())
     }
-    
     def rawDir = localProps.getProperty('hytale.dir')
     if (rawDir) {
-        hytaleHome = rawDir.endsWith('/Mods') || rawDir.endsWith('/Mods/') ? rawDir.substring(0, rawDir.lastIndexOf('/Mods')) : rawDir
+        hytaleHome = rawDir.endsWith('/Mods') || rawDir.endsWith('/Mods/')
+            ? rawDir.substring(0, rawDir.lastIndexOf('/Mods'))
+            : rawDir
     } else if (localProps.getProperty('hytale.mods.dest')) {
         def dest = file(localProps.getProperty('hytale.mods.dest'))
         hytaleHome = dest.isDirectory() ? dest.parent : dest.parentFile?.parent
     } else {
-        hytaleHome = System.getProperty("os.name").toLowerCase().contains("win") 
+        hytaleHome = System.getProperty("os.name").toLowerCase().contains("win")
             ? "${System.getProperty("user.home")}/AppData/Roaming/Hytale"
             : "${System.getProperty("user.home")}/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData"
     }
@@ -70,10 +71,11 @@ tasks.named('test') {
 }
 
 tasks.named("jar") {
+    archiveBaseName.set("RuneCore")
+    archiveVersion.set(version.toString())
     destinationDirectory.set(file("$projectDir/build/libs"))
 }
 
-// Validacao dos arquivos .ui
 tasks.register('checkUi', Exec) {
     group = 'verification'
     description = 'Valida caminhos, chaves de traducao e sintaxe dos arquivos .ui'
@@ -99,7 +101,6 @@ tasks.named('processResources') {
     dependsOn 'checkUi'
 }
 
-// Tarefa de deploy atomico
 tasks.register('deploy') {
     group = 'hytale'
     description = 'Compila o jar e realiza copia atomica para a pasta Mods do Hytale'
@@ -118,17 +119,35 @@ tasks.register('deploy') {
         }
 
         def customDest = localProps.getProperty('hytale.mods.dest')
-        def targetDir = customDest ? (file(customDest).isDirectory() || !customDest.endsWith(".jar") ? file(customDest) : file(customDest).parentFile) : file("${hytaleHome}/Mods")
+        def targetDir = customDest
+            ? (file(customDest).isDirectory() || !customDest.endsWith(".jar")
+                ? file(customDest)
+                : file(customDest).parentFile)
+            : file("${hytaleHome}/Mods")
 
         targetDir.mkdirs()
 
         def source = jarFile.get().asFile
         def target = new File(targetDir, source.name)
-        def temp = new File(targetDir, "." + source.name.replace(".jar", "") + ".deploy.tmp")
+        def temp = new File(
+            targetDir,
+            "." + source.name.replace(".jar", "") + ".deploy.tmp"
+        )
 
         try {
-            Files.copy(source.toPath(), temp.toPath(), REPLACE_EXISTING)
-            Files.move(temp.toPath(), target.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
+            Files.copy(
+                source.toPath(),
+                temp.toPath(),
+                REPLACE_EXISTING
+            )
+
+            Files.move(
+                temp.toPath(),
+                target.toPath(),
+                REPLACE_EXISTING,
+                ATOMIC_MOVE
+            )
+
             println "Deploy realizado com sucesso em: ${target}"
         } catch (Exception e) {
             temp.delete()
@@ -137,7 +156,6 @@ tasks.register('deploy') {
     }
 }
 
-// Ferramentas de CLI Hytale
 def javaToolchains = project.extensions.getByType(JavaToolchainService)
 def java25Launcher = javaToolchains.launcherFor {
     languageVersion = JavaLanguageVersion.of(25)
@@ -146,7 +164,9 @@ def java25Launcher = javaToolchains.launcherFor {
 def getAssetsPath() {
     def localProps = new Properties()
     def f = project.rootProject.file('local.properties')
-    if (f.exists()) localProps.load(f.newDataInputStream())
+    if (f.exists()) {
+        localProps.load(f.newDataInputStream())
+    }
     return localProps.getProperty('hytale.assets.path') ?: ""
 }
 
