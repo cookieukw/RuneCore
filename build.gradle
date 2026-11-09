@@ -38,6 +38,20 @@ ext {
     }
 }
 
+def hytaleServerJar = {
+    def localProps = new Properties()
+    def localPropsFile = project.rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+        localProps.load(localPropsFile.newDataInputStream())
+    }
+
+    // -P takes precedence so stable and pre-release builds can be tested without
+    // changing local.properties or copying a 100+ MB server jar into the project.
+    def configuredPath = providers.gradleProperty('hytale.server.jar').orNull
+            ?: localProps.getProperty('hytale.server.jar')
+    configuredPath ? file(configuredPath) : file('libs/HytaleServer.jar')
+}()
+
 repositories {
     mavenCentral()
     maven { url 'https://maven.hytale.com/release' }
@@ -45,9 +59,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    compileOnly files(hytaleServerJar)
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'], exclude: ['HytaleServer.jar'])
 
-    testImplementation fileTree(dir: 'libs', include: ['*.jar'])
+    testImplementation files(hytaleServerJar)
+    testImplementation fileTree(dir: 'libs', include: ['*.jar'], exclude: ['HytaleServer.jar'])
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -174,7 +190,7 @@ tasks.register('hytaleVersion', JavaExec) {
     group = 'hytale'
     description = 'Prints the Hytale Server version information'
     javaLauncher = java25Launcher
-    classpath = files('libs/HytaleServer.jar')
+    classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     args = ['--version']
 }
@@ -183,7 +199,7 @@ tasks.register('generateSchemas', JavaExec) {
     group = 'hytale'
     description = 'Generates Hytale JSON Schemas'
     javaLauncher = java25Launcher
-    classpath = files('libs/HytaleServer.jar')
+    classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
     args = [
@@ -201,7 +217,7 @@ tasks.register('validateAssets', JavaExec) {
     group = 'hytale'
     description = 'Validates mod assets and configs'
     javaLauncher = java25Launcher
-    classpath = files('libs/HytaleServer.jar')
+    classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
     args = [
@@ -218,7 +234,7 @@ tasks.register('validatePrefabs', JavaExec) {
     group = 'hytale'
     description = 'Validates Hytale prefab assets (.prefab)'
     javaLauncher = java25Launcher
-    classpath = files('libs/HytaleServer.jar')
+    classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
     args = [
@@ -233,7 +249,7 @@ tasks.register('verifyWorlds', JavaExec) {
     group = 'hytale'
     description = 'Verifies integrity of all worlds'
     javaLauncher = java25Launcher
-    classpath = files('libs/HytaleServer.jar')
+    classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
     args = [

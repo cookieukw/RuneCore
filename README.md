@@ -472,12 +472,12 @@ Set up project paths before compiling:
 ```properties
 hytale.assets.path=/path/to/Hytale/Assets.zip
 hytale.mods.dest=/path/to/Hytale/Mods/
+# Optional: use the installed server API instead of libs/HytaleServer.jar
+hytale.server.jar=/path/to/Hytale/install/release/package/game/latest/Server/HytaleServer.jar
 ```
 
-### `gradle.properties`
-```properties
-org.gradle.java.home=/path/to/Hytale/jdk-25
-```
+The project uses a Java 25 Gradle toolchain. Avoid setting `org.gradle.java.home` to a
+machine-specific path; install JDK 25 and Gradle will select it for compilation.
 
 ### Build Commands
 - **Build Jar:** `./gradlew jar`
@@ -485,6 +485,9 @@ org.gradle.java.home=/path/to/Hytale/jdk-25
 - **Extract Schemas:** `./gradlew generateSchemas`
 - **Validate Assets:** `./gradlew validateAssets`
 - **Validate Prefabs:** `./gradlew validatePrefabs`
+
+To test against another installation, such as pre-release, override the server JAR:
+`./gradlew -Phytale.server.jar=/path/to/pre-release/Server/HytaleServer.jar test jar`
 
 ---
 
@@ -508,4 +511,3 @@ Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples.
 
 Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 Icons located under `/icons` follow the same license terms.
-
