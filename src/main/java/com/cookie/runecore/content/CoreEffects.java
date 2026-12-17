@@ -572,6 +572,17 @@ public class CoreEffects {
             }
         }));
 
+        // Native deployable totems (weapons/deployables projectile configs).
+        core.registerEffect(new RuneEffect("launch_healing_totem", true, 0, ctx ->
+            launchProjectile(ctx, "Projectile_Config_Healing_Totem_Deploy")
+        ));
+
+        core.registerEffect(new RuneEffect("launch_slowness_totem", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "Projectile_Config_Slowness_Totem_Deploy")) {
+                fallbackEffects(ctx, "slowness");
+            }
+        }));
+
         core.registerEffect(new RuneEffect("healing_aura", 200)
             .withAsset("RuneCore_HealingAura")
             .withBuff(ctx -> {

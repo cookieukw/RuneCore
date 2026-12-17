@@ -93,6 +93,20 @@ public class CoreSpells {
                 .cooldown(60)
                 .addEffect("vulnerable_mark", 120);
 
+        Spell healingTotem = new Spell("healing_totem", (ctx) -> true)
+                .addCost("mana", 25)
+                .addEssenceRequirement(RuneElement.LIFE, 1)
+                .cooldown(100)
+                .projectile("Projectile_Config_Healing_Totem_Deploy")
+                .addEffect("launch_healing_totem");
+
+        Spell slownessTotem = new Spell("slowness_totem", (ctx) -> true)
+                .addCost("mana", 20)
+                .addEssenceRequirement(RuneElement.EARTH, 1)
+                .cooldown(90)
+                .projectile("Projectile_Config_Slowness_Totem_Deploy")
+                .addEffect("launch_slowness_totem");
+
         // RuneCore core runes. Mana and cooldown are paid by Hytale's native Ability system;
         // these spell definitions only contain the effect payload executed by the rune.
         Spell emberRune = new Spell("rune_ember", (ctx) -> true)
@@ -135,6 +149,8 @@ public class CoreSpells {
         core.registerSpell(corruptionOrb);
         core.registerSpell(healingAura);
         core.registerSpell(vulnerableMark);
+        core.registerSpell(healingTotem);
+        core.registerSpell(slownessTotem);
         core.registerSpell(emberRune);
         core.registerSpell(venomRune);
         core.registerSpell(vitalRune);
@@ -145,6 +161,7 @@ public class CoreSpells {
         core.registerGrimoire("runecore_grimoire", List.of(
                 "fireball", "toxic_bolt", "frost_bolt", "mend",
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
-                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark"));
+                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
+                "healing_totem", "slowness_totem"));
     }
 }

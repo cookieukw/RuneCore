@@ -26,7 +26,8 @@ class CoreSpellsTest {
         assertEquals(List.of(
                 "fireball", "toxic_bolt", "frost_bolt", "mend",
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
-                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark"), spells);
+                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
+                "healing_totem", "slowness_totem"), spells);
     }
 
     @Test
@@ -41,6 +42,10 @@ class CoreSpellsTest {
         assertProjectileSpell("corruption_orb", 22, RuneElement.VOID, 55,
                 "RuneCore_Corruption_Orb", List.of("launch_corruption_orb"));
         assertSpell("vulnerable_mark", 16, RuneElement.SHADOW, 60, Map.of("vulnerable_mark", 120));
+        assertProjectileSpell("healing_totem", 25, RuneElement.LIFE, 100,
+                "Projectile_Config_Healing_Totem_Deploy", List.of("launch_healing_totem"));
+        assertProjectileSpell("slowness_totem", 20, RuneElement.EARTH, 90,
+                "Projectile_Config_Slowness_Totem_Deploy", List.of("launch_slowness_totem"));
     }
 
     @Test
