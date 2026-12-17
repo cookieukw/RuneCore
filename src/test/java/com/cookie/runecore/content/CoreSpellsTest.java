@@ -31,6 +31,16 @@ class CoreSpellsTest {
     }
 
     @Test
+    void originalOffensiveSpellsLaunchProjectiles() {
+        assertProjectileSpell("fireball", 20, RuneElement.FIRE, 40,
+                "RuneCore_Fireball", List.of("launch_fireball"));
+        assertProjectileSpell("toxic_bolt", 15, RuneElement.POISON, 30,
+                "RuneCore_Toxic_Bolt", List.of("launch_toxic_bolt"));
+        assertProjectileSpell("frost_bolt", 18, RuneElement.ICE, 35,
+                "RuneCore_Frost_Bolt", List.of("launch_frost_bolt"));
+    }
+
+    @Test
     void expandedSpellsHaveExpectedCostsAndEffects() {
         assertSpell("entangling_roots", 18, RuneElement.EARTH, 60, Map.of("rooted", 100));
         assertSpell("toxic_spores", 18, RuneElement.POISON, 45, Map.of("spore_blight", 160));

@@ -554,6 +554,24 @@ public class CoreEffects {
 
         // Projectile launchers used by the RuneCore_Grimoire native interaction. Each one falls
         // back to its direct status effects if cast outside an interaction command buffer.
+        core.registerEffect(new RuneEffect("launch_fireball", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Fireball")) {
+                fallbackEffects(ctx, "damage_fire_instant", "burn");
+            }
+        }));
+
+        core.registerEffect(new RuneEffect("launch_toxic_bolt", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Toxic_Bolt")) {
+                fallbackEffects(ctx, "poison");
+            }
+        }));
+
+        core.registerEffect(new RuneEffect("launch_frost_bolt", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Frost_Bolt")) {
+                fallbackEffects(ctx, "instant_damage", "slowness", "frozen");
+            }
+        }));
+
         core.registerEffect(new RuneEffect("launch_ice_lance", true, 0, ctx -> {
             if (!launchProjectile(ctx, "RuneCore_Ice_Lance")) {
                 fallbackEffects(ctx, "ice_lance", "frost_chill");

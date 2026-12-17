@@ -1,0 +1,75 @@
+{
+  "Parent": "Projectile_Config_Fireball",
+  "LaunchForce": 45,
+  "Interactions": {
+    "ProjectileHit": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        {
+          "Parent": "DamageEntityParent_Hit_Interrupt",
+          "DamageCalculator": {
+            "Class": "Charged",
+            "BaseDamage": {
+              "Fire": 15
+            }
+          },
+          "DamageEffects": {
+            "WorldParticles": [
+              {
+                "SystemId": "Impact_Fire"
+              }
+            ],
+            "WorldSoundEventId": "SFX_Fireball_Death"
+          }
+        },
+        {
+          "Type": "ApplyEffect",
+          "Entity": "Target",
+          "EffectId": "Flame_Staff_Burn",
+          "Duration": 5.0
+        },
+        {
+          "Type": "Simple",
+          "RunTime": 0,
+          "Effects": {
+            "WorldParticles": [
+              {
+                "SystemId": "Explosion_Medium"
+              }
+            ],
+            "WorldSoundEventId": "SFX_Fireball_Death"
+          }
+        },
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    },
+    "ProjectileMiss": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        {
+          "Type": "Simple",
+          "RunTime": 0,
+          "Effects": {
+            "WorldParticles": [
+              {
+                "SystemId": "Explosion_Medium"
+              }
+            ],
+            "WorldSoundEventId": "SFX_Fireball_Miss"
+          }
+        },
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    }
+  }
+}

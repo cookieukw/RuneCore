@@ -14,21 +14,21 @@ public class CoreSpells {
         // "Fireball": Specialized CombatSpell
         FireballSpell fireball = new FireballSpell();
 
-        // "Toxic Bolt": Costs 15 mana, requires 1 poison essence, applies poison.
+        // "Toxic Bolt": projectile that applies poison on hit.
         Spell toxicBolt = new Spell("toxic_bolt", (ctx) -> true)
                 .addCost("mana", 15)
                 .addEssenceRequirement(RuneElement.POISON, 1)
                 .cooldown(30)
-                .addEffect("poison", 140);
+                .projectile("RuneCore_Toxic_Bolt")
+                .addEffect("launch_toxic_bolt");
 
-        // "Frost Bolt": ice slow + brief freeze.
+        // "Frost Bolt": ice projectile, slow + brief freeze.
         Spell frostBolt = new Spell("frost_bolt", (ctx) -> true)
                 .addCost("mana", 18)
                 .addEssenceRequirement(RuneElement.ICE, 1)
                 .cooldown(35)
-                .addEffect("instant_damage")
-                .addEffect("slowness", 120)
-                .addEffect("frozen", 80);
+                .projectile("RuneCore_Frost_Bolt")
+                .addEffect("launch_frost_bolt");
 
         // "Mend": self heal + regeneration.
         Spell mend = new Spell("mend", (ctx) -> true)
