@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Ingredients"
   ],
-  "Icon": "Icons/ItemsGenerated/Rune_Rend.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Rune_Empower.png",
   "Quality": "Uncommon",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Modifier.blockymodel",

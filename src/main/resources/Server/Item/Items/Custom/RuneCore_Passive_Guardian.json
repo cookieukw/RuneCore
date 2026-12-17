@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Ingredients"
   ],
-  "Icon": "Icons/ItemsGenerated/Ingredient_Earth_Essence.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Passive_Guardian.png",
   "Quality": "Uncommon",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Modifier.blockymodel",
