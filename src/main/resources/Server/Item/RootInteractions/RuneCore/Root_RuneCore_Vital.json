@@ -1,0 +1,9 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "RuneCore_CastSpell",
+      "SpellId": "rune_vital"
+    }
+  ]
+}

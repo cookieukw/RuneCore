@@ -24,7 +24,11 @@ import com.cookie.runecore.systems.GenericPotionSplashInteraction;
 import com.cookie.runecore.systems.PotionDrinkInteraction;
 import com.cookie.runecore.systems.PotionHitSystem;
 import com.cookie.runecore.systems.PotionListener;
+import com.cookie.runecore.systems.PassiveRuneSystem;
+import com.cookie.runecore.systems.RuneCoreCastSpellInteraction;
 import com.cookie.runecore.systems.ui.RuneCoreHudManager;
+import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.cookie.runemagic.MagicListener;
 import com.cookie.runemagic.SwitchSpellCommand;
 import com.cookie.runecore.commands.CustomTimeCommand;
@@ -54,6 +58,12 @@ public class Main extends JavaPlugin {
                 "PotionDrink",
                 PotionDrinkInteraction.class,
                 PotionDrinkInteraction.CODEC
+        );
+
+        Interaction.CODEC.register(
+                "RuneCore_CastSpell",
+                RuneCoreCastSpellInteraction.class,
+                RuneCoreCastSpellInteraction.CODEC
         );
 
         Interaction.CODEC.register(
@@ -105,9 +115,22 @@ public class Main extends JavaPlugin {
         PotionHitSystem potionHitSystem = new PotionHitSystem();
         this.getEntityStoreRegistry().registerSystem(potionHitSystem);
         this.getEntityStoreRegistry().registerSystem(new EffectTickSystemBridge());
+        this.getEntityStoreRegistry().registerSystem(new PassiveRuneSystem());
         new PotionListener(this.getEventRegistry(), potionHitSystem.getPlayerPotions());
         new RuneCoreHudManager(this.getEventRegistry());
         new CastListener(this.getEventRegistry());
+        this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
+            com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> playerEntity =
+                    event.getPlayerRef();
+            if (playerEntity != null && playerEntity.isValid()) {
+                PassiveRuneSystem.recompute(playerEntity, playerEntity.getStore());
+            }
+        });
+        this.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> {
+            if (event.getPlayerRef() != null) {
+                RuneCore.get().clearCooldowns(event.getPlayerRef().getUuid());
+            }
+        });
         new EffectTimerListener(this.getEventRegistry());
         new MagicListener(this.getEventRegistry());
         new FrozenInteractionListener(this.getEventRegistry());

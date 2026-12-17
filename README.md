@@ -464,6 +464,19 @@ if (poison != null) {
 
 ---
 
+## 8.1 Runes and Grimoire
+
+RuneCore now builds on Hytale's native `Ability` rune system:
+
+- **Grimoire (`RuneCore_Grimoire`)**: crafted at the `Workbench`. Right-click while holding it to cast; use `/switchspell` to cycle between `fireball` and `toxic_bolt`. Casts validate mana, essences, target and cooldown.
+- **Core runes**: `RuneCore_Rune_Ember`, `RuneCore_Rune_Venom` and `RuneCore_Rune_Vital`. Socket them at the ability bench and cast with `Ability2`/`Ability3`; mana and cooldown are paid by the native ability system.
+- **Support runes**: `RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`, `RuneCore_Rune_Kindling` and `RuneCore_Rune_Extended`, providing damage/cost/duration modifiers or `OnHit` effects.
+- **Passive runes**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` and `RuneCore_Passive_Battle`, active while socketed in a support slot.
+
+Recipes use RuneCore essences at the `Workbench`. For testing, the native `/abilities give` command grants the available ability runes.
+
+---
+
 ## 9. Build Setup & Tooling
 
 Set up project paths before compiling:
