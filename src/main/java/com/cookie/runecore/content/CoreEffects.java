@@ -2,6 +2,7 @@ package com.cookie.runecore.content;
 
 import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.api.CastContext;
+import com.cookie.runecore.api.EffectHelper;
 import com.cookie.runecore.api.MovementHelper;
 import com.cookie.runecore.api.RuneEffect;
 import com.cookie.runecore.systems.InvisibilityManager;
@@ -9,15 +10,22 @@ import com.cookie.runecore.api.StatHelper;
 import com.cookie.runecore.api.StatusEffectHelper;
 import com.cookie.runecore.api.VisualEffectHelper;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runecore.systems.EffectTickSystem;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.modules.projectile.config.ProjectileConfig;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import org.joml.Vector3d;
+import java.util.List;
 import java.util.UUID;
 import java.util.logging.Logger;
 
@@ -72,6 +80,75 @@ public class CoreEffects {
             RuneEffect effect = core.getEffect(effectId);
             if (effect != null) effect.execute(ctx);
         }
+    }
+
+    /** Runs an action for up to {@code maxTargets} targetable entities around {@code centerRef}. */
+    private static void forEachNearbyTarget(Ref<EntityStore> casterRef,
+                                            Ref<EntityStore> centerRef,
+                                            double radius,
+                                            int maxTargets,
+                                            java.util.function.BiConsumer<Ref<EntityStore>, Integer> action) {
+        if (centerRef == null || !centerRef.isValid()) return;
+        Store<EntityStore> store = centerRef.getStore();
+        if (store == null) return;
+        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+        if (world == null) return;
+
+        world.execute(() -> {
+            if (!centerRef.isValid()) return;
+            TransformComponent transform = store.getComponent(centerRef, TransformComponent.getComponentType());
+            if (transform == null) return;
+            Vector3d center = new Vector3d(transform.getPosition());
+            List<Ref<EntityStore>> targets;
+            try {
+                targets = TargetUtil.getTargetableEntitiesInSphere(center, radius, casterRef, store);
+            } catch (RuntimeException e) {
+                return;
+            }
+            int applied = 0;
+            for (Ref<EntityStore> ref : targets) {
+                if (ref == null || !ref.isValid()) continue;
+                if (ref.equals(casterRef) || ref.equals(centerRef)) continue;
+                action.accept(ref, applied);
+                applied++;
+                if (applied >= maxTargets) break;
+            }
+        });
+    }
+
+    private static final String[] HARMFUL_EFFECT_IDS = {
+            "Poison", "Poison_T1", "Poison_T2", "Poison_T3",
+            "Burn", "Lava_Burn", "Flame_Staff_Burn",
+            "Freeze", "Frozen", "Root", "Slow", "Stun", "Hazard_Electric_Stun",
+            "Vulnerable", "Weakness", "Decay", "Wither", "Rend", "Bleeding", "Nausea", "Mining_Fatigue"
+    };
+
+    private static final String[] HARMFUL_BUFF_IDS = {
+            "poison", "decay", "burn", "bleeding", "nausea",
+            "frozen", "slowness", "weakness", "rooted",
+            "spore_blight", "lightning_shock", "ice_lance", "frost_chill",
+            "wind_blade", "corruption_orb", "vulnerable_mark"
+    };
+
+    private static void cleanseHarmfulEffects(Ref<EntityStore> ref) {
+        if (ref == null || !ref.isValid()) return;
+        Store<EntityStore> store = ref.getStore();
+        if (store == null) return;
+        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+        if (world == null) return;
+
+        world.execute(() -> {
+            if (!ref.isValid()) return;
+            EffectControllerComponent controller = store.getComponent(ref, EffectControllerComponent.getComponentType());
+            if (controller == null) return;
+            for (String effectId : HARMFUL_EFFECT_IDS) {
+                int index = EntityEffect.getAssetMap().getIndex(effectId);
+                if (index < 0) index = EntityEffect.getAssetMap().getIndex("runecore:" + effectId);
+                if (index >= 0 && controller.hasEffect(index)) {
+                    controller.removeEffect(ref, index, store);
+                }
+            }
+        });
     }
 
     public static String getPlayerUuid(CastContext ctx) {
@@ -600,6 +677,45 @@ public class CoreEffects {
                 fallbackEffects(ctx, "slowness");
             }
         }));
+
+        // Second wave: chain lightning, frost nova and purify.
+        core.registerEffect(new RuneEffect("chain_lightning_jump", true, 0, ctx -> {
+            if (!(ctx.target instanceof Ref<?> rawTarget)) return;
+            @SuppressWarnings("unchecked") Ref<EntityStore> primaryTarget = (Ref<EntityStore>) rawTarget;
+            Ref<EntityStore> casterRef = ctx.source != null ? ctx.source.getReference() : null;
+            forEachNearbyTarget(casterRef, primaryTarget, 5.0, 2, (ref, index) -> {
+                StatHelper.subtractHealth(ref, (float) (5.0 * ctx.power));
+                EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", 2.0f);
+            });
+        }));
+
+        core.registerEffect(new RuneEffect("frost_nova", 20)
+            .withAsset("RuneCore_FrostNova")
+            .withAction(ctx -> {
+                if (!(ctx.target instanceof Ref<?> raw)) return;
+                @SuppressWarnings("unchecked") Ref<EntityStore> casterRef = (Ref<EntityStore>) raw;
+                forEachNearbyTarget(casterRef, casterRef, 5.0, 12, (ref, index) -> {
+                    StatHelper.subtractHealth(ref, (float) (6.0 * ctx.power));
+                    EffectHelper.applyVisualEffect(ref, "Ability_Frost_Freeze", 2.0f);
+                    EffectHelper.applyVisualEffect(ref, "Ability_Frost_Slow", 5.0f);
+                });
+            })
+        );
+
+        core.registerEffect(new RuneEffect("purify", 20)
+            .withAsset("RuneCore_Purify")
+            .withAction(ctx -> {
+                if (!(ctx.target instanceof Ref<?> raw)) return;
+                @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                String uid = getPlayerUuid(ctx);
+                EffectTickSystem tickSystem = EffectTickSystem.getInstance();
+                for (String buffId : HARMFUL_BUFF_IDS) {
+                    tickSystem.cancelBuff(uid, buffId);
+                }
+                cleanseHarmfulEffects(ref);
+                StatHelper.addHealth(ref, (float) (4.0 * ctx.power));
+            })
+        );
 
         core.registerEffect(new RuneEffect("healing_aura", 200)
             .withAsset("RuneCore_HealingAura")

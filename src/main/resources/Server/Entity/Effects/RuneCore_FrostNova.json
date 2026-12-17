@@ -1,0 +1,22 @@
+{
+  "StatusEffectIcon": "Icons/ItemsGenerated/Weapon_Staff_Frost.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#80ecff",
+    "EntityTopTint": "#e3fbff",
+    "ScreenEffect": "ScreenEffects/Snow.png",
+    "WorldSoundEventId": "SFX_Ice_Ball_Death",
+    "Particles": [
+      {
+        "SystemId": "Ice_Blast",
+        "TargetEntityPart": "Entity"
+      },
+      {
+        "SystemId": "Effect_Snow",
+        "TargetEntityPart": "Entity"
+      }
+    ]
+  },
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false
+}

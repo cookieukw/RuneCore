@@ -1,0 +1,20 @@
+{
+  "StatusEffectIcon": "UI/StatusEffects/HealthRegen.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#b7ffd6",
+    "EntityTopTint": "#f2fff8",
+    "Particles": [
+      {
+        "SystemId": "Potion_Health_Implosion",
+        "TargetEntityPart": "Entity"
+      },
+      {
+        "SystemId": "Aura_Heal",
+        "TargetEntityPart": "Entity"
+      }
+    ]
+  },
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false
+}

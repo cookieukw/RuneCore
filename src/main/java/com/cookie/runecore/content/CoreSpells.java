@@ -107,6 +107,29 @@ public class CoreSpells {
                 .projectile("Projectile_Config_Slowness_Totem_Deploy")
                 .addEffect("launch_slowness_totem");
 
+        // Second wave: chained lightning, self-centred frost nova and cleanse.
+        Spell chainLightning = new Spell("chain_lightning", (ctx) -> true)
+                .addCost("mana", 24)
+                .addEssenceRequirement(RuneElement.LIGHTNING, 2)
+                .cooldown(80)
+                .addEffect("lightning_shock", 60)
+                .addEffect("chain_lightning_jump");
+
+        Spell frostNova = new Spell("frost_nova", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 22)
+                .addEssenceRequirement(RuneElement.ICE, 1)
+                .cooldown(70)
+                .addEffect("frost_nova", 20);
+
+        Spell purify = new Spell("purify", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 20)
+                .addEssenceRequirement(RuneElement.LIFE, 1)
+                .cooldown(80)
+                .addEffect("purify", 20)
+                .addEffect("regeneration", 100);
+
         // RuneCore core runes. Mana and cooldown are paid by Hytale's native Ability system;
         // these spell definitions only contain the effect payload executed by the rune.
         Spell emberRune = new Spell("rune_ember", (ctx) -> true)
@@ -151,6 +174,9 @@ public class CoreSpells {
         core.registerSpell(vulnerableMark);
         core.registerSpell(healingTotem);
         core.registerSpell(slownessTotem);
+        core.registerSpell(chainLightning);
+        core.registerSpell(frostNova);
+        core.registerSpell(purify);
         core.registerSpell(emberRune);
         core.registerSpell(venomRune);
         core.registerSpell(vitalRune);
@@ -162,6 +188,7 @@ public class CoreSpells {
                 "fireball", "toxic_bolt", "frost_bolt", "mend",
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
                 "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
-                "healing_totem", "slowness_totem"));
+                "healing_totem", "slowness_totem",
+                "chain_lightning", "frost_nova", "purify"));
     }
 }

@@ -27,7 +27,8 @@ class CoreSpellsTest {
                 "fireball", "toxic_bolt", "frost_bolt", "mend",
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
                 "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
-                "healing_totem", "slowness_totem"), spells);
+                "healing_totem", "slowness_totem",
+                "chain_lightning", "frost_nova", "purify"), spells);
     }
 
     @Test
@@ -56,6 +57,36 @@ class CoreSpellsTest {
                 "Projectile_Config_Healing_Totem_Deploy", List.of("launch_healing_totem"));
         assertProjectileSpell("slowness_totem", 20, RuneElement.EARTH, 90,
                 "Projectile_Config_Slowness_Totem_Deploy", List.of("launch_slowness_totem"));
+    }
+
+    @Test
+    void secondWaveSpellsHaveExpectedConfig() {
+        Spell chain = RuneCore.get().getSpell("chain_lightning");
+        assertNotNull(chain);
+        assertEquals(24, chain.getResourceCost().get("mana"));
+        assertEquals(2, chain.getEssenceCost().get(RuneElement.LIGHTNING));
+        assertEquals(80, chain.getCooldownTicks());
+        assertEquals(List.of("lightning_shock", "chain_lightning_jump"), chain.getEffectIds());
+        assertEquals(60, chain.getEffectDurationTicks("lightning_shock"));
+
+        Spell nova = RuneCore.get().getSpell("frost_nova");
+        assertNotNull(nova);
+        assertTrue(nova.isSelfTargeted());
+        assertEquals(22, nova.getResourceCost().get("mana"));
+        assertEquals(1, nova.getEssenceCost().get(RuneElement.ICE));
+        assertEquals(70, nova.getCooldownTicks());
+        assertEquals(List.of("frost_nova"), nova.getEffectIds());
+        assertEquals(20, nova.getEffectDurationTicks("frost_nova"));
+
+        Spell purify = RuneCore.get().getSpell("purify");
+        assertNotNull(purify);
+        assertTrue(purify.isSelfTargeted());
+        assertEquals(20, purify.getResourceCost().get("mana"));
+        assertEquals(1, purify.getEssenceCost().get(RuneElement.LIFE));
+        assertEquals(80, purify.getCooldownTicks());
+        assertEquals(List.of("purify", "regeneration"), purify.getEffectIds());
+        assertEquals(20, purify.getEffectDurationTicks("purify"));
+        assertEquals(100, purify.getEffectDurationTicks("regeneration"));
     }
 
     @Test
