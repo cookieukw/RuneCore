@@ -275,7 +275,7 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fire_blast", "shield"))
 O `MagicListener` já incluso trata clique direito pressionado em itens cujo id contenha
 `grimoire` ou `spellbook` (itens desconhecidos usam a lista padrão `runecore_grimoire`) e alterna
 o índice ativo com `/switchspell`. O grimório RuneCore nativo é `RuneCore_Grimoire`, craftável na
-`Workbench`.
+`Workbench`; a lista padrão tem `fireball`, `toxic_bolt`, `frost_bolt` e `mend`.
 
 ### Runa de núcleo
 
@@ -351,6 +351,8 @@ Passivas atuais:
 | `RuneCore_Passive_Arcane` | +10 dano mágico |
 | `RuneCore_Passive_Guardian` | +8 armadura e +4 resistência mágica |
 | `RuneCore_Passive_Battle` | +6 dano físico |
+| `RuneCore_Passive_Aegis` | +5% de redução de dano |
+| `RuneCore_Passive_Piercing` | +8 de penetração de armadura |
 
 ---
 

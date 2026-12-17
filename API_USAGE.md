@@ -275,7 +275,7 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fire_blast", "shield"));
 The built-in `MagicListener` handles right-click press on items whose id contains `grimoire` or
 `spellbook` (unknown books fall back to the default `runecore_grimoire` list) and cycles the
 active spell with `/switchspell`. RuneCore's built-in grimoire is `RuneCore_Grimoire`, crafted at
-the `Workbench`.
+the `Workbench`; the default list contains `fireball`, `toxic_bolt`, `frost_bolt` and `mend`.
 
 ### Core rune
 
@@ -348,6 +348,8 @@ Current passives:
 | `RuneCore_Passive_Arcane` | +10 magic damage |
 | `RuneCore_Passive_Guardian` | +8 armor and +4 magic resist |
 | `RuneCore_Passive_Battle` | +6 physical damage |
+| `RuneCore_Passive_Aegis` | +5% damage reduction |
+| `RuneCore_Passive_Piercing` | +8 armor penetration |
 
 ---
 

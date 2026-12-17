@@ -224,8 +224,9 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fireball", "toxic_bolt"
 ```
 
 Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com clique direito;
-itens não registrados caem na lista padrão `runecore_grimoire`. `/switchspell` alterna o índice
-ativo salvo em `PlayerDataComponent.activeSpellIndex`.
+itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `toxic_bolt`,
+`frost_bolt`, `mend`). `/switchspell` alterna o índice ativo salvo em
+`PlayerDataComponent.activeSpellIndex`.
 
 ### Runas de Ability nativas
 
@@ -241,8 +242,9 @@ iguais empilham.
 
 ### Runas passivas
 
-Itens `RuneCore_Passive_*` (ex.: `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`) são aplicados
-pelo `PassiveRuneSystem` quando estão nos slots de suporte ou na `RuneBag`. O limite fica em
+Itens `RuneCore_Passive_*` (ex.: `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`, `_Aegis`,
+`_Piercing`) são aplicados pelo `PassiveRuneSystem` quando estão nos slots de suporte ou na
+`RuneBag`. O limite fica em
 `runecore-config.json`, no diretório de dados do plugin:
 
 ```json

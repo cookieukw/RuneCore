@@ -51,10 +51,14 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 ### Runes
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember Rune"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom Rune"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital Rune"> | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency"> |
-| **Ember** (Core) | **Venom** (Core) | **Vital** (Core) | **Empower** (Support) | **Efficiency** (Support) |
-| <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling"> | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane Passive"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian Passive"> | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle Passive"> |
-| **Extended** (Support) | **Kindling** (Support) | **Arcane** (Passive) | **Guardian** (Passive) | **Battle** (Passive) |
+| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital"> | <img src="icons/runes/RuneCore_Rune_Frost.svg" height="48" alt="Frost"> | <img src="icons/runes/RuneCore_Rune_Storm.svg" height="48" alt="Storm"> |
+| **Ember** (Core) | **Venom** (Core) | **Vital** (Core) | **Frost** (Core) | **Storm** (Core) |
+| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="48" alt="Ward"> | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling"> | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended"> |
+| **Ward** (Core) | **Empower** (Support) | **Efficiency** (Support) | **Kindling** (Support) | **Extended** (Support) |
+| <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="48" alt="Frostbite"> | <img src="icons/runes/RuneCore_Rune_Overload.svg" height="48" alt="Overload"> | <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="48" alt="Accelerate"> | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian"> |
+| **Frostbite** (Support) | **Overload** (Support) | **Accelerate** (Support) | **Arcane** (Passive) | **Guardian** (Passive) |
+| <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle"> | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="48" alt="Aegis"> | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="48" alt="Piercing"> |
+| **Battle** (Passive) | **Aegis** (Passive) | **Piercing** (Passive) |
 
 ### Status Effects
 | | | | | |
@@ -476,20 +480,33 @@ if (poison != null) {
 
 RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and reuse the native 3D models `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel`.
 
-The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between `fireball` and `toxic_bolt`. Casts validate mana, essences, target and cooldown.
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between registered spells. Casts validate mana, essences, target and cooldown. Current spells:
+
+- `fireball`: 20 mana + 1 Fire, 2s cooldown; fire damage + burn.
+- `toxic_bolt`: 15 mana + 1 Poison, 1.5s cooldown; poison.
+- `frost_bolt`: 18 mana + 1 Ice, 1.75s cooldown; damage + slow + brief freeze.
+- `mend`: 20 mana + 1 Life, 3s cooldown; instant heal + regeneration on caster.
 
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
 | <img src="icons/runes/RuneCore_Rune_Ember.svg" height="32"> | **Ember** (`RuneCore_Rune_Ember`) | Core | 25 mana, 3s cooldown; fire damage + burn (6s) | 2 Fire + 1 Crystal |
 | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="32"> | **Venom** (`RuneCore_Rune_Venom`) | Core | 25 mana, 4s cooldown; poison + decay (8s) | 2 Poison + 1 Crystal |
 | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="32"> | **Vital** (`RuneCore_Rune_Vital`) | Core | 30 mana, 8s cooldown; instant heal + regeneration on caster | 2 Life + 1 Crystal |
+| <img src="icons/runes/RuneCore_Rune_Frost.svg" height="32"> | **Frost** (`RuneCore_Rune_Frost`) | Core | 25 mana, 4s cooldown; ice damage + slow + brief freeze | 2 Water + 1 Ice |
+| <img src="icons/runes/RuneCore_Rune_Storm.svg" height="32"> | **Storm** (`RuneCore_Rune_Storm`) | Core | 30 mana, 4.5s cooldown; damage + weakness + blinding flash | 2 Lightning + 1 Crystal |
+| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="32"> | **Ward** (`RuneCore_Rune_Ward`) | Core | 30 mana, 10s cooldown; resistance + fire resistance on caster | 2 Metal + 1 Aether |
 | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="32"> | **Empower** (`RuneCore_Rune_Empower`) | Support | +35% damage (requires `Damage` keyword) | 1 Mind + 1 Chaos |
 | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="32"> | **Efficiency** (`RuneCore_Rune_Efficiency`) | Support | -25% mana cost (requires `Damage`) | 1 Time + 1 Crystal |
 | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="32"> | **Kindling** (`RuneCore_Rune_Kindling`) | Support | Applies `Burn` to Fire abilities (requires `Fire`) | 1 Fire + 1 Mind |
 | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="32"> | **Extended** (`RuneCore_Rune_Extended`) | Support | +50% duration (requires `Duration`) | 1 Time + 1 Aether |
+| <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="32"> | **Frostbite** (`RuneCore_Rune_Frostbite`) | Support | Water abilities also apply `Frozen` (requires `Water`) | 1 Water + 1 Ice + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Overload.svg" height="32"> | **Overload** (`RuneCore_Rune_Overload`) | Support | +50% damage and +35% cost (requires `Elemental`) | 2 Chaos + 1 Lightning |
+| <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="32"> | **Accelerate** (`RuneCore_Rune_Accelerate`) | Support | -30% cooldown (requires `Elemental`) | 1 Time + 1 Wind |
 | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="32"> | **Arcane** (`RuneCore_Passive_Arcane`) | Passive | +10 magic damage | 2 Mind + 1 Aether |
 | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="32"> | **Guardian** (`RuneCore_Passive_Guardian`) | Passive | +8 armor and +4 magic resist | 2 Earth + 1 Metal |
 | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passive | +6 physical damage | 2 Blood + 1 Earth |
+| <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="32"> | **Aegis** (`RuneCore_Passive_Aegis`) | Passive | +5% damage reduction | 2 Metal + 1 Crystal |
+| <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="32"> | **Piercing** (`RuneCore_Passive_Piercing`) | Passive | +8 armor penetration | 2 Crystal + 1 Blood |
 
 **How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
 

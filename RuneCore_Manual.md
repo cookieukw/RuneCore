@@ -223,8 +223,9 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fireball", "toxic_bolt")
 ```
 
 Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on right-click;
-unregistered books fall back to the default `runecore_grimoire` list. `/switchspell` cycles the
-active index stored in `PlayerDataComponent.activeSpellIndex`.
+unregistered books fall back to the default `runecore_grimoire` list (`fireball`, `toxic_bolt`,
+`frost_bolt`, `mend`). `/switchspell` cycles the active index stored in
+`PlayerDataComponent.activeSpellIndex`.
 
 ### Native Ability runes
 
@@ -240,8 +241,9 @@ Support runes are pure JSON (`Slot: "Support"`, keywords, `AttributeModifiers`, 
 
 ### Passive runes
 
-Items named `RuneCore_Passive_*` (e.g. `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`) are
-applied by `PassiveRuneSystem` while socketed in support slots or carried in the `RuneBag`. The
+Items named `RuneCore_Passive_*` (e.g. `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`,
+`_Aegis`, `_Piercing`) are applied by `PassiveRuneSystem` while socketed in support slots or
+carried in the `RuneBag`. The
 limit lives in `runecore-config.json` in the plugin data directory:
 
 ```json

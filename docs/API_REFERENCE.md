@@ -975,10 +975,12 @@ Resolution order:
 
 RuneCore uses Hytale's native `Ability` item system for active runes:
 
-- **Core runes** (`RuneCore_Rune_Ember`, `RuneCore_Rune_Venom`, `RuneCore_Rune_Vital`) are
-  `Slot: "Core"` ability items. Hytale pays mana/cooldown and gates the cast.
+- **Core runes** (`RuneCore_Rune_Ember`, `RuneCore_Rune_Venom`, `RuneCore_Rune_Vital`,
+  `RuneCore_Rune_Frost`, `RuneCore_Rune_Storm`, `RuneCore_Rune_Ward`) are `Slot: "Core"`
+  ability items. Hytale pays mana/cooldown and gates the cast.
 - **Support runes** (`RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`,
-  `RuneCore_Rune_Kindling`, `RuneCore_Rune_Extended`) are `Slot: "Support"` ability items.
+  `RuneCore_Rune_Kindling`, `RuneCore_Rune_Extended`, `RuneCore_Rune_Frostbite`,
+  `RuneCore_Rune_Overload`, `RuneCore_Rune_Accelerate`) are `Slot: "Support"` ability items.
 - **Passive runes** (`RuneCore_Passive_*`) are support-slot ability items handled by
   `PassiveRuneSystem` (see section 27).
 - Models use native `Items/Runes/Rune_Ability.blockymodel` and
@@ -1038,9 +1040,14 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
 - The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
   native spellbook model/icon.
 - The built-in spells validate target, mana, essence items and cooldown before executing:
-  - `fireball`: 20 mana + 1 Fire Essence, 40-tick cooldown, fire damage + burn.
-  - `toxic_bolt`: 15 mana + 1 Poison Essence, 30-tick cooldown, poison.
-  - `rune_ember`, `rune_venom`, `rune_vital`: effect payloads cast by core runes.
+  - Grimoire: `fireball` (20 mana + Fire, 40 ticks, fire + burn), `toxic_bolt` (15 mana +
+    Poison, 30 ticks, poison), `frost_bolt` (18 mana + Ice, 35 ticks, damage + slow + freeze),
+    `mend` (20 mana + Life, self-targeted, 60 ticks, heal + regeneration).
+  - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
+    `rune_ward`.
+- Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`.
+- Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
+  are in `Server/Item/RootInteractions/RuneCore/`.
 
 ---
 
@@ -1090,6 +1097,8 @@ Built-in passives:
 | `RuneCore_Passive_Arcane` | `+10 magicDamage` |
 | `RuneCore_Passive_Guardian` | `+8 armor`, `+4 magicResist` |
 | `RuneCore_Passive_Battle` | `+6 physicalDamage` |
+| `RuneCore_Passive_Aegis` | `+0.05 damageReduction` (5%) |
+| `RuneCore_Passive_Piercing` | `+8 armorPenetration` |
 
 Passives socketed in `AbilitySlots` take priority over passives in the `RuneBag`; only the
 first `maxPassiveRunes` distinct passives are active.
