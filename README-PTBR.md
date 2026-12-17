@@ -529,7 +529,7 @@ O RuneCore usa o sistema nativo de **Itemization** do Hytale:
 
 - **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`): craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente); o uso abre a interface nativa de Itemization.
 - **Equipamentos:** Conjunto Arcano (capuz, manto, luvas e calças — base de seda), Conjunto Ígneo (base de cindercloth) e Cajado Arcano (modelo de cajado nativo). Começam no Tier I e evoluem até o Tier III.
-- **Tiers e afixos:** 3 categorias (Ofensivo, Defensivo, Utilitário), 3 tiers com slots crescentes, 6 afixos (dano Elemental/Fogo, Mana máxima, Vida máxima, resistência Física/Fogo) em 3 ranks.
+- **Tiers e afixos:** 3 categorias (Ofensivo, Defensivo, Utilitário), 3 tiers com slots crescentes, 8 afixos (dano Elemental/Fogo, Mana máxima, Vida máxima, resistência Física/Fogo/Elemental) em 3 ranks.
 - **Gear sets:** Arcane Attire (2 peças: +20 Mana; 4 peças: +20 Vida e +30 Mana) e Ember Attire (2 peças: +15 Vida; 4 peças: +25 Vida e +15 Mana).
 - **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` e `_UpgradeTier`, craftáveis na `Workbench` e aplicados na bancada. O upgrade de tier também consome os materiais da trilha do item.
 

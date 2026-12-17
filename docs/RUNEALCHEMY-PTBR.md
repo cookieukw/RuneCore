@@ -59,14 +59,16 @@ Categorias de afixo: `RuneCore_Category_Offense`, `RuneCore_Category_Defense` e 
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | `RuneCore_Affix_Arcane` | Ofensivo | Dano Elemental (multiplicativo) | +4–8% | +7–12% | +10–16% |
 | `RuneCore_Affix_Ember` | Ofensivo | Dano de Fogo (multiplicativo) | +5–10% | +8–14% | +12–18% |
+| `RuneCore_Affix_Elemental` | Ofensivo | Dano Elemental (multiplicativo) | +3–6% | +5–9% | +8–12% |
 | `RuneCore_Affix_Focus` | Utilitário | +Mana máximo | +5–10 | +8–15 | +12–20 |
 | `RuneCore_Affix_Vitality` | Utilitário | +Vida máxima | +5–10 | +8–15 | +12–20 |
 | `RuneCore_Affix_Warding` | Defensivo | Resistência a dano Físico (%) | 3–6% | 5–9% | 8–12% |
 | `RuneCore_Affix_Flameward` | Defensivo | Resistência a dano de Fogo (%) | 3–6% | 5–9% | 8–12% |
+| `RuneCore_Affix_Spellward` | Defensivo | Resistência a dano Elemental (%) | 3–6% | 5–9% | 8–12% |
 
 Pools:
-- `RuneCore_Pool_Arcane`: Arcane, Focus, Vitality, Warding.
-- `RuneCore_Pool_Ember`: Ember, Flameward, Vitality, Warding.
+- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality.
+- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus.
 
 Os valores são sorteados a partir de `AffixRankValueRanges`, em passos de `ValueStep` (`0.01` para percentuais, `1` para vida/mana).
 

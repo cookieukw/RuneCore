@@ -528,7 +528,7 @@ RuneCore uses Hytale's native **Itemization** system:
 
 - **Enchanting Bench** (`RuneCore_Enchanting_Bench`): crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind); using it opens the native Itemization UI.
 - **Equipment:** Arcane Attire (hood, robe, gloves and leggings — silk base), Ember Attire (cindercloth base) and Arcane Staff (native staff model). They start at Tier I and upgrade to Tier III.
-- **Tiers and affixes:** 3 categories (Offense, Defense, Utility), 3 tiers with growing slots, and 6 affixes (Elemental/Fire damage, Max Mana, Max Health, Physical/Fire resistance) across 3 ranks.
+- **Tiers and affixes:** 3 categories (Offense, Defense, Utility), 3 tiers with growing slots, and 8 affixes (Elemental/Fire damage, Max Mana, Max Health, Physical/Fire/Elemental resistance) across 3 ranks.
 - **Gear sets:** Arcane Attire (2 pieces: +20 Mana; 4 pieces: +20 Health and +30 Mana) and Ember Attire (2 pieces: +15 Health; 4 pieces: +25 Health and +15 Mana).
 - **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` and `_UpgradeTier`, crafted at the `Workbench` and applied at the bench. Tier upgrades also consume the item's tier-path materials.
 
