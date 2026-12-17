@@ -1044,9 +1044,10 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
   spells receive the interaction `CommandBuffer`; `MagicListener` skips this item and remains
   the fallback for other grimoire/spellbook items.
 - The built-in spells validate target, mana, essence items and cooldown before executing:
-  - Grimoire: `fireball` (20 mana + Fire, 40 ticks, fire + burn), `toxic_bolt` (15 mana +
-    Poison, 30 ticks, poison), `frost_bolt` (18 mana + Ice, 35 ticks, damage + slow + freeze),
-    `mend` (20 mana + Life, self-targeted, 60 ticks, heal + regeneration).
+  - Grimoire: `fireball` (20 mana + Fire, 40 ticks, launches `RuneCore_Fireball`), `toxic_bolt`
+    (15 mana + Poison, 30 ticks, launches `RuneCore_Toxic_Bolt`), `frost_bolt` (18 mana + Ice,
+    35 ticks, launches `RuneCore_Frost_Bolt`), `mend` (20 mana + Life, self-targeted, 60 ticks,
+    heal + regeneration).
   - Expanded grimoire: `entangling_roots` (18 mana + Earth, 60 ticks, `rooted` 100), `toxic_spores`
     (18 mana + Poison, 45 ticks, `spore_blight` 160), `lightning_shock` (20 mana + Lightning,
     50 ticks, `lightning_shock` 60), `ice_lance` (18 mana + Ice, 45 ticks, launches `RuneCore_Ice_Lance`), `wind_blade` (15 mana + Wind, 30 ticks,

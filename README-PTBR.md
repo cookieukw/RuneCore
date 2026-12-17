@@ -476,9 +476,9 @@ O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones 
 
 O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os feitiços registrados. Feitiços validam mana, essências, alvo e cooldown. Feitiços atuais:
 
-- `fireball`: 20 mana + 1 Fogo, cooldown 2s; dano de fogo + queimadura.
-- `toxic_bolt`: 15 mana + 1 Veneno, cooldown 1,5s; veneno.
-- `frost_bolt`: 18 mana + 1 Gelo, cooldown 1,75s; dano + lentidão + congelamento breve.
+- `fireball`: 20 mana + 1 Fogo, cooldown 2s; lança um projétil Fireball — dano de fogo + queimadura.
+- `toxic_bolt`: 15 mana + 1 Veneno, cooldown 1,5s; lança um projétil tóxico — dano de veneno + veneno persistente.
+- `frost_bolt`: 18 mana + 1 Gelo, cooldown 1,75s; lança uma Ice Ball — dano de gelo + lentidão + congelamento breve.
 - `mend`: 20 mana + 1 Vida, cooldown 3s; cura instantânea + regeneração no conjurador.
 - `entangling_roots`: 18 mana + 1 Terra, cooldown 3s; prende o alvo com raízes no lugar (5s, VFX nativo de raízes).
 - `toxic_spores`: 18 mana + 1 Veneno, cooldown 2,25s; praga venenosa persistente (8s).

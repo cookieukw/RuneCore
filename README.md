@@ -483,9 +483,9 @@ RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom ve
 
 The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between registered spells. Casts validate mana, essences, target and cooldown. Current spells:
 
-- `fireball`: 20 mana + 1 Fire, 2s cooldown; fire damage + burn.
-- `toxic_bolt`: 15 mana + 1 Poison, 1.5s cooldown; poison.
-- `frost_bolt`: 18 mana + 1 Ice, 1.75s cooldown; damage + slow + brief freeze.
+- `fireball`: 20 mana + 1 Fire, 2s cooldown; launches a Fireball projectile — fire damage + burn.
+- `toxic_bolt`: 15 mana + 1 Poison, 1.5s cooldown; launches a toxic bolt projectile — poison damage + lingering poison.
+- `frost_bolt`: 18 mana + 1 Ice, 1.75s cooldown; launches an Ice Ball projectile — ice damage + slow + brief freeze.
 - `mend`: 20 mana + 1 Life, 3s cooldown; instant heal + regeneration on caster.
 - `entangling_roots`: 18 mana + 1 Earth, 3s cooldown; roots the target in place (5s, native roots model VFX).
 - `toxic_spores`: 18 mana + 1 Poison, 2.25s cooldown; lingering poison blight (8s).
