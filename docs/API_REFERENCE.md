@@ -1056,12 +1056,16 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
     (25 mana + Life, self-targeted, 70 ticks, `instant_health` + `healing_aura` 200),
     `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120),
     `healing_totem` (25 mana + Life, 100 ticks, launches `Projectile_Config_Healing_Totem_Deploy`),
-    `slowness_totem` (20 mana + Earth, 90 ticks, launches `Projectile_Config_Slowness_Totem_Deploy`).
+    `slowness_totem` (20 mana + Earth, 90 ticks, launches `Projectile_Config_Slowness_Totem_Deploy`),
+    `chain_lightning` (24 mana + 2 Lightning, 80 ticks, `lightning_shock` 60 + `chain_lightning_jump`),
+    `frost_nova` (22 mana + Ice, self-targeted, 70 ticks, `frost_nova` 20), `purify` (20 mana + Life,
+    self-targeted, 80 ticks, `purify` 20 + `regeneration` 100).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
     `rune_ward`.
 - Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`, `entangling_roots`,
   `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`,
-  `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`.
+  `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`,
+  `frost_nova`, `purify`.
 - Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
   are in `Server/Item/RootInteractions/RuneCore/`.
 

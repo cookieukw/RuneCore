@@ -225,7 +225,7 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fireball", "toxic_bolt")
 Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on right-click;
 unregistered books fall back to the default `runecore_grimoire` list (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
-`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`). `/switchspell` cycles the
+`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` cycles the
 active index stored in `PlayerDataComponent.activeSpellIndex`.
 
 ### Native Ability runes

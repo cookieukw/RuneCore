@@ -497,6 +497,9 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 - `vulnerable_mark`: 16 mana + 1 Shadow, 3s cooldown; marks the target to take more physical and elemental damage (6s).
 - `healing_totem`: 25 mana + 1 Life, 5s cooldown; throws a native healing totem that heals nearby allies for 10s.
 - `slowness_totem`: 20 mana + 1 Earth, 4.5s cooldown; throws a native slowness totem that slows enemies in a 5m area for 10s.
+- `chain_lightning`: 24 mana + 2 Lightning, 4s cooldown; shocks the target and arcs to up to 2 nearby enemies (5m).
+- `frost_nova`: 22 mana + 1 Ice, 3.5s cooldown; self-centred 5m nova — frost damage + freeze (2s) + slow (5s) on nearby enemies.
+- `purify`: 20 mana + 1 Life, 4s cooldown; cleanses harmful effects from the caster, heals instantly and applies regeneration (5s).
 
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
