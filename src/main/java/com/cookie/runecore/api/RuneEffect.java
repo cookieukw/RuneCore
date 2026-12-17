@@ -88,6 +88,7 @@ public class RuneEffect {
             Ref<EntityStore> entityRef = (ctx.target instanceof Ref) ? (Ref<EntityStore>) ctx.target : null;
             ActiveBuff buff = this.buffFactory.apply(ctx);
             if (buff != null) {
+                buff.remainingTicks = effectiveDurationTicks(ctx);
                 boolean refValid = (entityRef != null && entityRef.isValid());
                 LOG.fine("[RuneCore] Registering buff: " + buff.effectId
                         + " | player=" + buff.playerId
@@ -133,7 +134,8 @@ public class RuneEffect {
             }
 
             if (nativeEffect != null && index >= 0) {
-                float durationSecs = defaultDurationTicks / 20.0f;
+                int ticks = effectiveDurationTicks(ctx);
+                float durationSecs = ticks / 20.0f;
                 LOG.fine("[RuneCore] Applying native effect: " + nativeEffectId + " (Index: " + index + ", Duration: " + durationSecs + "s)");
                 controller.addEffect(entityRef, index, nativeEffect, durationSecs, OverlapBehavior.OVERWRITE, store);
             } else {
@@ -152,6 +154,22 @@ public class RuneEffect {
         }
     }
 
+
+    /**
+     * Duration after the spell's per-effect override and support-rune duration multiplier.
+     */
+    private int effectiveDurationTicks(CastContext ctx) {
+        int ticks = defaultDurationTicks;
+        Object override = ctx.metadata.get("durationOverrideTicks");
+        if (override instanceof Number number) {
+            ticks = number.intValue();
+        }
+        Object multiplier = ctx.metadata.get("durationMultiplier");
+        if (multiplier instanceof Number number && ticks > 0) {
+            ticks = Math.round(ticks * number.floatValue());
+        }
+        return Math.max(0, ticks);
+    }
 
     public String getId() { return id; }
     public int getDurationTicks() { return defaultDurationTicks; }

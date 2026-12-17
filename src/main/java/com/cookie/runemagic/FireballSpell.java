@@ -11,7 +11,8 @@ public class FireballSpell extends CombatSpell {
         this.setAreaEffect(true, 3.0f);
         this.addCost("mana", 20);
         this.addEssenceRequirement(RuneElement.FIRE, 1);
+        this.cooldown(40);
         this.addEffect("damage_fire_instant");
-        this.addEffect("status_burning");
+        this.addEffect("burn", 100);
     }
 }

@@ -66,11 +66,14 @@ public class RuneCommand extends AbstractPlayerCommand {
         RuneEffect effect = RuneCore.get().getEffect(effectId);
         if (effect != null) {
             CastContext castCtx = new CastContext(playerRef, ref, world, 1.0);
+            if (duration != null) {
+                castCtx.metadata.put("durationOverrideTicks", Math.max(1, duration));
+            }
             effect.execute(castCtx);
-            
+
             String msg = "Effect '" + effectId + "' applied!";
             if (duration != null) {
-                msg += " (Note: duration override not yet implemented in API, using default: " + effect.getDurationTicks() + " ticks)";
+                msg += " (duration: " + duration + " ticks)";
             }
             ctx.sendMessage(Message.raw(msg));
         } else {

@@ -1,62 +1,77 @@
 package com.cookie.runemagic;
 
 import com.cookie.runecore.api.CastContext;
+import com.cookie.runecore.api.CastResult;
+import com.cookie.runecore.api.PlayerDataComponent;
+import com.cookie.runecore.api.Spell;
+import com.cookie.runecore.api.SpellTargeting;
 import com.cookie.runecore.system.RuneCore;
-import com.hypixel.hytale.event.EventRegistry;
-import com.hypixel.hytale.server.core.event.events.player.PlayerMouseButtonEvent;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.asset.type.item.config.Item;
-import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.cookie.runecore.api.PlayerDataComponent;
+import com.hypixel.hytale.event.EventRegistry;
+import com.hypixel.hytale.protocol.MouseButtonState;
+import com.hypixel.hytale.protocol.MouseButtonType;
+import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
+import com.hypixel.hytale.server.core.event.events.player.PlayerMouseButtonEvent;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+
+import java.util.List;
 
 public class MagicListener {
 
     public MagicListener(EventRegistry eventRegistry) {
         eventRegistry.registerGlobal(PlayerMouseButtonEvent.class, this::onMouseClick);
-        // InventoryActiveSlotRequestEvent will be handled when we find the right entity reference
-        // method
     }
 
     private void onMouseClick(PlayerMouseButtonEvent event) {
-        PlayerRef playerRef = event.getPlayerRefComponent();
-        if (playerRef == null)
+        if (event.getMouseButton() == null
+                || event.getMouseButton().mouseButtonType != MouseButtonType.Right
+                || event.getMouseButton().state != MouseButtonState.Pressed) {
             return;
+        }
 
-        // Check for right click. Use ordinal or specific enum match if known.
-        // Assuming 1 is right click for now, but will check MouseButtonEvent if
-        // possible.
-        if (event.getMouseButton() == null)
-            return;
+        PlayerRef playerRef = event.getPlayerRefComponent();
+        if (playerRef == null) return;
 
         Item itemType = event.getItemInHand();
-        if (itemType == null)
+        if (itemType == null) return;
+
+        String itemId = itemType.getId().toString();
+        List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
+        if (spells.isEmpty()) return;
+
+        Ref<EntityStore> entityRef = playerRef.getReference();
+        if (entityRef == null || !entityRef.isValid()) return;
+        Store<EntityStore> store = entityRef.getStore();
+        if (store == null) return;
+
+        PlayerDataComponent data = store.getComponent(entityRef, PlayerDataComponent.TYPE);
+        int index = data != null ? Math.floorMod(data.getActiveSpellIndex(), spells.size()) : 0;
+        String spellId = spells.get(index);
+        Spell spell = RuneCore.get().getSpell(spellId);
+        if (spell == null) {
+            playerRef.sendMessage(Message.raw("[RuneMagic] Unknown spell: " + spellId));
             return;
+        }
 
-        String itemId = itemType.getId().toString().toLowerCase();
+        float range = spell instanceof CombatSpell combat ? combat.getRange() : SpellTargeting.DEFAULT_RANGE;
+        Ref<EntityStore> targetRef = SpellTargeting.resolve(
+                entityRef, event.getTargetEntityRef(), range, store, spell.isSelfTargeted());
+        if (targetRef == null) {
+            playerRef.sendMessage(Message.raw("[RuneMagic] No target in sight."));
+            return;
+        }
 
-        if (itemId.contains("grimoire") || itemId.contains("spellbook")) {
-            Store<EntityStore> store = playerRef.getReference().getStore();
-            if (store == null)
-                return;
-
-            PlayerDataComponent data = store.getComponent(playerRef.getReference(), PlayerDataComponent.TYPE);
-            if (data == null)
-                return;
-
-            // Simplified grimoire management using PlayerData
-            String activeSpellId = data.getActiveSpellIndex() == 0 ? "fireball" : "toxic_bolt";
-
-            Ref<EntityStore> entityRef = playerRef.getReference();
-            World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
-            CastContext ctx = new CastContext(playerRef, entityRef, world, 1.0);
-            RuneCore.get().castSpell(activeSpellId, ctx);
-
-            playerRef.sendMessage(
-                    Message.raw("[RuneMagic] Cast spell: " + activeSpellId));
+        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+        CastContext ctx = new CastContext(playerRef, targetRef, world, 1.0);
+        CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
+        if (result.success()) {
+            playerRef.sendMessage(Message.raw("[RuneMagic] Cast: " + spellId));
+        } else {
+            playerRef.sendMessage(Message.raw("[RuneMagic] " + result.message()));
         }
     }
 }

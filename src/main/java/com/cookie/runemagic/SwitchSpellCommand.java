@@ -1,15 +1,20 @@
 package com.cookie.runemagic;
 
+import com.cookie.runecore.api.PlayerDataComponent;
+import com.cookie.runecore.system.RuneCore;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.AbstractCommand;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
+import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
-import com.cookie.runecore.api.PlayerDataComponent;
-import java.util.concurrent.CompletableFuture;
+
 import javax.annotation.Nonnull;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class SwitchSpellCommand extends AbstractCommand {
     public SwitchSpellCommand() {
@@ -22,31 +27,31 @@ public class SwitchSpellCommand extends AbstractCommand {
         try {
             playerEntityRef = ctx.senderAsPlayerRef();
         } catch (Exception ignored) {
+            // Console/command-block sender; handled below.
         }
-
-        if (playerEntityRef == null) {
+        if (playerEntityRef == null || !playerEntityRef.isValid()) {
             ctx.sendMessage(Message.raw("You must be a player to use this command."));
             return CompletableFuture.completedFuture(null);
         }
 
         Store<EntityStore> store = playerEntityRef.getStore();
-        if (store == null)
-            return CompletableFuture.completedFuture(null);
+        if (store == null) return CompletableFuture.completedFuture(null);
 
         PlayerRef player = store.getComponent(playerEntityRef, PlayerRef.getComponentType());
-        if (player == null)
-            return CompletableFuture.completedFuture(null);
-
         PlayerDataComponent data = store.getComponent(playerEntityRef, PlayerDataComponent.TYPE);
-        if (data == null)
+        if (player == null || data == null) return CompletableFuture.completedFuture(null);
+
+        ItemStack held = InventoryComponent.getItemInHand(store, playerEntityRef);
+        String itemId = held != null && !held.isEmpty() ? held.getItemId() : null;
+        List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
+        if (spells.isEmpty()) {
+            player.sendMessage(Message.raw("[RuneMagic] Hold a grimoire to choose a spell."));
             return CompletableFuture.completedFuture(null);
+        }
 
-        int newIndex = (data.getActiveSpellIndex() + 1) % 2;
+        int newIndex = Math.floorMod(data.getActiveSpellIndex() + 1, spells.size());
         data.setActiveSpellIndex(newIndex);
-
-        String spellName = newIndex == 0 ? "Fireball" : "Toxic Bolt";
-        player.sendMessage(
-                Message.raw("[RuneMagic] Spell switched to: " + spellName));
+        player.sendMessage(Message.raw("[RuneMagic] Active spell: " + spells.get(newIndex)));
 
         return CompletableFuture.completedFuture(null);
     }
