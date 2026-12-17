@@ -17,10 +17,10 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 > **Status do Projeto: Em Desenvolvimento**
 >
 > - **Em Progresso:** Poções e receitas para novos efeitos de status.
-> - **Funcional:** Comandos base, gerenciamento de status do jogador e drop de essências.
+> - **Funcional:** Comandos base, gerenciamento de status, drop de essências, combate, grimório, runas nativas (núcleo/suporte/passivas) e configuração de passivas.
 > - **API:** Fase de testes.
-> - **Visuais:** Logo própria e ícones de essência. Modelos 3D reutilizam assets do jogo.
-> - **Próximos Passos:** Sistema completo de **RuneAlchemy** e pipeline de alquimia.
+> - **Visuais:** Logo própria, ícones de essência e ícones vetoriais próprios das runas (`icons/runes/`). Modelos 3D reutilizam assets do jogo.
+> - **Próximos Passos:** Sistema completo de **RuneAlchemy**, encantamento e pipeline de alquimia.
 
 ---
 
@@ -47,6 +47,14 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 | <img src="icons/potions/Potion_Drinkable_Instant_Health.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Instant_Damage.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Invisibility.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Glowing.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Blindness.png" height="48"> |
 | <img src="icons/potions/Potion_Drinkable_Night_Vision.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Water_Breathing.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Fire_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Strength.png" height="48"> |
 | <img src="icons/potions/Potion_Drinkable_Weakness.png" height="48"> | | | | |
+
+### Runas
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Runa Ember"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Runa Venom"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Runa Vital"> | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency"> |
+| **Ember** (Núcleo) | **Venom** (Núcleo) | **Vital** (Núcleo) | **Empower** (Suporte) | **Efficiency** (Suporte) |
+| <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling"> | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Passiva Arcane"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Passiva Guardian"> | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Passiva Battle"> |
+| **Extended** (Suporte) | **Kindling** (Suporte) | **Arcane** (Passiva) | **Guardian** (Passiva) | **Battle** (Passiva) |
 
 ### Efeitos de Status
 | | | | | |
@@ -459,14 +467,26 @@ if (poison != null) {
 
 ## 8.1 Runas e Grimório
 
-O RuneCore agora usa o sistema nativo de `Ability` do Hytale para runas:
+O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e reutilizam os modelos 3D nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel`.
 
-- **Grimório (`RuneCore_Grimoire`)**: craftável na `Workbench`. Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre `fireball` e `toxic_bolt`. Feitiços validam mana, essências, alvo e cooldown.
-- **Runas de núcleo**: `RuneCore_Rune_Ember`, `RuneCore_Rune_Venom` e `RuneCore_Rune_Vital`. Equipe-as na bancada de habilidades e use `Ability2`/`Ability3`; mana e cooldown são pagos pelo sistema nativo.
-- **Runas de suporte**: `RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`, `RuneCore_Rune_Kindling` e `RuneCore_Rune_Extended`, aplicando modificadores de dano/custo/duração ou efeitos `OnHit`.
-- **Runas passivas**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` e `RuneCore_Passive_Battle`. Ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até o limite configurável em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga). Passivas equipadas nos slots de suporte têm prioridade sobre as da mochila.
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre `fireball` e `toxic_bolt`. Feitiços validam mana, essências, alvo e cooldown.
 
-As receitas usam essências RuneCore na `Workbench`. Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
+| Ícone | Runa | Tipo | Efeito | Receita (`Workbench`) |
+| :---: | :--- | :---: | :--- | :--- |
+| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="32"> | **Ember** (`RuneCore_Rune_Ember`) | Núcleo | 25 mana, cooldown 3s; dano de fogo + queimadura (6s) | 2 Fogo + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Venom.svg" height="32"> | **Venom** (`RuneCore_Rune_Venom`) | Núcleo | 25 mana, cooldown 4s; veneno + deterioração (8s) | 2 Veneno + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Vital.svg" height="32"> | **Vital** (`RuneCore_Rune_Vital`) | Núcleo | 30 mana, cooldown 8s; cura instantânea + regeneração no conjurador | 2 Vida + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Empower.svg" height="32"> | **Empower** (`RuneCore_Rune_Empower`) | Suporte | +35% de dano (requer keyword `Damage`) | 1 Mente + 1 Caos |
+| <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="32"> | **Efficiency** (`RuneCore_Rune_Efficiency`) | Suporte | -25% de custo de mana (requer `Damage`) | 1 Tempo + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="32"> | **Kindling** (`RuneCore_Rune_Kindling`) | Suporte | Aplica `Burn` em habilidades de Fogo (requer `Fire`) | 1 Fogo + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Extended.svg" height="32"> | **Extended** (`RuneCore_Rune_Extended`) | Suporte | +50% de duração (requer `Duration`) | 1 Tempo + 1 Éter |
+| <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="32"> | **Arcane** (`RuneCore_Passive_Arcane`) | Passiva | +10 dano mágico | 2 Mente + 1 Éter |
+| <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="32"> | **Guardian** (`RuneCore_Passive_Guardian`) | Passiva | +8 armadura e +4 resistência mágica | 2 Terra + 1 Metal |
+| <img src="icons/runes/RuneCore_Passive_Battle.svg" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passiva | +6 dano físico | 2 Sangue + 1 Terra |
+
+**Como usar:** runas de núcleo são encaixadas na bancada de habilidades (`Bench_Abilities`) e usadas com `Ability2`/`Ability3` segurando uma arma; mana e cooldown são pagos pelo sistema nativo. Cada linha aceita 1 núcleo + até 2 suportes; suportes iguais empilham. Runas passivas ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até `maxPassiveRunes` em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga); passivas nos slots têm prioridade sobre as da mochila.
+
+Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
 
 ---
 
