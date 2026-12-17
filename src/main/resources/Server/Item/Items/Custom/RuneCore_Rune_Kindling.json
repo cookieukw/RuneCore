@@ -10,7 +10,7 @@
   "Quality": "Uncommon",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Modifier.blockymodel",
-  "Texture": "Items/Runes/Rune_Textures/Rune_Modifier_Wither.png",
+  "Texture": "Items/Runes/Rune_Textures/RuneCore_Rune_Kindling.png",
   "PlayerAnimationsId": "Item",
   "IconProperties": {
     "Scale": 0.75,

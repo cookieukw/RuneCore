@@ -10,7 +10,7 @@
   "Quality": "Rare",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Ability.blockymodel",
-  "Texture": "Items/Runes/Rune_Textures/Rune_Ability_WindStrikes.png",
+  "Texture": "Items/Runes/Rune_Textures/RuneCore_Rune_Frost.png",
   "PlayerAnimationsId": "Item",
   "IconProperties": {
     "Scale": 0.75,
