@@ -518,7 +518,7 @@ hytale.mods.dest=/path/to/Hytale/Mods/
 
 ### `gradle.properties`
 ```properties
-org.gradle.java.home=/path/to/Hytale/jdk-25
+org.gradle.java.home=/path/to/Hytale/jdk-27
 ```
 
 ### Build Commands

@@ -70,7 +70,7 @@ dependencies {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(27)
     }
     withSourcesJar()
 }
@@ -173,8 +173,8 @@ tasks.register('deploy') {
 }
 
 def javaToolchains = project.extensions.getByType(JavaToolchainService)
-def java25Launcher = javaToolchains.launcherFor {
-    languageVersion = JavaLanguageVersion.of(25)
+def java27Launcher = javaToolchains.launcherFor {
+    languageVersion = JavaLanguageVersion.of(27)
 }
 
 def getAssetsPath() {
@@ -189,7 +189,7 @@ def getAssetsPath() {
 tasks.register('hytaleVersion', JavaExec) {
     group = 'hytale'
     description = 'Prints the Hytale Server version information'
-    javaLauncher = java25Launcher
+    javaLauncher = java27Launcher
     classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     args = ['--version']
@@ -198,7 +198,7 @@ tasks.register('hytaleVersion', JavaExec) {
 tasks.register('generateSchemas', JavaExec) {
     group = 'hytale'
     description = 'Generates Hytale JSON Schemas'
-    javaLauncher = java25Launcher
+    javaLauncher = java27Launcher
     classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
@@ -216,7 +216,7 @@ tasks.register('generateSchemas', JavaExec) {
 tasks.register('validateAssets', JavaExec) {
     group = 'hytale'
     description = 'Validates mod assets and configs'
-    javaLauncher = java25Launcher
+    javaLauncher = java27Launcher
     classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
@@ -233,7 +233,7 @@ tasks.register('validateAssets', JavaExec) {
 tasks.register('validatePrefabs', JavaExec) {
     group = 'hytale'
     description = 'Validates Hytale prefab assets (.prefab)'
-    javaLauncher = java25Launcher
+    javaLauncher = java27Launcher
     classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']
@@ -248,7 +248,7 @@ tasks.register('validatePrefabs', JavaExec) {
 tasks.register('verifyWorlds', JavaExec) {
     group = 'hytale'
     description = 'Verifies integrity of all worlds'
-    javaLauncher = java25Launcher
+    javaLauncher = java27Launcher
     classpath = files(hytaleServerJar)
     mainClass = 'com.hypixel.hytale.Main'
     jvmArgs = ['--enable-native-access=ALL-UNNAMED']

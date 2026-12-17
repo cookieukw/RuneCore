@@ -523,11 +523,11 @@ Set up project paths before compiling:
 hytale.assets.path=/path/to/Hytale/Assets.zip
 hytale.mods.dest=/path/to/Hytale/Mods/
 # Optional: use the installed server API instead of libs/HytaleServer.jar
-hytale.server.jar=/path/to/Hytale/install/release/package/game/latest/Server/HytaleServer.jar
+hytale.server.jar=/path/to/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-The project uses a Java 25 Gradle toolchain. Avoid setting `org.gradle.java.home` to a
-machine-specific path; install JDK 25 and Gradle will select it for compilation.
+The project uses a Java 27 Gradle toolchain. Avoid setting `org.gradle.java.home` to a
+machine-specific path; install JDK 27 and Gradle will select it for compilation.
 
 ### Build Commands
 - **Build Jar:** `./gradlew jar`

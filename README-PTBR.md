@@ -516,11 +516,11 @@ Configure os caminhos locais antes de compilar:
 hytale.assets.path=/caminho/para/Hytale/Assets.zip
 hytale.mods.dest=/caminho/para/Hytale/Mods/
 # Opcional: usa a API do servidor instalado em vez de libs/HytaleServer.jar
-hytale.server.jar=/caminho/para/Hytale/install/release/package/game/latest/Server/HytaleServer.jar
+hytale.server.jar=/caminho/para/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-O projeto usa o toolchain Java 25 do Gradle. Evite fixar `org.gradle.java.home` em um
-caminho específico da máquina; instale o JDK 25 e o Gradle o selecionará para compilar.
+O projeto usa o toolchain Java 27 do Gradle. Evite fixar `org.gradle.java.home` em um
+caminho específico da máquina; instale o JDK 27 e o Gradle o selecionará para compilar.
 
 ### Comandos de Build
 - **Compilar Jar:** `./gradlew jar`
@@ -529,8 +529,8 @@ caminho específico da máquina; instale o JDK 25 e o Gradle o selecionará para
 - **Validar Assets:** `./gradlew validateAssets`
 - **Validar Prefabs:** `./gradlew validatePrefabs`
 
-Para testar outra instalação, como a pre-release, sobrescreva o JAR do servidor:
-`./gradlew -Phytale.server.jar=/caminho/para/pre-release/Server/HytaleServer.jar test jar`
+Para testar outra instalação, sobrescreva o JAR do servidor:
+`./gradlew -Phytale.server.jar=/caminho/para/Server/HytaleServer.jar test jar`
 
 ---
 

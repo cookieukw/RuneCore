@@ -519,7 +519,7 @@ hytale.mods.dest=/caminho/para/Hytale/Mods/
 
 ### `gradle.properties`
 ```properties
-org.gradle.java.home=/caminho/para/Hytale/jdk-25
+org.gradle.java.home=/caminho/para/Hytale/jdk-27
 ```
 
 ### Comandos de Build
