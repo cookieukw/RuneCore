@@ -2,7 +2,7 @@
 
 Motor e framework extensível de sistemas de magia para mods de Hytale.
 
-[Read in English](README.md) | [Guia da API](API_USAGE-PTBR.md) | [Referência da API](docs/API_REFERENCE.md) | [Docs Técnicos](docs/ELEMENTS-PTBR.md) | [Manual](RuneCore_Manual-PTBR.md)
+[Read in English](README.md) | [Guia da API](API_USAGE-PTBR.md) | [Referência da API](docs/API_REFERENCE.md) | [Docs Técnicos](docs/ELEMENTS-PTBR.md) | [Manual](RuneCore_Manual-PTBR.md) | [RuneAlchemy](docs/RUNEALCHEMY-PTBR.md)
 
 <p align="center">
   <img src="docs/assets/banner.png" alt="Banner do RuneCore" width="100%">
@@ -17,10 +17,11 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 > **Status do Projeto: Em Desenvolvimento**
 >
 > - **Em Progresso:** Poções e receitas para novos efeitos de status.
-> - **Funcional:** Comandos base, gerenciamento de status, drop de essências, combate, grimório, runas nativas (núcleo/suporte/passivas) e configuração de passivas.
+> - **Funcional:** Comandos base, gerenciamento de status, drop de essências, combate, grimório, runas nativas (núcleo/suporte/passivas), configuração de passivas e **RuneAlchemy/Itemization** (equipamentos, afixos, gear sets e augments).
 > - **API:** Fase de testes.
-> - **Visuais:** Logo própria, ícones de essência e ícones vetoriais próprios das runas (`icons/runes/`). Modelos 3D usam as formas nativas com texturas próprias.
-> - **Próximos Passos:** Sistema completo de **RuneAlchemy**, encantamento e pipeline de alquimia.
+> - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas e texturas 3D próprias para os modelos de runa.
+> - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java 27.
+> - **Próximos Passos:** Runas de mundo/altares, artefatos e balanceamento geral.
 
 ---
 
@@ -504,6 +505,20 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 **Como usar:** runas de núcleo são encaixadas na bancada de habilidades (`Bench_Abilities`) e usadas com `Ability2`/`Ability3` segurando uma arma; mana e cooldown são pagos pelo sistema nativo. Cada linha aceita 1 núcleo + até 2 suportes; suportes iguais empilham. Runas passivas ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até `maxPassiveRunes` em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga); passivas nos slots têm prioridade sobre as da mochila.
 
 Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
+
+---
+
+## 8.2 RuneAlchemy e Encantamento
+
+> **Requer Hytale 0.9.0-pre.2+ (pre-release) e Java 27.** Tabelas completas de receitas, afixos e faixas de valores em [docs/RUNEALCHEMY-PTBR.md](docs/RUNEALCHEMY-PTBR.md).
+
+O RuneCore usa o sistema nativo de **Itemization** do Hytale:
+
+- **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`): craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente); o uso abre a interface nativa de Itemization.
+- **Equipamentos:** Conjunto Arcano (capuz, manto, luvas e calças — base de seda), Conjunto Ígneo (base de cindercloth) e Cajado Arcano (modelo de cajado nativo). Começam no Tier I e evoluem até o Tier III.
+- **Tiers e afixos:** 3 categorias (Ofensivo, Defensivo, Utilitário), 3 tiers com slots crescentes, 6 afixos (dano Elemental/Fogo, Mana máxima, Vida máxima, resistência Física/Fogo) em 3 ranks.
+- **Gear sets:** Arcane Attire (2 peças: +20 Mana; 4 peças: +20 Vida e +30 Mana) e Ember Attire (2 peças: +15 Vida; 4 peças: +25 Vida e +15 Mana).
+- **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` e `_UpgradeTier`, craftáveis na `Workbench` e aplicados na bancada. O upgrade de tier também consome os materiais da trilha do item.
 
 ---
 

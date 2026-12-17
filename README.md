@@ -2,7 +2,7 @@
 
 Extensible magic system engine and framework for Hytale mods.
 
-[Leia em português](README-PTBR.md) | [API Guide](API_USAGE.md) | [API Reference](docs/API_REFERENCE.md) | [Technical Docs](docs/ELEMENTS.md) | [Manual](RuneCore_Manual.md)
+[Leia em português](README-PTBR.md) | [API Guide](API_USAGE.md) | [API Reference](docs/API_REFERENCE.md) | [Technical Docs](docs/ELEMENTS.md) | [Manual](RuneCore_Manual.md) | [RuneAlchemy](docs/RUNEALCHEMY.md)
 
 <p align="center">
   <img src="docs/assets/banner.png" alt="RuneCore Banner" width="100%">
@@ -17,10 +17,11 @@ Extensible magic system engine and framework for Hytale mods.
 > **Project Status: In Development**
 >
 > - **In Progress:** Potions and crafting recipes for custom status effects.
-> - **Functional:** Core commands, player status management, essence drops, combat, grimoire, native runes (core/support/passive) and passive rune configuration.
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire, native runes (core/support/passive), passive rune configuration and **RuneAlchemy/Itemization** (equipment, affixes, gear sets and augments).
 > - **API:** Testing phase.
-> - **Visuals:** Custom logo, essence icons and custom vector rune icons (`icons/runes/`). 3D models use native shapes with custom textures.
-> - **Next Steps:** Full **RuneAlchemy** system, item enchanting and potion brewing pipeline.
+> - **Visuals:** Custom logo, essence icons, vector rune icons and custom 3D textures for the rune models.
+> - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java 27.
+> - **Next Steps:** World runes/altars, artifacts and overall balance.
 
 ---
 
@@ -511,6 +512,20 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 **How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
 
 For testing, the native `/abilities give` command grants the available ability runes. The config file lives in the plugin data directory (`runecore-config.json`); restart the server after changing `maxPassiveRunes`.
+
+---
+
+## 8.2 RuneAlchemy and Enchanting
+
+> **Requires Hytale 0.9.0-pre.2+ (pre-release) and Java 27.** Full recipe, affix and value-range tables in [docs/RUNEALCHEMY.md](docs/RUNEALCHEMY.md).
+
+RuneCore uses Hytale's native **Itemization** system:
+
+- **Enchanting Bench** (`RuneCore_Enchanting_Bench`): crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind); using it opens the native Itemization UI.
+- **Equipment:** Arcane Attire (hood, robe, gloves and leggings — silk base), Ember Attire (cindercloth base) and Arcane Staff (native staff model). They start at Tier I and upgrade to Tier III.
+- **Tiers and affixes:** 3 categories (Offense, Defense, Utility), 3 tiers with growing slots, and 6 affixes (Elemental/Fire damage, Max Mana, Max Health, Physical/Fire resistance) across 3 ranks.
+- **Gear sets:** Arcane Attire (2 pieces: +20 Mana; 4 pieces: +20 Health and +30 Mana) and Ember Attire (2 pieces: +15 Health; 4 pieces: +25 Health and +15 Mana).
+- **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` and `_UpgradeTier`, crafted at the `Workbench` and applied at the bench. Tier upgrades also consume the item's tier-path materials.
 
 ---
 
