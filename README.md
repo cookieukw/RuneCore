@@ -14,13 +14,12 @@ Extensible magic system engine and framework for Hytale mods.
   <img src="icons/logo/runecore-logo-construction.png" alt="RuneCore Layered Logo" height="180">
 </p>
 
-> **Project Status: In Development**
+> **Project Status: In Development — version 2.0.0**
 >
-> - **In Progress:** Potions and crafting recipes for custom status effects.
-> - **Functional:** Core commands, player status management, essence drops, combat, grimoire, native runes (core/support/passive), passive rune configuration and **RuneAlchemy/Itemization** (equipment, affixes, gear sets and augments).
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 17 spells (native projectiles, totems, area heal, chain lightning, frost nova and cleansing), native runes (core/support/passive), passive rune configuration and **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments and Enchanting Bench).
 > - **API:** Testing phase.
-> - **Visuals:** Custom logo, essence icons, vector rune icons and custom 3D textures for the rune models.
-> - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java 27.
+> - **Visuals:** Custom logo, essence icons, vector rune icons, custom 3D textures for the rune models and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
+> - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java **27**.
 > - **Next Steps:** World runes/altars, artifacts and overall balance.
 
 ---
@@ -28,6 +27,16 @@ Extensible magic system engine and framework for Hytale mods.
 ## 1. Overview
 
 RuneCore expands Hytale's native foundation into a modular engine for elemental interactions, status effects, custom RPG attributes, and alchemy recipes. The mod offers both ready-to-use mechanics and an extensible API for integration with other mods.
+
+## 1.1 What's New in Version 2.0
+
+- **Complete RuneAlchemy using 0.9 native Itemization:** Arcane and Ember sets, Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, pools, 2 gear sets, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
+- **Expanded grimoire with 17 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) now launch real native projectiles, and 13 new spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
+- **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
+- **Updated base:** Hytale `0.9.0-pre.2+` (pre-release) and Java 27.
+
+---
 
 ## 2. Visual Gallery
 
@@ -481,25 +490,33 @@ if (poison != null) {
 
 RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between registered spells. Casts validate mana, essences, target and cooldown. Current spells:
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 17 registered spells. Every cast validates mana, essences, target (when required) and cooldown.
 
-- `fireball`: 20 mana + 1 Fire, 2s cooldown; launches a Fireball projectile — fire damage + burn.
-- `toxic_bolt`: 15 mana + 1 Poison, 1.5s cooldown; launches a toxic bolt projectile — poison damage + lingering poison.
-- `frost_bolt`: 18 mana + 1 Ice, 1.75s cooldown; launches an Ice Ball projectile — ice damage + slow + brief freeze.
-- `mend`: 20 mana + 1 Life, 3s cooldown; instant heal + regeneration on caster.
-- `entangling_roots`: 18 mana + 1 Earth, 3s cooldown; roots the target in place (5s, native roots model VFX).
-- `toxic_spores`: 18 mana + 1 Poison, 2.25s cooldown; lingering poison blight (8s).
-- `lightning_shock`: 20 mana + 1 Lightning, 2.5s cooldown; instant shock damage + electric stun (3s).
-- `ice_lance`: 18 mana + 1 Ice, 2.25s cooldown; launches an Ice Bolt projectile — ice damage + freeze (3s) + lingering chill (6s).
-- `wind_blade`: 15 mana + 1 Wind, 1.5s cooldown; launches a Wind Strike projectile — wind damage + knockback + slow (6s).
-- `corruption_orb`: 22 mana + 1 Void, 2.75s cooldown; launches a corruption orb projectile — corruption damage + poison over time (8s).
-- `healing_aura`: 25 mana + 1 Life, 3.5s cooldown; self-targeted instant heal + healing aura (10s).
-- `vulnerable_mark`: 16 mana + 1 Shadow, 3s cooldown; marks the target to take more physical and elemental damage (6s).
-- `healing_totem`: 25 mana + 1 Life, 5s cooldown; throws a native healing totem that heals nearby allies for 10s.
-- `slowness_totem`: 20 mana + 1 Earth, 4.5s cooldown; throws a native slowness totem that slows enemies in a 5m area for 10s.
-- `chain_lightning`: 24 mana + 2 Lightning, 4s cooldown; shocks the target and arcs to up to 2 nearby enemies (5m).
-- `frost_nova`: 22 mana + 1 Ice, 3.5s cooldown; self-centred 5m nova — frost damage + freeze (2s) + slow (5s) on nearby enemies.
-- `purify`: 20 mana + 1 Life, 4s cooldown; cleanses harmful effects from the caster, heals instantly and applies regeneration (5s).
+| Spell | Cost | Cooldown | Effect |
+| :--- | :--- | :---: | :--- |
+| `fireball` | 20 mana + 1 Fire | 2.0s | Launches a Fireball projectile: fire damage 15 + burn (5s). |
+| `toxic_bolt` | 15 mana + 1 Poison | 1.5s | Launches a toxic bolt projectile: damage 6 + `Poison_T1` (7s). |
+| `frost_bolt` | 18 mana + 1 Ice | 1.75s | Launches an Ice Ball projectile: ice damage 8 + freeze (1.5s) + chill (4s). |
+| `mend` | 20 mana + 1 Life | 3.0s | Self-targeted: instant heal + regeneration. |
+| `entangling_roots` | 18 mana + 1 Earth | 3.0s | Roots the target in place for 5s (native 3D roots VFX). |
+| `toxic_spores` | 18 mana + 1 Poison | 2.25s | Lingering poison blight for 8s (`Poison_T2`). |
+| `lightning_shock` | 20 mana + 1 Lightning | 2.5s | Instant electric damage + electric stun (3s). |
+| `ice_lance` | 18 mana + 1 Ice | 2.25s | Launches an Ice Bolt projectile: ice damage 10 + freeze (3s) + chill (6s). |
+| `wind_blade` | 15 mana + 1 Wind | 1.5s | Launches a Wind Strike projectile: wind damage 8 + knockback + slow (6s). |
+| `corruption_orb` | 22 mana + 1 Void | 2.75s | Launches a corruption orb projectile: damage 6 + lingering poison (8s). |
+| `healing_aura` | 25 mana + 1 Life | 3.5s | Self-targeted: instant heal + healing aura (10s). |
+| `vulnerable_mark` | 16 mana + 1 Shadow | 3.0s | Marks the target to take increased physical and elemental damage (6s). |
+| `healing_totem` | 25 mana + 1 Life | 5.0s | Throws the native healing totem: heals nearby allies for 10s. |
+| `slowness_totem` | 20 mana + 1 Earth | 4.5s | Throws the native slowness totem: slows enemies in a 5m area for 10s. |
+| `chain_lightning` | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage and stun. |
+| `frost_nova` | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s). |
+| `purify` | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects, heals 4 and applies regeneration (5s). |
+
+**Spell notes:**
+- Projectiles use the custom configs in `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` and `RuneCore_Corruption_Orb`. Totems use the native `Projectile_Config_Healing_Totem_Deploy` and `Projectile_Config_Slowness_Totem_Deploy` configs.
+- `RuneCore_Grimoire` uses the native `RuneCore_CastGrimoire` interaction (`Root_RuneCore_Grimoire_Cast`), which supplies the `CommandBuffer` needed by `ProjectileModule.spawnProjectile`. Other books/grimoires keep using `MagicListener`, and projectile spells fall back to direct effects when cast outside an interaction.
+- Projectile spells can be fired at open air (aim at the ground/air). Self-targeted spells use the caster; other spells require a valid target within range.
+- `purify` removes native and RuneCore harmful statuses (poison, burn, roots, freeze, stun, slow, weakness, vulnerability, corruption, mark, bleeding, blindness, etc.) and cancels the matching internal buffs.
 
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
@@ -532,13 +549,56 @@ For testing, the native `/abilities give` command grants the available ability r
 
 > **Requires Hytale 0.9.0-pre.2+ (pre-release) and Java 27.** Full recipe, affix and value-range tables in [docs/RUNEALCHEMY.md](docs/RUNEALCHEMY.md).
 
-RuneCore uses Hytale's native **Itemization** system:
+RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and `Server/Item/Items/Custom/Itemization/`).
 
-- **Enchanting Bench** (`RuneCore_Enchanting_Bench`): crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind); using it opens the native Itemization UI.
-- **Equipment:** Arcane Attire (hood, robe, gloves and leggings — silk base), Ember Attire (cindercloth base) and Arcane Staff (native staff model). They start at Tier I and upgrade to Tier III.
-- **Tiers and affixes:** 3 categories (Offense, Defense, Utility), 3 tiers with growing slots, and 8 affixes (Elemental/Fire damage, Max Mana, Max Health, Physical/Fire/Elemental resistance) across 3 ranks.
-- **Gear sets:** Arcane Attire (2 pieces: +20 Mana; 4 pieces: +20 Health and +30 Mana) and Ember Attire (2 pieces: +15 Health; 4 pieces: +25 Health and +15 Mana).
-- **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` and `_UpgradeTier`, crafted at the `Workbench` and applied at the bench. Tier upgrades also consume the item's tier-path materials.
+### Enchantable equipment
+| Set | Items | Recipe (`Workbench`) |
+| :--- | :--- | :--- |
+| **Arcane** (`RuneCore_Set_Arcane`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Arcane_*`) | Mind + Crystal + Bolt of Silk |
+| **Ember** (`RuneCore_Set_Ember`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Ember_*`) | Fire + Crystal + Bolt of Cindercloth |
+| **Arcane Staff** (`RuneCore_Weapon_Arcane_Staff`) | Staff (`Weapon_Staff_Wizard` model) | 3 Mind + 2 Crystal + 2 Cobalt Bar |
+
+All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**.
+
+### Tiers and slots
+| Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| `RuneCore_Tier_I` | 1 | 1 | 1 | — | — |
+| `RuneCore_Tier_II` | 2 | 2 | 1 | Arcane: 4 Mind; Ember: 4 Fire + `UpgradeItemTier` augment | +50 |
+| `RuneCore_Tier_III` | 2 | 2 | 2 | Arcane: 6 Mind + 3 Crystal; Ember: 6 Fire + 3 Crystal + `UpgradeItemTier` augment | +100 |
+
+### Affixes and pools
+| Affix | Category | Effect | Rank 1 | Rank 2 | Rank 3 |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `RuneCore_Affix_Arcane` | Offense | Elemental damage (multiplicative) | +4–8% | +7–12% | +10–16% |
+| `RuneCore_Affix_Ember` | Offense | Fire damage (multiplicative) | +5–10% | +8–14% | +12–18% |
+| `RuneCore_Affix_Elemental` | Offense | Elemental damage (multiplicative) | +3–6% | +5–9% | +8–12% |
+| `RuneCore_Affix_Focus` | Utility | Max Mana | +5–10 | +8–15 | +12–20 |
+| `RuneCore_Affix_Vitality` | Utility | Max Health | +5–10 | +8–15 | +12–20 |
+| `RuneCore_Affix_Warding` | Defense | Physical damage resistance (%) | 3–6% | 5–9% | 8–12% |
+| `RuneCore_Affix_Flameward` | Defense | Fire damage resistance (%) | 3–6% | 5–9% | 8–12% |
+| `RuneCore_Affix_Spellward` | Defense | Elemental damage resistance (%) | 3–6% | 5–9% | 8–12% |
+
+- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality.
+- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus.
+
+### Gear sets
+| Set | 2 pieces | 4 pieces |
+| :--- | :--- | :--- |
+| `RuneCore_Set_Arcane` — Arcane Attire | +20 Mana | +20 Health and +30 Mana |
+| `RuneCore_Set_Ember` — Ember Attire | +15 Health | +25 Health and +15 Mana |
+
+### Augments
+| Item | Native action | Recipe (`Workbench`) |
+| :--- | :--- | :--- |
+| `RuneCore_Augment_AddAffix` | `AddAffix` — adds a random affix from the pool | 2 Mind + 1 Crystal + 1 Chaos |
+| `RuneCore_Augment_RerollAffix` | `RerollAffix` — replaces an affix with another of the same category | 2 Chaos + 1 Time + 1 Crystal |
+| `RuneCore_Augment_RerollValues` | `RerollAffixValues` — rerolls all affix values | 2 Time + 1 Crystal + 1 Aether |
+| `RuneCore_Augment_UpgradeRank` | `UpgradeAffixRank` — upgrades an affix to the next rank | 2 Aether + 1 Mind + 1 Crystal |
+| `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — moves the item to the next tier | 2 Metal + 1 Aether + 1 Crystal |
+
+### Enchanting Bench
+`RuneCore_Enchanting_Bench` is crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind), uses the `Bench_Arcane` visual model and explicitly declares `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` with `OpenItemizationBench`. Using it opens Hytale's native Itemization UI; Hytale validates slots, tier-compatible ranks, costs and materials.
 
 ---
 
@@ -548,24 +608,26 @@ Set up project paths before compiling:
 
 ### `local.properties`
 ```properties
-hytale.assets.path=/path/to/Hytale/Assets.zip
-hytale.mods.dest=/path/to/Hytale/Mods/
+hytale.assets.path=/path/to/Hytale/install/pre-release/package/game/latest/Assets.zip
+hytale.mods.dest=/path/to/Hytale/UserData/Mods/
 # Optional: use the installed server API instead of libs/HytaleServer.jar
 hytale.server.jar=/path/to/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-The project uses a Java 27 Gradle toolchain. Avoid setting `org.gradle.java.home` to a
-machine-specific path; install JDK 27 and Gradle will select it for compilation.
+The project uses **Hytale 0.9.0-pre.2+** (pre-release) and the Gradle **Java 27** toolchain. Avoid setting `org.gradle.java.home` to a machine-specific path; install JDK 27 and Gradle will select it. If Gradle does not auto-detect JDK 27, pass its path:
+`./gradlew build deploy -Porg.gradle.java.installations.paths=/path/to/jdk27`.
 
 ### Build Commands
+- **Build + Deploy (recommended):** `./gradlew build deploy`
 - **Build Jar:** `./gradlew jar`
+- **Tests:** `./gradlew test`
 - **Engine Version:** `./gradlew hytaleVersion`
 - **Extract Schemas:** `./gradlew generateSchemas`
 - **Validate Assets:** `./gradlew validateAssets`
 - **Validate Prefabs:** `./gradlew validatePrefabs`
 
-To test against another installation, such as pre-release, override the server JAR:
-`./gradlew -Phytale.server.jar=/path/to/pre-release/Server/HytaleServer.jar test jar`
+To test against another installation, override the server JAR:
+`./gradlew -Phytale.server.jar=/path/to/Server/HytaleServer.jar test jar`
 
 ---
 
@@ -580,8 +642,12 @@ Main classes for API integration:
 | `DamagePipeline` + `DamageStage` | Custom damage calculation steps |
 | `RuneCore` | Access core elements, spells, and status effects |
 | `RuneCoreItemManager` | Clickable/interactive item registration |
+| `Spell` (`projectile(...)`) | Spell definitions, costs and projectile spells |
+| `CoreSpells` / `CoreEffects` | Default content: 17 spells, native/custom effects and projectile launchers |
+| `RuneCoreCastSpellInteraction` | `RuneCore_CastSpell` interaction for Ability runes |
+| `RuneCoreGrimoireCastInteraction` | `RuneCore_CastGrimoire` interaction for the grimoire (projectiles + fallback) |
 
-Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples.
+Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples and [**docs/API_REFERENCE.md**](docs/API_REFERENCE.md) for the full reference.
 
 ---
 

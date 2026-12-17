@@ -189,6 +189,7 @@ When `execute(CastContext ctx)` is called:
 | `ctx.metadata` key | Type | Meaning |
 |---|---|---|
 | `durationOverrideTicks` | `Integer` | Per-cast override set by `Spell.addEffect(id, ticks)` or `RuneCommand effect <id> <duration>`. |
+| `commandBuffer` | `CommandBuffer<EntityStore>` | Interaction command buffer passed by `RuneCoreGrimoireCastInteraction` for projectile spawning. |
 | `durationMultiplier` | `Float` | Multiplier supplied by native support runes (`Extended`) through `ImpactModifiers`. |
 
 A zero base duration stays zero; `durationMultiplier` only scales positive durations.
@@ -292,6 +293,7 @@ The `conditions` predicate is checked before casting. Return `false` to block th
 | `addEffect(effectId, durationTicks)` | `String`, `int` | `Spell` | Adds an effect with a per-effect duration override (still scaled by `durationMultiplier`). |
 | `cooldown(ticks)` | `int` | `Spell` | Sets the spell cooldown in ticks (negative values clamp to 0). |
 | `selfTarget()` | — | `Spell` | Marks the spell as affecting the caster instead of the aimed target. |
+| `projectile(configId)` | `String` | `Spell` | Marks the spell as a projectile cast using the named `ProjectileConfig` asset. |
 
 ### Getters
 
@@ -303,6 +305,7 @@ The `conditions` predicate is checked before casting. Return `false` to block th
 | `getEffectIds()` | `List<String>` |
 | `getCooldownTicks()` | `int` |
 | `isSelfTargeted()` | `boolean` |
+| `getProjectileConfigId()` | `String` or `null` |
 | `getEffectDurationTicks(effectId)` | `Integer` or `null` |
 | `checkConditions(ctx)` | `boolean` |
 
@@ -970,8 +973,10 @@ Resolution order:
 
 ## 26. Native Ability Runes & Grimoire
 
-**Files:** `systems/RuneCoreCastSpellInteraction.java`, `content/CoreSpells.java`,
-`runemagic/MagicListener.java`, `runemagic/SwitchSpellCommand.java`
+**Files:** `systems/RuneCoreCastSpellInteraction.java`,
+`systems/RuneCoreGrimoireCastInteraction.java`, `content/CoreSpells.java`,
+`content/CoreEffects.java`, `api/Spell.java`, `runemagic/MagicListener.java`,
+`runemagic/SwitchSpellCommand.java`
 
 RuneCore uses Hytale's native `Ability` item system for active runes:
 
@@ -1062,12 +1067,44 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
     self-targeted, 80 ticks, `purify` 20 + `regeneration` 100).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
     `rune_ward`.
-- Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`, `entangling_roots`,
-  `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`,
-  `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`,
-  `frost_nova`, `purify`.
+- Default grimoire list (17 spells): `fireball`, `toxic_bolt`, `frost_bolt`, `mend`,
+  `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
+  `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
+  `chain_lightning`, `frost_nova`, `purify`.
 - Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
   are in `Server/Item/RootInteractions/RuneCore/`.
+
+### Grimoire cast interaction & projectiles
+
+`RuneCoreGrimoireCastInteraction` is registered under the interaction type
+`RuneCore_CastGrimoire`. `RuneCore_Grimoire` points `Interactions.Primary` and
+`Interactions.Secondary` at `Root_RuneCore_Grimoire_Cast`, which runs this interaction.
+
+1. Resolves the speaker from `InteractionContext` and cycles the active spell index from
+   `PlayerDataComponent.activeSpellIndex`.
+2. For projectile spells (`Spell.getProjectileConfigId() != null`), resolves an optional aimed
+   target (it may be `null` when firing at open air) and passes `context.getCommandBuffer()` in
+   `CastContext.metadata`.
+3. For other spells, resolves the target via `SpellTargeting` (self-targeted spells return the
+   caster) and charges mana/essence/cooldown through `castSpellResult`.
+4. Projectile effects call `ProjectileModule.spawnProjectile(...)` using the look transform from
+   `TargetUtil.getLook(casterRef, commandBuffer)` with a native or RuneCore `ProjectileConfig`.
+   On failure/no command buffer, each launcher falls back to its direct status effects.
+
+Projectile configs live in `Server/ProjectileConfigs/RuneCore/`:
+`RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`,
+`RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`. Totem spells reuse the native
+`Projectile_Config_Healing_Totem_Deploy` and `Projectile_Config_Slowness_Totem_Deploy`.
+
+### Area, chain and cleanse helpers
+
+`CoreEffects` provides `forEachNearbyTarget(...)` (uses
+`TargetUtil.getTargetableEntitiesInSphere`), used by `chain_lightning_jump` (up to 2 targets within
+5m) and `frost_nova` (up to 12 targets within 5m), and `cleanseHarmfulEffects(...)` plus
+`EffectTickSystem.cancelBuff(...)`, used by `purify` to clear native and RuneCore harmful effects.
+Custom visual effects live in `Server/Entity/Effects/RuneCore_*.json`:
+`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`,
+`RuneCore_FrostNova`, `RuneCore_Purify`.
 
 ---
 

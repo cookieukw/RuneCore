@@ -275,7 +275,12 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fire_blast", "shield"))
 O `MagicListener` já incluso trata clique direito pressionado em itens cujo id contenha
 `grimoire` ou `spellbook` (itens desconhecidos usam a lista padrão `runecore_grimoire`) e alterna
 o índice ativo com `/switchspell`. O grimório RuneCore nativo é `RuneCore_Grimoire`, craftável na
-`Workbench`; a lista padrão tem `fireball`, `toxic_bolt`, `frost_bolt`, `mend` e os feitiços de status expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+`Workbench`; a lista padrão tem `fireball`, `toxic_bolt`, `frost_bolt`, `mend` e os feitiços
+expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
+`corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
+`chain_lightning`, `frost_nova`, `purify`). O item usa a interação nativa `RuneCore_CastGrimoire`
+(`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` para `Spell.projectile(...)`;
+outros grimórios continuam usando `MagicListener` como fallback.
 
 ### Runa de núcleo
 

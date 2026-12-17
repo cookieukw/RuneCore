@@ -78,6 +78,11 @@ The **Blueprint** for a magic ability. It connects costs, cooldown and effects.
 - **Effects:** A list of `RuneEffect` IDs to trigger when cast, with optional per-effect duration.
 - **Cooldown:** `cooldown(ticks)` sets the per-player/per-spell cooldown.
 - **Target:** `selfTarget()` marks the spell as affecting the caster.
+- **Projectile:** `projectile(configId)` marks the spell as a projectile; on the native grimoire
+  interaction the `CommandBuffer` is passed via `ctx.metadata["commandBuffer"]` and the config is
+  launched through `ProjectileModule.spawnProjectile`. Without a `CommandBuffer`, the effect can
+  fall back to its direct status effects.
+- **Getter:** `getProjectileConfigId()` returns the projectile config id (or `null`).
 
 ```java
 Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
@@ -86,6 +91,13 @@ Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
     .cooldown(40)
     .addEffect("burn", 100)
     .addEffect("instant_damage");
+
+Spell iceLance = new Spell("ice_lance", ctx -> true)
+    .addCost("mana", 18)
+    .addEssenceRequirement(RuneElement.ICE, 1)
+    .cooldown(45)
+    .projectile("RuneCore_Ice_Lance")
+    .addEffect("launch_ice_lance");
 ```
 
 ### 2.6. Class: `CastContext`
@@ -225,8 +237,11 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fireball", "toxic_bolt")
 Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on right-click;
 unregistered books fall back to the default `runecore_grimoire` list (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
-`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` cycles the
-active index stored in `PlayerDataComponent.activeSpellIndex`.
+`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` cycles the active
+index stored in `PlayerDataComponent.activeSpellIndex`. `RuneCore_Grimoire` uses the native
+`RuneCore_CastGrimoire` interaction (`Root_RuneCore_Grimoire_Cast`), which supplies the
+`CommandBuffer` for projectiles; `MagicListener` skips this item and keeps serving other books.
 
 ### Native Ability runes
 

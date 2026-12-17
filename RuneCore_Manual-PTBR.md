@@ -78,6 +78,10 @@ O **Projeto** para uma habilidade mágica. Ele conecta custos, cooldown e efeito
 - **Efeitos:** Uma lista de IDs de `RuneEffect` para acionar quando conjurado, com duração opcional por efeito.
 - **Cooldown:** `cooldown(ticks)` define o tempo de recarga por jogador/magia.
 - **Alvo:** `selfTarget()` marca a magia como aplicada no próprio conjurador.
+- **Projétil:** `projectile(configId)` marca o feitiço como projétil; no grimório nativo, o
+  `CommandBuffer` da interação é passado via `ctx.metadata["commandBuffer"]` e o config é lançado
+  por `ProjectileModule.spawnProjectile`. Sem `CommandBuffer`, o efeito pode cair no fallback direto.
+- **Getter:** `getProjectileConfigId()` retorna o config de projétil (ou `null`).
 
 ```java
 Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
@@ -86,6 +90,13 @@ Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
     .cooldown(40)
     .addEffect("burn", 100)
     .addEffect("instant_damage");
+
+Spell iceLance = new Spell("ice_lance", ctx -> true)
+    .addCost("mana", 18)
+    .addEssenceRequirement(RuneElement.ICE, 1)
+    .cooldown(45)
+    .projectile("RuneCore_Ice_Lance")
+    .addEffect("launch_ice_lance");
 ```
 
 ### 2.6. Classe: `CastContext`
@@ -226,8 +237,11 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fireball", "toxic_bolt"
 Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com clique direito;
 itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
-`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` alterna o
-índice ativo salvo em `PlayerDataComponent.activeSpellIndex`.
+`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` alterna o índice
+ativo salvo em `PlayerDataComponent.activeSpellIndex`. O `RuneCore_Grimoire` usa a interação
+nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer`
+para os projéteis; `MagicListener` ignora esse item e continua atendendo outros grimórios.
 
 ### Runas de Ability nativas
 

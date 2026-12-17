@@ -275,7 +275,12 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fire_blast", "shield"));
 The built-in `MagicListener` handles right-click press on items whose id contains `grimoire` or
 `spellbook` (unknown books fall back to the default `runecore_grimoire` list) and cycles the
 active spell with `/switchspell`. RuneCore's built-in grimoire is `RuneCore_Grimoire`, crafted at
-the `Workbench`; the default list contains `fireball`, `toxic_bolt`, `frost_bolt`, `mend` and the expanded status spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+the `Workbench`; the default list contains `fireball`, `toxic_bolt`, `frost_bolt`, `mend` and the
+expanded spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
+`corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
+`chain_lightning`, `frost_nova`, `purify`). The item uses the native `RuneCore_CastGrimoire`
+interaction (`Root_RuneCore_Grimoire_Cast`), which provides the `CommandBuffer` for
+`Spell.projectile(...)`; other grimoires keep using `MagicListener` as fallback.
 
 ### Core rune
 

@@ -1,7 +1,7 @@
 # RuneAlchemy — Enchanting and Itemization
 
 > **Requires:** Hytale **0.9.0-pre.2** or newer (pre-release) and Java 27.
-> RuneCore uses Hytale's native **Itemization** system: item tiers, affix categories and slots, pools, roll profiles, gear sets and augment items.
+> RuneCore uses Hytale's native **Itemization** system: item tiers, affix categories and slots, pools, gear sets, 9 equipment pieces, 5 augments and the Enchanting Bench.
 
 Definitions live under `Server/Itemization/`; items live under `Server/Item/Items/Custom/Itemization/`.
 
@@ -114,5 +114,12 @@ Flow:
 3. Put the RuneCore equipment in the item slot and the desired augment item in the augment slot.
 4. For `UpgradeItemTier`, also carry the upgrade materials in the inventory.
 5. Apply. Hytale validates slots, rank compatibility with the tier, costs and materials.
+
+## 7. Quality and compatibility notes
+
+- Both pools have enough affixes in every category to fill all Tier III slots (2 Offense, 2 Defense, 2 Utility).
+- `RuneCore_Enchanting_Bench` explicitly declares `Bench`, `BlockEntity.Components.BenchBlock` and `Interactions.Use` with `OpenItemizationBench`, as required by the native API.
+- All equipment pieces belong to `RuneCore_Set_Arcane`, `RuneCore_Set_Ember` or are the Arcane Staff; the staff does not count toward set bonuses.
+- Calculations use Hytale's native `Itemization` assets (`ItemRoller`, `ItemizationBenchWindow`), so rank values, tier compatibility, costs and material consumption are validated by Hytale.
 
 > **Compatibility:** this system requires pre-release 0.9.0-pre.2+. On the 0.8.x release the Itemization assets are not loaded by the server; use a release-compatible tag/branch if you need to run without pre-release.

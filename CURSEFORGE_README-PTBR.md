@@ -7,13 +7,12 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 </p>
 
 
-> **Status do Projeto: Em Desenvolvimento**
+> **Status do Projeto: Em Desenvolvimento — versão 2.0.0**
 >
-> - **Em Progresso:** Poções e receitas para novos efeitos de status.
-> - **Funcional:** Comandos base, gerenciamento de status, drop de essências, combate, grimório, runas nativas (núcleo/suporte/passivas), configuração de passivas e **RuneAlchemy/Itemization** (equipamentos, afixos, gear sets e augments).
+> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 17 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo e purificação), runas nativas (núcleo/suporte/passivas), configuração de passivas e **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments e Bancada de Encantamento).
 > - **API:** Fase de testes.
-> - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas e texturas 3D próprias para os modelos de runa.
-> - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java 27.
+> - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas, texturas 3D próprias para os modelos de runa e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
+> - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java **27**.
 > - **Próximos Passos:** Runas de mundo/altares, artefatos e balanceamento geral.
 
 ---
@@ -28,6 +27,16 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo-construction.png" alt="Logo do RuneCore em camadas" height="180">
 </p>
+
+## 1.1 Novidades da Versão 2.0
+
+- **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
+- **Grimório expandido para 17 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) evoluíram para projéteis nativos de verdade, e 13 novos feitiços foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
+- **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
+- **Base atualizada:** Hytale `0.9.0-pre.2+` (pre-release) e Java 27.
+
+---
 
 ## 2. Galeria Visual
 
@@ -474,25 +483,33 @@ if (poison != null) {
 
 O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os feitiços registrados. Feitiços validam mana, essências, alvo e cooldown. Feitiços atuais:
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 17 feitiços registrados. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
 
-- `fireball`: 20 mana + 1 Fogo, cooldown 2s; lança um projétil Fireball — dano de fogo + queimadura.
-- `toxic_bolt`: 15 mana + 1 Veneno, cooldown 1,5s; lança um projétil tóxico — dano de veneno + veneno persistente.
-- `frost_bolt`: 18 mana + 1 Gelo, cooldown 1,75s; lança uma Ice Ball — dano de gelo + lentidão + congelamento breve.
-- `mend`: 20 mana + 1 Vida, cooldown 3s; cura instantânea + regeneração no conjurador.
-- `entangling_roots`: 18 mana + 1 Terra, cooldown 3s; prende o alvo com raízes no lugar (5s, VFX nativo de raízes).
-- `toxic_spores`: 18 mana + 1 Veneno, cooldown 2,25s; praga venenosa persistente (8s).
-- `lightning_shock`: 20 mana + 1 Trovão, cooldown 2,5s; dano elétrico instantâneo + atordoamento elétrico (3s).
-- `ice_lance`: 18 mana + 1 Gelo, cooldown 2,25s; lança um projétil Ice Bolt — dano de gelo + congelamento (3s) + frio persistente (6s).
-- `wind_blade`: 15 mana + 1 Vento, cooldown 1,5s; lança um projétil Wind Strike — dano de vento + empurrão + lentidão (6s).
-- `corruption_orb`: 22 mana + 1 Vazio, cooldown 2,75s; lança um orbe de corrupção — dano de corrupção + veneno ao longo do tempo (8s).
-- `healing_aura`: 25 mana + 1 Vida, cooldown 3,5s; cura instantânea + aura de cura no conjurador (10s).
-- `vulnerable_mark`: 16 mana + 1 Sombra, cooldown 3s; marca o alvo para receber mais dano físico e elemental (6s).
-- `healing_totem`: 25 mana + 1 Vida, cooldown 5s; arremessa um totem de cura nativo que cura aliados próximos por 10s.
-- `slowness_totem`: 20 mana + 1 Terra, cooldown 4,5s; arremessa um totem de lentidão nativo que desacelera inimigos em uma área de 5m por 10s.
-- `chain_lightning`: 24 mana + 2 Trovão, cooldown 4s; choca o alvo e salta para até 2 inimigos próximos (5m).
-- `frost_nova`: 22 mana + 1 Gelo, cooldown 3,5s; nova de 5m ao redor do conjurador — dano de gelo + congelamento (2s) + lentidão (5s) nos inimigos próximos.
-- `purify`: 20 mana + 1 Vida, cooldown 4s; remove efeitos negativos do conjurador, cura instantaneamente e aplica regeneração (5s).
+| Feitiço | Custo | Cooldown | Efeito |
+| :--- | :--- | :---: | :--- |
+| `fireball` | 20 mana + 1 Fogo | 2,0s | Lança um projétil Fireball: dano de fogo 15 + queimadura (5s). |
+| `toxic_bolt` | 15 mana + 1 Veneno | 1,5s | Lança um projétil tóxico: dano 6 + `Poison_T1` (7s). |
+| `frost_bolt` | 18 mana + 1 Gelo | 1,75s | Lança uma Ice Ball: dano de gelo 8 + congelamento (1,5s) + frio (4s). |
+| `mend` | 20 mana + 1 Vida | 3,0s | Autocentrado: cura instantânea + regeneração. |
+| `entangling_roots` | 18 mana + 1 Terra | 3,0s | Prende o alvo com raízes por 5s (VFX 3D nativo de raízes). |
+| `toxic_spores` | 18 mana + 1 Veneno | 2,25s | Praga venenosa persistente por 8s (`Poison_T2`). |
+| `lightning_shock` | 20 mana + 1 Trovão | 2,5s | Dano elétrico instantâneo + atordoamento elétrico (3s). |
+| `ice_lance` | 18 mana + 1 Gelo | 2,25s | Lança um Ice Bolt: dano de gelo 10 + congelamento (3s) + frio (6s). |
+| `wind_blade` | 15 mana + 1 Vento | 1,5s | Lança um Wind Strike: dano de vento 8 + empurrão + lentidão (6s). |
+| `corruption_orb` | 22 mana + 1 Vazio | 2,75s | Lança um orbe de corrupção: dano 6 + veneno persistente (8s). |
+| `healing_aura` | 25 mana + 1 Vida | 3,5s | Autocentrado: cura instantânea + aura de cura (10s). |
+| `vulnerable_mark` | 16 mana + 1 Sombra | 3,0s | Marca o alvo: mais dano físico e elemental recebido (6s). |
+| `healing_totem` | 25 mana + 1 Vida | 5,0s | Lança o totem de cura nativo: cura aliados próximos por 10s. |
+| `slowness_totem` | 20 mana + 1 Terra | 4,5s | Lança o totem de lentidão nativo: desacelera inimigos em 5m por 10s. |
+| `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano e atordoamento. |
+| `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s). |
+| `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
+
+**Notas dos feitiços:**
+- Projéteis usam os configs próprios em `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` e `RuneCore_Corruption_Orb`. Os totens usam os configs nativos `Projectile_Config_Healing_Totem_Deploy` e `Projectile_Config_Slowness_Totem_Deploy`.
+- `RuneCore_Grimoire` usa a interação nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` necessário ao `ProjectileModule.spawnProjectile`. Outros livros/grimórios continuam usando o `MagicListener`, e feitiços de projétil têm fallback de efeito direto quando conjurados fora de uma interação.
+- Feitiços de projétil podem ser disparados sem alvo na mira (aponte para o chão/ar). Feitiços autocentrados usam o conjurador; os demais exigem um alvo válido dentro do alcance.
+- `purify` remove status negativos nativos e do RuneCore (veneno, queimadura, raízes, congelamento, atordoamento, lentidão, fraqueza, vulnerabilidade, corrupção, marca, sangramento, cegueira etc.) e cancela os buffs internos correspondentes.
 
 | Ícone | Runa | Tipo | Efeito | Receita (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
@@ -525,13 +542,56 @@ Para testes, o comando nativo `/abilities give` entrega as runas de habilidade d
 
 > **Requer Hytale 0.9.0-pre.2+ (pre-release) e Java 27.** Tabelas completas de receitas, afixos e faixas de valores em [docs/RUNEALCHEMY-PTBR.md](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/RUNEALCHEMY-PTBR.md).
 
-O RuneCore usa o sistema nativo de **Itemization** do Hytale:
+O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemization/` e `Server/Item/Items/Custom/Itemization/`).
 
-- **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`): craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente); o uso abre a interface nativa de Itemization.
-- **Equipamentos:** Conjunto Arcano (capuz, manto, luvas e calças — base de seda), Conjunto Ígneo (base de cindercloth) e Cajado Arcano (modelo de cajado nativo). Começam no Tier I e evoluem até o Tier III.
-- **Tiers e afixos:** 3 categorias (Ofensivo, Defensivo, Utilitário), 3 tiers com slots crescentes, 8 afixos (dano Elemental/Fogo, Mana máxima, Vida máxima, resistência Física/Fogo/Elemental) em 3 ranks.
-- **Gear sets:** Arcane Attire (2 peças: +20 Mana; 4 peças: +20 Vida e +30 Mana) e Ember Attire (2 peças: +15 Vida; 4 peças: +25 Vida e +15 Mana).
-- **Augments:** `RuneCore_Augment_AddAffix`, `_RerollAffix`, `_RerollValues`, `_UpgradeRank` e `_UpgradeTier`, craftáveis na `Workbench` e aplicados na bancada. O upgrade de tier também consome os materiais da trilha do item.
+### Equipamentos encantáveis
+| Conjunto | Itens | Receita (`Workbench`) |
+| :--- | :--- | :--- |
+| **Arcano** (`RuneCore_Set_Arcane`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Arcane_*`) | Mente + Cristal + Bolt of Silk |
+| **Ígneo** (`RuneCore_Set_Ember`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Ember_*`) | Fogo + Cristal + Bolt of Cindercloth |
+| **Cajado Arcano** (`RuneCore_Weapon_Arcane_Staff`) | Cajado (modelo `Weapon_Staff_Wizard`) | 3 Mente + 2 Cristal + 2 Cobalt Bar |
+
+Todos começam no **RuneCore Tier I** e sobem até o **Tier III**.
+
+### Tiers e slots
+| Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| `RuneCore_Tier_I` | 1 | 1 | 1 | — | — |
+| `RuneCore_Tier_II` | 2 | 2 | 1 | Arcano: 4 Mente; Ígneo: 4 Fogo + augment `UpgradeItemTier` | +50 |
+| `RuneCore_Tier_III` | 2 | 2 | 2 | Arcano: 6 Mente + 3 Cristal; Ígneo: 6 Fogo + 3 Cristal + augment `UpgradeItemTier` | +100 |
+
+### Afixos e pools
+| Afixo | Categoria | Efeito | Rank 1 | Rank 2 | Rank 3 |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `RuneCore_Affix_Arcane` | Ofensivo | Dano Elemental (multiplicativo) | +4–8% | +7–12% | +10–16% |
+| `RuneCore_Affix_Ember` | Ofensivo | Dano de Fogo (multiplicativo) | +5–10% | +8–14% | +12–18% |
+| `RuneCore_Affix_Elemental` | Ofensivo | Dano Elemental (multiplicativo) | +3–6% | +5–9% | +8–12% |
+| `RuneCore_Affix_Focus` | Utilitário | +Mana máximo | +5–10 | +8–15 | +12–20 |
+| `RuneCore_Affix_Vitality` | Utilitário | +Vida máxima | +5–10 | +8–15 | +12–20 |
+| `RuneCore_Affix_Warding` | Defensivo | Resistência a dano Físico (%) | 3–6% | 5–9% | 8–12% |
+| `RuneCore_Affix_Flameward` | Defensivo | Resistência a dano de Fogo (%) | 3–6% | 5–9% | 8–12% |
+| `RuneCore_Affix_Spellward` | Defensivo | Resistência a dano Elemental (%) | 3–6% | 5–9% | 8–12% |
+
+- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality.
+- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus.
+
+### Gear sets
+| Conjunto | 2 peças | 4 peças |
+| :--- | :--- | :--- |
+| `RuneCore_Set_Arcane` — Arcane Attire | +20 Mana | +20 Vida e +30 Mana |
+| `RuneCore_Set_Ember` — Ember Attire | +15 Vida | +25 Vida e +15 Mana |
+
+### Augments
+| Item | Ação nativa | Receita (`Workbench`) |
+| :--- | :--- | :--- |
+| `RuneCore_Augment_AddAffix` | `AddAffix` — adiciona afixo aleatório do pool | 2 Mente + 1 Cristal + 1 Caos |
+| `RuneCore_Augment_RerollAffix` | `RerollAffix` — troca afixo por outro da mesma categoria | 2 Caos + 1 Tempo + 1 Cristal |
+| `RuneCore_Augment_RerollValues` | `RerollAffixValues` — sorteia novamente os valores | 2 Tempo + 1 Cristal + 1 Éter |
+| `RuneCore_Augment_UpgradeRank` | `UpgradeAffixRank` — sobe o afixo para o próximo rank | 2 Éter + 1 Mente + 1 Cristal |
+| `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — avança para o próximo tier | 2 Metal + 1 Éter + 1 Cristal |
+
+### Bancada de Encantamento
+`RuneCore_Enchanting_Bench` é craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente), usa o modelo visual de `Bench_Arcane` e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
 
 ---
 
@@ -541,21 +601,26 @@ Configure os caminhos locais antes de compilar:
 
 ### `local.properties`
 ```properties
-hytale.assets.path=/caminho/para/Hytale/Assets.zip
-hytale.mods.dest=/caminho/para/Hytale/Mods/
+hytale.assets.path=/caminho/para/Hytale/install/pre-release/package/game/latest/Assets.zip
+hytale.mods.dest=/caminho/para/Hytale/UserData/Mods/
+# Opcional: usa a API do servidor instalado em vez de libs/HytaleServer.jar
+hytale.server.jar=/caminho/para/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-### `gradle.properties`
-```properties
-org.gradle.java.home=/caminho/para/Hytale/jdk-27
-```
+O projeto usa **Hytale 0.9.0-pre.2+** (pre-release) e o toolchain **Java 27** do Gradle. Evite fixar `org.gradle.java.home` em um caminho específico da máquina; instale o JDK 27 e o Gradle o selecionará. Se o Gradle não detectar o JDK 27 automaticamente, informe o caminho:
+`./gradlew build deploy -Porg.gradle.java.installations.paths=/caminho/para/jdk27`.
 
 ### Comandos de Build
+- **Build + Deploy (recomendado):** `./gradlew build deploy`
 - **Compilar Jar:** `./gradlew jar`
+- **Testes:** `./gradlew test`
 - **Versão da Engine:** `./gradlew hytaleVersion`
 - **Extrair Schemas:** `./gradlew generateSchemas`
 - **Validar Assets:** `./gradlew validateAssets`
 - **Validar Prefabs:** `./gradlew validatePrefabs`
+
+Para testar outra instalação, sobrescreva o JAR do servidor:
+`./gradlew -Phytale.server.jar=/caminho/para/Server/HytaleServer.jar test jar`
 
 ---
 
@@ -570,8 +635,12 @@ Principais classes para integração com a API:
 | `DamagePipeline` + `DamageStage` | Etapas customizadas no cálculo de dano |
 | `RuneCore` | Acesso a elementos, feitiços e efeitos de status |
 | `RuneCoreItemManager` | Registro de itens clicáveis/interativos |
+| `Spell` (`projectile(...)`) | Definição de feitiços, custos e feitiços de projétil |
+| `CoreSpells` / `CoreEffects` | Conteúdo padrão: 17 feitiços, efeitos nativos/próprios e lançadores de projétil |
+| `RuneCoreCastSpellInteraction` | Interação `RuneCore_CastSpell` das runas de Ability |
+| `RuneCoreGrimoireCastInteraction` | Interação `RuneCore_CastGrimoire` do grimório (projéteis e fallback) |
 
-Consulte o [**API_USAGE-PTBR.md**](API_USAGE-PTBR.md) para exemplos de integração.
+Consulte o [**API_USAGE-PTBR.md**](API_USAGE-PTBR.md) para exemplos de integração e [**docs/API_REFERENCE.md**](docs/API_REFERENCE.md) para a referência completa.
 
 ---
 
@@ -579,7 +648,6 @@ Consulte o [**API_USAGE-PTBR.md**](API_USAGE-PTBR.md) para exemplos de integraç
 
 Licenciado sob a [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR).
 Ícones localizados no diretório `/icons` seguem os mesmos termos de licença.
-nes em pixel art** (localizados no diretório `/icons`), está licenciado sob a **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**.
 
 - **Atribuição (BY):** Você deve dar o crédito apropriado ao autor original.
 - **Não Comercial (NC):** Você não pode usar o material para fins comerciais.
