@@ -488,6 +488,8 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 - `corruption_orb`: 22 mana + 1 Vazio, cooldown 2,75s; lança um orbe de corrupção — dano de corrupção + veneno ao longo do tempo (8s).
 - `healing_aura`: 25 mana + 1 Vida, cooldown 3,5s; cura instantânea + aura de cura no conjurador (10s).
 - `vulnerable_mark`: 16 mana + 1 Sombra, cooldown 3s; marca o alvo para receber mais dano físico e elemental (6s).
+- `healing_totem`: 25 mana + 1 Vida, cooldown 5s; arremessa um totem de cura nativo que cura aliados próximos por 10s.
+- `slowness_totem`: 20 mana + 1 Terra, cooldown 4,5s; arremessa um totem de lentidão nativo que desacelera inimigos em uma área de 5m por 10s.
 
 | Ícone | Runa | Tipo | Efeito | Receita (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |

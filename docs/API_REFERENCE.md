@@ -1053,12 +1053,14 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
     launches `RuneCore_Wind_Blade`), `corruption_orb` (22 mana + Void, 55 ticks, launches
     `RuneCore_Corruption_Orb`), `healing_aura`
     (25 mana + Life, self-targeted, 70 ticks, `instant_health` + `healing_aura` 200),
-    `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120).
+    `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120),
+    `healing_totem` (25 mana + Life, 100 ticks, launches `Projectile_Config_Healing_Totem_Deploy`),
+    `slowness_totem` (20 mana + Earth, 90 ticks, launches `Projectile_Config_Slowness_Totem_Deploy`).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
     `rune_ward`.
 - Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`, `entangling_roots`,
   `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`,
-  `healing_aura`, `vulnerable_mark`.
+  `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`.
 - Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
   are in `Server/Item/RootInteractions/RuneCore/`.
 

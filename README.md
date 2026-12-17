@@ -495,6 +495,8 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 - `corruption_orb`: 22 mana + 1 Void, 2.75s cooldown; launches a corruption orb projectile — corruption damage + poison over time (8s).
 - `healing_aura`: 25 mana + 1 Life, 3.5s cooldown; self-targeted instant heal + healing aura (10s).
 - `vulnerable_mark`: 16 mana + 1 Shadow, 3s cooldown; marks the target to take more physical and elemental damage (6s).
+- `healing_totem`: 25 mana + 1 Life, 5s cooldown; throws a native healing totem that heals nearby allies for 10s.
+- `slowness_totem`: 20 mana + 1 Earth, 4.5s cooldown; throws a native slowness totem that slows enemies in a 5m area for 10s.
 
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
