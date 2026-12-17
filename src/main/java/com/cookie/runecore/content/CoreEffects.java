@@ -120,11 +120,12 @@ public class CoreEffects {
             "Poison", "Poison_T1", "Poison_T2", "Poison_T3",
             "Burn", "Lava_Burn", "Flame_Staff_Burn",
             "Freeze", "Frozen", "Root", "Slow", "Stun", "Hazard_Electric_Stun",
-            "Vulnerable", "Weakness", "Decay", "Wither", "Rend", "Bleeding", "Nausea", "Mining_Fatigue"
+            "Vulnerable", "Weakness", "Decay", "Wither", "Rend", "Bleeding", "Nausea", "Mining_Fatigue",
+            "RuneCore_Corruption", "RuneCore_Mark", "RuneCore_Windstrike"
     };
 
     private static final String[] HARMFUL_BUFF_IDS = {
-            "poison", "decay", "burn", "bleeding", "nausea",
+            "poison", "decay", "burn", "bleeding", "nausea", "blindness", "mining_fatigue",
             "frozen", "slowness", "weakness", "rooted",
             "spore_blight", "lightning_shock", "ice_lance", "frost_chill",
             "wind_blade", "corruption_orb", "vulnerable_mark"

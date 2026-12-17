@@ -1,8 +1,11 @@
 {
   "AffixIds": [
     "RuneCore_Affix_Ember",
+    "RuneCore_Affix_Elemental",
     "RuneCore_Affix_Flameward",
+    "RuneCore_Affix_Warding",
+    "RuneCore_Affix_Spellward",
     "RuneCore_Affix_Vitality",
-    "RuneCore_Affix_Warding"
+    "RuneCore_Affix_Focus"
   ]
 }

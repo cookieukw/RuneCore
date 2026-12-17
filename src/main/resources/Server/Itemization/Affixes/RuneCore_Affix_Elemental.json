@@ -1,0 +1,50 @@
+{
+  "AffixCategoryId": "RuneCore_Category_Offense",
+  "Weight": 1.0,
+  "AffixRanks": {
+    "1": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    },
+    "2": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    },
+    "3": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    }
+  },
+  "Effect": {
+    "Type": "Damage",
+    "DamageCauseId": "Elemental",
+    "CalculationType": "Multiplicative",
+    "AffixRankValueRanges": {
+      "1": [
+        0.03,
+        0.06
+      ],
+      "2": [
+        0.05,
+        0.09
+      ],
+      "3": [
+        0.08,
+        0.12
+      ]
+    },
+    "ValueStep": 0.01
+  }
+}
