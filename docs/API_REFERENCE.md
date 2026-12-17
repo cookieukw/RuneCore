@@ -1044,9 +1044,18 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
   - Grimoire: `fireball` (20 mana + Fire, 40 ticks, fire + burn), `toxic_bolt` (15 mana +
     Poison, 30 ticks, poison), `frost_bolt` (18 mana + Ice, 35 ticks, damage + slow + freeze),
     `mend` (20 mana + Life, self-targeted, 60 ticks, heal + regeneration).
+  - Expanded grimoire: `entangling_roots` (18 mana + Earth, 60 ticks, `rooted` 100), `toxic_spores`
+    (18 mana + Poison, 45 ticks, `spore_blight` 160), `lightning_shock` (20 mana + Lightning,
+    50 ticks, `lightning_shock` 60), `ice_lance` (18 mana + Ice, 45 ticks, `ice_lance` 60 +
+    `frost_chill` 120), `wind_blade` (15 mana + Wind, 30 ticks, `wind_blade` 40 + `weakness`
+    120), `corruption_orb` (22 mana + Void, 55 ticks, `corruption_orb` 160), `healing_aura`
+    (25 mana + Life, self-targeted, 70 ticks, `instant_health` + `healing_aura` 200),
+    `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
     `rune_ward`.
-- Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`.
+- Default grimoire list: `fireball`, `toxic_bolt`, `frost_bolt`, `mend`, `entangling_roots`,
+  `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`,
+  `healing_aura`, `vulnerable_mark`.
 - Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
   are in `Server/Item/RootInteractions/RuneCore/`.
 

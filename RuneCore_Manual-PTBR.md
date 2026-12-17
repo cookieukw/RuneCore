@@ -225,8 +225,9 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fireball", "toxic_bolt"
 
 Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com clique direito;
 itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `toxic_bolt`,
-`frost_bolt`, `mend`). `/switchspell` alterna o índice ativo salvo em
-`PlayerDataComponent.activeSpellIndex`.
+`frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
+`wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`). `/switchspell` alterna o
+índice ativo salvo em `PlayerDataComponent.activeSpellIndex`.
 
 ### Runas de Ability nativas
 

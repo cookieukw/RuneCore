@@ -479,6 +479,14 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 - `toxic_bolt`: 15 mana + 1 Poison, 1.5s cooldown; poison.
 - `frost_bolt`: 18 mana + 1 Ice, 1.75s cooldown; damage + slow + brief freeze.
 - `mend`: 20 mana + 1 Life, 3s cooldown; instant heal + regeneration on caster.
+- `entangling_roots`: 18 mana + 1 Earth, 3s cooldown; roots the target in place (5s, native roots model VFX).
+- `toxic_spores`: 18 mana + 1 Poison, 2.25s cooldown; lingering poison blight (8s).
+- `lightning_shock`: 20 mana + 1 Lightning, 2.5s cooldown; instant shock damage + electric stun (3s).
+- `ice_lance`: 18 mana + 1 Ice, 2.25s cooldown; instant ice damage + freeze (3s) + lingering chill (6s).
+- `wind_blade`: 15 mana + 1 Wind, 1.5s cooldown; instant wind damage + weakness (6s).
+- `corruption_orb`: 22 mana + 1 Void, 2.75s cooldown; instant corruption damage + decay over time (8s).
+- `healing_aura`: 25 mana + 1 Life, 3.5s cooldown; self-targeted instant heal + healing aura (10s).
+- `vulnerable_mark`: 16 mana + 1 Shadow, 3s cooldown; marks the target to take more physical and elemental damage (6s).
 
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |

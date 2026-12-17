@@ -480,6 +480,14 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 - `toxic_bolt`: 15 mana + 1 Veneno, cooldown 1,5s; veneno.
 - `frost_bolt`: 18 mana + 1 Gelo, cooldown 1,75s; dano + lentidão + congelamento breve.
 - `mend`: 20 mana + 1 Vida, cooldown 3s; cura instantânea + regeneração no conjurador.
+- `entangling_roots`: 18 mana + 1 Terra, cooldown 3s; prende o alvo com raízes no lugar (5s, VFX nativo de raízes).
+- `toxic_spores`: 18 mana + 1 Veneno, cooldown 2,25s; praga venenosa persistente (8s).
+- `lightning_shock`: 20 mana + 1 Trovão, cooldown 2,5s; dano elétrico instantâneo + atordoamento elétrico (3s).
+- `ice_lance`: 18 mana + 1 Gelo, cooldown 2,25s; dano de gelo instantâneo + congelamento (3s) + frio persistente (6s).
+- `wind_blade`: 15 mana + 1 Vento, cooldown 1,5s; dano de vento instantâneo + fraqueza (6s).
+- `corruption_orb`: 22 mana + 1 Vazio, cooldown 2,75s; dano de corrupção instantâneo + deterioração (8s).
+- `healing_aura`: 25 mana + 1 Vida, cooldown 3,5s; cura instantânea + aura de cura no conjurador (10s).
+- `vulnerable_mark`: 16 mana + 1 Sombra, cooldown 3s; marca o alvo para receber mais dano físico e elemental (6s).
 
 | Ícone | Runa | Tipo | Efeito | Receita (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
