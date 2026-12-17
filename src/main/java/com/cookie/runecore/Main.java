@@ -7,6 +7,7 @@ import com.cookie.runecore.commands.CombatStatsCommand;
 import com.cookie.runecore.commands.RuneStatsCommand;
 import com.cookie.runecore.commands.TestUICommand;
 import com.cookie.runecore.api.RuneCoreGenericItemInteraction;
+import com.cookie.runecore.config.PassiveRuneConfig;
 import com.cookie.runecore.systems.CastListener;
 import com.cookie.runecore.systems.CombatDamageInterceptor;
 import com.cookie.runecore.systems.CombatStatsManager;
@@ -47,6 +48,8 @@ public class Main extends JavaPlugin {
 
     @Override
     protected void setup() {
+        PassiveRuneConfig.load(getDataDirectory());
+
         // Register custom interaction codecs
         Interaction.CODEC.register(
                 "RuneCore_GenericItemUse",

@@ -1,7 +1,7 @@
 {
   "TranslationProperties": {
     "Name": "Battle Rune",
-    "Description": "Passive rune. While socketed in an ability support slot, grants +6 physical damage."
+    "Description": "Passive rune. Active while socketed in an ability support slot or carried up to the RuneBag passive limit, grants +6 physical damage."
   },
   "Categories": [
     "Items.Ingredients"

@@ -1,7 +1,7 @@
 {
   "TranslationProperties": {
     "Name": "Guardian Rune",
-    "Description": "Passive rune. While socketed in an ability support slot, grants +8 armor and +4 magic resist."
+    "Description": "Passive rune. Active while socketed in an ability support slot or carried up to the RuneBag passive limit, grants +8 armor and +4 magic resist."
   },
   "Categories": [
     "Items.Ingredients"

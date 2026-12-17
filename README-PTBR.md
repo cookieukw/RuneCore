@@ -464,9 +464,9 @@ O RuneCore agora usa o sistema nativo de `Ability` do Hytale para runas:
 - **Grimório (`RuneCore_Grimoire`)**: craftável na `Workbench`. Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre `fireball` e `toxic_bolt`. Feitiços validam mana, essências, alvo e cooldown.
 - **Runas de núcleo**: `RuneCore_Rune_Ember`, `RuneCore_Rune_Venom` e `RuneCore_Rune_Vital`. Equipe-as na bancada de habilidades e use `Ability2`/`Ability3`; mana e cooldown são pagos pelo sistema nativo.
 - **Runas de suporte**: `RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`, `RuneCore_Rune_Kindling` e `RuneCore_Rune_Extended`, aplicando modificadores de dano/custo/duração ou efeitos `OnHit`.
-- **Runas passivas**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` e `RuneCore_Passive_Battle`, ativas enquanto estiverem em um slot de suporte.
+- **Runas passivas**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` e `RuneCore_Passive_Battle`. Ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até o limite configurável em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga). Passivas equipadas nos slots de suporte têm prioridade sobre as da mochila.
 
-As receitas usam essências RuneCore na `Workbench`. Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis.
+As receitas usam essências RuneCore na `Workbench`. Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
 
 ---
 

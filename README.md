@@ -471,9 +471,9 @@ RuneCore now builds on Hytale's native `Ability` rune system:
 - **Grimoire (`RuneCore_Grimoire`)**: crafted at the `Workbench`. Right-click while holding it to cast; use `/switchspell` to cycle between `fireball` and `toxic_bolt`. Casts validate mana, essences, target and cooldown.
 - **Core runes**: `RuneCore_Rune_Ember`, `RuneCore_Rune_Venom` and `RuneCore_Rune_Vital`. Socket them at the ability bench and cast with `Ability2`/`Ability3`; mana and cooldown are paid by the native ability system.
 - **Support runes**: `RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`, `RuneCore_Rune_Kindling` and `RuneCore_Rune_Extended`, providing damage/cost/duration modifiers or `OnHit` effects.
-- **Passive runes**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` and `RuneCore_Passive_Battle`, active while socketed in a support slot.
+- **Passive runes**: `RuneCore_Passive_Arcane`, `RuneCore_Passive_Guardian` and `RuneCore_Passive_Battle`. They apply while socketed in a support slot or carried in the `RuneBag`, up to the configurable limit in `runecore-config.json` (default: 8 unique passives; `0` disables them). Passives socketed in support slots take priority over bag passives.
 
-Recipes use RuneCore essences at the `Workbench`. For testing, the native `/abilities give` command grants the available ability runes.
+Recipes use RuneCore essences at the `Workbench`. For testing, the native `/abilities give` command grants the available ability runes. The config file lives in the plugin data directory (`runecore-config.json`); restart the server after changing `maxPassiveRunes`.
 
 ---
 
