@@ -12,7 +12,7 @@ Extensible magic system engine and framework for Hytale mods.
 > - **In Progress:** Potions and crafting recipes for custom status effects.
 > - **Functional:** Core commands, player status management, essence drops, combat, grimoire, native runes (core/support/passive) and passive rune configuration.
 > - **API:** Testing phase.
-> - **Visuals:** Custom logo, essence icons and custom vector rune icons (`icons/runes/`). 3D models use recycled game assets.
+> - **Visuals:** Custom logo, essence icons and custom vector rune icons (`icons/runes/`). 3D models use native shapes with custom textures.
 > - **Next Steps:** Full **RuneAlchemy** system, item enchanting and potion brewing pipeline.
 
 ---
@@ -470,7 +470,7 @@ if (poison != null) {
 
 ## 8.1 Runes and Grimoire
 
-RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and reuse the native 3D models `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel`.
+RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
 The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between registered spells. Casts validate mana, essences, target and cooldown. Current spells:
 

@@ -983,9 +983,10 @@ RuneCore uses Hytale's native `Ability` item system for active runes:
   `RuneCore_Rune_Overload`, `RuneCore_Rune_Accelerate`) are `Slot: "Support"` ability items.
 - **Passive runes** (`RuneCore_Passive_*`) are support-slot ability items handled by
   `PassiveRuneSystem` (see section 27).
-- Models use native `Items/Runes/Rune_Ability.blockymodel` and
-  `Items/Runes/Rune_Modifier.blockymodel`; item icons are custom SVG/PNG assets under
-  `icons/runes/` and `Common/Icons/ItemsGenerated/`.
+- Models use native shapes `Items/Runes/Rune_Ability.blockymodel` and
+  `Items/Runes/Rune_Modifier.blockymodel` with custom face textures in
+  `Common/Items/Runes/Rune_Textures/RuneCore_*.png`; item icons are custom SVG/PNG assets
+  under `icons/runes/` and `Common/Icons/ItemsGenerated/`.
 
 ### Core rune interaction
 

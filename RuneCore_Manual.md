@@ -255,6 +255,6 @@ limit lives in `runecore-config.json` in the plugin data directory:
 Default `8`; `0` disables; maximum `50`. Only unique passives count; support slots take priority
 over the bag. Restart the server after changing the value.
 
-3D models use native `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel`; icons live in
+3D models use native shapes `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`; icons live in
 `icons/runes/*.svg` and `Common/Icons/ItemsGenerated/RuneCore_*.png`. See the full rune and recipe
 table in README section 8.1 and examples in `API_USAGE.md`.

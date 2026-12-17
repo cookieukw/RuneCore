@@ -12,7 +12,7 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 > - **Em Progresso:** Poções e receitas para novos efeitos de status.
 > - **Funcional:** Comandos base, gerenciamento de status, drop de essências, combate, grimório, runas nativas (núcleo/suporte/passivas) e configuração de passivas.
 > - **API:** Fase de testes.
-> - **Visuais:** Logo própria, ícones de essência e ícones vetoriais próprios das runas (`icons/runes/`). Modelos 3D reutilizam assets do jogo.
+> - **Visuais:** Logo própria, ícones de essência e ícones vetoriais próprios das runas (`icons/runes/`). Modelos 3D usam as formas nativas com texturas próprias.
 > - **Próximos Passos:** Sistema completo de **RuneAlchemy**, encantamento e pipeline de alquimia.
 
 ---
@@ -471,7 +471,7 @@ if (poison != null) {
 
 ## 8.1 Runas e Grimório
 
-O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e reutilizam os modelos 3D nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel`.
+O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
 O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os feitiços registrados. Feitiços validam mana, essências, alvo e cooldown. Feitiços atuais:
 

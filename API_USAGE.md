@@ -316,8 +316,9 @@ and/or `OnHitEffects` (e.g. `"Burn"`) gated by keywords. Java-side integration w
 
 ### Models and icons
 
-- 3D models: native `Items/Runes/Rune_Ability.blockymodel` (core) and
-  `Items/Runes/Rune_Modifier.blockymodel` (support/passive).
+- 3D models: native shapes `Items/Runes/Rune_Ability.blockymodel` (core) and
+  `Items/Runes/Rune_Modifier.blockymodel` (support/passive), with custom textures
+  `Common/Items/Runes/Rune_Textures/RuneCore_*.png` matching the icons.
 - RuneCore icons: SVG sources in `icons/runes/` and 64×64 PNGs in
   `Common/Icons/ItemsGenerated/RuneCore_*.png`.
 

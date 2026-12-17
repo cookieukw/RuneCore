@@ -317,8 +317,9 @@ Java, `RuneCore.get().registerSpell(spell)` + `registerEffect(effect)` continuam
 
 ### Modelos e ícones
 
-- Modelos 3D: assets nativos `Items/Runes/Rune_Ability.blockymodel` (núcleo) e
-  `Items/Runes/Rune_Modifier.blockymodel` (suporte/passivas).
+- Modelos 3D: formas nativas `Items/Runes/Rune_Ability.blockymodel` (núcleo) e
+  `Items/Runes/Rune_Modifier.blockymodel` (suporte/passivas), com texturas próprias
+  `Common/Items/Runes/Rune_Textures/RuneCore_*.png` alinhadas aos ícones.
 - Ícones do RuneCore: SVG em `icons/runes/` e PNG 64×64 em
   `Common/Icons/ItemsGenerated/RuneCore_*.png`.
 
