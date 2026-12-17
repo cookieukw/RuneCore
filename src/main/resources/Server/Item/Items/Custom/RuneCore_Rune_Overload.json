@@ -1,0 +1,73 @@
+{
+  "TranslationProperties": {
+    "Name": "Overload Rune",
+    "Description": "Support rune. Increases ability damage by 50% but increases mana cost by 35%."
+  },
+  "Categories": [
+    "Items.Ingredients"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_Rune_Overload.png",
+  "Quality": "Uncommon",
+  "ItemLevel": 15,
+  "Model": "Items/Runes/Rune_Modifier.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/Rune_Modifier_ProjectileFork.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      5,
+      -21
+    ]
+  },
+  "MaxStack": 1,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Support",
+    "RequiresAnyAbilityKeyword": [
+      "Elemental"
+    ],
+    "AttributeModifiers": {
+      "Damage": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 1.5
+        }
+      ],
+      "Cost": [
+        {
+          "CalculationType": "Multiplicative",
+          "Amount": 1.35
+        }
+      ]
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Chaos_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Lightning_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

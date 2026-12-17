@@ -21,6 +21,24 @@ public class CoreSpells {
                 .cooldown(30)
                 .addEffect("poison", 140);
 
+        // "Frost Bolt": ice slow + brief freeze.
+        Spell frostBolt = new Spell("frost_bolt", (ctx) -> true)
+                .addCost("mana", 18)
+                .addEssenceRequirement(RuneElement.ICE, 1)
+                .cooldown(35)
+                .addEffect("instant_damage")
+                .addEffect("slowness", 120)
+                .addEffect("frozen", 80);
+
+        // "Mend": self heal + regeneration.
+        Spell mend = new Spell("mend", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 20)
+                .addEssenceRequirement(RuneElement.LIFE, 1)
+                .cooldown(60)
+                .addEffect("instant_health")
+                .addEffect("regeneration", 160);
+
         // RuneCore core runes. Mana and cooldown are paid by Hytale's native Ability system;
         // these spell definitions only contain the effect payload executed by the rune.
         Spell emberRune = new Spell("rune_ember", (ctx) -> true)
@@ -36,12 +54,32 @@ public class CoreSpells {
                 .addEffect("instant_health")
                 .addEffect("regeneration", 200);
 
+        Spell frostRune = new Spell("rune_frost", (ctx) -> true)
+                .addEffect("instant_damage")
+                .addEffect("slowness", 160)
+                .addEffect("frozen", 100);
+
+        Spell stormRune = new Spell("rune_storm", (ctx) -> true)
+                .addEffect("instant_damage")
+                .addEffect("weakness", 240)
+                .addEffect("blindness", 80);
+
+        Spell wardRune = new Spell("rune_ward", (ctx) -> true)
+                .selfTarget()
+                .addEffect("resistance", 240)
+                .addEffect("fire_resistance", 200);
+
         core.registerSpell(fireball);
         core.registerSpell(toxicBolt);
+        core.registerSpell(frostBolt);
+        core.registerSpell(mend);
         core.registerSpell(emberRune);
         core.registerSpell(venomRune);
         core.registerSpell(vitalRune);
+        core.registerSpell(frostRune);
+        core.registerSpell(stormRune);
+        core.registerSpell(wardRune);
 
-        core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
+        core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt", "frost_bolt", "mend"));
     }
 }

@@ -52,6 +52,14 @@ public class PassiveRuneSystem extends EntityEventSystem<EntityStore, InventoryC
         Map<String, Float> battle = new LinkedHashMap<>();
         battle.put("physicalDamage", 6f);
         PASSIVES.put(PASSIVE_PREFIX + "Battle", battle);
+
+        Map<String, Float> aegis = new LinkedHashMap<>();
+        aegis.put("damageReduction", 0.05f);
+        PASSIVES.put(PASSIVE_PREFIX + "Aegis", aegis);
+
+        Map<String, Float> piercing = new LinkedHashMap<>();
+        piercing.put("armorPenetration", 8f);
+        PASSIVES.put(PASSIVE_PREFIX + "Piercing", piercing);
     }
 
     public PassiveRuneSystem() {

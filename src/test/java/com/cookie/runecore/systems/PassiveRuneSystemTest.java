@@ -12,6 +12,8 @@ class PassiveRuneSystemTest {
     private static final String ARCANE = PassiveRuneSystem.PASSIVE_PREFIX + "Arcane";
     private static final String GUARDIAN = PassiveRuneSystem.PASSIVE_PREFIX + "Guardian";
     private static final String BATTLE = PassiveRuneSystem.PASSIVE_PREFIX + "Battle";
+    private static final String AEGIS = PassiveRuneSystem.PASSIVE_PREFIX + "Aegis";
+    private static final String PIERCING = PassiveRuneSystem.PASSIVE_PREFIX + "Piercing";
 
     @Test
     void abilitySlotsTakePriorityOverRuneBag() {
@@ -46,5 +48,12 @@ class PassiveRuneSystemTest {
         Set<String> selected = PassiveRuneSystem.selectPassiveRuneIds(
                 List.of(ARCANE), List.of(GUARDIAN), 0);
         assertTrue(selected.isEmpty());
+    }
+
+    @Test
+    void newPassivesAreRecognized() {
+        Set<String> selected = PassiveRuneSystem.selectPassiveRuneIds(
+                List.of(AEGIS), List.of(PIERCING), 8);
+        assertEquals(List.of(AEGIS, PIERCING), List.copyOf(selected));
     }
 }
