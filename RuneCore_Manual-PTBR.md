@@ -61,6 +61,9 @@ Esta é a **unidade de lógica** do sistema. Uma magia é composta por um ou mai
 - `id`: Identificador (ex: `"damage_fire"`).
 - `action`: Uma lambda `IEffectAction` que contém o código a ser executado.
 - `isInstant`: Se verdadeiro, acontece imediatamente. Se falso, pode ser um efeito de status (DoT).
+- **Duração:** `effectiveDurationTicks(ctx)` usa `defaultDurationTicks`, mas respeita
+  `ctx.metadata["durationOverrideTicks"]` (definido por `Spell.addEffect(id, ticks)`) e
+  `ctx.metadata["durationMultiplier"]` (aplicado por runas de suporte nativas como `Extended`).
 
 **Método Crucial:** `execute(CastContext ctx)` aciona o efeito.
 
@@ -68,11 +71,22 @@ Esta é a **unidade de lógica** do sistema. Uma magia é composta por um ou mai
 
 **Arquivo:** `api/Spell.java`
 
-O **Projeto** para uma habilidade mágica. Ele conecta custos a efeitos.
+O **Projeto** para uma habilidade mágica. Ele conecta custos, cooldown e efeitos.
 
 - **Custos:** Pode exigir `GameResource` (Mana) e/ou itens de `Essence`.
 - **Condições:** Um predicado (verificação lógica) que deve ser verdadeiro para conjurar (ex: "Deve ter um alvo").
-- **Efeitos:** Uma lista de IDs de `RuneEffect` para acionar quando conjurado.
+- **Efeitos:** Uma lista de IDs de `RuneEffect` para acionar quando conjurado, com duração opcional por efeito.
+- **Cooldown:** `cooldown(ticks)` define o tempo de recarga por jogador/magia.
+- **Alvo:** `selfTarget()` marca a magia como aplicada no próprio conjurador.
+
+```java
+Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
+    .addCost("mana", 20)
+    .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)
+    .addEffect("burn", 100)
+    .addEffect("instant_damage");
+```
 
 ### 2.6. Classe: `CastContext`
 
@@ -80,11 +94,30 @@ O **Projeto** para uma habilidade mágica. Ele conecta custos a efeitos.
 
 Um objeto transitório passado durante uma única conjuração. Ele mantém o "Estado" do evento.
 
-- `source`: O conjurador (Jogador/Mob).
-- `target`: A vítima/localização.
+- `source`: O conjurador (`PlayerRef`).
+- `target`: A vítima/alvo; normalmente um `Ref<EntityStore>`.
 - `world`: O mundo do jogo.
 - `power`: Um multiplicador para a força do efeito.
-- `metadata`: Um mapa para compartilhar dados entre diferentes efeitos na mesma magia.
+- `metadata`: Um mapa para compartilhar dados entre diferentes efeitos na mesma magia. Chaves
+  usadas pelo motor: `durationOverrideTicks`, `durationMultiplier`, `nativeAbility`,
+  `elementalCause`.
+
+### 2.7. Record: `CastResult`
+
+**Arquivo:** `api/CastResult.java`
+
+Resultado de `RuneCore.castSpellResult(...)`: `success()` indica sucesso e `message()` traz o
+motivo legível para exibir ao jogador (mana insuficiente, essência faltando, cooldown, sem alvo).
+`castSpell(...)` continua existindo e retorna `castSpellResult(...).success()`.
+
+### 2.8. Classe utilitária: `SpellTargeting`
+
+**Arquivo:** `api/SpellTargeting.java`
+
+`SpellTargeting.resolve(casterRef, requested, range, store, selfTargeted)` devolve o próprio
+caster para magias `selfTarget()`, usa o alvo solicitado se for válido e diferente do caster, ou
+faz raycast com `TargetUtil.getTargetEntity(...)`; se nada for encontrado retorna `null`. Magias
+ofensivas nunca caem no caster por acidente.
 
 ---
 
@@ -129,11 +162,11 @@ core.registerEffect(explosion);
 Monte as peças.
 
 ```java
-Spell fireball = new Spell("fireball", (ctx) -> ctx.target != null);
-
-fireball.addCost("mana", 10);
-fireball.addEssenceRequirement(RuneElement.FIRE, 1);
-fireball.addEffect("explosion");
+Spell fireball = new Spell("fireball", (ctx) -> ctx.target != null)
+    .addCost("mana", 10)
+    .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)
+    .addEffect("explosion", 100);
 
 core.registerSpell(fireball);
 ```
@@ -144,8 +177,16 @@ Quando um jogador clica em uma varinha:
 
 ```java
 CastContext ctx = new CastContext(player, target, world, 1.0);
-core.castSpell("fireball", ctx);
+CastResult result = core.castSpellResult("fireball", ctx);
+
+if (!result.success()) {
+    player.sendMessage(Message.raw(result.message()));
+}
 ```
+
+`castSpellResult` valida mana, essências, cooldown e condições; só depois desconta os recursos,
+executa os efeitos e registra o cooldown. `core.castSpell(...)` continua disponível como atalho
+booleano.
 
 ---
 
@@ -155,8 +196,8 @@ O RuneCore possui um barramento de eventos que permite que mods externos (ou ite
 
 **Eventos Principais:**
 
-1.  `spell:pre_cast`: Dispara antes de qualquer coisa acontecer. Use para modificar `ctx.power` ou cancelar a magia.
-2.  `resource:consume`: Dispara quando a mana é retirada.
+1.  `spell:pre_cast`: Dispara depois das validações de condições/mana/essências/cooldown e antes dos efeitos. Use para modificar `ctx.power` ou adicionar metadata.
+2.  `resource:consume`: Dispara quando mana/essências são retiradas.
 3.  `effect:applied`: Dispara após cada efeito individual.
 4.  `spell:post_cast`: Dispara quando a magia está totalmente finalizada.
 
@@ -171,3 +212,48 @@ core.on("spell:pre_cast", (ctx) -> {
     // }
 });
 ```
+
+---
+
+## 5. Runas Nativas, Grimório e Passivas
+
+### Grimório
+
+```java
+RuneCore.get().registerGrimoire("meu_grimorio", List.of("fireball", "toxic_bolt"));
+```
+
+Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com clique direito;
+itens não registrados caem na lista padrão `runecore_grimoire`. `/switchspell` alterna o índice
+ativo salvo em `PlayerDataComponent.activeSpellIndex`.
+
+### Runas de Ability nativas
+
+Runas de núcleo são itens Hytale com `Ability.Slot = "Core"` e `Ability.Cast` apontando para um
+root interaction com `Type: "RuneCore_CastSpell"` e um campo `SpellId`. O
+`RuneCoreCastSpellInteraction` resolve o alvo via `SpellTargeting`, lê modificadores das runas de
+suporte via `ImpactModifiers` (`Damage`, `Duration`, `OnHitEffects`, `ConvertElement`) e executa a
+magia com `ctx.metadata["nativeAbility"] = true` para não cobrar mana/cooldown duas vezes.
+
+Runas de suporte são JSON puro (`Slot: "Support"`, keywords, `AttributeModifiers`,
+`OnHitEffects`, `ConvertElement`). Cada linha da bancada aceita 1 núcleo + 2 suportes; suportes
+iguais empilham.
+
+### Runas passivas
+
+Itens `RuneCore_Passive_*` (ex.: `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`) são aplicados
+pelo `PassiveRuneSystem` quando estão nos slots de suporte ou na `RuneBag`. O limite fica em
+`runecore-config.json`, no diretório de dados do plugin:
+
+```json
+{
+  "maxPassiveRunes": 8
+}
+```
+
+Padrão `8`; `0` desliga; máximo `50`. Só contam passivas únicas; slots de suporte têm prioridade
+sobre a mochila. Reinicie o servidor após alterar o valor.
+
+Modelos 3D usam os assets nativos `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel`; os
+ícones ficam em `icons/runes/*.svg` e `Common/Icons/ItemsGenerated/RuneCore_*.png`. Veja a tabela
+completa de runas e receitas no README (seção 8.1) e exemplos em `API_USAGE-PTBR.md`.

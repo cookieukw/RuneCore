@@ -10,10 +10,10 @@ Extensible magic system engine and framework for Hytale mods.
 > **Project Status: In Development**
 >
 > - **In Progress:** Potions and crafting recipes for custom status effects.
-> - **Functional:** Core commands, player status management, and essence drop system.
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire, native runes (core/support/passive) and passive rune configuration.
 > - **API:** Testing phase.
-> - **Visuals:** Custom logo and essence icons. 3D models use recycled game assets.
-> - **Next Steps:** Full **RuneAlchemy** system and potion brewing pipeline.
+> - **Visuals:** Custom logo, essence icons and custom vector rune icons (`icons/runes/`). 3D models use recycled game assets.
+> - **Next Steps:** Full **RuneAlchemy** system, item enchanting and potion brewing pipeline.
 
 ---
 
@@ -46,6 +46,14 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Instant_Health.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Instant_Damage.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Invisibility.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Glowing.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Blindness.png" height="48"> |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Night_Vision.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Water_Breathing.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Fire_Resistance.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Resistance.png" height="48"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Strength.png" height="48"> |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/potions/Potion_Drinkable_Weakness.png" height="48"> | | | | |
+
+### Runes
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Ember.png" height="48" alt="Ember"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Venom.png" height="48" alt="Venom"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Vital.png" height="48" alt="Vital"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Empower.png" height="48" alt="Empower"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Efficiency.png" height="48" alt="Efficiency"> |
+| **Ember** (Core) | **Venom** (Core) | **Vital** (Core) | **Empower** (Support) | **Efficiency** (Support) |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Extended.png" height="48" alt="Extended"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Kindling.png" height="48" alt="Kindling"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Arcane.png" height="48" alt="Arcane"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Guardian.png" height="48" alt="Guardian"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Battle.png" height="48" alt="Battle"> |
+| **Extended** (Support) | **Kindling** (Support) | **Arcane** (Passive) | **Guardian** (Passive) | **Battle** (Passive) |
 
 ### Status Effects
 | | | | | |
@@ -445,14 +453,39 @@ In-game testing command:
 ### API Usage Example
 
 ```java
-RuneCore core = RuneCore.getInstance();
+RuneCore core = RuneCore.get();
 RuneEffect poison = core.getEffect("poison");
 
 if (poison != null) {
-    CastContext ctx = new CastContext(sourceEntity, targetEntity);
+    CastContext ctx = new CastContext(playerRef, targetEntityRef, world, 1.0);
     poison.execute(ctx);
 }
 ```
+
+---
+
+## 8.1 Runes and Grimoire
+
+RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and reuse the native 3D models `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel`.
+
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle between `fireball` and `toxic_bolt`. Casts validate mana, essences, target and cooldown.
+
+| Icon | Rune | Type | Effect | Recipe (`Workbench`) |
+| :---: | :--- | :---: | :--- | :--- |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Ember.png" height="32"> | **Ember** (`RuneCore_Rune_Ember`) | Core | 25 mana, 3s cooldown; fire damage + burn (6s) | 2 Fire + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Venom.png" height="32"> | **Venom** (`RuneCore_Rune_Venom`) | Core | 25 mana, 4s cooldown; poison + decay (8s) | 2 Poison + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Vital.png" height="32"> | **Vital** (`RuneCore_Rune_Vital`) | Core | 30 mana, 8s cooldown; instant heal + regeneration on caster | 2 Life + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Empower.png" height="32"> | **Empower** (`RuneCore_Rune_Empower`) | Support | +35% damage (requires `Damage` keyword) | 1 Mind + 1 Chaos |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Efficiency.png" height="32"> | **Efficiency** (`RuneCore_Rune_Efficiency`) | Support | -25% mana cost (requires `Damage`) | 1 Time + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Kindling.png" height="32"> | **Kindling** (`RuneCore_Rune_Kindling`) | Support | Applies `Burn` to Fire abilities (requires `Fire`) | 1 Fire + 1 Mind |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Rune_Extended.png" height="32"> | **Extended** (`RuneCore_Rune_Extended`) | Support | +50% duration (requires `Duration`) | 1 Time + 1 Aether |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Arcane.png" height="32"> | **Arcane** (`RuneCore_Passive_Arcane`) | Passive | +10 magic damage | 2 Mind + 1 Aether |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Guardian.png" height="32"> | **Guardian** (`RuneCore_Passive_Guardian`) | Passive | +8 armor and +4 magic resist | 2 Earth + 1 Metal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Battle.png" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passive | +6 physical damage | 2 Blood + 1 Earth |
+
+**How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
+
+For testing, the native `/abilities give` command grants the available ability runes. The config file lives in the plugin data directory (`runecore-config.json`); restart the server after changing `maxPassiveRunes`.
 
 ---
 

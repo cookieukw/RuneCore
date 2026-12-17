@@ -461,11 +461,11 @@ In-game testing command:
 ### API Usage Example
 
 ```java
-RuneCore core = RuneCore.getInstance();
+RuneCore core = RuneCore.get();
 RuneEffect poison = core.getEffect("poison");
 
 if (poison != null) {
-    CastContext ctx = new CastContext(sourceEntity, targetEntity);
+    CastContext ctx = new CastContext(playerRef, targetEntityRef, world, 1.0);
     poison.execute(ctx);
 }
 ```

@@ -84,18 +84,42 @@ The `EffectHelper` provides standardized methods for modifying entity stats and 
 ## 5. Casting Spells
 
 You can group multiple effects into a single `Spell` and cast it using a `CastContext`.
+The caster pays mana and essences, spells can have a cooldown and can be self-targeted.
 
 ```java
 // Define the spell
-Spell fireBlast = new Spell("fire_blast")
+Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
     .addCost("mana", 20)
-    .addEffect("burn")
+    .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)                 // 2 seconds (40 ticks)
+    .addEffect("burn", 100)       // optional effect duration
     .addEffect("instant_damage");
 
-// Cast the spell
-CastContext ctx = new CastContext(playerRef, targetRef, world, 1.0);
-RuneCore.get().castSpell("fire_blast", ctx);
+RuneCore.get().registerSpell(fireBlast);
+
+// Resolve the target before casting
+Ref<EntityStore> target = SpellTargeting.resolve(
+        playerEntityRef, event.getTargetEntityRef(), SpellTargeting.DEFAULT_RANGE, store, false);
+
+if (target != null) {
+    CastContext ctx = new CastContext(playerRef, target, world, 1.0);
+    CastResult result = RuneCore.get().castSpellResult("fire_blast", ctx);
+    if (!result.success()) {
+        playerRef.sendMessage(Message.raw(result.message()));
+    }
+}
 ```
+
+Checks applied automatically by `castSpellResult`:
+
+- **Mana:** reads the native mana stat and fails if the player cannot afford the cost.
+- **Essences:** looks up registered essence items in hotbar, storage, backpack and utility;
+  consumes them only after all checks pass.
+- **Cooldown:** per player and per spell; `castSpell(...)` remains as a `boolean` shortcut.
+- **Duration:** `addEffect(id, ticks)` sets an override; native `Duration` support runes can
+  multiply it through `ctx.metadata["durationMultiplier"]`.
+- **Target:** `SpellTargeting` uses the requested target or raycasts where the player is looking;
+  offensive spells never fall back to hitting the caster. Use `.selfTarget()` for buffs/heals.
 
 ---
 
@@ -234,6 +258,96 @@ RuneCoreItemManager.register("MyItem", (player, playerRef) -> {
 });
 ```
 The manager automatically detects which item the player is holding (by reading the ID suffix) and executes the corresponding code block!
+
+---
+
+## 10. Native Ability Runes & Grimoire
+
+RuneCore builds on Hytale's native `Ability` system. Each rune is a normal item with an
+`Ability` block; RuneCore only registers the interaction that executes the core rune payload.
+
+### Registering a grimoire
+
+```java
+RuneCore.get().registerGrimoire("my_grimoire", List.of("fire_blast", "shield"));
+```
+
+The built-in `MagicListener` handles right-click press on items whose id contains `grimoire` or
+`spellbook` (unknown books fall back to the default `runecore_grimoire` list) and cycles the
+active spell with `/switchspell`. RuneCore's built-in grimoire is `RuneCore_Grimoire`, crafted at
+the `Workbench`.
+
+### Core rune
+
+Create a `RootInteraction` in the asset pack pointing at RuneCore's interaction:
+
+```json
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    { "Type": "RuneCore_CastSpell", "SpellId": "rune_ember" }
+  ]
+}
+```
+
+Then reference that root from the rune item:
+
+```json
+"Ability": {
+  "Slot": "Core",
+  "Cooldown": 3.0,
+  "Cost": 25,
+  "CostType": "Mana",
+  "AbilityKeywords": ["Damage", "Elemental", "Fire"],
+  "Cast": "Root_RuneCore_Ember"
+}
+```
+
+When executed, `RuneCoreCastSpellInteraction`:
+
+1. resolves a target with `SpellTargeting` (self for buffs, aim raycast for offensive runes);
+2. reads `ImpactModifiers` to apply support-rune damage/duration modifiers and `OnHit` effects;
+3. sets `ctx.metadata["nativeAbility"] = true` and calls `castSpellResult` without charging
+   mana, essences or cooldown again — Hytale already handled those in the Ability chain.
+
+Support runes are pure JSON: use `AttributeModifiers` (e.g. `"Damage"`, `"Cost"`, `"Duration"`)
+and/or `OnHitEffects` (e.g. `"Burn"`) gated by keywords. Java-side integration with
+`RuneCore.get().registerSpell(spell)` + `registerEffect(effect)` still works the same way.
+
+### Models and icons
+
+- 3D models: native `Items/Runes/Rune_Ability.blockymodel` (core) and
+  `Items/Runes/Rune_Modifier.blockymodel` (support/passive).
+- RuneCore icons: SVG sources in `icons/runes/` and 64×64 PNGs in
+  `Common/Icons/ItemsGenerated/RuneCore_*.png`.
+
+---
+
+## 11. Passive Runes & Configuration
+
+Current passive runes use the `RuneCore_Passive_` item-id prefix and are applied by
+`PassiveRuneSystem`. They can sit in the ability bench support slots or in the `RuneBag`.
+
+- The limit lives in `runecore-config.json` inside the plugin data directory, created with
+  defaults on first launch:
+  ```json
+  {
+    "maxPassiveRunes": 8
+  }
+  ```
+- Default: **8**. `0` disables passives; the maximum accepted value is **50**.
+- Only **unique** passives count: duplicate copies of the same item do not stack.
+- Support-slot passives are chosen first; the rest is filled from the `RuneBag` up to the limit.
+- Changed the limit? Restart the server; passives are also recomputed on join and whenever
+  `AbilitySlots` or `RuneBag` changes.
+
+Current passives:
+
+| Item | Effect |
+| :--- | :--- |
+| `RuneCore_Passive_Arcane` | +10 magic damage |
+| `RuneCore_Passive_Guardian` | +8 armor and +4 magic resist |
+| `RuneCore_Passive_Battle` | +6 physical damage |
 
 ---
 

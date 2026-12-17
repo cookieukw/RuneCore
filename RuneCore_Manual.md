@@ -61,6 +61,9 @@ This is the **logic unit** of the system. A spell is composed of one or more eff
 - `id`: Identifier (e.g., `"damage_fire"`).
 - `action`: An `IEffectAction` lambda that contains the code to run.
 - `isInstant`: If true, happens immediately. If false, might be a status effect (DoT).
+- **Duration:** `effectiveDurationTicks(ctx)` starts from `defaultDurationTicks` but respects
+  `ctx.metadata["durationOverrideTicks"]` (set by `Spell.addEffect(id, ticks)`) and
+  `ctx.metadata["durationMultiplier"]` (applied by native support runes such as `Extended`).
 
 **Crucial Method:** `execute(CastContext ctx)` triggers the effect.
 
@@ -68,11 +71,22 @@ This is the **logic unit** of the system. A spell is composed of one or more eff
 
 **File:** `api/Spell.java`
 
-The **Blueprint** for a magic ability. It connects costs to effects.
+The **Blueprint** for a magic ability. It connects costs, cooldown and effects.
 
 - **Costs:** Can require `GameResource` (Mana) and/or `Essence` items.
 - **Conditions:** A predicate (logic check) that must be true to cast (e.g., "Must have a target").
-- **Effects:** A list of `RuneEffect` IDs to trigger when cast.
+- **Effects:** A list of `RuneEffect` IDs to trigger when cast, with optional per-effect duration.
+- **Cooldown:** `cooldown(ticks)` sets the per-player/per-spell cooldown.
+- **Target:** `selfTarget()` marks the spell as affecting the caster.
+
+```java
+Spell fireBlast = new Spell("fire_blast", ctx -> ctx.target != null)
+    .addCost("mana", 20)
+    .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)
+    .addEffect("burn", 100)
+    .addEffect("instant_damage");
+```
 
 ### 2.6. Class: `CastContext`
 
@@ -80,11 +94,29 @@ The **Blueprint** for a magic ability. It connects costs to effects.
 
 A transient object passed around during a single cast. It holds the "State" of the event.
 
-- `source`: The caster (Player/Mob).
-- `target`: The victim/location.
+- `source`: The caster (`PlayerRef`).
+- `target`: The victim/target; usually a `Ref<EntityStore>`.
 - `world`: The game world.
 - `power`: A multiplier for effect strength.
-- `metadata`: A map for sharing data between different effects in the same spell.
+- `metadata`: A map for sharing data between effects in the same spell. Keys used by the engine:
+  `durationOverrideTicks`, `durationMultiplier`, `nativeAbility`, `elementalCause`.
+
+### 2.7. Record: `CastResult`
+
+**File:** `api/CastResult.java`
+
+Result of `RuneCore.castSpellResult(...)`: `success()` tells whether the cast went through and
+`message()` gives the player-facing reason on failure (missing mana, missing essence, cooldown,
+no target). `castSpell(...)` remains as a boolean shortcut returning `castSpellResult(...).success()`.
+
+### 2.8. Utility: `SpellTargeting`
+
+**File:** `api/SpellTargeting.java`
+
+`SpellTargeting.resolve(casterRef, requested, range, store, selfTargeted)` returns the caster for
+self-targeted spells, the requested target when valid and not the caster, or raycasts with
+`TargetUtil.getTargetEntity(...)`. It returns `null` when nothing is found; offensive spells never
+fall back to hitting the caster.
 
 ---
 
@@ -129,11 +161,11 @@ core.registerEffect(explosion);
 Assemble the pieces.
 
 ```java
-Spell fireball = new Spell("fireball", (ctx) -> ctx.target != null);
-
-fireball.addCost("mana", 10);
-fireball.addEssenceRequirement(RuneElement.FIRE, 1);
-fireball.addEffect("explosion");
+Spell fireball = new Spell("fireball", (ctx) -> ctx.target != null)
+    .addCost("mana", 10)
+    .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)
+    .addEffect("explosion", 100);
 
 core.registerSpell(fireball);
 ```
@@ -144,8 +176,16 @@ When a player clicks a wand:
 
 ```java
 CastContext ctx = new CastContext(player, target, world, 1.0);
-core.castSpell("fireball", ctx);
+CastResult result = core.castSpellResult("fireball", ctx);
+
+if (!result.success()) {
+    player.sendMessage(Message.raw(result.message()));
+}
 ```
+
+`castSpellResult` validates mana, essences, cooldown and conditions; only then does it consume
+resources, execute effects and record the cooldown. `core.castSpell(...)` remains as a boolean
+shortcut.
 
 ---
 
@@ -155,8 +195,8 @@ RuneCore has an event bus that allows external mods (or items) to modify spells 
 
 **Key Events:**
 
-1.  `spell:pre_cast`: Fires before anything happens. Use this to modify `ctx.power` or cancel the spell.
-2.  `resource:consume`: Fires when mana is taken.
+1.  `spell:pre_cast`: Fires after conditions/mana/essence/cooldown validation and before effects. Use it to modify `ctx.power` or add metadata.
+2.  `resource:consume`: Fires when mana/essences are consumed.
 3.  `effect:applied`: Fires after every single effect.
 4.  `spell:post_cast`: Fires when the spell is totally finished.
 
@@ -171,3 +211,48 @@ core.on("spell:pre_cast", (ctx) -> {
     // }
 });
 ```
+
+---
+
+## 5. Native Runes, Grimoire and Passives
+
+### Grimoire
+
+```java
+RuneCore.get().registerGrimoire("my_grimoire", List.of("fireball", "toxic_bolt"));
+```
+
+Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on right-click;
+unregistered books fall back to the default `runecore_grimoire` list. `/switchspell` cycles the
+active index stored in `PlayerDataComponent.activeSpellIndex`.
+
+### Native Ability runes
+
+Core runes are Hytale items with `Ability.Slot = "Core"` and `Ability.Cast` pointing at a root
+interaction with `Type: "RuneCore_CastSpell"` and a `SpellId` field.
+`RuneCoreCastSpellInteraction` resolves targets via `SpellTargeting`, reads support-rune
+modifiers through `ImpactModifiers` (`Damage`, `Duration`, `OnHitEffects`, `ConvertElement`) and
+executes the spell with `ctx.metadata["nativeAbility"] = true` so mana/cooldown are not charged
+twice.
+
+Support runes are pure JSON (`Slot: "Support"`, keywords, `AttributeModifiers`, `OnHitEffects`,
+`ConvertElement`). Each ability line takes 1 core + 2 supports; identical supports stack.
+
+### Passive runes
+
+Items named `RuneCore_Passive_*` (e.g. `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`) are
+applied by `PassiveRuneSystem` while socketed in support slots or carried in the `RuneBag`. The
+limit lives in `runecore-config.json` in the plugin data directory:
+
+```json
+{
+  "maxPassiveRunes": 8
+}
+```
+
+Default `8`; `0` disables; maximum `50`. Only unique passives count; support slots take priority
+over the bag. Restart the server after changing the value.
+
+3D models use native `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel`; icons live in
+`icons/runes/*.svg` and `Common/Icons/ItemsGenerated/RuneCore_*.png`. See the full rune and recipe
+table in README section 8.1 and examples in `API_USAGE.md`.

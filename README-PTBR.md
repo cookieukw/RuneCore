@@ -454,11 +454,11 @@ Comando de teste in-game:
 ### Exemplo de Uso na API
 
 ```java
-RuneCore core = RuneCore.getInstance();
+RuneCore core = RuneCore.get();
 RuneEffect poison = core.getEffect("poison");
 
 if (poison != null) {
-    CastContext ctx = new CastContext(sourceEntity, targetEntity);
+    CastContext ctx = new CastContext(playerRef, targetEntityRef, world, 1.0);
     poison.execute(ctx);
 }
 ```

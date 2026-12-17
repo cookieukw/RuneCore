@@ -33,6 +33,10 @@ This document covers every public class, method, parameter, and return type of t
 21. [AttributeContainer](#21-attributecontainer)
 22. [CombatStats](#22-combatstats)
 23. [DamagePipeline & DamageStage](#23-damagepipeline--damagestage)
+24. [CastResult](#24-castresult)
+25. [SpellTargeting](#25-spelltargeting)
+26. [Native Ability Runes & Grimoire](#26-native-ability-runes--grimoire)
+27. [PassiveRuneConfig & PassiveRuneSystem](#27-passiveruneconfig--passiverunesystem)
 
 ---
 
@@ -59,26 +63,42 @@ RuneCore core = RuneCore.get();
 | `registerResource(res)` | `GameResource res` | `void` | Registers a game resource by its `id`. |
 | `registerEffect(effect)` | `RuneEffect effect` | `void` | Registers an effect by its `id`. |
 | `registerSpell(spell)` | `Spell spell` | `void` | Registers a spell by its `id`. |
+| `registerGrimoire(itemId, spellIds)` | `String itemId`, `List<String> spellIds` | `void` | Registers a grimoire item id (case-insensitive) to an ordered spell list. |
+| `getGrimoireSpells(itemId)` | `String itemId` | `List<String>` | Resolves the spell list for a held book/grimoire. Unknown items containing `grimoire` or `spellbook` fall back to the default `runecore_grimoire` list. |
+| `hasGrimoire(itemId)` | `String itemId` | `boolean` | Whether the item id resolves to a non-empty grimoire spell list. |
+| `getSpell(id)` / `getSpells()` | `String id` | `Spell` / `Collection<Spell>` | Looks up registered spells. |
+| `getEssencesForElement(element)` | `RuneElement element` | `List<Essence>` | Returns registered essences for an element. |
 | `getEffect(id)` | `String id` | `RuneEffect` or `null` | Looks up a registered effect. |
-| `castSpell(spellId, ctx)` | `String spellId`, `CastContext ctx` | `boolean` | Executes the full spell pipeline (see below). Returns `true` on success. |
+| `castSpell(spellId, ctx)` | `String spellId`, `CastContext ctx` | `boolean` | Backwards-compatible wrapper around `castSpellResult`. |
+| `castSpellResult(spellId, ctx)` | `String spellId`, `CastContext ctx` | `CastResult` | Executes the full spell pipeline and returns a success/failure result with a player-facing reason. |
+| `getRemainingCooldownTicks(playerId, spellId)` | `UUID`, `String` | `int` | Remaining cooldown in ticks for a player and spell. |
+| `clearCooldowns(playerId)` | `UUID` | `void` | Clears all spell cooldowns for a player (called on disconnect). |
 | `on(eventType, listener)` | `String eventType`, `Consumer<CastContext> listener` | `void` | Subscribes to a spell lifecycle event. |
 
 ### Spell Casting Pipeline
 
-When `castSpell()` is called, the following happens in order:
+When `castSpellResult()` is called, the following happens in order:
 
 ```
-1. Spell lookup          → returns false if not found
-2. spell.checkConditions → returns false if condition fails
-3. emit("spell:pre_cast")
-4. Deduct mana from source PlayerStats
+1. Spell lookup                         → failure("Unknown spell: ...") if missing
+2. spell.checkConditions(ctx)            → failure if predicate returns false
+3. Resource validation (player casts):
+   - cooldown check                       → failure("On cooldown (Xs).")
+   - mana check against native EntityStatMap
+   - essence check across hotbar/storage/backpack/utility
+   - consume mana and the matching essence items only after all checks pass
+4. emit("spell:pre_cast")
 5. emit("resource:consume")
 6. For each effect in spell.getEffectIds():
-   → effect.execute(ctx)
-   → emit("effect:applied")
-7. emit("spell:post_cast")
-8. return true
+   - apply per-effect duration override + durationMultiplier metadata
+   - effect.execute(ctx)
+   - emit("effect:applied")
+7. Record cooldown (unless ctx.metadata["nativeAbility"] == true)
+8. emit("spell:post_cast")
+9. return CastResult.ok("Cast <spellId>")
 ```
+
+Native ability rune casts set `ctx.metadata["nativeAbility"] = Boolean.TRUE` because Hytale's ability chain already paid mana and handled cooldown.
 
 ---
 
@@ -156,10 +176,22 @@ When `execute(CastContext ctx)` is called:
 
 ```
 1. If action != null      → action.apply(ctx)
-2. If buffFactory != null  → creates ActiveBuff, registers in EffectTickSystem
+2. If buffFactory != null  → creates ActiveBuff (duration adjusted by effectiveDurationTicks),
+                             registers in EffectTickSystem
 3. If nativeEffectId != null && target is Ref → applies native Hytale effect
-   (tries bare name first, then "runecore:" prefix)
+   (tries bare name first, then "runecore:" prefix; duration adjusted by effectiveDurationTicks)
 ```
+
+### Duration metadata
+
+`effectiveDurationTicks(ctx)` starts from `defaultDurationTicks` and applies:
+
+| `ctx.metadata` key | Type | Meaning |
+|---|---|---|
+| `durationOverrideTicks` | `Integer` | Per-cast override set by `Spell.addEffect(id, ticks)` or `RuneCommand effect <id> <duration>`. |
+| `durationMultiplier` | `Float` | Multiplier supplied by native support runes (`Extended`) through `ImpactModifiers`. |
+
+A zero base duration stays zero; `durationMultiplier` only scales positive durations.
 
 ### Getters
 
@@ -257,6 +289,9 @@ The `conditions` predicate is checked before casting. Return `false` to block th
 | `addCost(resourceId, amount)` | `String`, `int` | `Spell` | Adds a resource cost (e.g., `"mana"`, `10`). |
 | `addEssenceRequirement(element, amount)` | `RuneElement`, `int` | `Spell` | Adds an essence cost by element. |
 | `addEffect(effectId)` | `String` | `Spell` | Adds an effect to execute on cast. |
+| `addEffect(effectId, durationTicks)` | `String`, `int` | `Spell` | Adds an effect with a per-effect duration override (still scaled by `durationMultiplier`). |
+| `cooldown(ticks)` | `int` | `Spell` | Sets the spell cooldown in ticks (negative values clamp to 0). |
+| `selfTarget()` | — | `Spell` | Marks the spell as affecting the caster instead of the aimed target. |
 
 ### Getters
 
@@ -264,8 +299,14 @@ The `conditions` predicate is checked before casting. Return `false` to block th
 |---|---|
 | `getId()` | `String` |
 | `getResourceCost()` | `Map<String, Integer>` |
+| `getEssenceCost()` | `Map<RuneElement, Integer>` |
 | `getEffectIds()` | `List<String>` |
+| `getCooldownTicks()` | `int` |
+| `isSelfTargeted()` | `boolean` |
+| `getEffectDurationTicks(effectId)` | `Integer` or `null` |
 | `checkConditions(ctx)` | `boolean` |
+
+Resource keys `"mana"` and `"arcane_mana"` are both treated as the native mana stat. Essence requirements are validated and consumed from the player's hotbar, storage, backpack and utility containers.
 
 ### Full Example
 
@@ -273,8 +314,9 @@ The `conditions` predicate is checked before casting. Return `false` to block th
 Spell fireball = new Spell("fireball", ctx -> ctx.target != null)
     .addCost("mana", 15)
     .addEssenceRequirement(RuneElement.FIRE, 1)
+    .cooldown(40)
     .addEffect("explosion")
-    .addEffect("burn");
+    .addEffect("burn", 100);
 
 RuneCore.get().registerSpell(fireball);
 ```
@@ -689,8 +731,8 @@ RuneCore.get().on("spell:pre_cast", ctx -> {
 
 | Event | When it fires | Common use |
 |---|---|---|
-| `spell:pre_cast` | Before conditions are checked | Modify `ctx.power`, cancel spells, add metadata. |
-| `resource:consume` | After mana is deducted | Track resource usage, trigger on-low-mana effects. |
+| `spell:pre_cast` | After conditions/resource validation, before effects execute | Modify `ctx.power`, add metadata. |
+| `resource:consume` | After mana/essences are consumed | Track resource usage, trigger on-low-mana effects. |
 | `effect:applied` | After each individual effect executes | Chain reactions, combo tracking. |
 | `spell:post_cast` | After all effects complete | Cooldown management, logging, UI updates. |
 
@@ -868,3 +910,186 @@ A stage that throws is logged and skipped; the result is never negative.
 > **Caveat:** in PvP, `BEFORE_MITIGATION` stages have no effect. That path derives damage from
 > the attacker's stats and weapon instead of scaling the engine's amount, so there is nothing
 > for an earlier stage to modify.
+
+---
+
+## 24. CastResult
+
+**File:** `api/CastResult.java` — Java `record`
+
+```java
+public record CastResult(boolean success, String message)
+```
+
+Returned by `RuneCore.castSpellResult(...)` and used by the grimoire listener to show why a cast
+failed (missing mana, missing essence, cooldown, no target, unknown spell, etc.).
+
+| Member | Description |
+|---|---|
+| `success()` | `true` when the spell was cast. |
+| `message()` | Human-readable result/reason. |
+| `CastResult.ok(message)` | Creates a success result. |
+| `CastResult.failure(message)` | Creates a failure result. |
+
+```java
+CastResult result = RuneCore.get().castSpellResult("fireball", ctx);
+if (!result.success()) playerRef.sendMessage(Message.raw(result.message()));
+```
+
+`castSpell(...)` remains available and simply returns `castSpellResult(...).success()`.
+
+---
+
+## 25. SpellTargeting
+
+**File:** `api/SpellTargeting.java`
+
+Shared target-resolution helper used by grimoire casts, the stick listener and
+`RuneCoreCastSpellInteraction`.
+
+```java
+public static final float DEFAULT_RANGE = 20.0f;
+
+public static Ref<EntityStore> resolve(
+        Ref<EntityStore> casterRef,
+        Ref<EntityStore> requested,
+        float range,
+        Store<EntityStore> store,
+        boolean selfTargeted);
+```
+
+Resolution order:
+
+1. Self-targeted spells return the caster.
+2. A valid `requested` target that is not the caster is returned.
+3. Otherwise `TargetUtil.getTargetEntity(casterRef, range, store)` is used as an aim raycast.
+4. If no valid non-self target is found, returns `null` (offensive spells never fall back to
+   hitting the caster).
+
+---
+
+## 26. Native Ability Runes & Grimoire
+
+**Files:** `systems/RuneCoreCastSpellInteraction.java`, `content/CoreSpells.java`,
+`runemagic/MagicListener.java`, `runemagic/SwitchSpellCommand.java`
+
+RuneCore uses Hytale's native `Ability` item system for active runes:
+
+- **Core runes** (`RuneCore_Rune_Ember`, `RuneCore_Rune_Venom`, `RuneCore_Rune_Vital`) are
+  `Slot: "Core"` ability items. Hytale pays mana/cooldown and gates the cast.
+- **Support runes** (`RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`,
+  `RuneCore_Rune_Kindling`, `RuneCore_Rune_Extended`) are `Slot: "Support"` ability items.
+- **Passive runes** (`RuneCore_Passive_*`) are support-slot ability items handled by
+  `PassiveRuneSystem` (see section 27).
+- Models use native `Items/Runes/Rune_Ability.blockymodel` and
+  `Items/Runes/Rune_Modifier.blockymodel`; item icons are custom SVG/PNG assets under
+  `icons/runes/` and `Common/Icons/ItemsGenerated/`.
+
+### Core rune interaction
+
+`RuneCoreCastSpellInteraction` is registered under the interaction type `RuneCore_CastSpell`.
+It reads the codec field `SpellId` from a root interaction:
+
+```json
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    { "Type": "RuneCore_CastSpell", "SpellId": "rune_ember" }
+  ]
+}
+```
+
+A core ability item points its `Ability.Cast` at that root interaction:
+
+```json
+"Ability": {
+  "Slot": "Core",
+  "Cooldown": 3.0,
+  "Cost": 25,
+  "CostType": "Mana",
+  "AbilityKeywords": ["Damage", "Elemental", "Fire"],
+  "Cast": "Root_RuneCore_Ember"
+}
+```
+
+Execution details:
+
+- Resolves a target with `SpellTargeting.resolve(...)`.
+- Reads `ImpactModifiers.resolve(context, casterRef, store)` to get support-rune results:
+  - `Damage` attribute scales `ctx.power`;
+  - `Duration` attribute is stored in `ctx.metadata["durationMultiplier"]`;
+  - `ElementalCauseId` is stored in `ctx.metadata["elementalCause"]`;
+  - `OnHitEffectIds` are applied to the target with `EffectHelper.applyVisualEffect`.
+- Sets `ctx.metadata["nativeAbility"] = true` so `castSpellResult` does not charge mana,
+  essences or cooldown a second time.
+
+### Grimoire registration
+
+```java
+RuneCore core = RuneCore.get();
+core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
+```
+
+- `MagicListener` listens for right-click press with an item whose id resolves through
+  `getGrimoireSpells(itemId)`. Unknown items containing `grimoire` or `spellbook` fall back to
+  the default `runecore_grimoire` list.
+- The active spell index is stored in `PlayerDataComponent.activeSpellIndex` and is cycled by
+  `/switchspell`.
+- The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
+  native spellbook model/icon.
+- The built-in spells validate target, mana, essence items and cooldown before executing:
+  - `fireball`: 20 mana + 1 Fire Essence, 40-tick cooldown, fire damage + burn.
+  - `toxic_bolt`: 15 mana + 1 Poison Essence, 30-tick cooldown, poison.
+  - `rune_ember`, `rune_venom`, `rune_vital`: effect payloads cast by core runes.
+
+---
+
+## 27. PassiveRuneConfig & PassiveRuneSystem
+
+**Files:** `config/PassiveRuneConfig.java`, `systems/PassiveRuneSystem.java`
+
+### PassiveRuneConfig
+
+Loads `runecore-config.json` from the plugin data directory in `Main.setup()`.
+
+| Member | Notes |
+|---|---|
+| `DEFAULT_MAX_PASSIVE_RUNES` | `8` |
+| `MAX_PASSIVE_RUNES_LIMIT` | `50` |
+| `load(Path dataDirectory)` | Creates the file with defaults on first launch; reads and sanitizes existing config. |
+| `getMaxPassiveRunes()` | Current limit (`0` disables passives). |
+| `getConfigFile()` | Path of the loaded config file, or `null` before load. |
+| `sanitize(int raw)` | Clamps negative values to `0` and values above `50` to `50`. |
+
+Example config:
+
+```json
+{
+  "maxPassiveRunes": 8
+}
+```
+
+### PassiveRuneSystem
+
+An `EntityEventSystem<EntityStore, InventoryChangeEvent>` that reacts to `AbilitySlots` and
+`RuneBag` changes, plus a `PlayerReadyEvent` recompute hook in `Main`.
+
+- Passive rune item ids start with `RuneCore_Passive_`.
+- `selectPassiveRuneIds(abilitySlotItemIds, runeBagItemIds, limit)` selects **distinct** known
+  passives in priority order: `AbilitySlots` first, then `RuneBag`, capped by the configured
+  limit.
+- `applyPassives(playerUuid, abilitySlots, runeBag)` clears previous `rune_<itemId>` modifiers
+  from the player's `CombatStats` and applies the selected passives' modifiers.
+- `recompute(playerEntityRef, store)` rebuilds passives from the player's current components.
+- Duplicate copies of the same passive do not stack; different passive types do.
+
+Built-in passives:
+
+| Item id | Effect |
+|---|---|
+| `RuneCore_Passive_Arcane` | `+10 magicDamage` |
+| `RuneCore_Passive_Guardian` | `+8 armor`, `+4 magicResist` |
+| `RuneCore_Passive_Battle` | `+6 physicalDamage` |
+
+Passives socketed in `AbilitySlots` take priority over passives in the `RuneBag`; only the
+first `maxPassiveRunes` distinct passives are active.
