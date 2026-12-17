@@ -1,0 +1,65 @@
+{
+  "Parent": "Armor_Cloth_Cindercloth_Head",
+  "TranslationProperties": {
+    "Name": "Ember Hood",
+    "Description": "RuneCore fire-set armor. Can be upgraded and enchanted at the Enchanting Bench."
+  },
+  "Recipe": {
+    "TimeSeconds": 3.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Fire_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Bolt_Cindercloth",
+        "Quantity": 3
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "Itemization": {
+    "DefaultItemTierId": "RuneCore_Tier_I",
+    "AffixPoolIds": [
+      "RuneCore_Pool_Ember"
+    ],
+    "ItemTierUpgrades": {
+      "RuneCore_Tier_II": {
+        "Materials": [
+          {
+            "ItemId": "Ingredient_Fire_Essence",
+            "Quantity": 4
+          }
+        ],
+        "ExtraMaxDurability": 50
+      },
+      "RuneCore_Tier_III": {
+        "Materials": [
+          {
+            "ItemId": "Ingredient_Fire_Essence",
+            "Quantity": 6
+          },
+          {
+            "ItemId": "Ingredient_Crystal_Essence",
+            "Quantity": 3
+          }
+        ],
+        "ExtraMaxDurability": 100
+      }
+    },
+    "GearSetId": "RuneCore_Set_Ember"
+  }
+}

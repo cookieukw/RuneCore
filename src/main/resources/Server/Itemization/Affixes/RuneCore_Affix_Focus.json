@@ -1,0 +1,51 @@
+{
+  "AffixCategoryId": "RuneCore_Category_Utility",
+  "Weight": 1.0,
+  "AffixRanks": {
+    "1": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    },
+    "2": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    },
+    "3": {
+      "Weight": 1.0,
+      "CompatibleItemTierIds": [
+        "RuneCore_Tier_I",
+        "RuneCore_Tier_II",
+        "RuneCore_Tier_III"
+      ]
+    }
+  },
+  "Effect": {
+    "Type": "Stat",
+    "EntityStatId": "Mana",
+    "CalculationType": "Additive",
+    "ValueFormat": "Flat",
+    "AffixRankValueRanges": {
+      "1": [
+        5,
+        10
+      ],
+      "2": [
+        8,
+        15
+      ],
+      "3": [
+        12,
+        20
+      ]
+    },
+    "ValueStep": 1
+  }
+}

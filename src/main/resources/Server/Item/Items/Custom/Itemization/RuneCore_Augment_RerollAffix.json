@@ -1,0 +1,41 @@
+{
+  "Parent": "Ingredient_Rune_Shard",
+  "TranslationProperties": {
+    "Name": "Reroll Affix Augment",
+    "Description": "Replaces a random affix with another of the same category."
+  },
+  "Quality": "Rare",
+  "MaxStack": 25,
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Chaos_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Time_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "ItemizationAugment": {
+    "Action": {
+      "Type": "RerollAffix"
+    }
+  }
+}

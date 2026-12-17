@@ -1,0 +1,41 @@
+{
+  "Parent": "Ingredient_Rune_Shard",
+  "TranslationProperties": {
+    "Name": "Add Affix Augment",
+    "Description": "Adds a random affix from the item's affix pools."
+  },
+  "Quality": "Rare",
+  "MaxStack": 25,
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Mind_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Chaos_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "ItemizationAugment": {
+    "Action": {
+      "Type": "AddAffix"
+    }
+  }
+}

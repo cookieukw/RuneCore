@@ -1,0 +1,45 @@
+{
+  "Parent": "Bench_Arcane",
+  "TranslationProperties": {
+    "Name": "RuneCore Enchanting Bench",
+    "Description": "Use this bench to add affixes, reroll affixes, upgrade affix ranks and upgrade RuneCore item tiers."
+  },
+  "Recipe": {
+    "TimeSeconds": 4.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Metal_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Mind_Essence",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "BlockType": {
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenItemizationBench"
+          }
+        ]
+      }
+    }
+  }
+}

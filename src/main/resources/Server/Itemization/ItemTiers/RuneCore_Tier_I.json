@@ -1,0 +1,8 @@
+{
+  "Name": "RuneCore Tier I",
+  "SlotCountByAffixCategory": {
+    "RuneCore_Category_Offense": 1,
+    "RuneCore_Category_Defense": 1,
+    "RuneCore_Category_Utility": 1
+  }
+}

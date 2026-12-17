@@ -1,0 +1,41 @@
+{
+  "Parent": "Ingredient_Rune_Shard",
+  "TranslationProperties": {
+    "Name": "Upgrade Affix Rank Augment",
+    "Description": "Upgrades a random affix to its next rank."
+  },
+  "Quality": "Rare",
+  "MaxStack": 25,
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Aether_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Mind_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "ItemizationAugment": {
+    "Action": {
+      "Type": "UpgradeAffixRank"
+    }
+  }
+}
