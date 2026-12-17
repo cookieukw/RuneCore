@@ -1039,16 +1039,19 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
 - The active spell index is stored in `PlayerDataComponent.activeSpellIndex` and is cycled by
   `/switchspell`.
 - The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
-  native spellbook model/icon.
+  native spellbook model/icon. It uses the `RuneCore_CastGrimoire` interaction
+  (`Server/Item/RootInteractions/RuneCore/Root_RuneCore_Grimoire_Cast.json`) so projectile
+  spells receive the interaction `CommandBuffer`; `MagicListener` skips this item and remains
+  the fallback for other grimoire/spellbook items.
 - The built-in spells validate target, mana, essence items and cooldown before executing:
   - Grimoire: `fireball` (20 mana + Fire, 40 ticks, fire + burn), `toxic_bolt` (15 mana +
     Poison, 30 ticks, poison), `frost_bolt` (18 mana + Ice, 35 ticks, damage + slow + freeze),
     `mend` (20 mana + Life, self-targeted, 60 ticks, heal + regeneration).
   - Expanded grimoire: `entangling_roots` (18 mana + Earth, 60 ticks, `rooted` 100), `toxic_spores`
     (18 mana + Poison, 45 ticks, `spore_blight` 160), `lightning_shock` (20 mana + Lightning,
-    50 ticks, `lightning_shock` 60), `ice_lance` (18 mana + Ice, 45 ticks, `ice_lance` 60 +
-    `frost_chill` 120), `wind_blade` (15 mana + Wind, 30 ticks, `wind_blade` 40 + `weakness`
-    120), `corruption_orb` (22 mana + Void, 55 ticks, `corruption_orb` 160), `healing_aura`
+    50 ticks, `lightning_shock` 60), `ice_lance` (18 mana + Ice, 45 ticks, launches `RuneCore_Ice_Lance`), `wind_blade` (15 mana + Wind, 30 ticks,
+    launches `RuneCore_Wind_Blade`), `corruption_orb` (22 mana + Void, 55 ticks, launches
+    `RuneCore_Corruption_Orb`), `healing_aura`
     (25 mana + Life, self-targeted, 70 ticks, `instant_health` + `healing_aura` 200),
     `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
