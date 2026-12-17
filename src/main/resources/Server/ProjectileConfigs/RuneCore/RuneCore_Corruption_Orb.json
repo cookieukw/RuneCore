@@ -1,0 +1,79 @@
+{
+  "Model": "Skeleton_Mage_Corruption_Orb",
+  "LaunchForce": 30,
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 50,
+    "TerminalVelocityWater": 15,
+    "RotationMode": "VelocityDamped",
+    "Bounciness": 0.0,
+    "SticksVertically": true
+  },
+  "SpawnOffset": {
+    "X": 0.0,
+    "Y": 0.0,
+    "Z": 0.5
+  },
+  "LaunchWorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact",
+  "LaunchLocalSoundEventId": "SFX_Skeleton_Mage_Spellbook_Charge",
+  "Interactions": {
+    "ProjectileHit": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        {
+          "Parent": "DamageEntityParent_Hit_Interrupt",
+          "DamageCalculator": {
+            "Class": "Charged",
+            "BaseDamage": {
+              "Poison": 6
+            }
+          },
+          "DamageEffects": {
+            "WorldParticles": [
+              {
+                "SystemId": "GreenOrbImpact"
+              }
+            ],
+            "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"
+          }
+        },
+        {
+          "Type": "ApplyEffect",
+          "Entity": "Target",
+          "EffectId": "Poison_T1",
+          "Duration": 8.0
+        },
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    },
+    "ProjectileMiss": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        {
+          "Type": "Simple",
+          "RunTime": 0,
+          "Effects": {
+            "WorldParticles": [
+              {
+                "SystemId": "GreenOrbImpact"
+              }
+            ],
+            "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"
+          }
+        },
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    }
+  }
+}

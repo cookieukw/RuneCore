@@ -9,12 +9,70 @@ import com.cookie.runecore.api.StatHelper;
 import com.cookie.runecore.api.StatusEffectHelper;
 import com.cookie.runecore.api.VisualEffectHelper;
 import com.cookie.runecore.system.RuneCore;
+import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
+import com.hypixel.hytale.server.core.modules.projectile.config.ProjectileConfig;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.util.TargetUtil;
+import org.joml.Vector3d;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 public class CoreEffects {
+
+    private static final Logger LOG = Logger.getLogger("RuneCore");
+
+    /**
+     * Spawns a native Hytale projectile from the caster using the command buffer supplied by
+     * the grimoire interaction. Returns false when called outside an interaction (for example
+     * via MagicListener on another mod's spellbook), so callers can fall back to direct effects.
+     */
+    @SuppressWarnings("unchecked")
+    private static boolean launchProjectile(CastContext ctx, String configId) {
+        if (ctx.source == null) return false;
+        Ref<EntityStore> casterRef = ctx.source.getReference();
+        if (casterRef == null || !casterRef.isValid()) return false;
+
+        Object rawBuffer = ctx.metadata.get("commandBuffer");
+        if (!(rawBuffer instanceof CommandBuffer<?>)) return false;
+        CommandBuffer<EntityStore> commandBuffer = (CommandBuffer<EntityStore>) rawBuffer;
+
+        ProjectileConfig config = ProjectileConfig.getAssetMap().getAsset(configId);
+        if (config == null) {
+            config = ProjectileConfig.getAssetMap().getAsset("runecore:" + configId);
+        }
+        if (config == null) {
+            config = ProjectileConfig.getAssetMap().getAsset(configId.toLowerCase(java.util.Locale.ROOT));
+        }
+        if (config == null) {
+            LOG.warning("[RuneCore] Projectile config not found: " + configId);
+            return false;
+        }
+
+        try {
+            Transform look = TargetUtil.getLook(casterRef, commandBuffer);
+            Vector3d position = new Vector3d(look.getPosition());
+            Vector3d direction = new Vector3d(look.getDirection());
+            if (direction.lengthSquared() < 1.0e-6) return false;
+            direction.normalize();
+            ProjectileModule.get().spawnProjectile(casterRef, commandBuffer, config, position, direction);
+            return true;
+        } catch (RuntimeException e) {
+            LOG.warning("[RuneCore] Failed to launch projectile '" + configId + "': " + e.getMessage());
+            return false;
+        }
+    }
+
+    private static void fallbackEffects(CastContext ctx, String... effectIds) {
+        RuneCore core = RuneCore.get();
+        for (String effectId : effectIds) {
+            RuneEffect effect = core.getEffect(effectId);
+            if (effect != null) effect.execute(ctx);
+        }
+    }
 
     public static String getPlayerUuid(CastContext ctx) {
         if (ctx.target instanceof Ref<?> raw && raw.isValid()) {
@@ -492,14 +550,27 @@ public class CoreEffects {
                     StatHelper.subtractHealth(ref, (float) (6.0 * ctx.power));
                 }
             })
-            .withBuff(ctx -> {
-                String uid = getPlayerUuid(ctx);
-                return ActiveBuff.builder(uid, "corruption_orb", 160)
-                    .interval(40)
-                    .onTick(ref -> StatHelper.subtractHealth(ref, 1.0f))
-                    .build();
-            })
         );
+
+        // Projectile launchers used by the RuneCore_Grimoire native interaction. Each one falls
+        // back to its direct status effects if cast outside an interaction command buffer.
+        core.registerEffect(new RuneEffect("launch_ice_lance", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Ice_Lance")) {
+                fallbackEffects(ctx, "ice_lance", "frost_chill");
+            }
+        }));
+
+        core.registerEffect(new RuneEffect("launch_wind_blade", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Wind_Blade")) {
+                fallbackEffects(ctx, "wind_blade", "weakness");
+            }
+        }));
+
+        core.registerEffect(new RuneEffect("launch_corruption_orb", true, 0, ctx -> {
+            if (!launchProjectile(ctx, "RuneCore_Corruption_Orb")) {
+                fallbackEffects(ctx, "corruption_orb");
+            }
+        }));
 
         core.registerEffect(new RuneEffect("healing_aura", 200)
             .withAsset("RuneCore_HealingAura")

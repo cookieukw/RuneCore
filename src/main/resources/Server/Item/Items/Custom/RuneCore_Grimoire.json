@@ -27,6 +27,11 @@
   "MaxStack": 1,
   "Scale": 1.2,
   "ItemSoundSetId": "ISS_Weapons_Books",
+  "Weapon": {},
+  "Interactions": {
+    "Primary": "Root_RuneCore_Grimoire_Cast",
+    "Secondary": "Root_RuneCore_Grimoire_Cast"
+  },
   "Recipe": {
     "TimeSeconds": 3.0,
     "KnowledgeRequired": false,

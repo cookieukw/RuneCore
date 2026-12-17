@@ -34,9 +34,12 @@ class CoreSpellsTest {
         assertSpell("entangling_roots", 18, RuneElement.EARTH, 60, Map.of("rooted", 100));
         assertSpell("toxic_spores", 18, RuneElement.POISON, 45, Map.of("spore_blight", 160));
         assertSpell("lightning_shock", 20, RuneElement.LIGHTNING, 50, Map.of("lightning_shock", 60));
-        assertSpell("ice_lance", 18, RuneElement.ICE, 45, Map.of("ice_lance", 60, "frost_chill", 120));
-        assertSpell("wind_blade", 15, RuneElement.WIND, 30, Map.of("wind_blade", 40, "weakness", 120));
-        assertSpell("corruption_orb", 22, RuneElement.VOID, 55, Map.of("corruption_orb", 160));
+        assertProjectileSpell("ice_lance", 18, RuneElement.ICE, 45,
+                "RuneCore_Ice_Lance", List.of("launch_ice_lance"));
+        assertProjectileSpell("wind_blade", 15, RuneElement.WIND, 30,
+                "RuneCore_Wind_Blade", List.of("launch_wind_blade"));
+        assertProjectileSpell("corruption_orb", 22, RuneElement.VOID, 55,
+                "RuneCore_Corruption_Orb", List.of("launch_corruption_orb"));
         assertSpell("vulnerable_mark", 16, RuneElement.SHADOW, 60, Map.of("vulnerable_mark", 120));
     }
 
@@ -50,6 +53,17 @@ class CoreSpellsTest {
         assertEquals(70, spell.getCooldownTicks());
         assertEquals(List.of("instant_health", "healing_aura"), spell.getEffectIds());
         assertEquals(200, spell.getEffectDurationTicks("healing_aura"));
+    }
+
+    private static void assertProjectileSpell(String id, int mana, RuneElement essence, int cooldown,
+                                              String projectileConfig, List<String> effectIds) {
+        Spell spell = RuneCore.get().getSpell(id);
+        assertNotNull(spell, "missing spell " + id);
+        assertEquals(mana, spell.getResourceCost().get("mana"), id + " mana");
+        assertEquals(1, spell.getEssenceCost().get(essence), id + " essence");
+        assertEquals(cooldown, spell.getCooldownTicks(), id + " cooldown");
+        assertEquals(projectileConfig, spell.getProjectileConfigId(), id + " projectile");
+        assertEquals(effectIds, spell.getEffectIds(), id + " effects");
     }
 
     private static void assertSpell(String id, int mana, RuneElement essence, int cooldown,

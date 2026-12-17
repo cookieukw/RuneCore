@@ -40,6 +40,10 @@ public class MagicListener {
         if (itemType == null) return;
 
         String itemId = itemType.getId().toString();
+        String normalizedItemId = itemId.toLowerCase(java.util.Locale.ROOT);
+        // The built-in grimoire uses the native RuneCore_CastGrimoire interaction so projectile
+        // spells get an InteractionContext/CommandBuffer. Other books keep using this listener.
+        if (normalizedItemId.contains("runecore_grimoire")) return;
         List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
         if (spells.isEmpty()) return;
 

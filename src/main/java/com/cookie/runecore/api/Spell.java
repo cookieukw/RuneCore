@@ -15,6 +15,7 @@ public class Spell {
     private final Map<String, Integer> effectDurationTicks;
     private int cooldownTicks = 0;
     private boolean selfTargeted = false;
+    private String projectileConfigId = null;
 
     public Spell(String id, Predicate<CastContext> conditions) {
         this.id = id;
@@ -58,12 +59,22 @@ public class Spell {
         return this;
     }
 
+    /**
+     * Marks the spell as a projectile cast. When cast through the RuneCore grimoire interaction,
+     * the effect launches the named {@code ProjectileConfig} instead of requiring a target in sight.
+     */
+    public Spell projectile(String projectileConfigId) {
+        this.projectileConfigId = projectileConfigId;
+        return this;
+    }
+
     public String getId() { return id; }
     public Map<String, Integer> getResourceCost() { return resourceCost; }
     public Map<RuneElement, Integer> getEssenceCost() { return essenceCost; }
     public List<String> getEffectIds() { return effectIds; }
     public int getCooldownTicks() { return cooldownTicks; }
     public boolean isSelfTargeted() { return selfTargeted; }
+    public String getProjectileConfigId() { return projectileConfigId; }
     public Integer getEffectDurationTicks(String effectId) { return effectDurationTicks.get(effectId); }
     public boolean checkConditions(CastContext ctx) { return conditions.test(ctx); }
 }

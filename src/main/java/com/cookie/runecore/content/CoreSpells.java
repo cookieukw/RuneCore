@@ -62,21 +62,22 @@ public class CoreSpells {
                 .addCost("mana", 18)
                 .addEssenceRequirement(RuneElement.ICE, 1)
                 .cooldown(45)
-                .addEffect("ice_lance", 60)
-                .addEffect("frost_chill", 120);
+                .projectile("RuneCore_Ice_Lance")
+                .addEffect("launch_ice_lance");
 
         Spell windBlade = new Spell("wind_blade", (ctx) -> true)
                 .addCost("mana", 15)
                 .addEssenceRequirement(RuneElement.WIND, 1)
                 .cooldown(30)
-                .addEffect("wind_blade", 40)
-                .addEffect("weakness", 120);
+                .projectile("RuneCore_Wind_Blade")
+                .addEffect("launch_wind_blade");
 
         Spell corruptionOrb = new Spell("corruption_orb", (ctx) -> true)
                 .addCost("mana", 22)
                 .addEssenceRequirement(RuneElement.VOID, 1)
                 .cooldown(55)
-                .addEffect("corruption_orb", 160);
+                .projectile("RuneCore_Corruption_Orb")
+                .addEffect("launch_corruption_orb");
 
         Spell healingAura = new Spell("healing_aura", (ctx) -> true)
                 .selfTarget()

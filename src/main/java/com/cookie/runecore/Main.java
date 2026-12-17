@@ -27,6 +27,7 @@ import com.cookie.runecore.systems.PotionHitSystem;
 import com.cookie.runecore.systems.PotionListener;
 import com.cookie.runecore.systems.PassiveRuneSystem;
 import com.cookie.runecore.systems.RuneCoreCastSpellInteraction;
+import com.cookie.runecore.systems.RuneCoreGrimoireCastInteraction;
 import com.cookie.runecore.systems.ui.RuneCoreHudManager;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
@@ -67,6 +68,12 @@ public class Main extends JavaPlugin {
                 "RuneCore_CastSpell",
                 RuneCoreCastSpellInteraction.class,
                 RuneCoreCastSpellInteraction.CODEC
+        );
+
+        Interaction.CODEC.register(
+                "RuneCore_CastGrimoire",
+                RuneCoreGrimoireCastInteraction.class,
+                RuneCoreGrimoireCastInteraction.CODEC
         );
 
         Interaction.CODEC.register(
