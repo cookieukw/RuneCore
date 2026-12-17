@@ -1,0 +1,17 @@
+{
+  "StatusEffectIcon": "UI/StatusEffects/Poison.png",
+  "ApplicationEffects": {
+    "EntityTopTint": "#7d5cff",
+    "EntityBottomTint": "#1d1233",
+    "ScreenEffect": "ScreenEffects/Poison.png",
+    "Particles": [
+      {
+        "SystemId": "GreenOrb",
+        "Scale": 0.6
+      }
+    ]
+  },
+  "Duration": 1.0,
+  "OverlapBehavior": "Extend",
+  "Debuff": true
+}

@@ -437,5 +437,83 @@ public class CoreEffects {
                     .build();
             })
         );
+
+        // ── Grimoire expansion: native status effects (roots, spores, shock, frost, wind,
+        // corruption, healing and vulnerability). Visuals come from Hytale's entity effect
+        // assets (or the small RuneCore_* helpers), while RuneCore owns the duration override.
+
+        core.registerEffect(new RuneEffect("rooted", 100)
+            .withAsset("Root")
+        );
+
+        core.registerEffect(new RuneEffect("spore_blight", 160)
+            .withAsset("Poison_T2")
+        );
+
+        core.registerEffect(new RuneEffect("lightning_shock", 60)
+            .withAsset("Hazard_Electric_Stun")
+            .withAction(ctx -> {
+                if (ctx.target instanceof Ref<?> raw) {
+                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                    StatHelper.subtractHealth(ref, (float) (8.0 * ctx.power));
+                }
+            })
+        );
+
+        core.registerEffect(new RuneEffect("ice_lance", 60)
+            .withAsset("Freeze")
+            .withAction(ctx -> {
+                if (ctx.target instanceof Ref<?> raw) {
+                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                    StatHelper.subtractHealth(ref, (float) (10.0 * ctx.power));
+                }
+            })
+        );
+
+        core.registerEffect(new RuneEffect("frost_chill", 120)
+            .withAsset("Ability_Frost_Slow")
+        );
+
+        core.registerEffect(new RuneEffect("wind_blade", 40)
+            .withAsset("RuneCore_Windstrike")
+            .withAction(ctx -> {
+                if (ctx.target instanceof Ref<?> raw) {
+                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                    StatHelper.subtractHealth(ref, (float) (8.0 * ctx.power));
+                }
+            })
+        );
+
+        core.registerEffect(new RuneEffect("corruption_orb", 160)
+            .withAsset("RuneCore_Corruption")
+            .withAction(ctx -> {
+                if (ctx.target instanceof Ref<?> raw) {
+                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                    StatHelper.subtractHealth(ref, (float) (6.0 * ctx.power));
+                }
+            })
+            .withBuff(ctx -> {
+                String uid = getPlayerUuid(ctx);
+                return ActiveBuff.builder(uid, "corruption_orb", 160)
+                    .interval(40)
+                    .onTick(ref -> StatHelper.subtractHealth(ref, 1.0f))
+                    .build();
+            })
+        );
+
+        core.registerEffect(new RuneEffect("healing_aura", 200)
+            .withAsset("RuneCore_HealingAura")
+            .withBuff(ctx -> {
+                String uid = getPlayerUuid(ctx);
+                return ActiveBuff.builder(uid, "healing_aura", 200)
+                    .interval(20)
+                    .onTick(ref -> StatHelper.addHealth(ref, 2.0f))
+                    .build();
+            })
+        );
+
+        core.registerEffect(new RuneEffect("vulnerable_mark", 120)
+            .withAsset("RuneCore_Mark")
+        );
     }
 }

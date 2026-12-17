@@ -1,0 +1,16 @@
+{
+  "StatusEffectIcon": "UI/StatusEffects/HealthRegen.png",
+  "ApplicationEffects": {
+    "EntityTopTint": "#c8ffe0",
+    "EntityBottomTint": "#7dffb0",
+    "Particles": [
+      {
+        "SystemId": "Aura_Heal",
+        "TargetEntityPart": "Entity"
+      }
+    ]
+  },
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false
+}

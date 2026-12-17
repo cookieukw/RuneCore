@@ -1,0 +1,30 @@
+{
+  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Signature.png",
+  "ApplicationEffects": {
+    "EntityTopTint": "#8265db",
+    "EntityBottomTint": "#8265db",
+    "Particles": [
+      {
+        "SystemId": "Effect_Poison",
+        "Scale": 0.4
+      }
+    ]
+  },
+  "DamageResistance": {
+    "Physical": [
+      {
+        "Amount": -0.25,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Elemental": [
+      {
+        "Amount": -0.15,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "Duration": 6.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true
+}

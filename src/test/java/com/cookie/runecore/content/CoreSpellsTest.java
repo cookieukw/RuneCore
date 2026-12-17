@@ -1,0 +1,66 @@
+package com.cookie.runecore.content;
+
+import com.cookie.runecore.api.RuneElement;
+import com.cookie.runecore.api.Spell;
+import com.cookie.runecore.system.RuneCore;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class CoreSpellsTest {
+
+    @BeforeAll
+    static void registerContent() {
+        CoreSpells.init();
+    }
+
+    @Test
+    void grimoireExposesOriginalAndExpandedSpellsInOrder() {
+        List<String> spells = RuneCore.get().getGrimoireSpells("RuneCore_Grimoire");
+        assertEquals(List.of(
+                "fireball", "toxic_bolt", "frost_bolt", "mend",
+                "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
+                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark"), spells);
+    }
+
+    @Test
+    void expandedSpellsHaveExpectedCostsAndEffects() {
+        assertSpell("entangling_roots", 18, RuneElement.EARTH, 60, Map.of("rooted", 100));
+        assertSpell("toxic_spores", 18, RuneElement.POISON, 45, Map.of("spore_blight", 160));
+        assertSpell("lightning_shock", 20, RuneElement.LIGHTNING, 50, Map.of("lightning_shock", 60));
+        assertSpell("ice_lance", 18, RuneElement.ICE, 45, Map.of("ice_lance", 60, "frost_chill", 120));
+        assertSpell("wind_blade", 15, RuneElement.WIND, 30, Map.of("wind_blade", 40, "weakness", 120));
+        assertSpell("corruption_orb", 22, RuneElement.VOID, 55, Map.of("corruption_orb", 160));
+        assertSpell("vulnerable_mark", 16, RuneElement.SHADOW, 60, Map.of("vulnerable_mark", 120));
+    }
+
+    @Test
+    void healingAuraIsSelfTargeted() {
+        Spell spell = RuneCore.get().getSpell("healing_aura");
+        assertNotNull(spell);
+        assertTrue(spell.isSelfTargeted());
+        assertEquals(25, spell.getResourceCost().get("mana"));
+        assertEquals(1, spell.getEssenceCost().get(RuneElement.LIFE));
+        assertEquals(70, spell.getCooldownTicks());
+        assertEquals(List.of("instant_health", "healing_aura"), spell.getEffectIds());
+        assertEquals(200, spell.getEffectDurationTicks("healing_aura"));
+    }
+
+    private static void assertSpell(String id, int mana, RuneElement essence, int cooldown,
+                                    Map<String, Integer> effects) {
+        Spell spell = RuneCore.get().getSpell(id);
+        assertNotNull(spell, "missing spell " + id);
+        assertEquals(mana, spell.getResourceCost().get("mana"), id + " mana");
+        assertEquals(1, spell.getEssenceCost().get(essence), id + " essence");
+        assertEquals(cooldown, spell.getCooldownTicks(), id + " cooldown");
+        assertEquals(effects.keySet(), new java.util.HashSet<>(spell.getEffectIds()), id + " effects");
+        effects.forEach((effectId, duration) ->
+                assertEquals(duration, spell.getEffectDurationTicks(effectId), id + " " + effectId));
+    }
+}

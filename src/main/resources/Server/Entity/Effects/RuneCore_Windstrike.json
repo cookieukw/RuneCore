@@ -1,0 +1,17 @@
+{
+  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Signature.png",
+  "ApplicationEffects": {
+    "EntityTopTint": "#dff7ff",
+    "EntityBottomTint": "#9bd6ff",
+    "WorldSoundEventId": "SFX_Ability_Wind_Strike_Slash",
+    "Particles": [
+      {
+        "SystemId": "Ability_Windstrikes",
+        "TargetEntityPart": "Entity"
+      }
+    ]
+  },
+  "Duration": 1.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true
+}

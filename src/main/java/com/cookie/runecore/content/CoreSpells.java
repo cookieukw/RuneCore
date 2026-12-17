@@ -39,6 +39,59 @@ public class CoreSpells {
                 .addEffect("instant_health")
                 .addEffect("regeneration", 160);
 
+        // First grimoire expansion: status-driven spells built from native Hytale effects.
+        Spell entanglingRoots = new Spell("entangling_roots", (ctx) -> true)
+                .addCost("mana", 18)
+                .addEssenceRequirement(RuneElement.EARTH, 1)
+                .cooldown(60)
+                .addEffect("rooted", 100);
+
+        Spell toxicSpores = new Spell("toxic_spores", (ctx) -> true)
+                .addCost("mana", 18)
+                .addEssenceRequirement(RuneElement.POISON, 1)
+                .cooldown(45)
+                .addEffect("spore_blight", 160);
+
+        Spell lightningShock = new Spell("lightning_shock", (ctx) -> true)
+                .addCost("mana", 20)
+                .addEssenceRequirement(RuneElement.LIGHTNING, 1)
+                .cooldown(50)
+                .addEffect("lightning_shock", 60);
+
+        Spell iceLance = new Spell("ice_lance", (ctx) -> true)
+                .addCost("mana", 18)
+                .addEssenceRequirement(RuneElement.ICE, 1)
+                .cooldown(45)
+                .addEffect("ice_lance", 60)
+                .addEffect("frost_chill", 120);
+
+        Spell windBlade = new Spell("wind_blade", (ctx) -> true)
+                .addCost("mana", 15)
+                .addEssenceRequirement(RuneElement.WIND, 1)
+                .cooldown(30)
+                .addEffect("wind_blade", 40)
+                .addEffect("weakness", 120);
+
+        Spell corruptionOrb = new Spell("corruption_orb", (ctx) -> true)
+                .addCost("mana", 22)
+                .addEssenceRequirement(RuneElement.VOID, 1)
+                .cooldown(55)
+                .addEffect("corruption_orb", 160);
+
+        Spell healingAura = new Spell("healing_aura", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 25)
+                .addEssenceRequirement(RuneElement.LIFE, 1)
+                .cooldown(70)
+                .addEffect("instant_health")
+                .addEffect("healing_aura", 200);
+
+        Spell vulnerableMark = new Spell("vulnerable_mark", (ctx) -> true)
+                .addCost("mana", 16)
+                .addEssenceRequirement(RuneElement.SHADOW, 1)
+                .cooldown(60)
+                .addEffect("vulnerable_mark", 120);
+
         // RuneCore core runes. Mana and cooldown are paid by Hytale's native Ability system;
         // these spell definitions only contain the effect payload executed by the rune.
         Spell emberRune = new Spell("rune_ember", (ctx) -> true)
@@ -73,6 +126,14 @@ public class CoreSpells {
         core.registerSpell(toxicBolt);
         core.registerSpell(frostBolt);
         core.registerSpell(mend);
+        core.registerSpell(entanglingRoots);
+        core.registerSpell(toxicSpores);
+        core.registerSpell(lightningShock);
+        core.registerSpell(iceLance);
+        core.registerSpell(windBlade);
+        core.registerSpell(corruptionOrb);
+        core.registerSpell(healingAura);
+        core.registerSpell(vulnerableMark);
         core.registerSpell(emberRune);
         core.registerSpell(venomRune);
         core.registerSpell(vitalRune);
@@ -80,6 +141,9 @@ public class CoreSpells {
         core.registerSpell(stormRune);
         core.registerSpell(wardRune);
 
-        core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt", "frost_bolt", "mend"));
+        core.registerGrimoire("runecore_grimoire", List.of(
+                "fireball", "toxic_bolt", "frost_bolt", "mend",
+                "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
+                "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark"));
     }
 }
