@@ -982,7 +982,9 @@ RuneCore uses Hytale's native `Ability` item system for active runes:
 
 - **Core runes** (`RuneCore_Rune_Ember`, `RuneCore_Rune_Venom`, `RuneCore_Rune_Vital`,
   `RuneCore_Rune_Frost`, `RuneCore_Rune_Storm`, `RuneCore_Rune_Ward`, plus fantasy runes
-  `RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`)
+  `RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`
+  and the 13 earlier-spell runes `RuneCore_Rune_Roots`, `_Spores`, `_Shock`, `_Lance`, `_Zephyr`,
+  `_Corruption`, `_Aura`, `_Hex`, `_Sanctuary`, `_Mire`, `_Arc`, `_Nova`, `_Cleanse`)
   are `Slot: "Core"` ability items. Hytale pays mana/cooldown and gates the cast.
 - **Support runes** (`RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`,
   `RuneCore_Rune_Kindling`, `RuneCore_Rune_Extended`, `RuneCore_Rune_Frostbite`,
@@ -1179,7 +1181,7 @@ first `maxPassiveRunes` distinct passives are active.
 `CombatRelations.isAlly` skips players, owned NPCs, same-group entities and `FRIENDLY`/`REVERED` NPCs; `SpellArea` performs sorted enemy/ally sphere queries; `SpellVisuals.sampleArcPoints`/`spawnArc` draw bowed `Lightning` arcs for `chain_lightning`.
 
 ### Fantasy spells
-`FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `NPCOwner.setOwner`; `void_portal` uses `Teleport.createForPlayer` with a transform fallback.
+`FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `SummonRoster` deterministic rotation (starting with `Spirit_Root` + `Wraith`, covering `Skeleton`/`Zombie` undead and beast/nature/elemental roles) + `NPCOwner.setOwner`/friendly `WorldSupport` override; `void_portal` uses `Teleport.createForPlayer` with a transform fallback. Projectile core runes receive the interaction `CommandBuffer`.
 
 ### RuneAlchemy creation rolls and visuals
 `RuneAlchemyRolls.profileIdFor(itemId, tierId)` maps gear to `Server/Itemization/RollProfiles/RuneCore_Roll_{Arcane,Ember}_{T1,T2,T3}.json`; `RuneAlchemyCraftingListener` is an ECS `CraftRecipeEvent.Post` system that snapshots slots before `giveOutput` and, on the next world task, applies `ItemRoller.roll` only to slots where the primary output newly appeared (previously empty/different item id) and lacks itemization metadata. Pre-existing un-itemized gear is never rolled. Custom blockymodels/textures/icons live under `Common/Items/Itemization`, `Common/Blocks/Itemization` and `Common/Icons/ItemsGenerated`.

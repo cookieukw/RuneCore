@@ -384,6 +384,8 @@ Current passives:
 | `RuneCore_Passive_Sorcery` | +8 magic penetration |
 | `RuneCore_Passive_Executioner` | +5 true damage |
 
+The earlier-expansion coverage wave adds 13 core runes (`RuneCore_Rune_Roots`, `_Spores`, `_Shock`, `_Lance`, `_Zephyr`, `_Corruption`, `_Aura`, `_Hex`, `_Sanctuary`, `_Mire`, `_Arc`, `_Nova`, `_Cleanse`) mapped to the 13 grimoire spells `rune_entangling_roots`, `rune_toxic_spores`, `rune_lightning_shock`, `rune_ice_lance`, `rune_wind_blade`, `rune_corruption_orb`, `rune_healing_aura`, `rune_vulnerable_mark`, `rune_healing_totem`, `rune_slowness_totem`, `rune_chain_lightning`, `rune_frost_nova` and `rune_purify`; projectile core runes now receive the interaction `CommandBuffer` and can fire at open air. `summon` rotates two distinct natives from `SummonRoster`, including `Spirit_Root` and undead roles (`Wraith`, `Skeleton`, `Zombie`) alongside beast/nature/elemental familiars.
+
 The fantasy expansion also adds 8 core runes (`RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`) mapped to `rune_tornado`, `rune_blizzard`, `rune_thorns`, `rune_vine_prison`, `rune_fire_trap`, `rune_flamethrower`, `rune_summon` and `rune_void_portal`, plus 4 support runes (`_Cascade` scaling `AoeScale`, `_Venomous` applying `Poison_T1`, `_Searing` applying `Flame_Staff_Burn`, `_Channeling` reducing `Duration` costs). `RuneCoreCastSpellInteraction` now forwards `AoeScale` from `ImpactModifiers` as `ctx.metadata["aoeScale"]`, which the persistent area effects read.
 
 ---

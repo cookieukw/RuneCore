@@ -346,9 +346,8 @@ public final class FantasySpellEffects {
 
     // ── Summon ────────────────────────────────────────────────────────────────
 
-    private static final String[] SUMMON_ROLES = {
-            "Wolf_White", "Kweebec_Razorleaf", "Golem_Crystal_Thunder", "Wolf_Black"
-    };
+    private static final java.util.concurrent.ConcurrentHashMap<UUID, java.util.concurrent.atomic.AtomicInteger>
+            SUMMON_CAST_COUNT = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static void summon(CastContext ctx) {
         Ref<EntityStore> casterRef = sourceRef(ctx);
@@ -367,14 +366,24 @@ public final class FantasySpellEffects {
             }
             Vector3d origin = SpellVisuals.positionOf(casterRef, store);
             if (origin == null) return;
-            String role = firstAvailableRole(plugin);
-            if (role == null) {
+            List<String> available = availableRoles(plugin);
+            if (available.isEmpty()) {
                 LOG.warning("[RuneCore] Cannot summon: no compatible native NPC role found.");
                 return;
             }
+            int castIndex = 0;
+            if (ownerUuid != null) {
+                castIndex = SUMMON_CAST_COUNT
+                        .computeIfAbsent(ownerUuid, ignored -> new java.util.concurrent.atomic.AtomicInteger())
+                        .getAndIncrement();
+            }
+            List<String> roles = SummonRoster.selectRoles(available, castIndex, 2);
+            if (roles.isEmpty()) return;
 
             int spawnedCount = 0;
-            for (int i = 0; i < 2; i++) {
+            List<String> spawnedRoles = new java.util.ArrayList<>();
+            for (int i = 0; i < roles.size(); i++) {
+                String role = roles.get(i);
                 double angle = (Math.PI * 0.5) + (i == 0 ? 0.9 : -0.9);
                 Vector3d position = new Vector3d(
                         origin.x + Math.cos(angle) * 1.8,
@@ -391,32 +400,44 @@ public final class FantasySpellEffects {
                         } catch (RuntimeException | LinkageError ignored) {
                             // Ownership is a convenience for ally checks; the summon still exists.
                         }
+                        try {
+                            var support = com.hypixel.hytale.server.npc.role.support.WorldSupport.get(summonRef, store);
+                            if (support != null) {
+                                support.overrideAttitude(casterRef,
+                                        com.hypixel.hytale.server.core.asset.type.attitude.Attitude.FRIENDLY, 600.0);
+                            }
+                        } catch (RuntimeException | LinkageError ignored) {
+                            // The owner binding and ally filter still treat the familiar as friendly.
+                        }
                     }
                     SpellVisuals.spawnParticleNow(store, "Praetorian_Summon_Spawn", position);
                     SpellVisuals.spawnParticleNow(store, "Magic_Hit", position);
                     EffectHelper.applyVisualEffect(summonRef, "Regeneration", 5.0f);
                     spawnedCount++;
+                    spawnedRoles.add(role);
                 } catch (RuntimeException | LinkageError e) {
                     LOG.warning("[RuneCore] Failed to spawn summon '" + role + "': " + e.getMessage());
                 }
             }
             if (ownerUuid != null && ctx.source != null && ctx.source.getPacketHandler() != null) {
+                String roleList = spawnedRoles.isEmpty() ? String.join(", ", roles) : String.join(", ", spawnedRoles);
                 ctx.source.sendMessage(Message.translation("runecore.spell.summon")
                         .param("count", spawnedCount)
-                        .param("role", role));
+                        .param("role", roleList));
             }
         });
     }
 
-    private static String firstAvailableRole(NPCPlugin plugin) {
-        for (String role : SUMMON_ROLES) {
+    private static List<String> availableRoles(NPCPlugin plugin) {
+        List<String> roles = new java.util.ArrayList<>();
+        for (String role : SummonRoster.CANDIDATE_ROLES) {
             try {
-                if (plugin.hasRoleName(role)) return role;
+                if (plugin.hasRoleName(role)) roles.add(role);
             } catch (RuntimeException ignored) {
                 // Try the next candidate role.
             }
         }
-        return null;
+        return roles;
     }
 
     // ── Void Portal / Teleport ────────────────────────────────────────────────
