@@ -82,6 +82,22 @@ class GrimoireSpellStateTest {
     }
 
     @Test
+    void selectIndexValidatesAndMarksExplicitSelection() {
+        PlayerDataComponent data = new PlayerDataComponent();
+        assertFalse(GrimoireSpellState.selectIndex(data, -1, SPELLS.size()));
+        assertFalse(GrimoireSpellState.selectIndex(data, SPELLS.size(), SPELLS.size()));
+        assertFalse(data.hasActiveSpell());
+
+        assertTrue(GrimoireSpellState.selectIndex(data, 0, SPELLS.size()));
+        assertTrue(data.hasActiveSpell());
+        assertTrue(data.isExplicitSpellSelection());
+        assertEquals("fireball", GrimoireSpellState.selectedSpellId(data, SPELLS));
+
+        assertTrue(GrimoireSpellState.selectIndex(data, 3, SPELLS.size()));
+        assertEquals("mend", GrimoireSpellState.selectedSpellId(data, SPELLS));
+    }
+
+    @Test
     void noSelectionMessageKeyIsStable() {
         assertEquals("runecore.grimoire.no_spell_selected", GrimoireSpellState.NO_SELECTION_KEY);
     }

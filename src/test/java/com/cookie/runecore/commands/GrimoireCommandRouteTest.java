@@ -13,10 +13,12 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Covers the real Hytale parser-to-dispatch path for {@code /grimoire}, including positional
- * query text and the trailing ':' delivered by the client in the reported regression.
+ * query text, the {@code --text} list option, named {@code --query=...} and the trailing ':'
+ * delivered by the client in the reported regression.
  */
 class GrimoireCommandRouteTest {
 
@@ -28,6 +30,9 @@ class GrimoireCommandRouteTest {
     private final GrimoireCommand command = new GrimoireCommand();
 
     private GrimoireCommand.Route route(String input) throws Exception {
+        if (!command.hasBeenRegistered()) {
+            command.completeRegistration();
+        }
         ParseResult parseResult = new ParseResult();
         List<String> tokens = Tokenizer.parseArguments(input, parseResult);
         assertFalse(parseResult.failed(), "tokenizer failed for " + input);
@@ -45,7 +50,7 @@ class GrimoireCommandRouteTest {
                 "processOptionalArguments", ParserContext.class, ParseResult.class, CommandContext.class);
         optional.setAccessible(true);
         optional.invoke(command, parserContext, parseResult, context);
-        assertFalse(parseResult.failed(), "optional arg parse failed for " + input);
+        assertFalse(parseResult.failed(), "optional/flag arg parse failed for " + input);
 
         return command.resolveRoute(context);
     }
@@ -57,21 +62,71 @@ class GrimoireCommandRouteTest {
     }
 
     @Test
-    void listActionNeverFallsThroughToSpellSelection() throws Exception {
-        assertRoute("grimoire list", "list", null);
+    void listActionOpensVisualSelectorByDefault() throws Exception {
+        GrimoireCommand.Route route = route("grimoire list");
+        assertEquals("list", route.action());
+        assertNull(route.query());
+        assertTrue(route.opensSelector());
+
         // Report regression: Hytale delivered "grimoire list:" in game.
-        assertRoute("grimoire list:", "list", null);
-        assertRoute("spellbook list", "list", null);
+        GrimoireCommand.Route colonRoute = route("grimoire list:");
+        assertEquals("list", colonRoute.action());
+        assertTrue(colonRoute.opensSelector());
+        assertTrue(route("spellbook list").opensSelector());
     }
 
     @Test
-    void positionalQueryIsRoutedForSearchSelectAndListFilter() throws Exception {
+    void selectWithoutQueryOpensVisualSelector() throws Exception {
+        GrimoireCommand.Route route = route("grimoire select");
+        assertEquals("select", route.action());
+        assertNull(route.query());
+        assertTrue(route.opensSelector());
+
+        GrimoireCommand.Route colonRoute = route("grimoire select:");
+        assertEquals("select", colonRoute.action());
+        assertTrue(colonRoute.opensSelector());
+    }
+
+    @Test
+    void textOptionPreservesChatListAndFilter() throws Exception {
+        GrimoireCommand.Route plain = route("grimoire list --text");
+        assertEquals("list", plain.action());
+        assertNull(plain.query());
+        assertTrue(plain.textOnly());
+        assertFalse(plain.opensSelector());
+
+        for (String input : List.of(
+                "grimoire list frost --text",
+                "grimoire list frost --chat",
+                "grimoire list --text --query=frost")) {
+            GrimoireCommand.Route filtered = route(input);
+            assertEquals("list", filtered.action(), input);
+            assertEquals("frost", filtered.query(), input);
+            assertTrue(filtered.textOnly(), input);
+            assertFalse(filtered.opensSelector(), input);
+        }
+    }
+
+    @Test
+    void positionalQueryIsRoutedForSearchAndSelect() throws Exception {
         assertRoute("grimoire search frost", "search", "frost");
         assertRoute("grimoire search frost nova", "search", "frost nova");
         assertRoute("grimoire select chain_lightning", "select", "chain_lightning");
         assertRoute("grimoire select \"frost nova\"", "select", "frost nova");
-        assertRoute("grimoire list frost", "list", "frost");
         assertRoute("grimoire search", "search", null);
+        assertFalse(route("grimoire select chain_lightning").opensSelector());
+    }
+
+    @Test
+    void namedQueryOptionPreservesExistingForm() throws Exception {
+        GrimoireCommand.Route fireball = route("grimoire select --query=fireball");
+        assertEquals("select", fireball.action());
+        assertEquals("fireball", fireball.query());
+        assertFalse(fireball.opensSelector());
+
+        GrimoireCommand.Route spaced = route("grimoire select --query fireball");
+        assertEquals("fireball", spaced.query());
+        assertFalse(spaced.opensSelector());
     }
 
     @Test

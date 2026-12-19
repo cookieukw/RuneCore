@@ -32,6 +32,13 @@ public final class GrimoireSpellState {
         return index < 0 ? null : spells.get(index);
     }
 
+    /** Validates and persists an explicit selection, used by commands and the visual selector. */
+    public static boolean selectIndex(PlayerDataComponent data, int index, int spellCount) {
+        if (data == null || spellCount <= 0 || index < 0 || index >= spellCount) return false;
+        data.setActiveSpellIndex(index);
+        return true;
+    }
+
     /**
      * Advances or starts at the first spell. Returns the selected index, or -1 when unavailable.
      */

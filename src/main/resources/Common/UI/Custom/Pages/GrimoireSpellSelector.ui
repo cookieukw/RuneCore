@@ -1,0 +1,48 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 760, Height: 650);
+
+  #Title {
+    Group {
+      $C.@Title #PageTitle {
+        @Text = "";
+      }
+    }
+  }
+
+  #Content {
+    LayoutMode: Top;
+    Padding: (Full: 12);
+
+    Label #CurrentSelection {
+      Anchor: (Bottom: 4);
+      Style: (FontSize: 16, RenderBold: true, TextColor: #e8a93b, Wrap: true);
+      Text: "";
+    }
+
+    Label #Hint {
+      Anchor: (Bottom: 10);
+      Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+      Text: "";
+    }
+
+    Group #SpellList {
+      FlexWeight: 1;
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    }
+
+    Group {
+      LayoutMode: Center;
+      Anchor: (Top: 10);
+
+      $C.@SecondaryTextButton #DoneButton {
+        Anchor: (Width: 220, Height: 34);
+        Text: "";
+      }
+    }
+  }
+}

@@ -2,7 +2,9 @@ package com.cookie.runecore.commands;
 
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
+import com.cookie.runecore.pages.GrimoireSelectionPage;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runemagic.GrimoireFeedback;
 import com.cookie.runemagic.GrimoireSelection;
 import com.cookie.runemagic.GrimoireSpellState;
 import com.cookie.runemagic.SpellArgumentTypes;
@@ -10,9 +12,11 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
+import com.hypixel.hytale.server.core.command.system.arguments.system.FlagArg;
 import com.hypixel.hytale.server.core.command.system.arguments.system.OptionalArg;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
+import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -20,6 +24,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -33,14 +38,23 @@ public class GrimoireCommand extends AbstractPlayerCommand {
 
     private final RequiredArg<String> actionArg;
     private final OptionalArg<String> queryArg;
+    private final FlagArg textFlag;
 
-    /** Resolved command action plus its optional query, decoupled from Hytale's argument parsing. */
-    record Route(String action, String query) {}
+    /** Resolved command action plus query and whether the textual list option was requested. */
+    record Route(String action, String query, boolean textOnly) {
+        boolean opensSelector() {
+            return ("list".equals(action) && !textOnly)
+                    || ("select".equals(action) && (query == null || query.isBlank()));
+        }
+    }
+
+    private record TailOptions(String query, String namedQuery, boolean text) {}
 
     public GrimoireCommand() {
-        super("grimoire", "List, search or directly select the active grimoire spell");
-        this.actionArg = this.withRequiredArg("action", "list|search|select|current|next|prev", new SpellArgumentTypes.GrimoireAction());
-        this.queryArg = this.withOptionalArg("query", "Spell id, index or search text", new SpellArgumentTypes.SpellId());
+        super("grimoire", "runecore.grimoire.command.description");
+        this.actionArg = this.withRequiredArg("action", "runecore.grimoire.arg.action.description", new SpellArgumentTypes.GrimoireAction());
+        this.queryArg = this.withOptionalArg("query", "runecore.grimoire.arg.query.description", new SpellArgumentTypes.SpellId());
+        this.textFlag = this.withFlagArg("text", "runecore.grimoire.arg.text.description").addAliases("chat");
         this.addAliases("spellbook");
     }
 
@@ -72,7 +86,13 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         int activeIndex = GrimoireSpellState.selectedIndex(data, spells.size());
 
         switch (action) {
-            case "list" -> showList(playerRef, spells, activeIndex, query);
+            case "list" -> {
+                if (route.textOnly()) {
+                    showList(playerRef, spells, activeIndex, query);
+                } else {
+                    openSelector(playerRef, ref, store, itemId, spells);
+                }
+            }
             case "search" -> {
                 if (query == null || query.isBlank()) {
                     sendUsage(playerRef);
@@ -82,7 +102,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             }
             case "select" -> {
                 if (query == null || query.isBlank()) {
-                    sendUsage(playerRef);
+                    openSelector(playerRef, ref, store, itemId, spells);
                     return;
                 }
                 select(playerRef, data, spells, query);
@@ -92,7 +112,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                     playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
                     return;
                 }
-                sendActive(playerRef, spells, activeIndex, data);
+                sendActive(playerRef, spells, activeIndex);
             }
             case "next" -> {
                 int next = GrimoireSpellState.selectNext(data, spells.size());
@@ -117,6 +137,17 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         }
     }
 
+    private void openSelector(PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store,
+                              String itemId, List<String> spells) {
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (player == null || player.getPageManager() == null) {
+            playerRef.sendMessage(Message.translation("runecore.grimoire.ui_unavailable"));
+            return;
+        }
+        player.getPageManager().openCustomPage(ref, store,
+                new GrimoireSelectionPage(playerRef, itemId, spells));
+    }
+
     /**
      * Routes the command from the real Hytale argument text. Hytale populates optional arguments
      * only through named syntax, not positionally, so the trailing positional tokens are read
@@ -126,23 +157,37 @@ public class GrimoireCommand extends AbstractPlayerCommand {
     Route resolveRoute(CommandContext ctx) {
         String rawAction = value(actionArg, ctx);
         String action = normalizeAction(rawAction);
-        String tail = positionalTail(ctx.getInputString(), rawAction);
+        TailOptions tail = parseTailOptions(ctx.getInputString(), rawAction);
+
         String query = null;
         if (ctx.provided(queryArg)) {
             String provided = ctx.get(queryArg);
             if (provided != null && !provided.isBlank()) query = stripQuotes(provided.trim());
         }
-        if (query == null && tail != null && !tail.isBlank()) {
-            query = stripQuotes(tail.trim());
+        if (query == null && tail.namedQuery() != null && !tail.namedQuery().isBlank()) {
+            query = tail.namedQuery();
         }
+        if (query == null && tail.query() != null && !tail.query().isBlank()) {
+            query = tail.query();
+        }
+
+        boolean textOnly = tail.text();
+        if (ctx.provided(textFlag)) {
+            Boolean flagValue = ctx.get(textFlag);
+            if (Boolean.TRUE.equals(flagValue)) textOnly = true;
+        }
+
+        boolean listTextOnly = "list".equals(action) && textOnly;
         if (isKnownAction(action)) {
-            return new Route("previous".equals(action) ? "prev" : action, query);
+            String resolvedAction = "previous".equals(action) ? "prev" : action;
+            String resolvedQuery = "list".equals(action) && !listTextOnly ? null : query;
+            return new Route(resolvedAction, resolvedQuery, listTextOnly);
         }
         String shorthand = cleanActionToken(rawAction);
-        if (tail != null && !tail.isBlank()) {
-            shorthand = shorthand.isBlank() ? tail.trim() : shorthand + " " + tail.trim();
+        if (tail.query() != null && !tail.query().isBlank()) {
+            shorthand = shorthand.isBlank() ? tail.query() : shorthand + " " + tail.query();
         }
-        return new Route("select", shorthand.isBlank() ? query : shorthand);
+        return new Route("select", shorthand.isBlank() ? query : shorthand, false);
     }
 
     private static String value(RequiredArg<String> arg, CommandContext ctx) {
@@ -176,22 +221,46 @@ public class GrimoireCommand extends AbstractPlayerCommand {
     }
 
     /**
-     * Returns the raw text after the positional action token. Hytale's command input string starts
-     * with the invoked command token (for example {@code grimoire list frost}); the fallback also
-     * accepts an input string that already starts at the action token.
+     * Parses trailing positional text and named options ({@code --text}/{@code --chat},
+     * {@code --query=...}, {@code --query ...}) from Hytale's joined command input string.
      */
-    private static String positionalTail(String inputString, String rawAction) {
-        if (inputString == null || inputString.isBlank()) return null;
-        String trimmed = inputString.trim();
-        String[] parts = trimmed.split("\\s+", 3);
+    private static TailOptions parseTailOptions(String inputString, String rawAction) {
+        if (inputString == null || inputString.isBlank()) return new TailOptions(null, null, false);
+        String[] parts = inputString.trim().split("\\s+");
         String actionToken = rawAction == null ? "" : rawAction.trim();
-        if (parts.length >= 2 && parts[1].equalsIgnoreCase(actionToken)) {
-            return parts.length >= 3 ? parts[2].trim() : null;
+        int actionIndex = -1;
+        for (int i = 0; i < parts.length; i++) {
+            if (parts[i].equalsIgnoreCase(actionToken)) {
+                actionIndex = i;
+                break;
+            }
         }
-        if (parts.length >= 1 && parts[0].equalsIgnoreCase(actionToken)) {
-            return trimmed.length() > parts[0].length() ? trimmed.substring(parts[0].length()).trim() : null;
+        if (actionIndex < 0) return new TailOptions(null, null, false);
+
+        List<String> positional = new ArrayList<>();
+        String namedQuery = null;
+        boolean text = false;
+        for (int i = actionIndex + 1; i < parts.length; i++) {
+            String token = stripQuotes(parts[i]);
+            if (token.equalsIgnoreCase("--text") || token.equalsIgnoreCase("--chat")) {
+                text = true;
+                continue;
+            }
+            if (token.regionMatches(true, 0, "--query=", 0, "--query=".length())) {
+                namedQuery = stripQuotes(token.substring("--query=".length()));
+                continue;
+            }
+            if (token.equalsIgnoreCase("--query")) {
+                if (i + 1 < parts.length) {
+                    namedQuery = stripQuotes(parts[++i]);
+                }
+                continue;
+            }
+            if (token.startsWith("--")) continue;
+            positional.add(token);
         }
-        return null;
+        String query = positional.isEmpty() ? null : stripQuotes(String.join(" ", positional).trim());
+        return new TailOptions(query, namedQuery, text);
     }
 
     private static boolean isKnownAction(String action) {
@@ -221,7 +290,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                     .param("count", matches.size()).param("query", query.trim()));
         }
         if (activeIndex >= 0) {
-            sendActive(playerRef, spells, activeIndex, null);
+            sendActive(playerRef, spells, activeIndex);
         }
         for (String spellId : matches) {
             int index = spells.indexOf(spellId);
@@ -249,27 +318,12 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         }
     }
 
-    private void sendActive(PlayerRef playerRef, List<String> spells, int index, PlayerDataComponent ignored) {
-        String spellId = spells.get(Math.floorMod(index, spells.size()));
-        playerRef.sendMessage(Message.translation("runecore.grimoire.active")
-                .param("spell", spellId)
-                .param("index", index + 1)
-                .param("total", spells.size()));
+    private void sendActive(PlayerRef playerRef, List<String> spells, int index) {
+        GrimoireFeedback.sendActive(playerRef, spells, index);
     }
 
     private void sendSelected(PlayerRef playerRef, List<String> spells, int index) {
-        String spellId = spells.get(index);
-        playerRef.sendMessage(Message.translation("runecore.grimoire.selected")
-                .param("spell", spellId)
-                .param("index", index + 1)
-                .param("total", spells.size()));
-        Spell spell = RuneCore.get().getSpell(spellId);
-        if (spell != null) {
-            int mana = spell.getResourceCost().getOrDefault("mana", 0);
-            playerRef.sendMessage(Message.translation("runecore.grimoire.spell_info")
-                    .param("mana", mana)
-                    .param("cooldown", String.format(Locale.ROOT, "%.2fs", spell.getCooldownTicks() / 20.0)));
-        }
+        GrimoireFeedback.sendSelected(playerRef, spells, index);
     }
 
     private Message formatSpellLine(int index, int total, String spellId, boolean active) {

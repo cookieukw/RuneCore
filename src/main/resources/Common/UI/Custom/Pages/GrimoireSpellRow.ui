@@ -1,0 +1,60 @@
+@DefaultRowStyle = (
+  Default: (
+    Background: #ffffff(0.04)
+  ),
+  Hovered: (
+    Background: #7a9cc6(0.22)
+  ),
+  Pressed: (
+    Background: #7a9cc6(0.30)
+  )
+);
+
+@SelectedRowStyle = (
+  Default: (
+    Background: #7a9cc6(0.38)
+  ),
+  Hovered: (
+    Background: #96b8e0(0.44)
+  ),
+  Pressed: (
+    Background: #5a7a9c(0.50)
+  )
+);
+
+Button #SpellRow {
+  Anchor: (Height: 38, Bottom: 4);
+  Padding: (Horizontal: 10);
+  LayoutMode: Left;
+  Style: @DefaultRowStyle;
+
+  Label #Index {
+    Anchor: (Width: 42);
+    Style: (FontSize: 14, TextColor: #96a9be, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Label #SpellName {
+    FlexWeight: 1;
+    Style: (FontSize: 15, RenderBold: true, TextColor: #d3dee3, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Label #Mana {
+    Anchor: (Width: 130);
+    Style: (FontSize: 13, TextColor: #96a9be, HorizontalAlignment: End, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Label #Cooldown {
+    Anchor: (Width: 150);
+    Style: (FontSize: 13, TextColor: #96a9be, HorizontalAlignment: End, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Label #Action {
+    Anchor: (Width: 90);
+    Style: (FontSize: 13, RenderBold: true, TextColor: #e8a93b, HorizontalAlignment: End, VerticalAlignment: Center);
+    Text: "";
+  }
+}
