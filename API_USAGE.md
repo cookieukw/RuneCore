@@ -105,7 +105,7 @@ if (target != null) {
     CastContext ctx = new CastContext(playerRef, target, world, 1.0);
     CastResult result = RuneCore.get().castSpellResult("fire_blast", ctx);
     if (!result.success()) {
-        playerRef.sendMessage(Message.raw(result.message()));
+        playerRef.sendMessage(result.toMessage());
     }
 }
 ```
@@ -278,7 +278,8 @@ active spell with `/switchspell`. RuneCore's built-in grimoire is `RuneCore_Grim
 the `Workbench`; the default list contains `fireball`, `toxic_bolt`, `frost_bolt`, `mend` and the
 expanded spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
 `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
-`chain_lightning`, `frost_nova`, `purify`). The item uses the native `RuneCore_CastGrimoire`
+`chain_lightning`, `frost_nova`, `purify`) and the fantasy spells (`tornado`, `blizzard`, `thorns`,
+`vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). The item uses the native `RuneCore_CastGrimoire`
 interaction (`Root_RuneCore_Grimoire_Cast`), which provides the `CommandBuffer` for
 `Spell.projectile(...)`; other grimoires keep using `MagicListener` as fallback.
 
@@ -287,16 +288,20 @@ hostile effects: players are allies of each other, NPCs owned by the caster (`NP
 members of the same `EntityGroup` are allies, and NPCs with `Attitude.FRIENDLY`/`REVERED` toward
 the caster are skipped. `SpellArea` provides sorted enemy/ally sphere queries, while `SpellVisuals`
 spawns world particles, rings and bowed `Lightning` arcs between `chain_lightning` targets.
+Approved presentation is centralized in `SpellArt` (casts/effect ticks), `FantasySpellEffects`,
+`TotemEffects`, `CoreEffects` and the custom projectile configs/models; totems are persistent
+`TotemEffects` fields, `entangling_roots` locks movement up to 32m, and `StatusEffects.ui` gives the
+HUD a text fallback for effects without slot icons so restored/unknown buffs never crash the UI.
 
 Grimoire spell selection can be driven from commands without losing the old cycling flow:
 
 - A new player starts with no selected spell; casting before selecting one shows a localized message pointing to `/grimoire list` and `/grimoire select` (native interaction and `MagicListener` fallback).
 - `/switchspell` cycles to the next spell; with no selection it starts at the first spell (kept for backwards compatibility).
-- `/grimoire list [filter]` shows the held grimoire's spell list with the active marker (if any), mana and cooldown.
+- `/grimoire list` opens the native visual selector (active spell highlighted, selection saved in `PlayerDataComponent`); `/grimoire list --text [filter]` or `--chat` shows the chat list with the active marker (if any), mana and cooldown; filters work as `/grimoire list --text --query=frost` or `/grimoire list frost --text`.
 - `/grimoire search <query>` filters by normalized id fragments (`frost nova`, `frost-nova` and `frost_nova` match).
-- `/grimoire select <spell|index>` (or `/grimoire <spell|index>`) selects an exact id, unique fragment or 1-based index and reports the active slot. The `select`/`query` arguments are searchable with spell-id suggestions.
+- `/grimoire select` without an id opens the visual selector; `/grimoire select <spell|index>`, `/grimoire select --query=<id>` (or `/grimoire <spell|index>`) selects an exact id, unique fragment or 1-based index and reports the active slot. The `select`/`query` arguments are searchable with spell-id suggestions.
 - `/grimoire current` shows the explicit selection or the no-selection hint; `/grimoire next` starts at the first spell and `/grimoire prev` at the last when nothing is selected. Explicit selections persist, including the first slot; legacy index `0` stays unselected while non-zero legacy indexes are preserved.
-- Command arguments accept positional query text (`/grimoire search frost`, `/grimoire select chain_lightning`) and tolerate trailing `:` on action tokens.
+- Command arguments accept positional query text (`/grimoire search frost`, `/grimoire select chain_lightning`) and named `--query=...`, tolerate trailing `:` on action tokens, and use localized EN/PT feedback (including missing-essence names/counts via `CastResult.localizedMessage` and `CastResult.toMessage()`).
 
 The lookup logic lives in `GrimoireSelection` (`resolve`, `filter`, `suggest`) and can be reused by UIs or
 other commands; feedback strings are localized in `runecore.lang` (en-US and pt-BR).

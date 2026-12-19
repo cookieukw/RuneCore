@@ -922,7 +922,13 @@ A stage that throws is logged and skipped; the result is never negative.
 **File:** `api/CastResult.java` — Java `record`
 
 ```java
-public record CastResult(boolean success, String message)
+public record CastResult(boolean success, String message, Message localizedMessage)
+
+public CastResult(boolean success, String message) // plain fallback, localizedMessage = null
+public static CastResult ok(String message)
+public static CastResult failure(String message)
+public static CastResult failure(Message localizedMessage, String fallbackMessage)
+public Message toMessage()
 ```
 
 Returned by `RuneCore.castSpellResult(...)` and used by the grimoire listener to show why a cast
@@ -931,13 +937,16 @@ failed (missing mana, missing essence, cooldown, no target, unknown spell, etc.)
 | Member | Description |
 |---|---|
 | `success()` | `true` when the spell was cast. |
-| `message()` | Human-readable result/reason. |
-| `CastResult.ok(message)` | Creates a success result. |
-| `CastResult.failure(message)` | Creates a failure result. |
+| `message()` | Backwards-compatible plain fallback text. |
+| `localizedMessage()` | Optional translated `Message` with parameters (e.g. localized missing-essence name and counts). |
+| `toMessage()` | Returns `localizedMessage()` when present, otherwise `Message.raw(message)`. |
+| `CastResult.ok(message)` | Creates a success result (plain fallback). |
+| `CastResult.failure(message)` | Creates a failure result (plain fallback). |
+| `CastResult.failure(localizedMessage, fallbackMessage)` | Creates a failure result with a translated message and plain fallback. |
 
 ```java
 CastResult result = RuneCore.get().castSpellResult("fireball", ctx);
-if (!result.success()) playerRef.sendMessage(Message.raw(result.message()));
+if (!result.success()) playerRef.sendMessage(result.toMessage());
 ```
 
 `castSpell(...)` remains available and simply returns `castSpellResult(...).success()`.
@@ -1051,8 +1060,13 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
   casting shows `runecore.grimoire.no_spell_selected` (pointing to `/grimoire list` and
   `/grimoire select`); legacy non-zero indexes are preserved. `/switchspell` and `/grimoire next`
   start at the first spell, `/grimoire prev` at the last; explicit selections (including index `0`)
-  persist. `/grimoire list|search|select|current|next|prev` (`GrimoireSelection`,
-  searchable argument types) accepts positional query text.
+  persist. `/grimoire list` opens the native visual selector by default; `/grimoire list --text|--chat`
+  keeps the chat listing. `/grimoire select` without an id opens the same selector; `select <id>`,
+  `--query=<id>` and `/grimoire search|list|select|current|next|prev|previous` accept positional
+  query text and named options, resolve exact ids/unique fragments/1-based indexes through
+  `GrimoireSelection`, and offer spell-id autocomplete. UI selection reuses the same persistent
+  `PlayerDataComponent`. Flow messages are localized in `runecore.lang` (EN/PT parity), including
+  missing-essence item names and counts exposed by `CastResult.localizedMessage`/`toMessage()`.
 - The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
   native spellbook model/icon. It uses the `RuneCore_CastGrimoire` interaction
   (`Server/Item/RootInteractions/RuneCore/Root_RuneCore_Grimoire_Cast.json`) so projectile
@@ -1070,8 +1084,8 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
     `RuneCore_Corruption_Orb`), `healing_aura`
     (25 mana + Life, self-targeted, 70 ticks, `instant_health` + `healing_aura` 200),
     `vulnerable_mark` (16 mana + Shadow, 60 ticks, `vulnerable_mark` 120),
-    `healing_totem` (25 mana + Life, 100 ticks, launches `Projectile_Config_Healing_Totem_Deploy`),
-    `slowness_totem` (20 mana + Earth, 90 ticks, launches `Projectile_Config_Slowness_Totem_Deploy`),
+    `healing_totem` (25 mana + Life, 100 ticks, deploys a persistent `TotemEffects` field for 10s),
+    `slowness_totem` (20 mana + Earth, 90 ticks, deploys a persistent `TotemEffects` field for 10s),
     `chain_lightning` (24 mana + 2 Lightning, 80 ticks, `lightning_shock` 60 + `chain_lightning_jump`),
     `frost_nova` (22 mana + Ice, self-targeted, 70 ticks, `frost_nova` 20), `purify` (20 mana + Life,
     self-targeted, 80 ticks, `purify` 20 + `regeneration` 100).
@@ -1104,8 +1118,10 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
 
 Projectile configs live in `Server/ProjectileConfigs/RuneCore/`:
 `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`,
-`RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`. Totem spells reuse the native
-`Projectile_Config_Healing_Totem_Deploy` and `Projectile_Config_Slowness_Totem_Deploy`.
+`RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`, each backed by a custom model/texture under
+`Common/VFX/Projectiles/` and `Server/Models/Projectiles/RuneCore/`. Totem spells deploy persistent
+`TotemEffects` fields directly (`healing_totem` / `slowness_totem`) instead of relying on the
+native deploy projectile chain.
 
 ### Area, chain and cleanse helpers
 
@@ -1180,10 +1196,16 @@ first `maxPassiveRunes` distinct passives are active.
 ## 28. World Magic, Fantasy Spells and RuneAlchemy Extensions
 
 ### Grimoire selection
-`GrimoireCommand` (`/grimoire`, alias `/spellbook`) uses `GrimoireSelection.resolve/filter/suggest` and `SpellArgumentTypes` to list, search and directly select spells by id, unique fragment or 1-based index; it reads positional trailing text itself and tolerates a trailing `:` on the action. `GrimoireSpellState` shares no-selection and next/prev/switch semantics across the native interaction, `MagicListener` and `/switchspell`: `GrimoireSpellState.selectedSpellId` returns null until an explicit selection exists, so no cast defaults to `fireball`.
+`GrimoireCommand` (`/grimoire`, alias `/spellbook`) uses `GrimoireSelection.resolve/filter/suggest` and `SpellArgumentTypes` to list, search and directly select spells by id, unique fragment or 1-based index; it reads positional trailing text itself, tolerates a trailing `:` on the action, and accepts `--query=<id>` plus the `--text`/`--chat` list flag. `list` without `--text` and `select` without an id route to `GrimoireSelectionPage`/`GrimoireSpellSelector.ui`; its rows write the same `PlayerDataComponent` and highlight the active spell. `GrimoireSpellState` shares no-selection and next/prev/switch semantics across the native interaction, `MagicListener` and `/switchspell`: `GrimoireSpellState.selectedSpellId` returns null until an explicit selection exists, so no cast defaults to `fireball`. `CastResult` keeps a plain `message()` fallback and adds `localizedMessage()`/`toMessage()` for translated failure feedback (EN/PT parity).
 
 ### Spy/ally filter and chain arcs
-`CombatRelations.isAlly` skips players, owned NPCs, same-group entities and `FRIENDLY`/`REVERED` NPCs; `SpellArea` performs sorted enemy/ally sphere queries; `SpellVisuals.sampleArcPoints`/`spawnArc` draw bowed `Lightning` arcs for `chain_lightning`.
+`CombatRelations.isAlly` skips players, owned NPCs, same-group entities and `FRIENDLY`/`REVERED` NPCs; `SpellArea` performs sorted enemy/ally sphere queries; `SpellVisuals.planChainArcs`/`sampleArcPoints`/`spawnArc` always draw caster→primary plus bowed jump arcs for `chain_lightning`, with violet-glow jump arcs and distinct crackle cues.
+
+### Status effect HUD fallback
+`RuneCoreHud` exposes a pure `slotViews()` projection backed by the icon contract in `Common/UI/Custom/StatusEffects.ui`. Effects without a matching slot icon (e.g. `frost_nova`, `purify`, restored/saved buffs and unknown effects) use a text `FallbackText` label and full panels stay within the available slots; `RuneCoreHudManager` still reads native effects persisted in `EffectControllerComponent`, so the fallback also applies after reload/re-entry.
+
+### Spell presentation and status stability
+`SpellArt` stores approved per-spell VFX/audio cast and tick cues (and aliases `rune_*` payload ids to their base spell art); `FantasySpellEffects`, `TotemEffects`, `CoreEffects` and the six custom projectile configs/models under `Common/VFX/Projectiles/` + `Server/Models/Projectiles/RuneCore/` own the remaining presentation without changing costs, damage, cooldown or targeting. One-shot world cues avoid looping/stereo assets. `RuneCoreApplyEffectInteraction` ensures a native `EffectControllerComponent` before applying projectile status effects; `RuneCore_Corruption` and `RuneCore_SporeBlight` are custom DoT assets; `rooted` uses a real movement lock and `entangling_roots` has a 32m range; totems are persistent `TotemEffects` fields with pulse and despawn cleanup.
 
 ### Fantasy spells
 `FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `SummonRoster` deterministic rotation (starting with `Spirit_Root` + `Wraith`, covering `Skeleton`/`Zombie` undead and beast/nature/elemental roles) + `NPCOwner.setOwner`/friendly `WorldSupport` override; `void_portal` uses `Teleport.createForPlayer` with a transform fallback. Projectile core runes receive the interaction `CommandBuffer`.

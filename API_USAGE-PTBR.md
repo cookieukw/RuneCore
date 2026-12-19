@@ -105,7 +105,7 @@ if (target != null) {
     CastContext ctx = new CastContext(playerRef, target, world, 1.0);
     CastResult result = RuneCore.get().castSpellResult("fire_blast", ctx);
     if (!result.success()) {
-        playerRef.sendMessage(Message.raw(result.message()));
+        playerRef.sendMessage(result.toMessage());
     }
 }
 ```
@@ -278,7 +278,8 @@ o índice ativo com `/switchspell`. O grimório RuneCore nativo é `RuneCore_Gri
 `Workbench`; a lista padrão tem `fireball`, `toxic_bolt`, `frost_bolt`, `mend` e os feitiços
 expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
 `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
-`chain_lightning`, `frost_nova`, `purify`). O item usa a interação nativa `RuneCore_CastGrimoire`
+`chain_lightning`, `frost_nova`, `purify`) e os feitiços de fantasia (`tornado`, `blizzard`, `thorns`,
+`vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). O item usa a interação nativa `RuneCore_CastGrimoire`
 (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` para `Spell.projectile(...)`;
 outros grimórios continuam usando `MagicListener` como fallback.
 
@@ -287,17 +288,20 @@ de aplicar efeitos hostis: jogadores são aliados entre si, NPCs com dono (`NPCO
 e membros do mesmo `EntityGroup` são aliados, e NPCs com `Attitude.FRIENDLY`/`REVERED` em relação ao
 conjurador são ignorados. `SpellArea` fornece consultas ordenadas de inimigos/aliados em esfera e
 `SpellVisuals` cria partículas de mundo, anéis e arcos curvos de `Lightning` entre alvos de
-`chain_lightning`.
+`chain_lightning`. A apresentação aprovada fica em `SpellArt` (conjurações/ticks), `FantasySpellEffects`,
+`TotemEffects`, `CoreEffects` e nos configs/modelos próprios de projétil; totens são campos
+persistentes de `TotemEffects`, `entangling_roots` trava movimento até 32m, e `StatusEffects.ui` dá
+fallback textual de HUD para efeitos sem ícone de slot, evitando crash com buffs restaurados/desconhecidos.
 
 A seleção de feitiços do grimório pode ser feita por comando, mantendo o fluxo antigo:
 
 - Um jogador novo começa sem feitiço selecionado; conjurar antes de escolher mostra uma mensagem localizada indicando `/grimoire list` e `/grimoire select` (interação nativa e fallback `MagicListener`).
 - `/switchspell` avança para o próximo feitiço; sem seleção, começa no primeiro feitiço (mantido por compatibilidade).
-- `/grimoire list [filtro]` mostra a lista do grimório em mão com marcador de ativo (se houver), mana e recarga.
+- `/grimoire list` abre o seletor visual nativo (feitiço ativo destacado, seleção salva no `PlayerDataComponent`); `/grimoire list --text [filtro]` ou `--chat` mostra a lista no chat com marcador de ativo (se houver), mana e recarga; filtros funcionam como `/grimoire list --text --query=frost` ou `/grimoire list frost --text`.
 - `/grimoire search <busca>` filtra por fragmentos normalizados (`frost nova`, `frost-nova` e `frost_nova` funcionam).
-- `/grimoire select <feitiço|índice>` (ou `/grimoire <feitiço|índice>`) seleciona por id exato, fragmento único ou índice 1-based e informa a posição ativa. Os argumentos `select`/`query` têm autocompletar com sugestões de ids.
+- `/grimoire select` sem id abre o seletor visual; `/grimoire select <feitiço|índice>`, `/grimoire select --query=<id>` (ou `/grimoire <feitiço|índice>`) seleciona por id exato, fragmento único ou índice 1-based e informa a posição ativa. Os argumentos `select`/`query` têm autocompletar com sugestões de ids.
 - `/grimoire current` mostra a seleção explícita ou o aviso de nenhuma seleção; `/grimoire next` inicia no primeiro feitiço e `/grimoire prev` no último quando nada está selecionado. Seleções explícitas persistem, incluindo o primeiro slot; índice legado `0` continua sem seleção, enquanto índices legados não zero são preservados.
-- Os argumentos aceitam consulta posicional (`/grimoire search gelo`, `/grimoire select chain_lightning`) e toleram `:` final nos tokens de ação.
+- Os argumentos aceitam consulta posicional (`/grimoire search gelo`, `/grimoire select chain_lightning`) e `--query=...` nomeado, toleram `:` final nos tokens de ação e usam feedback localizado EN/PT (incluindo nome/quantidades da essência ausente via `CastResult.localizedMessage` e `CastResult.toMessage()`).
 
 A lógica de busca fica em `GrimoireSelection` (`resolve`, `filter`, `suggest`) e pode ser reutilizada por UIs ou
 outros comandos; as mensagens estão localizadas em `runecore.lang` (en-US e pt-BR).

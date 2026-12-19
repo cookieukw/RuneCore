@@ -31,7 +31,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 ## 1.1 Novidades da Versão 2.0
 
 - **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
-- **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list|search|select` oferece seleção direta pesquisável com autocompletar e feedback localizado.
+- **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list` abre um seletor visual nativo (com `--text`/`--chat` para a lista no chat), `/grimoire select` sem id abre o mesmo seletor, e `/grimoire select <id>` ou `--query=<id>` seleciona direto com autocompletar e feedback localizado EN/PT.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
 - **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
 - **Base atualizada:** Hytale `0.9.0-pre.2+` (pre-release) e Java 27.
@@ -483,27 +483,27 @@ if (poison != null) {
 
 O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou `/grimoire list|search|select` para seleção direta pesquisável com autocompletar e feedback localizado. Um jogador novo começa sem feitiço selecionado; conjurar antes de escolher mostra uma mensagem indicando `/grimoire list` e `/grimoire select`. `/grimoire next` e `/switchspell` iniciam no primeiro feitiço, `/grimoire prev` inicia no último, e seleções explícitas persistem (índice legado 0 continua sem seleção, enquanto índices não zero são mantidos). Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou `/grimoire` para escolher um. `/grimoire list` abre o seletor visual nativo por padrão, destaca o feitiço ativo e salva a escolha no `PlayerDataComponent` persistente; `/grimoire list --text [filtro]` (alias `--chat`) mostra a lista no chat, filtrável com `/grimoire list --text --query=frost` ou `/grimoire list frost --text`. `/grimoire select` sem id abre o seletor, enquanto `/grimoire select chain_lightning`, `--query=fireball`, `/grimoire 7`, `/grimoire search gelo`, `/grimoire current` e `/grimoire next|prev|previous` continuam funcionando com autocompletar e feedback localizado. Um jogador novo começa sem feitiço selecionado; conjurar antes de escolher mostra uma mensagem localizada indicando `/grimoire list` e `/grimoire select`, e os requisitos de essência são cobrados com nome localizado e quantidades após selecionar. `/grimoire next` e `/switchspell` iniciam no primeiro feitiço, `/grimoire prev` inicia no último, e seleções explícitas persistem (índice legado 0 continua sem seleção, enquanto índices não zero são mantidos). Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown, e falhas usam `CastResult.toMessage()` com fallback simples.
 
 | Feitiço | Custo | Cooldown | Efeito |
 | :--- | :--- | :---: | :--- |
-| `fireball` | 20 mana + 1 Fogo | 2,0s | Lança um projétil Fireball: dano de fogo 15 + queimadura (5s). |
-| `toxic_bolt` | 15 mana + 1 Veneno | 1,5s | Lança um projétil tóxico: dano 6 + `Poison_T1` (7s). |
+| `fireball` | 20 mana + 1 Fogo | 2,0s | Lança um projétil fireball cabeça de dragão (modelo próprio, som de lançamento, explosão de chamas): dano de fogo 15 + queimadura (5s). |
+| `toxic_bolt` | 15 mana + 1 Veneno | 1,5s | Lança um dardo tóxico de ferrão de vespa (modelo amarelo/roxo próprio, silvo/impacto): dano 6 + `Poison_T1` real (7s). |
 | `frost_bolt` | 18 mana + 1 Gelo | 1,75s | Lança uma Ice Ball: dano de gelo 8 + congelamento (1,5s) + frio (4s). |
 | `mend` | 20 mana + 1 Vida | 3,0s | Autocentrado: cura instantânea + regeneração. |
-| `entangling_roots` | 18 mana + 1 Terra | 3,0s | Prende o alvo com raízes por 5s (VFX 3D nativo de raízes). |
-| `toxic_spores` | 18 mana + 1 Veneno | 2,25s | Praga venenosa persistente por 8s (`Poison_T2`). |
+| `entangling_roots` | 18 mana + 1 Terra | 3,0s | Prende o alvo no lugar por 5s com trava real de movimento a até 32m e VFX/som de trança de raízes ancorada no chão. |
+| `toxic_spores` | 18 mana + 1 Veneno | 2,25s | Praga de esporos (DoT) por 8s com nuvem fúngica âmbar/verde pulsante e estalos nos ticks de dano. |
 | `lightning_shock` | 20 mana + 1 Trovão | 2,5s | Dano elétrico instantâneo + atordoamento elétrico (3s). |
 | `ice_lance` | 18 mana + 1 Gelo | 2,25s | Lança um Ice Bolt: dano de gelo 10 + congelamento (3s) + frio (6s). |
 | `wind_blade` | 15 mana + 1 Vento | 1,5s | Lança um Wind Strike: dano de vento 8 + empurrão + lentidão (6s). |
-| `corruption_orb` | 22 mana + 1 Vazio | 2,75s | Lança um orbe de corrupção: dano 6 + veneno persistente (8s). |
-| `healing_aura` | 25 mana + 1 Vida | 3,5s | Autocentrado: cura instantânea + aura de cura (10s). |
+| `corruption_orb` | 22 mana + 1 Vazio | 2,75s | Lança um orbe olho do vazio (pupila violeta luminosa): dano 6 + corrupção real (DoT de 8s) com ecos violetas periódicos. |
+| `healing_aura` | 25 mana + 1 Vida | 3,5s | Autocentrado: cura instantânea + aura de cura verde/dourada respirante (10s) com anéis pulsantes e sino suave. |
 | `vulnerable_mark` | 16 mana + 1 Sombra | 3,0s | Marca o alvo: mais dano físico e elemental recebido (6s). |
-| `healing_totem` | 25 mana + 1 Vida | 5,0s | Lança o totem de cura nativo: cura aliados próximos por 10s. |
-| `slowness_totem` | 20 mana + 1 Terra | 4,5s | Lança o totem de lentidão nativo: desacelera inimigos em 5m por 10s. |
-| `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano e atordoamento. |
+| `healing_totem` | 25 mana + 1 Vida | 5,0s | Implanta um campo de totem de cura persistente do servidor por 10s: cura aliados próximos a cada pulso com santuário turquesa/dourado e sons de sino. |
+| `slowness_totem` | 20 mana + 1 Terra | 4,5s | Implanta um campo de totem de lentidão persistente do servidor por 10s: desacelera inimigos em 5m com névoa espectral roxa baixa e bolhas abafadas. |
+| `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano, atordoamento e arcos horizontais azul-violeta (sempre conjurador→alvo primário) com estalos distintos por salto; aliados são ignorados. |
 | `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s). |
-| `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
+| `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: cinzas escuras se desfazendo num anel claro, limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
 | `tornado` | 28 mana + 2 Vento | 5,0s | Tornado ancorado no mundo (5,5m) por 5s: puxão/dano inicial e depois puxão, dano e fraqueza periódicos; ignora aliados. |
 | `blizzard` | 30 mana + 2 Gelo | 5,5s | Nevasca de 6,5m por 6s: dano de gelo, lentidão e pulsos de congelamento periódicos só em inimigos. |
 | `thorns` | 20 mana + 1 Terra | 4,5s | Aura de espinhos autocentrada por 10s: resistência, dano/raiz periódicos em inimigos a 4m e pequena cura no conjurador. |
@@ -514,7 +514,8 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | `void_portal` | 26 mana + 1 Vazio | 6,0s | Autocentrado: abre VFX de portal e teleporta o conjurador ~9m na direção da mira com queda lenta (3s). |
 
 **Notas dos feitiços:**
-- Projéteis usam os configs próprios em `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` e `RuneCore_Corruption_Orb`. Os totens usam os configs nativos `Projectile_Config_Healing_Totem_Deploy` e `Projectile_Config_Slowness_Totem_Deploy`.
+- Os VFX/áudio aprovados por feitiço ficam em `SpellArt`, `FantasySpellEffects`, `TotemEffects`, `CoreEffects` e nos configs/modelos próprios de projétil. Os slots da HUD seguem o contrato de ícones de `StatusEffects.ui` com rótulo textual de fallback para efeitos sem ícone de slot (incluindo buffs restaurados/desconhecidos e painel cheio), evitando o crash da HUD. Variantes de runa reutilizam a arte do feitiço correspondente.
+- Projéteis usam os configs próprios em `Server/ProjectileConfigs/RuneCore/` (`RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`) com modelos/texturas próprios em `Common/VFX/Projectiles/` e `Server/Models/Projectiles/RuneCore/`, partículas nativas de trilha/impacto e sons de lançamento/impacto. `healing_totem`/`slowness_totem` são campos persistentes de `TotemEffects`; `RuneCore_Corruption`/`RuneCore_SporeBlight` são assets de DoT dedicados e os antigos overrides `Poison.json`/`Burn.json` foram removidos.
 - `RuneCore_Grimoire` usa a interação nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` necessário ao `ProjectileModule.spawnProjectile`. Outros livros/grimórios continuam usando o `MagicListener`, e feitiços de projétil têm fallback de efeito direto quando conjurados fora de uma interação.
 - Feitiços de projétil podem ser disparados sem alvo na mira (aponte para o chão/ar). Feitiços autocentrados usam o conjurador; os demais exigem um alvo válido dentro do alcance.
 - `purify` remove status negativos nativos e do RuneCore (veneno, queimadura, raízes, congelamento, atordoamento, lentidão, fraqueza, vulnerabilidade, corrupção, marca, sangramento, cegueira etc.) e cancela os buffs internos correspondentes.
