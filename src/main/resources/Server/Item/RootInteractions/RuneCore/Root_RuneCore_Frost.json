@@ -3,7 +3,10 @@
   "Interactions": [
     {
       "Type": "RuneCore_CastSpell",
-      "SpellId": "rune_frost"
+      "SpellId": "rune_frost",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
     }
   ]
 }

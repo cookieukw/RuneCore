@@ -3,7 +3,10 @@
   "Interactions": [
     {
       "Type": "RuneCore_CastSpell",
-      "SpellId": "rune_tornado"
+      "SpellId": "rune_tornado",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
     }
   ]
 }

@@ -3,7 +3,10 @@
   "Interactions": [
     {
       "Type": "RuneCore_CastSpell",
-      "SpellId": "rune_void_portal"
+      "SpellId": "rune_void_portal",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
     }
   ]
 }

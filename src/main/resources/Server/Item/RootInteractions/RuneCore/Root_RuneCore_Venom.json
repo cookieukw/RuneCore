@@ -3,7 +3,10 @@
   "Interactions": [
     {
       "Type": "RuneCore_CastSpell",
-      "SpellId": "rune_venom"
+      "SpellId": "rune_venom",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
     }
   ]
 }

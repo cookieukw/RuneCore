@@ -3,7 +3,10 @@
   "Interactions": [
     {
       "Type": "RuneCore_CastSpell",
-      "SpellId": "rune_summon"
+      "SpellId": "rune_summon",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
     }
   ]
 }

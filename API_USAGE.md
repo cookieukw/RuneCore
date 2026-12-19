@@ -327,9 +327,16 @@ Then reference that root from the rune item:
 
 When executed, `RuneCoreCastSpellInteraction`:
 
-1. resolves a target with `SpellTargeting` (self for buffs, aim raycast for offensive runes);
-2. reads `ImpactModifiers` to apply support-rune damage/duration modifiers and `OnHit` effects;
-3. sets `ctx.metadata["nativeAbility"] = true` and calls `castSpellResult` without charging
+1. implements Hytale's `AbilityAttributeBinding` and declares the codec fields `DamageAttribute`
+   (default `Damage`), `DurationAttribute` (default `Duration`) and `AoeScaleAttribute` (default
+   `AoeScale`); the RuneCore root interactions declare all three explicitly. The same resolved
+   names are used at runtime when reading `ImpactModifiers`, so keyword auditing and support-rune
+   modifiers always reference the same attributes;
+2. resolves a target with `SpellTargeting` (self for buffs, aim raycast for offensive runes);
+   projectile core runes can fire at open air and receive the interaction `CommandBuffer`;
+3. reads `ImpactModifiers` to apply support-rune damage/duration/area modifiers and `OnHit`
+   effects, forwarding `Damage`, `Duration` and `AoeScale` metadata into the spell context;
+4. sets `ctx.metadata["nativeAbility"] = true` and calls `castSpellResult` without charging
    mana, essences or cooldown again — Hytale already handled those in the Ability chain.
 
 Support runes are pure JSON: use `AttributeModifiers` (e.g. `"Damage"`, `"Cost"`, `"Duration"`)

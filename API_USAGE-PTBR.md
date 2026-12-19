@@ -328,10 +328,16 @@ E referencie esse root no item de runa:
 
 Na execução, `RuneCoreCastSpellInteraction`:
 
-1. escolhe o alvo com `SpellTargeting` (auto para runas de buff, raycast para ofensivas);
-2. lê `ImpactModifiers` para aplicar modificadores de dano/duração e efeitos `OnHit` das runas de
-   suporte da linha;
-3. marca `ctx.metadata["nativeAbility"] = true` e chama `castSpellResult` sem cobrar mana,
+1. implementa `AbilityAttributeBinding` do Hytale e declara os campos de codec `DamageAttribute`
+   (padrão `Damage`), `DurationAttribute` (padrão `Duration`) e `AoeScaleAttribute` (padrão
+   `AoeScale`); as root interactions do RuneCore declaram os três explicitamente. Os mesmos nomes
+   resolvidos são usados em runtime na leitura de `ImpactModifiers`, então a auditoria de keywords
+   e os modificadores das runas de suporte apontam sempre para os mesmos atributos;
+2. escolhe o alvo com `SpellTargeting` (auto para runas de buff, raycast para ofensivas); runas de
+   núcleo de projétil podem disparar para o ar e recebem o `CommandBuffer` da interação;
+3. lê `ImpactModifiers` para aplicar modificadores de dano/duração/área e efeitos `OnHit` das
+   runas de suporte, encaminhando os metadados `Damage`, `Duration` e `AoeScale` ao contexto;
+4. marca `ctx.metadata["nativeAbility"] = true` e chama `castSpellResult` sem cobrar mana,
    essências ou cooldown de novo — o Hytale já fez isso na cadeia de Ability.
 
 Runas de suporte são apenas JSON: use `AttributeModifiers` (ex.: `"Damage"`, `"Cost"`,
