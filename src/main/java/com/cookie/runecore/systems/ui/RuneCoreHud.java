@@ -62,7 +62,17 @@ public class RuneCoreHud extends CustomUIHud {
             if (i < activeBuffsList.size()) {
                 ActiveBuff buff = activeBuffsList.get(i);
                 builder.set(prefix + ".Visible", true);
-                builder.set(prefix + " #" + getIconName(buff.effectId) + "Icon.Visible", true);
+                String iconName = iconNameFor(buff.effectId);
+                if (iconName != null) {
+                    builder.set(prefix + " #" + iconName + "Icon.Visible", true);
+                    builder.set(prefix + " #FallbackText.Visible", false);
+                } else {
+                    // Effects without a registered slot icon (for example healing_aura or
+                    // spore_blight) use the generic text fallback instead of addressing a
+                    // missing selector, which disconnects the client HUD.
+                    builder.set(prefix + " #FallbackText.Visible", true);
+                    builder.set(prefix + " #FallbackText.Text", fallbackLabel(buff.effectId));
+                }
                 builder.set(prefix + " #Time.Text", formatTicksToTime(buff.remainingTicks));
             } else {
                 builder.set(prefix + ".Visible", false);
@@ -177,27 +187,49 @@ public class RuneCoreHud extends CustomUIHud {
         return minutes + "m " + remSecs + "s";
     }
 
-    private String getIconName(String id) {
+    /** Icon node prefix registered in StatusEffects.ui, or null when no icon exists. */
+    static String iconNameFor(String id) {
+        if (id == null || id.isBlank()) return null;
+        String icon;
         // Handle special cases
-        if (id.equalsIgnoreCase("night_vision"))
-            return "NightVision";
-        if (id.equalsIgnoreCase("jump_boost"))
-            return "JumpBoost";
-        if (id.equalsIgnoreCase("high_jump"))
-            return "HighJump";
-        if (id.equalsIgnoreCase("slow_falling"))
-            return "SlowFalling";
-        if (id.equalsIgnoreCase("mining_fatigue"))
-            return "MiningFatigue";
-        if (id.equalsIgnoreCase("water_breathing"))
-            return "WaterBreathing";
-        if (id.equalsIgnoreCase("fire_resistance"))
-            return "FireResistance";
-
-        // Default: Capitalize first letter (e.g. speed -> Speed)
-        if (id.length() > 0) {
-            return id.substring(0, 1).toUpperCase() + id.substring(1).toLowerCase();
+        if (id.equalsIgnoreCase("night_vision")) {
+            icon = "NightVision";
+        } else if (id.equalsIgnoreCase("jump_boost")) {
+            icon = "JumpBoost";
+        } else if (id.equalsIgnoreCase("high_jump")) {
+            icon = "HighJump";
+        } else if (id.equalsIgnoreCase("slow_falling")) {
+            icon = "SlowFalling";
+        } else if (id.equalsIgnoreCase("mining_fatigue")) {
+            icon = "MiningFatigue";
+        } else if (id.equalsIgnoreCase("water_breathing")) {
+            icon = "WaterBreathing";
+        } else if (id.equalsIgnoreCase("fire_resistance")) {
+            icon = "FireResistance";
+        } else {
+            // Default: Capitalize first letter (e.g. speed -> Speed)
+            icon = id.substring(0, 1).toUpperCase() + id.substring(1).toLowerCase();
         }
-        return id;
+        return KNOWN_SLOT_ICONS.contains(icon) ? icon : null;
     }
+
+    static String fallbackLabel(String id) {
+        if (id == null || id.isBlank()) return "?";
+        String[] parts = id.trim().toLowerCase(java.util.Locale.ROOT).split("[_\\s-]+");
+        StringBuilder label = new StringBuilder();
+        for (String part : parts) {
+            if (part.isEmpty()) continue;
+            if (!label.isEmpty()) label.append(' ');
+            label.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return label.isEmpty() ? "?" : label.toString();
+    }
+
+    /** Must match the icon nodes declared in Common/UI/Custom/StatusEffects.ui. */
+    private static final java.util.Set<String> KNOWN_SLOT_ICONS = java.util.Set.of(
+            "Bleeding", "Blindness", "Burn", "Darkness", "Decay", "Electrified",
+            "FireResistance", "Frozen", "Glowing", "Haste", "HighJump", "Invisibility",
+            "JumpBoost", "Levitation", "MiningFatigue", "Nausea", "NightVision", "Poison",
+            "Regeneration", "Resistance", "SlowFalling", "Slowness", "Speed", "Strength",
+            "WaterBreathing", "Weakness");
 }

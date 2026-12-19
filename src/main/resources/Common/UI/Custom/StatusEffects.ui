@@ -8,6 +8,19 @@
     Anchor: (Width: 84, Height: 84, Top: 6, Left: 9);
     Background: (Color: #111114ab);
   }
+  Label #FallbackText {
+    Visible: false;
+    Anchor: (Width: 80, Height: 80, Top: 8, Left: 11);
+    Text: "";
+    Style: (
+      FontSize: 12,
+      RenderBold: true,
+      TextColor: #d3dee3,
+      HorizontalAlignment: Center,
+      VerticalAlignment: Center,
+      Wrap: true
+    );
+  }
   Group #BleedingIcon {
     Visible: false;
     Anchor: (Width: 80, Height: 80, Top: 8, Left: 11);
