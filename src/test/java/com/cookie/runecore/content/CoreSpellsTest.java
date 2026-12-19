@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -69,6 +70,47 @@ class CoreSpellsTest {
         assertRunePayload("rune_flamethrower", true, "flamethrower", 60);
         assertRunePayload("rune_summon", true, "summon", null);
         assertRunePayload("rune_void_portal", true, "void_portal", null);
+    }
+
+    @Test
+    void priorWaveCoreRunesCoverTheThirteenEarlierSpells() {
+        assertRunePayload("rune_entangling_roots", false, "rooted", 100);
+        assertRunePayload("rune_toxic_spores", false, "spore_blight", 160);
+        assertRunePayload("rune_lightning_shock", false, "lightning_shock", 60);
+        assertRunePayload("rune_ice_lance", false, "launch_ice_lance", null);
+        assertEquals("RuneCore_Ice_Lance", RuneCore.get().getSpell("rune_ice_lance").getProjectileConfigId());
+        assertRunePayload("rune_wind_blade", false, "launch_wind_blade", null);
+        assertEquals("RuneCore_Wind_Blade", RuneCore.get().getSpell("rune_wind_blade").getProjectileConfigId());
+        assertRunePayload("rune_corruption_orb", false, "launch_corruption_orb", null);
+        assertEquals("RuneCore_Corruption_Orb", RuneCore.get().getSpell("rune_corruption_orb").getProjectileConfigId());
+
+        Spell aura = RuneCore.get().getSpell("rune_healing_aura");
+        assertNotNull(aura);
+        assertTrue(aura.isSelfTargeted());
+        assertEquals(List.of("instant_health", "healing_aura"), aura.getEffectIds());
+        assertEquals(200, aura.getEffectDurationTicks("healing_aura"));
+
+        assertRunePayload("rune_vulnerable_mark", false, "vulnerable_mark", 120);
+        assertRunePayload("rune_healing_totem", false, "launch_healing_totem", null);
+        assertEquals("Projectile_Config_Healing_Totem_Deploy",
+                RuneCore.get().getSpell("rune_healing_totem").getProjectileConfigId());
+        assertRunePayload("rune_slowness_totem", false, "launch_slowness_totem", null);
+        assertEquals("Projectile_Config_Slowness_Totem_Deploy",
+                RuneCore.get().getSpell("rune_slowness_totem").getProjectileConfigId());
+
+        Spell arc = RuneCore.get().getSpell("rune_chain_lightning");
+        assertNotNull(arc);
+        assertFalse(arc.isSelfTargeted());
+        assertEquals(List.of("lightning_shock", "chain_lightning_jump"), arc.getEffectIds());
+        assertEquals(60, arc.getEffectDurationTicks("lightning_shock"));
+
+        assertRunePayload("rune_frost_nova", true, "frost_nova", 20);
+        Spell cleanse = RuneCore.get().getSpell("rune_purify");
+        assertNotNull(cleanse);
+        assertTrue(cleanse.isSelfTargeted());
+        assertEquals(List.of("purify", "regeneration"), cleanse.getEffectIds());
+        assertEquals(20, cleanse.getEffectDurationTicks("purify"));
+        assertEquals(100, cleanse.getEffectDurationTicks("regeneration"));
     }
 
     private static void assertRunePayload(String id, boolean selfTargeted, String effectId, Integer duration) {

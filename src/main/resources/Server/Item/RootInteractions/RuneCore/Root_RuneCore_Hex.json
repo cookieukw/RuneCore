@@ -1,0 +1,12 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "RuneCore_CastSpell",
+      "SpellId": "rune_vulnerable_mark",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
+    }
+  ]
+}

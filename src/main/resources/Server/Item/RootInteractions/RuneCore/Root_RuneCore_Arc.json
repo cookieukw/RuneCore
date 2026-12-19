@@ -1,0 +1,12 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "RuneCore_CastSpell",
+      "SpellId": "rune_chain_lightning",
+      "DamageAttribute": "Damage",
+      "DurationAttribute": "Duration",
+      "AoeScaleAttribute": "AoeScale"
+    }
+  ]
+}

@@ -244,6 +244,57 @@ public class CoreSpells {
                 .selfTarget()
                 .addEffect("void_portal");
 
+        // Native core-rune payloads covering the 13 grimoire spells added before the fantasy wave.
+        Spell rootsRune = new Spell("rune_entangling_roots", (ctx) -> true)
+                .addEffect("rooted", 100);
+
+        Spell sporesRune = new Spell("rune_toxic_spores", (ctx) -> true)
+                .addEffect("spore_blight", 160);
+
+        Spell shockRune = new Spell("rune_lightning_shock", (ctx) -> true)
+                .addEffect("lightning_shock", 60);
+
+        Spell lanceRune = new Spell("rune_ice_lance", (ctx) -> true)
+                .projectile("RuneCore_Ice_Lance")
+                .addEffect("launch_ice_lance");
+
+        Spell zephyrRune = new Spell("rune_wind_blade", (ctx) -> true)
+                .projectile("RuneCore_Wind_Blade")
+                .addEffect("launch_wind_blade");
+
+        Spell corruptionRune = new Spell("rune_corruption_orb", (ctx) -> true)
+                .projectile("RuneCore_Corruption_Orb")
+                .addEffect("launch_corruption_orb");
+
+        Spell auraRune = new Spell("rune_healing_aura", (ctx) -> true)
+                .selfTarget()
+                .addEffect("instant_health")
+                .addEffect("healing_aura", 200);
+
+        Spell hexRune = new Spell("rune_vulnerable_mark", (ctx) -> true)
+                .addEffect("vulnerable_mark", 120);
+
+        Spell sanctuaryRune = new Spell("rune_healing_totem", (ctx) -> true)
+                .projectile("Projectile_Config_Healing_Totem_Deploy")
+                .addEffect("launch_healing_totem");
+
+        Spell mireRune = new Spell("rune_slowness_totem", (ctx) -> true)
+                .projectile("Projectile_Config_Slowness_Totem_Deploy")
+                .addEffect("launch_slowness_totem");
+
+        Spell arcRune = new Spell("rune_chain_lightning", (ctx) -> true)
+                .addEffect("lightning_shock", 60)
+                .addEffect("chain_lightning_jump");
+
+        Spell novaRune = new Spell("rune_frost_nova", (ctx) -> true)
+                .selfTarget()
+                .addEffect("frost_nova", 20);
+
+        Spell cleanseRune = new Spell("rune_purify", (ctx) -> true)
+                .selfTarget()
+                .addEffect("purify", 20)
+                .addEffect("regeneration", 100);
+
         core.registerSpell(fireball);
         core.registerSpell(toxicBolt);
         core.registerSpell(frostBolt);
@@ -283,6 +334,19 @@ public class CoreSpells {
         core.registerSpell(infernoRune);
         core.registerSpell(beastRune);
         core.registerSpell(riftRune);
+        core.registerSpell(rootsRune);
+        core.registerSpell(sporesRune);
+        core.registerSpell(shockRune);
+        core.registerSpell(lanceRune);
+        core.registerSpell(zephyrRune);
+        core.registerSpell(corruptionRune);
+        core.registerSpell(auraRune);
+        core.registerSpell(hexRune);
+        core.registerSpell(sanctuaryRune);
+        core.registerSpell(mireRune);
+        core.registerSpell(arcRune);
+        core.registerSpell(novaRune);
+        core.registerSpell(cleanseRune);
 
         core.registerGrimoire("runecore_grimoire", List.of(
                 "fireball", "toxic_bolt", "frost_bolt", "mend",
