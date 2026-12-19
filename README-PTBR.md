@@ -16,11 +16,11 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 
 > **Status do Projeto: Em Desenvolvimento — versão 2.0.0**
 >
-> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 17 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo e purificação), runas nativas (núcleo/suporte/passivas), configuração de passivas e **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments e Bancada de Encantamento).
+> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
 > - **API:** Fase de testes.
 > - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas, texturas 3D próprias para os modelos de runa e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java **27**.
-> - **Próximos Passos:** Runas de mundo/altares, artefatos e balanceamento geral.
+> - **Próximos Passos:** Passe de balanceamento, ajustes in-game dos novos feitiços/magia no mundo e polimento extra de localização.
 
 ---
 
@@ -31,7 +31,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 ## 1.1 Novidades da Versão 2.0
 
 - **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
-- **Grimório expandido para 17 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) evoluíram para projéteis nativos de verdade, e 13 novos feitiços foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list|search|select` oferece seleção direta pesquisável com autocompletar e feedback localizado.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
 - **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
 - **Base atualizada:** Hytale `0.9.0-pre.2+` (pre-release) e Java 27.
@@ -483,7 +483,7 @@ if (poison != null) {
 
 O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 17 feitiços registrados, ou use o comando pesquisável `/grimoire` para listar, buscar e selecionar um feitiço diretamente (`/grimoire list`, `/grimoire search gelo`, `/grimoire select chain_lightning`, `/grimoire 7`, `/grimoire current`, `/grimoire next|prev`). Os argumentos `select` e `query` têm autocompletar por id de feitiço, e cada seleção informa o feitiço ativo, a posição e o custo/recarga no idioma do jogador. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou use o comando pesquisável `/grimoire` para listar, buscar e selecionar um feitiço diretamente (`/grimoire list`, `/grimoire search gelo`, `/grimoire select chain_lightning`, `/grimoire 7`, `/grimoire current`, `/grimoire next|prev`). Os argumentos `select` e `query` têm autocompletar por id de feitiço, e cada seleção informa o feitiço ativo, a posição e o custo/recarga no idioma do jogador. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
 
 | Feitiço | Custo | Cooldown | Efeito |
 | :--- | :--- | :---: | :--- |
@@ -685,7 +685,7 @@ Principais classes para integração com a API:
 | `RuneCore` | Acesso a elementos, feitiços e efeitos de status |
 | `RuneCoreItemManager` | Registro de itens clicáveis/interativos |
 | `Spell` (`projectile(...)`) | Definição de feitiços, custos e feitiços de projétil |
-| `CoreSpells` / `CoreEffects` | Conteúdo padrão: 17 feitiços, efeitos nativos/próprios e lançadores de projétil |
+| `CoreSpells` / `CoreEffects` | Conteúdo padrão: 25 feitiços, efeitos nativos/próprios, campos/cones/invocações de fantasia e lançadores de projétil |
 | `RuneCoreCastSpellInteraction` | Interação `RuneCore_CastSpell` das runas de Ability |
 | `RuneCoreGrimoireCastInteraction` | Interação `RuneCore_CastGrimoire` do grimório (projéteis e fallback) |
 

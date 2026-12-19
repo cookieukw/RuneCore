@@ -16,11 +16,11 @@ Extensible magic system engine and framework for Hytale mods.
 
 > **Project Status: In Development — version 2.0.0**
 >
-> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 17 spells (native projectiles, totems, area heal, chain lightning, frost nova and cleansing), native runes (core/support/passive), passive rune configuration and **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments and Enchanting Bench).
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
 > - **API:** Testing phase.
 > - **Visuals:** Custom logo, essence icons, vector rune icons, custom 3D textures for the rune models and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java **27**.
-> - **Next Steps:** World runes/altars, artifacts and overall balance.
+> - **Next Steps:** Balance pass, in-game tuning of the new fantasy/world magic and additional localization polish.
 
 ---
 
@@ -31,7 +31,7 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 ## 1.1 What's New in Version 2.0
 
 - **Complete RuneAlchemy using 0.9 native Itemization:** Arcane and Ember sets, Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, pools, 2 gear sets, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
-- **Expanded grimoire with 17 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) now launch real native projectiles, and 13 new spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Expanded grimoire with 25 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) launch real native projectiles, 13 expansion spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) and 8 fantasy spells (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) bring persistent fields, cones, summons and teleportation. `/grimoire list|search|select` provides searchable direct selection with autocomplete and localized feedback.
 - **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
 - **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
 - **Updated base:** Hytale `0.9.0-pre.2+` (pre-release) and Java 27.
@@ -490,7 +490,7 @@ if (poison != null) {
 
 RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 17 registered spells, or use the searchable `/grimoire` command to list, search and directly select a spell (`/grimoire list`, `/grimoire search frost`, `/grimoire select chain_lightning`, `/grimoire 7`, `/grimoire current`, `/grimoire next|prev`). The `select` and `query` arguments offer spell-id autocomplete, and every selection reports the active spell, slot and mana/cooldown in the player's language. Every cast validates mana, essences, target (when required) and cooldown.
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 25 registered spells, or use the searchable `/grimoire` command to list, search and directly select a spell (`/grimoire list`, `/grimoire search frost`, `/grimoire select chain_lightning`, `/grimoire 7`, `/grimoire current`, `/grimoire next|prev`). The `select` and `query` arguments offer spell-id autocomplete, and every selection reports the active spell, slot and mana/cooldown in the player's language. Every cast validates mana, essences, target (when required) and cooldown.
 
 | Spell | Cost | Cooldown | Effect |
 | :--- | :--- | :---: | :--- |
@@ -692,7 +692,7 @@ Main classes for API integration:
 | `RuneCore` | Access core elements, spells, and status effects |
 | `RuneCoreItemManager` | Clickable/interactive item registration |
 | `Spell` (`projectile(...)`) | Spell definitions, costs and projectile spells |
-| `CoreSpells` / `CoreEffects` | Default content: 17 spells, native/custom effects and projectile launchers |
+| `CoreSpells` / `CoreEffects` | Default content: 25 spells, native/custom effects, fantasy field/cones/summons and projectile launchers |
 | `RuneCoreCastSpellInteraction` | `RuneCore_CastSpell` interaction for Ability runes |
 | `RuneCoreGrimoireCastInteraction` | `RuneCore_CastGrimoire` interaction for the grimoire (projectiles + fallback) |
 

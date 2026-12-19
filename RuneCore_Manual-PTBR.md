@@ -238,7 +238,7 @@ Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com 
 itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
-`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` alterna o índice
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). `/switchspell` alterna o índice
 ativo salvo em `PlayerDataComponent.activeSpellIndex`. O comando pesquisável `/grimoire` adiciona
 `list`, `search`, `select`, `current`, `next` e `prev`, resolve ids exatos, fragmentos únicos ou
 índices 1-based (`GrimoireSelection`), sugere ids no argumento e informa a posição selecionada com
@@ -277,3 +277,12 @@ sobre a mochila. Reinicie o servidor após alterar o valor.
 Modelos 3D usam as formas nativas `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel` com texturas próprias `Common/Items/Runes/Rune_Textures/RuneCore_*.png`; os
 ícones ficam em `icons/runes/*.svg` e `Common/Icons/ItemsGenerated/RuneCore_*.png`. Veja a tabela
 completa de runas e receitas no README (seção 8.1) e exemplos em `API_USAGE-PTBR.md`.
+
+
+## 6. Magia no Mundo, Roll Profiles do RuneAlchemy e Comando do Grimório
+
+- **Seleção direta do grimório:** `/grimoire list|search|select|current|next|prev` usa `GrimoireSelection` para resolver ids exatos, fragmentos normalizados ou índices 1-based, com autocompletar de ids e feedback localizado; `/switchspell` continua alternando.
+- **Feitiços de fantasia:** oito novos feitiços vivem em `CoreSpells` e `FantasySpellEffects` (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`), com campos persistentes em `ActiveBuff`, cones, invocações nativas (`NPCPlugin.spawnNPC` + `NPCOwner.setOwner`) e blink com `Teleport`. Consultas de área usam o filtro de aliados de `SpellArea`/`CombatRelations` e arcos/anéis de `SpellVisuals`.
+- **Runas expandidas:** 8 runas de núcleo, 4 de suporte (`Cascade` AoeScale, `Venomous`, `Searing`, `Channeling`) e 3 passivas (`Bulwark`, `Sorcery`, `Executioner`) mapeiam os novos efeitos; `RuneCoreCastSpellInteraction` encaminha `Damage`, `Duration` e `AoeScale`.
+- **Rolls de criação e visuais do RuneAlchemy:** `RuneAlchemyRolls` + `RuneAlchemyCraftingListener` aplicam `ItemRoller.roll` nativo com perfis `RuneCore_Roll_Arcane/Ember_T1..T3` a equipamentos recém-fabricados e informam o resultado. Armaduras, cajado, augments e bancada usam blockymodels, texturas e ícones próprios em `Common/Models/Itemization` e `Common/Blocks/Itemization`.
+- **Magia no mundo:** `WorldMagicService` e `RuneCoreAltarInteraction` (`RuneCore_UseAltar`) alimentam quatro artefatos de clique direito (`RuneCore_Artifact_*`), quatro runas de mundo oferecidas no altar (`RuneCore_WorldRune_*`) e o bloco craftável/colocável `RuneCore_RuneAltar`; `WorldMagicItems` guarda os helpers puros de id/recarga e todas as chaves de feedback ficam em `runecore.world.*` no `runecore.lang` (en-US/pt-BR).

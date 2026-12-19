@@ -981,11 +981,13 @@ Resolution order:
 RuneCore uses Hytale's native `Ability` item system for active runes:
 
 - **Core runes** (`RuneCore_Rune_Ember`, `RuneCore_Rune_Venom`, `RuneCore_Rune_Vital`,
-  `RuneCore_Rune_Frost`, `RuneCore_Rune_Storm`, `RuneCore_Rune_Ward`) are `Slot: "Core"`
-  ability items. Hytale pays mana/cooldown and gates the cast.
+  `RuneCore_Rune_Frost`, `RuneCore_Rune_Storm`, `RuneCore_Rune_Ward`, plus fantasy runes
+  `RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`)
+  are `Slot: "Core"` ability items. Hytale pays mana/cooldown and gates the cast.
 - **Support runes** (`RuneCore_Rune_Empower`, `RuneCore_Rune_Efficiency`,
   `RuneCore_Rune_Kindling`, `RuneCore_Rune_Extended`, `RuneCore_Rune_Frostbite`,
-  `RuneCore_Rune_Overload`, `RuneCore_Rune_Accelerate`) are `Slot: "Support"` ability items.
+  `RuneCore_Rune_Overload`, `RuneCore_Rune_Accelerate`, plus `_Cascade`, `_Venomous`, `_Searing`,
+  `_Channeling`) are `Slot: "Support"` ability items.
 - **Passive runes** (`RuneCore_Passive_*`) are support-slot ability items handled by
   `PassiveRuneSystem` (see section 27).
 - Models use native shapes `Items/Runes/Rune_Ability.blockymodel` and
@@ -1042,7 +1044,8 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
   `getGrimoireSpells(itemId)`. Unknown items containing `grimoire` or `spellbook` fall back to
   the default `runecore_grimoire` list.
 - The active spell index is stored in `PlayerDataComponent.activeSpellIndex` and is cycled by
-  `/switchspell`.
+  `/switchspell` or set directly with `/grimoire list|search|select|current|next|prev`
+  (`GrimoireSelection`, searchable argument types).
 - The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
   native spellbook model/icon. It uses the `RuneCore_CastGrimoire` interaction
   (`Server/Item/RootInteractions/RuneCore/Root_RuneCore_Grimoire_Cast.json`) so projectile
@@ -1067,10 +1070,11 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
     self-targeted, 80 ticks, `purify` 20 + `regeneration` 100).
   - Core rune payloads: `rune_ember`, `rune_venom`, `rune_vital`, `rune_frost`, `rune_storm`,
     `rune_ward`.
-- Default grimoire list (17 spells): `fireball`, `toxic_bolt`, `frost_bolt`, `mend`,
+- Default grimoire list (25 spells): `fireball`, `toxic_bolt`, `frost_bolt`, `mend`,
   `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
   `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
-  `chain_lightning`, `frost_nova`, `purify`.
+  `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`,
+  `fire_trap`, `flamethrower`, `summon`, `void_portal`.
 - Native ability configs are in `Server/Item/Items/Custom/RuneCore_*.json`; root interactions
   are in `Server/Item/RootInteractions/RuneCore/`.
 
@@ -1156,6 +1160,29 @@ Built-in passives:
 | `RuneCore_Passive_Battle` | `+6 physicalDamage` |
 | `RuneCore_Passive_Aegis` | `+0.05 damageReduction` (5%) |
 | `RuneCore_Passive_Piercing` | `+8 armorPenetration` |
+| `RuneCore_Passive_Bulwark` | `+4 armor`, `+0.03 damageReduction` |
+| `RuneCore_Passive_Sorcery` | `+8 magicPenetration` |
+| `RuneCore_Passive_Executioner` | `+5 trueDamage` |
 
 Passives socketed in `AbilitySlots` take priority over passives in the `RuneBag`; only the
 first `maxPassiveRunes` distinct passives are active.
+
+
+---
+
+## 28. World Magic, Fantasy Spells and RuneAlchemy Extensions
+
+### Grimoire selection
+`GrimoireCommand` (`/grimoire`, alias `/spellbook`) uses `GrimoireSelection.resolve/filter/suggest` and `SpellArgumentTypes` to list, search and directly select spells by id, unique fragment or 1-based index; `/switchspell` remains the compatibility cycle.
+
+### Spy/ally filter and chain arcs
+`CombatRelations.isAlly` skips players, owned NPCs, same-group entities and `FRIENDLY`/`REVERED` NPCs; `SpellArea` performs sorted enemy/ally sphere queries; `SpellVisuals.sampleArcPoints`/`spawnArc` draw bowed `Lightning` arcs for `chain_lightning`.
+
+### Fantasy spells
+`FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `NPCOwner.setOwner`; `void_portal` uses `Teleport.createForPlayer` with a transform fallback.
+
+### RuneAlchemy creation rolls and visuals
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` maps gear to `Server/Itemization/RollProfiles/RuneCore_Roll_{Arcane,Ember}_{T1,T2,T3}.json`; `RuneAlchemyCraftingListener` applies `ItemRoller.roll` to newly crafted un-itemized stacks after `PlayerCraftEvent`. Custom blockymodels/textures/icons live under `Common/Models/Itemization`, `Common/Blocks/Itemization` and `Common/Icons/ItemsGenerated`.
+
+### World magic
+`WorldMagicItems` defines `Artifact` and `WorldRune` ids/cooldowns; `WorldMagicService` registers generic item-use handlers, runs artifact effects and altar rituals, and manages per-player/per-altar cooldowns; `RuneCoreAltarInteraction` is the `RuneCore_UseAltar` block interaction consuming one world rune on activation. Items live in `Server/Item/Items/Custom/World/` and feedback keys under `runecore.world.*` (en-US and pt-BR).

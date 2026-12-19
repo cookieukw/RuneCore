@@ -238,7 +238,7 @@ Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on 
 unregistered books fall back to the default `runecore_grimoire` list (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
-`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` cycles the active
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). `/switchspell` cycles the active
 index stored in `PlayerDataComponent.activeSpellIndex`. The searchable `/grimoire` command adds
 `list`, `search`, `select`, `current`, `next` and `prev`, resolves exact ids, unique fragments or
 1-based indexes (`GrimoireSelection`), suggests spell ids in the command argument and reports the
@@ -261,7 +261,7 @@ Support runes are pure JSON (`Slot: "Support"`, keywords, `AttributeModifiers`, 
 ### Passive runes
 
 Items named `RuneCore_Passive_*` (e.g. `RuneCore_Passive_Arcane`, `_Guardian`, `_Battle`,
-`_Aegis`, `_Piercing`) are applied by `PassiveRuneSystem` while socketed in support slots or
+`_Aegis`, `_Piercing`, `_Bulwark`, `_Sorcery`, `_Executioner`) are applied by `PassiveRuneSystem` while socketed in support slots or
 carried in the `RuneBag`. The
 limit lives in `runecore-config.json` in the plugin data directory:
 
@@ -277,3 +277,12 @@ over the bag. Restart the server after changing the value.
 3D models use native shapes `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`; icons live in
 `icons/runes/*.svg` and `Common/Icons/ItemsGenerated/RuneCore_*.png`. See the full rune and recipe
 table in README section 8.1 and examples in `API_USAGE.md`.
+
+
+## 6. World Magic, RuneAlchemy Roll Profiles and Grimoire Command
+
+- **Direct grimoire selection:** `/grimoire list|search|select|current|next|prev` uses `GrimoireSelection` to resolve exact ids, normalized fragments or 1-based indexes with spell-id autocomplete and localized feedback; `/switchspell` keeps cycling.
+- **Fantasy spells:** eight new spells live in `CoreSpells` and `FantasySpellEffects` (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) with persistent `ActiveBuff` fields, cone sweeps, native NPC summons (`NPCPlugin.spawnNPC` + `NPCOwner.setOwner`) and `Teleport` blinking. Area queries use `SpellArea`/`CombatRelations` ally filtering and `SpellVisuals` arcs/rings.
+- **Expanded runes:** 8 core runes, 4 support runes (`Cascade` AoeScale, `Venomous`, `Searing`, `Channeling`) and 3 passives (`Bulwark`, `Sorcery`, `Executioner`) map onto the fantasy payloads; `RuneCoreCastSpellInteraction` forwards `Damage`, `Duration` and `AoeScale` metadata.
+- **RuneAlchemy creation rolls and visuals:** `RuneAlchemyRolls` + `RuneAlchemyCraftingListener` apply native `ItemRoller.roll` with `RuneCore_Roll_Arcane/Ember_T1..T3` profiles to freshly crafted gear and report results. Armor, staff, augments and bench use custom blockymodels, textures and icons under `Common/Models/Itemization` and `Common/Blocks/Itemization`.
+- **World magic:** `WorldMagicService` and `RuneCoreAltarInteraction` (`RuneCore_UseAltar`) power four right-click artifacts (`RuneCore_Artifact_*`), four altar-offered world runes (`RuneCore_WorldRune_*`) and the craftable placeable `RuneCore_RuneAltar` block; `WorldMagicItems` holds the pure id/cooldown helpers and all feedback keys live under `runecore.world.*` in `runecore.lang` (en-US/pt-BR).

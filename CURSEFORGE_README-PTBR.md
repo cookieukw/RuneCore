@@ -9,11 +9,11 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 
 > **Status do Projeto: Em Desenvolvimento — versão 2.0.0**
 >
-> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 17 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo e purificação), runas nativas (núcleo/suporte/passivas), configuração de passivas e **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments e Bancada de Encantamento).
+> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
 > - **API:** Fase de testes.
 > - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas, texturas 3D próprias para os modelos de runa e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java **27**.
-> - **Próximos Passos:** Runas de mundo/altares, artefatos e balanceamento geral.
+> - **Próximos Passos:** Passe de balanceamento, ajustes in-game dos novos feitiços/magia no mundo e polimento extra de localização.
 
 ---
 
@@ -31,7 +31,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 ## 1.1 Novidades da Versão 2.0
 
 - **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
-- **Grimório expandido para 17 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) evoluíram para projéteis nativos de verdade, e 13 novos feitiços foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list|search|select` oferece seleção direta pesquisável com autocompletar e feedback localizado.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
 - **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
 - **Base atualizada:** Hytale `0.9.0-pre.2+` (pre-release) e Java 27.
@@ -483,7 +483,7 @@ if (poison != null) {
 
 O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 17 feitiços registrados. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou `/grimoire list|search|select` para seleção direta pesquisável com autocompletar e feedback localizado. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
 
 | Feitiço | Custo | Cooldown | Efeito |
 | :--- | :--- | :---: | :--- |
@@ -504,6 +504,14 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano e atordoamento. |
 | `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s). |
 | `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
+| `tornado` | 28 mana + 2 Vento | 5,0s | Tornado ancorado no mundo (5,5m) por 5s: puxão/dano inicial e depois puxão, dano e fraqueza periódicos; ignora aliados. |
+| `blizzard` | 30 mana + 2 Gelo | 5,5s | Nevasca de 6,5m por 6s: dano de gelo, lentidão e pulsos de congelamento periódicos só em inimigos. |
+| `thorns` | 20 mana + 1 Terra | 4,5s | Aura de espinhos autocentrada por 10s: resistência, dano/raiz periódicos em inimigos a 4m e pequena cura no conjurador. |
+| `vine_prison` | 24 mana + 2 Terra | 4,5s | Prende o alvo e inimigos próximos num campo de vinhas de 4,5m por 4s com dano inicial e periódico. |
+| `fire_trap` | 22 mana + 1 Fogo | 4,0s | Coloca uma armadilha armada por 8s na posição do alvo; o primeiro inimigo a 2,4m dispara explosão de 4,5m com dano alto e queimadura (6s). |
+| `flamethrower` | 24 mana + 1 Fogo | 4,5s | Canal autocentrado de 3s: varre um cone de 8,5m a cada 0,2s com partículas de fogo, dano e queimadura curta em inimigos. |
+| `summon` | 30 mana + 1 Vida | 10,0s | Autocentrado: invoca 2 aliados nativos vinculados ao dono (lobo/kweebec/golem como fallback) perto do conjurador com VFX de invocação. |
+| `void_portal` | 26 mana + 1 Vazio | 6,0s | Autocentrado: abre VFX de portal e teleporta o conjurador ~9m na direção da mira com queda lenta (3s). |
 
 **Notas dos feitiços:**
 - Projéteis usam os configs próprios em `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` e `RuneCore_Corruption_Orb`. Os totens usam os configs nativos `Projectile_Config_Healing_Totem_Deploy` e `Projectile_Config_Slowness_Totem_Deploy`.
@@ -531,6 +539,21 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Battle.png" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passiva | +6 dano físico | 2 Sangue + 1 Terra |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Aegis.png" height="32"> | **Aegis** (`RuneCore_Passive_Aegis`) | Passiva | +5% de redução de dano | 2 Metal + 1 Cristal |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Piercing.png" height="32"> | **Piercing** (`RuneCore_Passive_Piercing`) | Passiva | +8 penetração de armadura | 2 Cristal + 1 Sangue |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Tempest.svg" height="32"> | **Tempest** (`RuneCore_Rune_Tempest`) | Núcleo | 35 mana, cooldown 5s; conjura `rune_tornado` (campo de tornado) | 2 Vento + 1 Cristal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Glacier.svg" height="32"> | **Glacier** (`RuneCore_Rune_Glacier`) | Núcleo | 35 mana, cooldown 6s; conjura `rune_blizzard` (campo de nevasca) | 2 Gelo + 1 Água |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Bramble.svg" height="32"> | **Bramble** (`RuneCore_Rune_Bramble`) | Núcleo | 28 mana, cooldown 4,5s; conjura `rune_thorns` (aura de espinhos) | 2 Terra + 1 Vida |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Vine.svg" height="32"> | **Vine** (`RuneCore_Rune_Vine`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_vine_prison` (prisão de vinhas) | 2 Terra + 1 Veneno |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Cinder.svg" height="32"> | **Cinder** (`RuneCore_Rune_Cinder`) | Núcleo | 28 mana, cooldown 4s; conjura `rune_fire_trap` (armadilha de fogo) | 2 Fogo + 1 Terra |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Inferno.svg" height="32"> | **Inferno** (`RuneCore_Rune_Inferno`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_flamethrower` (cone de fogo) | 2 Fogo + 1 Caos |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Beast.svg" height="32"> | **Beast** (`RuneCore_Rune_Beast`) | Núcleo | 35 mana, cooldown 10s; conjura `rune_summon` (duas invocações) | 2 Vida + 1 Sangue |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Rift.svg" height="32"> | **Rift** (`RuneCore_Rune_Rift`) | Núcleo | 32 mana, cooldown 6s; conjura `rune_void_portal` (teleporte com portal) | 2 Vazio + 1 Éter |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Cascade.svg" height="32"> | **Cascade** (`RuneCore_Rune_Cascade`) | Suporte | +25% de `AoeScale` (requer `Aoe`) | 1 Vento + 1 Mente |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Venomous.svg" height="32"> | **Venomous** (`RuneCore_Rune_Venomous`) | Suporte | Habilidades de Veneno também aplicam `Poison_T1` (requer `Poison`) | 1 Veneno + 1 Mente |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Searing.svg" height="32"> | **Searing** (`RuneCore_Rune_Searing`) | Suporte | Habilidades de Fogo também aplicam `Flame_Staff_Burn` (requer `Fire`) | 1 Fogo + 1 Mente |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Channeling.svg" height="32"> | **Channeling** (`RuneCore_Rune_Channeling`) | Suporte | -20% de custo de mana (requer `Duration`) | 1 Tempo + 1 Mente |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passiva | +4 armadura e +3% de redução de dano | 2 Metal + 1 Terra |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passiva | +8 penetração mágica | 2 Mente + 1 Cristal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passiva | +5 de dano verdadeiro | 2 Sangue + 1 Cristal |
 
 **Como usar:** runas de núcleo são encaixadas na bancada de habilidades (`Bench_Abilities`) e usadas com `Ability2`/`Ability3` segurando uma arma; mana e cooldown são pagos pelo sistema nativo. Cada linha aceita 1 núcleo + até 2 suportes; suportes iguais empilham. Runas passivas ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até `maxPassiveRunes` em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga); passivas nos slots têm prioridade sobre as da mochila.
 
@@ -595,6 +618,31 @@ Todos começam no **RuneCore Tier I** e sobem até o **Tier III**.
 
 ---
 
+## 8.3 Magia no Mundo: Artefatos, Runas de Mundo e Altar Rúnico
+
+A magia no mundo adiciona quatro **Artefatos** de uso com clique direito, quatro **Runas de Mundo** e o **Altar Rúnico (`RuneCore_RuneAltar`)** colocável. Artefatos são itens ativos portáteis com recarga por jogador; runas de mundo são oferendas consumidas em um altar para grandes rituais elementais; o altar também renova a recarga de um artefato quando ele é oferecido.
+
+### Artefatos (clique direito, uso genérico de item)
+| Artefato | Id do item | Recarga | Efeito | Receita (`Workbench`) |
+| :--- | :--- | :---: | :--- | :--- |
+| Coração de Brasa | `RuneCore_Artifact_EmberHeart` | 8s | Nova de brasas de 6m: 10 de dano de fogo + queimadura (5s) em inimigos, +2 de vida em aliados próximos | 2 Fogo + 1 Sangue + 1 Cristal |
+| Sigilo de Gelo | `RuneCore_Artifact_FrostSigil` | 10s | Barreira de gelo de 5,5m: +5 de vida e resistência (6s) em aliados; 4 de dano + lentidão (4s) em inimigos | 2 Gelo + 1 Mente + 1 Cristal |
+| Pena de Vendaval | `RuneCore_Artifact_GaleFeather` | 7s | Passo de vento de 10m na direção da mira com queda lenta (3s) e VFX de vento | 2 Vento + 1 Éter + 1 Cristal |
+| Olho do Vazio | `RuneCore_Artifact_VoidEye` | 11s | Pulso do vazio de 7m: 6 de dano + `RuneCore_Corruption` (6s) + `RuneCore_Mark` (6s) em inimigos | 2 Vazio + 1 Sombra + 1 Cristal |
+
+### Runas de Mundo e rituais do altar
+| Runa de Mundo | Id do item | Ritual do altar (8m / corrente de tempestade 10m) | Receita (`Workbench`) |
+| :--- | :--- | :--- | :--- |
+| Runa de Mundo da Brasa | `RuneCore_WorldRune_Ember` | 14 de dano + queimadura (6s) em inimigos; aliados curam 4 + regeneração (5s) | 2 Fogo + 1 Caos + 1 Cristal |
+| Runa de Mundo do Gelo | `RuneCore_WorldRune_Frost` | 8 de dano + congelamento (2,5s) + lentidão (6s) em inimigos; aliados curam 4 + resistência (6s) | 2 Gelo + 1 Éter + 1 Cristal |
+| Runa de Mundo da Tempestade | `RuneCore_WorldRune_Storm` | Arcos em até 4 inimigos a 10m: 8 de dano + atordoamento elétrico (2,5s); aliados ganham força (5s) | 2 Trovão + 1 Vento + 1 Cristal |
+| Runa de Mundo do Vazio | `RuneCore_WorldRune_Void` | Puxa e atinge até 14 inimigos: 8 de dano + corrupção (6s); aliados ganham queda lenta (4s) | 2 Vazio + 1 Sombra + 1 Cristal |
+
+**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, Workbench), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o `RuneAltar.blockymodel`/textura próprios já existentes e um ícone gerado. Todos os artefatos e runas de mundo usam modelos/texturas/ícones próprios em `Common/Models/World`, `Common/Items/World` e `Common/Icons/ItemsGenerated`.
+
+
+---
+
 ## 9. Configuração de Build & Ferramentas
 
 Configure os caminhos locais antes de compilar:
@@ -636,7 +684,7 @@ Principais classes para integração com a API:
 | `RuneCore` | Acesso a elementos, feitiços e efeitos de status |
 | `RuneCoreItemManager` | Registro de itens clicáveis/interativos |
 | `Spell` (`projectile(...)`) | Definição de feitiços, custos e feitiços de projétil |
-| `CoreSpells` / `CoreEffects` | Conteúdo padrão: 17 feitiços, efeitos nativos/próprios e lançadores de projétil |
+| `CoreSpells` / `CoreEffects` | Conteúdo padrão: 25 feitiços, efeitos nativos/próprios, campos/cones/invocações de fantasia e lançadores de projétil |
 | `RuneCoreCastSpellInteraction` | Interação `RuneCore_CastSpell` das runas de Ability |
 | `RuneCoreGrimoireCastInteraction` | Interação `RuneCore_CastGrimoire` do grimório (projéteis e fallback) |
 

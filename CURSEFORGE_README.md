@@ -9,11 +9,11 @@ Extensible magic system engine and framework for Hytale mods.
 
 > **Project Status: In Development — version 2.0.0**
 >
-> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 17 spells (native projectiles, totems, area heal, chain lightning, frost nova and cleansing), native runes (core/support/passive), passive rune configuration and **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments and Enchanting Bench).
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
 > - **API:** Testing phase.
 > - **Visuals:** Custom logo, essence icons, vector rune icons, custom 3D textures for the rune models and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java **27**.
-> - **Next Steps:** World runes/altars, artifacts and overall balance.
+> - **Next Steps:** Balance pass, in-game tuning of the new fantasy/world magic and additional localization polish.
 
 ---
 
@@ -30,7 +30,7 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 ## 1.1 What's New in Version 2.0
 
 - **Complete RuneAlchemy using 0.9 native Itemization:** Arcane and Ember sets, Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, pools, 2 gear sets, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
-- **Expanded grimoire with 17 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) now launch real native projectiles, and 13 new spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`).
+- **Expanded grimoire with 25 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) launch real native projectiles, 13 expansion spells were added and 8 fantasy spells (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) add persistent fields, cones, summons and teleportation. `/grimoire list|search|select` provides searchable direct selection with autocomplete and localized feedback.
 - **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
 - **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
 - **Updated base:** Hytale `0.9.0-pre.2+` (pre-release) and Java 27.
@@ -482,7 +482,7 @@ if (poison != null) {
 
 RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 17 registered spells. Every cast validates mana, essences, target (when required) and cooldown.
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 25 registered spells, or `/grimoire list|search|select` for searchable direct selection with autocomplete and localized feedback. Every cast validates mana, essences, target (when required) and cooldown.
 
 | Spell | Cost | Cooldown | Effect |
 | :--- | :--- | :---: | :--- |
@@ -503,6 +503,14 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 | `chain_lightning` | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage and stun. |
 | `frost_nova` | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s). |
 | `purify` | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects, heals 4 and applies regeneration (5s). |
+| `tornado` | 28 mana + 2 Wind | 5.0s | World-anchored 5.5m whirlwind for 5s: initial pull/damage, then periodic pull, damage and weakness; allies are skipped. |
+| `blizzard` | 30 mana + 2 Ice | 5.5s | 6.5m snowstorm for 6s: periodic ice damage, slow and freeze pulses on enemies only. |
+| `thorns` | 20 mana + 1 Earth | 4.5s | Self-targeted thorn aura for 10s: resistance, periodic damage/root to enemies in 4m and light self-heal. |
+| `vine_prison` | 24 mana + 2 Earth | 4.5s | Roots the target and nearby enemies in a 4.5m vine field for 4s with initial and periodic damage. |
+| `fire_trap` | 22 mana + 1 Fire | 4.0s | Places an armed fire trap for 8s at the target position; the first enemy in 2.4m triggers a 4.5m blast with heavy damage and burn (6s). |
+| `flamethrower` | 24 mana + 1 Fire | 4.5s | Self-targeted 3s channel: sweeps an 8.5m cone every 0.2s with fire particles, damage and short burn on enemies. |
+| `summon` | 30 mana + 1 Life | 10.0s | Self-targeted: summons 2 owner-bound native allies (wolf/kweebec/golem fallback) near the caster with summon VFX. |
+| `void_portal` | 26 mana + 1 Void | 6.0s | Self-targeted: opens portal VFX and teleports the caster ~9m along the look direction with slow falling (3s). |
 
 **Spell notes:**
 - Projectiles use the custom configs in `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` and `RuneCore_Corruption_Orb`. Totems use the native `Projectile_Config_Healing_Totem_Deploy` and `Projectile_Config_Slowness_Totem_Deploy` configs.
@@ -530,6 +538,21 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Battle.png" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passive | +6 physical damage | 2 Blood + 1 Earth |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Aegis.png" height="32"> | **Aegis** (`RuneCore_Passive_Aegis`) | Passive | +5% damage reduction | 2 Metal + 1 Crystal |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Passive_Piercing.png" height="32"> | **Piercing** (`RuneCore_Passive_Piercing`) | Passive | +8 armor penetration | 2 Crystal + 1 Blood |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Tempest.svg" height="32"> | **Tempest** (`RuneCore_Rune_Tempest`) | Core | 35 mana, 5s cooldown; casts `rune_tornado` (tornado field) | 2 Wind + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Glacier.svg" height="32"> | **Glacier** (`RuneCore_Rune_Glacier`) | Core | 35 mana, 6s cooldown; casts `rune_blizzard` (blizzard field) | 2 Ice + 1 Water |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Bramble.svg" height="32"> | **Bramble** (`RuneCore_Rune_Bramble`) | Core | 28 mana, 4.5s cooldown; casts `rune_thorns` (self thorn aura) | 2 Earth + 1 Life |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Vine.svg" height="32"> | **Vine** (`RuneCore_Rune_Vine`) | Core | 30 mana, 4.5s cooldown; casts `rune_vine_prison` (vine root field) | 2 Earth + 1 Poison |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Cinder.svg" height="32"> | **Cinder** (`RuneCore_Rune_Cinder`) | Core | 28 mana, 4s cooldown; casts `rune_fire_trap` (armed trap) | 2 Fire + 1 Earth |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Inferno.svg" height="32"> | **Inferno** (`RuneCore_Rune_Inferno`) | Core | 30 mana, 4.5s cooldown; casts `rune_flamethrower` (cone channel) | 2 Fire + 1 Chaos |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Beast.svg" height="32"> | **Beast** (`RuneCore_Rune_Beast`) | Core | 35 mana, 10s cooldown; casts `rune_summon` (two owned familiars) | 2 Life + 1 Blood |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Rift.svg" height="32"> | **Rift** (`RuneCore_Rune_Rift`) | Core | 32 mana, 6s cooldown; casts `rune_void_portal` (void blink + portal VFX) | 2 Void + 1 Aether |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Cascade.svg" height="32"> | **Cascade** (`RuneCore_Rune_Cascade`) | Support | +25% `AoeScale` (requires `Aoe`) | 1 Wind + 1 Mind |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Venomous.svg" height="32"> | **Venomous** (`RuneCore_Rune_Venomous`) | Support | Poison abilities also apply `Poison_T1` (requires `Poison`) | 1 Poison + 1 Mind |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Searing.svg" height="32"> | **Searing** (`RuneCore_Rune_Searing`) | Support | Fire abilities also apply `Flame_Staff_Burn` (requires `Fire`) | 1 Fire + 1 Mind |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Rune_Channeling.svg" height="32"> | **Channeling** (`RuneCore_Rune_Channeling`) | Support | -20% mana cost (requires `Duration`) | 1 Time + 1 Mind |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passive | +4 armor and +3% damage reduction | 2 Metal + 1 Earth |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passive | +8 magic penetration | 2 Mind + 1 Crystal |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passive | +5 true damage | 2 Blood + 1 Crystal |
 
 **How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
 
@@ -594,6 +617,31 @@ All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**.
 
 ---
 
+## 8.3 World Magic: Artifacts, World Runes and Rune Altar
+
+World magic adds four right-click **Artifacts**, four **World Runes** and the placeable **Rune Altar (`RuneCore_RuneAltar`)**. Artifacts are portable active items with per-player cooldowns; world runes are offerings consumed at an altar for large elemental rituals; altars also refresh an artifact's cooldown when offered that artifact.
+
+### Artifacts (right-click, generic item use)
+| Artifact | Item id | Cooldown | Effect | Recipe (`Workbench`) |
+| :--- | :--- | :---: | :--- | :--- |
+| Ember Heart | `RuneCore_Artifact_EmberHeart` | 8s | 6m ember nova: 10 fire damage + burn (5s) to enemies, +2 health to nearby allies | 2 Fire + 1 Blood + 1 Crystal |
+| Frost Sigil | `RuneCore_Artifact_FrostSigil` | 10s | 5.5m frost ward: +5 health and resistance (6s) to allies; 4 damage + slow (4s) to enemies | 2 Ice + 1 Mind + 1 Crystal |
+| Gale Feather | `RuneCore_Artifact_GaleFeather` | 7s | 10m wind-step blink along look direction with slow falling (3s) and wind VFX | 2 Wind + 1 Aether + 1 Crystal |
+| Void Eye | `RuneCore_Artifact_VoidEye` | 11s | 7m void pulse: 6 damage + `RuneCore_Corruption` (6s) + `RuneCore_Mark` (6s) to enemies | 2 Void + 1 Shadow + 1 Crystal |
+
+### World Runes and Altar rituals
+| World Rune | Item id | Altar ritual (8m / 10m storm chain) | Recipe (`Workbench`) |
+| :--- | :--- | :--- | :--- |
+| Ember World Rune | `RuneCore_WorldRune_Ember` | 14 damage + burn (6s) to enemies; allies heal 4 + regeneration (5s) | 2 Fire + 1 Chaos + 1 Crystal |
+| Frost World Rune | `RuneCore_WorldRune_Frost` | 8 damage + freeze (2.5s) + slow (6s) to enemies; allies heal 4 + resistance (6s) | 2 Ice + 1 Aether + 1 Crystal |
+| Storm World Rune | `RuneCore_WorldRune_Storm` | Arcs to up to 4 enemies within 10m: 8 damage + electric stun (2.5s); allies gain strength (5s) | 2 Lightning + 1 Wind + 1 Crystal |
+| Void World Rune | `RuneCore_WorldRune_Void` | Pulls and hits up to 14 enemies: 8 damage + corruption (6s); allies gain slow falling (4s) | 2 Void + 1 Shadow + 1 Crystal |
+
+**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, Workbench), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the existing custom `RuneAltar.blockymodel`/texture plus a generated icon. All artifacts and world runes use custom models/textures/icons under `Common/Models/World`, `Common/Items/World` and `Common/Icons/ItemsGenerated`.
+
+
+---
+
 ## 9. Build Setup & Tooling
 
 Set up project paths before compiling:
@@ -635,7 +683,7 @@ Main classes for API integration:
 | `RuneCore` | Access core elements, spells, and status effects |
 | `RuneCoreItemManager` | Clickable/interactive item registration |
 | `Spell` (`projectile(...)`) | Spell definitions, costs and projectile spells |
-| `CoreSpells` / `CoreEffects` | Default content: 17 spells, native/custom effects and projectile launchers |
+| `CoreSpells` / `CoreEffects` | Default content: 25 spells, native/custom effects, fantasy fields/cones/summons and projectile launchers |
 | `RuneCoreCastSpellInteraction` | `RuneCore_CastSpell` interaction for Ability runes |
 | `RuneCoreGrimoireCastInteraction` | `RuneCore_CastGrimoire` interaction for the grimoire (projectiles + fallback) |
 
