@@ -501,8 +501,8 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | `vulnerable_mark` | 16 mana + 1 Sombra | 3,0s | Marca o alvo: mais dano físico e elemental recebido (6s). |
 | `healing_totem` | 25 mana + 1 Vida | 5,0s | Lança o totem de cura nativo: cura aliados próximos por 10s. |
 | `slowness_totem` | 20 mana + 1 Terra | 4,5s | Lança o totem de lentidão nativo: desacelera inimigos em 5m por 10s. |
-| `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano e atordoamento. |
-| `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s). |
+| `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano, atordoamento e arcos visuais de raio; aliados são ignorados. |
+| `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s), filtrada só para inimigos (aliados são ignorados). |
 | `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
 
 **Notas dos feitiços:**

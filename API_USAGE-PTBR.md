@@ -282,6 +282,13 @@ expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, 
 (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` para `Spell.projectile(...)`;
 outros grimórios continuam usando `MagicListener` como fallback.
 
+Feitiços em área e em cadeia consultam `CombatRelations.isAlly(casterRef, targetRef, store)` antes
+de aplicar efeitos hostis: jogadores são aliados entre si, NPCs com dono (`NPCOwner`) do conjurador
+e membros do mesmo `EntityGroup` são aliados, e NPCs com `Attitude.FRIENDLY`/`REVERED` em relação ao
+conjurador são ignorados. `SpellArea` fornece consultas ordenadas de inimigos/aliados em esfera e
+`SpellVisuals` cria partículas de mundo, anéis e arcos curvos de `Lightning` entre alvos de
+`chain_lightning`.
+
 A seleção de feitiços do grimório pode ser feita por comando, mantendo o fluxo antigo:
 
 - `/switchspell` avança para o próximo feitiço (mantido por compatibilidade).

@@ -508,8 +508,8 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 | `vulnerable_mark` | 16 mana + 1 Shadow | 3.0s | Marks the target to take increased physical and elemental damage (6s). |
 | `healing_totem` | 25 mana + 1 Life | 5.0s | Throws the native healing totem: heals nearby allies for 10s. |
 | `slowness_totem` | 20 mana + 1 Earth | 4.5s | Throws the native slowness totem: slows enemies in a 5m area for 10s. |
-| `chain_lightning` | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage and stun. |
-| `frost_nova` | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s). |
+| `chain_lightning` | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage, stun and visible lightning arcs; allies are skipped. |
+| `frost_nova` | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s), filtered to enemies only (allies skipped). |
 | `purify` | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects, heals 4 and applies regeneration (5s). |
 
 **Spell notes:**
@@ -653,5 +653,4 @@ Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples and [**docs/
 
 ## 11. License
 
-Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
-Icons located under `/icons` follow the same license terms.
+Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons

@@ -282,6 +282,12 @@ expanded spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lan
 interaction (`Root_RuneCore_Grimoire_Cast`), which provides the `CommandBuffer` for
 `Spell.projectile(...)`; other grimoires keep using `MagicListener` as fallback.
 
+Area and chain spells consult `CombatRelations.isAlly(casterRef, targetRef, store)` before applying
+hostile effects: players are allies of each other, NPCs owned by the caster (`NPCOwner`) and
+members of the same `EntityGroup` are allies, and NPCs with `Attitude.FRIENDLY`/`REVERED` toward
+the caster are skipped. `SpellArea` provides sorted enemy/ally sphere queries, while `SpellVisuals`
+spawns world particles, rings and bowed `Lightning` arcs between `chain_lightning` targets.
+
 Grimoire spell selection can be driven from commands without losing the old cycling flow:
 
 - `/switchspell` cycles to the next spell (kept for backwards compatibility).

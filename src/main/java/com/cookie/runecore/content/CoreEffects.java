@@ -6,6 +6,8 @@ import com.cookie.runecore.api.EffectHelper;
 import com.cookie.runecore.api.MovementHelper;
 import com.cookie.runecore.api.RuneEffect;
 import com.cookie.runecore.systems.InvisibilityManager;
+import com.cookie.runecore.api.SpellArea;
+import com.cookie.runecore.api.SpellVisuals;
 import com.cookie.runecore.api.StatHelper;
 import com.cookie.runecore.api.StatusEffectHelper;
 import com.cookie.runecore.api.VisualEffectHelper;
@@ -25,7 +27,9 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import org.joml.Vector3d;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
 
@@ -80,40 +84,6 @@ public class CoreEffects {
             RuneEffect effect = core.getEffect(effectId);
             if (effect != null) effect.execute(ctx);
         }
-    }
-
-    /** Runs an action for up to {@code maxTargets} targetable entities around {@code centerRef}. */
-    private static void forEachNearbyTarget(Ref<EntityStore> casterRef,
-                                            Ref<EntityStore> centerRef,
-                                            double radius,
-                                            int maxTargets,
-                                            java.util.function.BiConsumer<Ref<EntityStore>, Integer> action) {
-        if (centerRef == null || !centerRef.isValid()) return;
-        Store<EntityStore> store = centerRef.getStore();
-        if (store == null) return;
-        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
-        if (world == null) return;
-
-        world.execute(() -> {
-            if (!centerRef.isValid()) return;
-            TransformComponent transform = store.getComponent(centerRef, TransformComponent.getComponentType());
-            if (transform == null) return;
-            Vector3d center = new Vector3d(transform.getPosition());
-            List<Ref<EntityStore>> targets;
-            try {
-                targets = TargetUtil.getTargetableEntitiesInSphere(center, radius, casterRef, store);
-            } catch (RuntimeException e) {
-                return;
-            }
-            int applied = 0;
-            for (Ref<EntityStore> ref : targets) {
-                if (ref == null || !ref.isValid()) continue;
-                if (ref.equals(casterRef) || ref.equals(centerRef)) continue;
-                action.accept(ref, applied);
-                applied++;
-                if (applied >= maxTargets) break;
-            }
-        });
     }
 
     private static final String[] HARMFUL_EFFECT_IDS = {
@@ -684,9 +654,33 @@ public class CoreEffects {
             if (!(ctx.target instanceof Ref<?> rawTarget)) return;
             @SuppressWarnings("unchecked") Ref<EntityStore> primaryTarget = (Ref<EntityStore>) rawTarget;
             Ref<EntityStore> casterRef = ctx.source != null ? ctx.source.getReference() : null;
-            forEachNearbyTarget(casterRef, primaryTarget, 5.0, 2, (ref, index) -> {
-                StatHelper.subtractHealth(ref, (float) (5.0 * ctx.power));
-                EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", 2.0f);
+            if (!primaryTarget.isValid()) return;
+            Store<EntityStore> store = primaryTarget.getStore();
+            if (store == null) return;
+            World world = store.getExternalData() != null ? store.getExternalData().getWorld() : ctx.world;
+            if (world == null) return;
+            float damage = (float) (5.0 * ctx.power);
+
+            world.execute(() -> {
+                if (!primaryTarget.isValid()) return;
+                Vector3d from = SpellVisuals.positionOf(primaryTarget, store);
+                if (from == null) return;
+                Set<Ref<EntityStore>> excluded = new HashSet<>();
+                excluded.add(primaryTarget);
+                List<Ref<EntityStore>> jumps = SpellArea.enemiesInSphere(
+                        casterRef, from, 5.0, 2, store, excluded);
+                Vector3d previous = from;
+                for (Ref<EntityStore> ref : jumps) {
+                    if (!ref.isValid()) continue;
+                    Vector3d targetPos = SpellVisuals.positionOf(ref, store);
+                    if (targetPos != null) {
+                        SpellVisuals.spawnArcNow(store, previous, targetPos, "Lightning", 0.35);
+                        SpellVisuals.spawnParticleNow(store, "Lightning", targetPos);
+                        previous = targetPos;
+                    }
+                    StatHelper.subtractHealth(ref, damage);
+                    EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", 2.0f);
+                }
             });
         }));
 
@@ -695,10 +689,27 @@ public class CoreEffects {
             .withAction(ctx -> {
                 if (!(ctx.target instanceof Ref<?> raw)) return;
                 @SuppressWarnings("unchecked") Ref<EntityStore> casterRef = (Ref<EntityStore>) raw;
-                forEachNearbyTarget(casterRef, casterRef, 5.0, 12, (ref, index) -> {
-                    StatHelper.subtractHealth(ref, (float) (6.0 * ctx.power));
-                    EffectHelper.applyVisualEffect(ref, "Ability_Frost_Freeze", 2.0f);
-                    EffectHelper.applyVisualEffect(ref, "Ability_Frost_Slow", 5.0f);
+                if (!casterRef.isValid()) return;
+                Store<EntityStore> store = casterRef.getStore();
+                if (store == null) return;
+                World world = store.getExternalData() != null ? store.getExternalData().getWorld() : ctx.world;
+                if (world == null) return;
+                double scale = ctx.metadata.get("aoeScale") instanceof Number number
+                        ? number.doubleValue() : 1.0;
+                double radius = 5.0 * Math.max(0.25, Math.min(scale, 3.0));
+                float damage = (float) (6.0 * ctx.power);
+
+                world.execute(() -> {
+                    if (!casterRef.isValid()) return;
+                    Vector3d center = SpellVisuals.positionOf(casterRef, store);
+                    if (center == null) return;
+                    SpellVisuals.spawnRingNow(store, center, "Ability_Ice_Explosion", radius, 10);
+                    for (Ref<EntityStore> ref : SpellArea.enemiesInSphere(
+                            casterRef, center, radius, 12, store)) {
+                        StatHelper.subtractHealth(ref, damage);
+                        EffectHelper.applyVisualEffect(ref, "Ability_Frost_Freeze", 2.0f);
+                        EffectHelper.applyVisualEffect(ref, "Ability_Frost_Slow", 5.0f);
+                    }
                 });
             })
         );
