@@ -4,6 +4,7 @@ import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
 import com.cookie.runecore.system.RuneCore;
 import com.cookie.runemagic.GrimoireSelection;
+import com.cookie.runemagic.GrimoireSpellState;
 import com.cookie.runemagic.SpellArgumentTypes;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -67,7 +68,8 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         String action = route.action();
         String query = route.query();
 
-        int activeIndex = Math.floorMod(data.getActiveSpellIndex(), spells.size());
+        boolean hasSelection = GrimoireSpellState.hasSelection(data);
+        int activeIndex = GrimoireSpellState.selectedIndex(data, spells.size());
 
         switch (action) {
             case "list" -> showList(playerRef, spells, activeIndex, query);
@@ -85,15 +87,27 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                 }
                 select(playerRef, data, spells, query);
             }
-            case "current" -> sendActive(playerRef, spells, activeIndex, data);
+            case "current" -> {
+                if (!hasSelection) {
+                    playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
+                    return;
+                }
+                sendActive(playerRef, spells, activeIndex, data);
+            }
             case "next" -> {
-                int next = (activeIndex + 1) % spells.size();
-                data.setActiveSpellIndex(next);
+                int next = GrimoireSpellState.selectNext(data, spells.size());
+                if (next < 0) {
+                    playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
+                    return;
+                }
                 sendSelected(playerRef, spells, next);
             }
             case "prev", "previous" -> {
-                int prev = (activeIndex - 1 + spells.size()) % spells.size();
-                data.setActiveSpellIndex(prev);
+                int prev = GrimoireSpellState.selectPrevious(data, spells.size());
+                if (prev < 0) {
+                    playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
+                    return;
+                }
                 sendSelected(playerRef, spells, prev);
             }
             default -> {
@@ -206,7 +220,9 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             playerRef.sendMessage(Message.translation("runecore.grimoire.search_header")
                     .param("count", matches.size()).param("query", query.trim()));
         }
-        sendActive(playerRef, spells, activeIndex, null);
+        if (activeIndex >= 0) {
+            sendActive(playerRef, spells, activeIndex, null);
+        }
         for (String spellId : matches) {
             int index = spells.indexOf(spellId);
             playerRef.sendMessage(formatSpellLine(index, spells.size(), spellId, index == activeIndex));

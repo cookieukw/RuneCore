@@ -483,7 +483,8 @@ Persistent component attached to entities via Hytale's ECS. Stores RuneCore-spec
 | `mana` | `float` | `100.0` | Current mana. |
 | `maxMana` | `float` | `100.0` | Mana ceiling. |
 | `activeGrimoireId` | `String` | `null` | ID of equipped grimoire. |
-| `activeSpellIndex` | `int` | `0` | Selected spell slot. |
+| `activeSpellIndex` | `int` | `0` | Selected spell slot; only meaningful when `explicitSpellSelection` is true (or a migrated non-zero legacy index). |
+| `explicitSpellSelection` | `boolean` (`ExplicitSpellSelection` in codec) | `false` | Whether the player explicitly picked a spell. Fresh players and legacy index `0` without the flag have no selected spell; legacy non-zero indexes are migrated to `true`. |
 | `frozen` | `boolean` | `false` | Frozen state flag. |
 | `frozenRotX/Y/Z` | `float` | `0.0` | Saved rotation when frozen. |
 | `nausea` | `boolean` | `false` | Nausea state flag. |
@@ -1045,9 +1046,13 @@ core.registerGrimoire("runecore_grimoire", List.of("fireball", "toxic_bolt"));
 - `MagicListener` listens for right-click press with an item whose id resolves through
   `getGrimoireSpells(itemId)`. Unknown items containing `grimoire` or `spellbook` fall back to
   the default `runecore_grimoire` list.
-- The active spell index is stored in `PlayerDataComponent.activeSpellIndex` and is cycled by
-  `/switchspell` or set directly with `/grimoire list|search|select|current|next|prev`
-  (`GrimoireSelection`, searchable argument types).
+- The active spell index is stored in `PlayerDataComponent.activeSpellIndex` with an
+  `ExplicitSpellSelection` flag. Fresh players and legacy saved index `0` have no selection and
+  casting shows `runecore.grimoire.no_spell_selected` (pointing to `/grimoire list` and
+  `/grimoire select`); legacy non-zero indexes are preserved. `/switchspell` and `/grimoire next`
+  start at the first spell, `/grimoire prev` at the last; explicit selections (including index `0`)
+  persist. `/grimoire list|search|select|current|next|prev` (`GrimoireSelection`,
+  searchable argument types) accepts positional query text.
 - The built-in grimoire item is `RuneCore_Grimoire`, crafted at the `Workbench` and using the
   native spellbook model/icon. It uses the `RuneCore_CastGrimoire` interaction
   (`Server/Item/RootInteractions/RuneCore/Root_RuneCore_Grimoire_Cast.json`) so projectile
@@ -1175,7 +1180,7 @@ first `maxPassiveRunes` distinct passives are active.
 ## 28. World Magic, Fantasy Spells and RuneAlchemy Extensions
 
 ### Grimoire selection
-`GrimoireCommand` (`/grimoire`, alias `/spellbook`) uses `GrimoireSelection.resolve/filter/suggest` and `SpellArgumentTypes` to list, search and directly select spells by id, unique fragment or 1-based index; `/switchspell` remains the compatibility cycle.
+`GrimoireCommand` (`/grimoire`, alias `/spellbook`) uses `GrimoireSelection.resolve/filter/suggest` and `SpellArgumentTypes` to list, search and directly select spells by id, unique fragment or 1-based index; it reads positional trailing text itself and tolerates a trailing `:` on the action. `GrimoireSpellState` shares no-selection and next/prev/switch semantics across the native interaction, `MagicListener` and `/switchspell`: `GrimoireSpellState.selectedSpellId` returns null until an explicit selection exists, so no cast defaults to `fireball`.
 
 ### Spy/ally filter and chain arcs
 `CombatRelations.isAlly` skips players, owned NPCs, same-group entities and `FRIENDLY`/`REVERED` NPCs; `SpellArea` performs sorted enemy/ally sphere queries; `SpellVisuals.sampleArcPoints`/`spawnArc` draw bowed `Lightning` arcs for `chain_lightning`.

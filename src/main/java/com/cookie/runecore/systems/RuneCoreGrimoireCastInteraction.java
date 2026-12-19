@@ -6,6 +6,7 @@ import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
 import com.cookie.runecore.api.SpellTargeting;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runemagic.GrimoireSpellState;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -85,8 +86,12 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        int index = Math.floorMod(data != null ? data.getActiveSpellIndex() : 0, spells.size());
-        String spellId = spells.get(index);
+        String spellId = GrimoireSpellState.selectedSpellId(data, spells);
+        if (spellId == null) {
+            playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
             playerRef.sendMessage(Message.raw("[RuneMagic] Unknown spell: " + spellId));

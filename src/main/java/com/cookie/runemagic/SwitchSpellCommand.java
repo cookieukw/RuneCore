@@ -49,8 +49,8 @@ public class SwitchSpellCommand extends AbstractCommand {
             return CompletableFuture.completedFuture(null);
         }
 
-        int newIndex = Math.floorMod(data.getActiveSpellIndex() + 1, spells.size());
-        data.setActiveSpellIndex(newIndex);
+        int newIndex = GrimoireSpellState.selectNext(data, spells.size());
+        if (newIndex < 0) return CompletableFuture.completedFuture(null);
         player.sendMessage(Message.raw("[RuneMagic] Active spell: " + spells.get(newIndex)));
 
         return CompletableFuture.completedFuture(null);

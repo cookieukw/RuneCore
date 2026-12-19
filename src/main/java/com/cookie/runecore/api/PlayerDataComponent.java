@@ -19,6 +19,7 @@ public class PlayerDataComponent implements Component<EntityStore> {
     private float maxMana = 100.0f;
     private String activeGrimoireId = null;
     private int activeSpellIndex = 0;
+    private boolean explicitSpellSelection = false;
     private boolean frozen = false;
     private float frozenRotX = 0.0f;
     private float frozenRotY = 0.0f;
@@ -41,8 +42,12 @@ public class PlayerDataComponent implements Component<EntityStore> {
             .append(new KeyedCodec<String>("ActiveGrimoireId", Codec.STRING), (c, v) -> c.activeGrimoireId = v,
                     c -> c.activeGrimoireId)
             .add()
-            .append(new KeyedCodec<Integer>("ActiveSpellIndex", Codec.INTEGER), (c, v) -> c.activeSpellIndex = v,
+            .append(new KeyedCodec<Integer>("ActiveSpellIndex", Codec.INTEGER), (c, v) -> c.activeSpellIndex = v == null ? 0 : v,
                     c -> c.activeSpellIndex)
+            .add()
+            .append(new KeyedCodec<Boolean>("ExplicitSpellSelection", Codec.BOOLEAN),
+                    (c, v) -> c.explicitSpellSelection = Boolean.TRUE.equals(v),
+                    c -> c.explicitSpellSelection)
             .add()
             .append(new KeyedCodec<Boolean>("Frozen", Codec.BOOLEAN), (c, v) -> c.frozen = v, c -> c.frozen)
             .add()
@@ -62,7 +67,18 @@ public class PlayerDataComponent implements Component<EntityStore> {
             .add()
             .append(new KeyedCodec<Boolean>("NightVision", Codec.BOOLEAN), (c, v) -> c.nightVision = v, c -> c.nightVision)
             .add()
+            .afterDecode(PlayerDataComponent::migrateLegacySelection)
             .build();
+
+    /**
+     * Older data only had {@code ActiveSpellIndex}; index 0 was the default and is ambiguous, so
+     * it stays "no selection". A positive legacy index was a real persisted choice and is kept.
+     */
+    private void migrateLegacySelection() {
+        if (!explicitSpellSelection && activeSpellIndex > 0) {
+            explicitSpellSelection = true;
+        }
+    }
 
     public float getMana() {
         return mana;
@@ -92,8 +108,23 @@ public class PlayerDataComponent implements Component<EntityStore> {
         return activeSpellIndex;
     }
 
+    /** Whether the player explicitly chose a spell; fresh and ambiguous legacy index 0 have none. */
+    public boolean hasActiveSpell() {
+        return explicitSpellSelection && activeSpellIndex >= 0;
+    }
+
+    public boolean isExplicitSpellSelection() {
+        return explicitSpellSelection;
+    }
+
     public void setActiveSpellIndex(int index) {
         this.activeSpellIndex = index;
+        this.explicitSpellSelection = index >= 0;
+    }
+
+    public void clearActiveSpell() {
+        this.activeSpellIndex = 0;
+        this.explicitSpellSelection = false;
     }
 
     public boolean isFrozen() {
@@ -134,6 +165,9 @@ public class PlayerDataComponent implements Component<EntityStore> {
         PlayerDataComponent clone = new PlayerDataComponent();
         clone.mana = this.mana;
         clone.maxMana = this.maxMana;
+        clone.activeGrimoireId = this.activeGrimoireId;
+        clone.activeSpellIndex = this.activeSpellIndex;
+        clone.explicitSpellSelection = this.explicitSpellSelection;
         clone.frozen = this.frozen;
         clone.frozenRotX = this.frozenRotX;
         clone.frozenRotY = this.frozenRotY;

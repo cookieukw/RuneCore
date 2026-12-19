@@ -53,8 +53,11 @@ public class MagicListener {
         if (store == null) return;
 
         PlayerDataComponent data = store.getComponent(entityRef, PlayerDataComponent.TYPE);
-        int index = data != null ? Math.floorMod(data.getActiveSpellIndex(), spells.size()) : 0;
-        String spellId = spells.get(index);
+        String spellId = GrimoireSpellState.selectedSpellId(data, spells);
+        if (spellId == null) {
+            playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
+            return;
+        }
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
             playerRef.sendMessage(Message.raw("[RuneMagic] Unknown spell: " + spellId));

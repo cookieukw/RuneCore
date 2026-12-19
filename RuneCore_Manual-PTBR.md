@@ -238,8 +238,7 @@ Itens com `grimoire`/`spellbook` no id usam o `MagicListener` para conjurar com 
 itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
-`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). `/switchspell` alterna o índice
-ativo salvo em `PlayerDataComponent.activeSpellIndex`. O comando pesquisável `/grimoire` adiciona
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). Um jogador novo não tem feitiço selecionado, então conjurar mostra a mensagem indicando `/grimoire list` e `/grimoire select`; `/grimoire next` e `/switchspell` iniciam no primeiro feitiço, `/grimoire prev` inicia no último, e seleções explícitas persistem em `PlayerDataComponent` (`hasActiveSpell` + `ExplicitSpellSelection`). Índice legado `0` continua sem seleção, enquanto índices legados não zero são preservados. O comando pesquisável `/grimoire` adiciona
 `list`, `search`, `select`, `current`, `next` e `prev`, resolve ids exatos, fragmentos únicos ou
 índices 1-based (`GrimoireSelection`), sugere ids no argumento e informa a posição selecionada com
 custo de mana/recarga. O `RuneCore_Grimoire` usa a interação

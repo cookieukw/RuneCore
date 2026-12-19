@@ -238,8 +238,7 @@ Items with `grimoire`/`spellbook` in their id are handled by `MagicListener` on 
 unregistered books fall back to the default `runecore_grimoire` list (`fireball`, `toxic_bolt`,
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
-`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). `/switchspell` cycles the active
-index stored in `PlayerDataComponent.activeSpellIndex`. The searchable `/grimoire` command adds
+`slowness_totem`, `chain_lightning`, `frost_nova`, `purify`, `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). A fresh player has no selected spell, so casting shows the no-selection message pointing to `/grimoire list` and `/grimoire select`; `/grimoire next` and `/switchspell` start at the first spell, `/grimoire prev` starts at the last, and explicit selections persist in `PlayerDataComponent` (`hasActiveSpell` + `ExplicitSpellSelection`). Legacy index `0` remains unselected while legacy non-zero indexes are preserved. The searchable `/grimoire` command adds
 `list`, `search`, `select`, `current`, `next` and `prev`, resolves exact ids, unique fragments or
 1-based indexes (`GrimoireSelection`), suggests spell ids in the command argument and reports the
 selected slot with mana/cooldown feedback. `RuneCore_Grimoire` uses the native

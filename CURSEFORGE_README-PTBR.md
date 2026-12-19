@@ -483,7 +483,7 @@ if (poison != null) {
 
 O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou `/grimoire list|search|select` para seleção direta pesquisável com autocompletar e feedback localizado. Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
+O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 Luz + 1 Sombra). Segure e clique com o botão direito para conjurar; use `/switchspell` para alternar entre os 25 feitiços registrados, ou `/grimoire list|search|select` para seleção direta pesquisável com autocompletar e feedback localizado. Um jogador novo começa sem feitiço selecionado; conjurar antes de escolher mostra uma mensagem indicando `/grimoire list` e `/grimoire select`. `/grimoire next` e `/switchspell` iniciam no primeiro feitiço, `/grimoire prev` inicia no último, e seleções explícitas persistem (índice legado 0 continua sem seleção, enquanto índices não zero são mantidos). Cada conjuração valida mana, essências, alvo (quando necessário) e cooldown.
 
 | Feitiço | Custo | Cooldown | Efeito |
 | :--- | :--- | :---: | :--- |

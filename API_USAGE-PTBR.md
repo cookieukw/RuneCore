@@ -291,11 +291,13 @@ conjurador são ignorados. `SpellArea` fornece consultas ordenadas de inimigos/a
 
 A seleção de feitiços do grimório pode ser feita por comando, mantendo o fluxo antigo:
 
-- `/switchspell` avança para o próximo feitiço (mantido por compatibilidade).
-- `/grimoire list [filtro]` mostra a lista do grimório em mão com marcador de ativo, mana e recarga.
+- Um jogador novo começa sem feitiço selecionado; conjurar antes de escolher mostra uma mensagem localizada indicando `/grimoire list` e `/grimoire select` (interação nativa e fallback `MagicListener`).
+- `/switchspell` avança para o próximo feitiço; sem seleção, começa no primeiro feitiço (mantido por compatibilidade).
+- `/grimoire list [filtro]` mostra a lista do grimório em mão com marcador de ativo (se houver), mana e recarga.
 - `/grimoire search <busca>` filtra por fragmentos normalizados (`frost nova`, `frost-nova` e `frost_nova` funcionam).
 - `/grimoire select <feitiço|índice>` (ou `/grimoire <feitiço|índice>`) seleciona por id exato, fragmento único ou índice 1-based e informa a posição ativa. Os argumentos `select`/`query` têm autocompletar com sugestões de ids.
-- `/grimoire current`, `/grimoire next` e `/grimoire prev` leem ou avançam a seleção.
+- `/grimoire current` mostra a seleção explícita ou o aviso de nenhuma seleção; `/grimoire next` inicia no primeiro feitiço e `/grimoire prev` no último quando nada está selecionado. Seleções explícitas persistem, incluindo o primeiro slot; índice legado `0` continua sem seleção, enquanto índices legados não zero são preservados.
+- Os argumentos aceitam consulta posicional (`/grimoire search gelo`, `/grimoire select chain_lightning`) e toleram `:` final nos tokens de ação.
 
 A lógica de busca fica em `GrimoireSelection` (`resolve`, `filter`, `suggest`) e pode ser reutilizada por UIs ou
 outros comandos; as mensagens estão localizadas em `runecore.lang` (en-US e pt-BR).

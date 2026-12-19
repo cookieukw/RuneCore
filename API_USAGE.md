@@ -290,11 +290,13 @@ spawns world particles, rings and bowed `Lightning` arcs between `chain_lightnin
 
 Grimoire spell selection can be driven from commands without losing the old cycling flow:
 
-- `/switchspell` cycles to the next spell (kept for backwards compatibility).
-- `/grimoire list [filter]` shows the held grimoire's spell list with the active marker, mana and cooldown.
+- A new player starts with no selected spell; casting before selecting one shows a localized message pointing to `/grimoire list` and `/grimoire select` (native interaction and `MagicListener` fallback).
+- `/switchspell` cycles to the next spell; with no selection it starts at the first spell (kept for backwards compatibility).
+- `/grimoire list [filter]` shows the held grimoire's spell list with the active marker (if any), mana and cooldown.
 - `/grimoire search <query>` filters by normalized id fragments (`frost nova`, `frost-nova` and `frost_nova` match).
 - `/grimoire select <spell|index>` (or `/grimoire <spell|index>`) selects an exact id, unique fragment or 1-based index and reports the active slot. The `select`/`query` arguments are searchable with spell-id suggestions.
-- `/grimoire current`, `/grimoire next` and `/grimoire prev` read or step the selection.
+- `/grimoire current` shows the explicit selection or the no-selection hint; `/grimoire next` starts at the first spell and `/grimoire prev` at the last when nothing is selected. Explicit selections persist, including the first slot; legacy index `0` stays unselected while non-zero legacy indexes are preserved.
+- Command arguments accept positional query text (`/grimoire search frost`, `/grimoire select chain_lightning`) and tolerate trailing `:` on action tokens.
 
 The lookup logic lives in `GrimoireSelection` (`resolve`, `filter`, `suggest`) and can be reused by UIs or
 other commands; feedback strings are localized in `runecore.lang` (en-US and pt-BR).

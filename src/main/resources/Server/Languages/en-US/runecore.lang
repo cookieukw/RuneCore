@@ -46,6 +46,7 @@ tooltip.magic_pen = \n+{value} Magic Penetration
 grimoire.no_grimoire = Hold a grimoire to choose a spell.
 grimoire.usage = Usage: /grimoire <list|search|select|current|next|prev> [spell|query]
 grimoire.usage_examples = Examples: /grimoire list, /grimoire search frost, /grimoire select chain_lightning, /grimoire 7
+grimoire.no_spell_selected = No spell selected. Use /grimoire list and /grimoire select <spell> to choose one.
 grimoire.list_header = Grimoire spells ({count}):
 grimoire.search_header = Spells matching "{query}" ({count}):
 grimoire.no_matches = No spells match "{query}".
