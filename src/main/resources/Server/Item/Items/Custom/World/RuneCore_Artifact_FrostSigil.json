@@ -1,0 +1,61 @@
+{
+  "TranslationProperties": {
+    "Name": "Frost Sigil",
+    "Description": "Artifact. Right-click to project a frost ward that heals allies, shields them with resistance and slows enemies."
+  },
+  "Categories": [
+    "Items.Ingredients"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_Artifact_FrostSigil.png",
+  "Quality": "Epic",
+  "ItemLevel": 25,
+  "MaxStack": 1,
+  "Scale": 0.8,
+  "Model": "Models/World/RuneCore_Artifact.blockymodel",
+  "Texture": "Items/World/RuneCore_Artifact_FrostSigil_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Interactions": {
+    "Primary": "RuneCore_GenericItemUse",
+    "Secondary": "RuneCore_GenericItemUse"
+  },
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Ice_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Mind_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

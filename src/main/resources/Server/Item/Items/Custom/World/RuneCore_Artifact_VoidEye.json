@@ -1,0 +1,61 @@
+{
+  "TranslationProperties": {
+    "Name": "Void Eye",
+    "Description": "Artifact. Right-click to mark and corrupt nearby enemies with void energy."
+  },
+  "Categories": [
+    "Items.Ingredients"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_Artifact_VoidEye.png",
+  "Quality": "Epic",
+  "ItemLevel": 25,
+  "MaxStack": 1,
+  "Scale": 0.8,
+  "Model": "Models/World/RuneCore_Artifact.blockymodel",
+  "Texture": "Items/World/RuneCore_Artifact_VoidEye_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Interactions": {
+    "Primary": "RuneCore_GenericItemUse",
+    "Secondary": "RuneCore_GenericItemUse"
+  },
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Void_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Shadow_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

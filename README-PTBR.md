@@ -620,6 +620,30 @@ Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar u
 
 ---
 
+## 8.3 Magia no Mundo: Artefatos, Runas de Mundo e Altar Rúnico
+
+A magia no mundo adiciona quatro **Artefatos** de uso com clique direito, quatro **Runas de Mundo** e o **Altar Rúnico (`RuneCore_RuneAltar`)** colocável. Artefatos são itens ativos portáteis com recarga por jogador; runas de mundo são oferendas consumidas em um altar para grandes rituais elementais; o altar também renova a recarga de um artefato quando ele é oferecido.
+
+### Artefatos (clique direito, uso genérico de item)
+| Artefato | Id do item | Recarga | Efeito | Receita (`Workbench`) |
+| :--- | :--- | :---: | :--- | :--- |
+| Coração de Brasa | `RuneCore_Artifact_EmberHeart` | 8s | Nova de brasas de 6m: 10 de dano de fogo + queimadura (5s) em inimigos, +2 de vida em aliados próximos | 2 Fogo + 1 Sangue + 1 Cristal |
+| Sigilo de Gelo | `RuneCore_Artifact_FrostSigil` | 10s | Barreira de gelo de 5,5m: +5 de vida e resistência (6s) em aliados; 4 de dano + lentidão (4s) em inimigos | 2 Gelo + 1 Mente + 1 Cristal |
+| Pena de Vendaval | `RuneCore_Artifact_GaleFeather` | 7s | Passo de vento de 10m na direção da mira com queda lenta (3s) e VFX de vento | 2 Vento + 1 Éter + 1 Cristal |
+| Olho do Vazio | `RuneCore_Artifact_VoidEye` | 11s | Pulso do vazio de 7m: 6 de dano + `RuneCore_Corruption` (6s) + `RuneCore_Mark` (6s) em inimigos | 2 Vazio + 1 Sombra + 1 Cristal |
+
+### Runas de Mundo e rituais do altar
+| Runa de Mundo | Id do item | Ritual do altar (8m / corrente de tempestade 10m) | Receita (`Workbench`) |
+| :--- | :--- | :--- | :--- |
+| Runa de Mundo da Brasa | `RuneCore_WorldRune_Ember` | 14 de dano + queimadura (6s) em inimigos; aliados curam 4 + regeneração (5s) | 2 Fogo + 1 Caos + 1 Cristal |
+| Runa de Mundo do Gelo | `RuneCore_WorldRune_Frost` | 8 de dano + congelamento (2,5s) + lentidão (6s) em inimigos; aliados curam 4 + resistência (6s) | 2 Gelo + 1 Éter + 1 Cristal |
+| Runa de Mundo da Tempestade | `RuneCore_WorldRune_Storm` | Arcos em até 4 inimigos a 10m: 8 de dano + atordoamento elétrico (2,5s); aliados ganham força (5s) | 2 Trovão + 1 Vento + 1 Cristal |
+| Runa de Mundo do Vazio | `RuneCore_WorldRune_Void` | Puxa e atinge até 14 inimigos: 8 de dano + corrupção (6s); aliados ganham queda lenta (4s) | 2 Vazio + 1 Sombra + 1 Cristal |
+
+**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, Workbench), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o `RuneAltar.blockymodel`/textura próprios já existentes e um ícone gerado. Todos os artefatos e runas de mundo usam modelos/texturas/ícones próprios em `Common/Models/World`, `Common/Items/World` e `Common/Icons/ItemsGenerated`.
+
+---
+
 ## 9. Configuração de Build & Ferramentas
 
 Configure os caminhos locais antes de compilar:

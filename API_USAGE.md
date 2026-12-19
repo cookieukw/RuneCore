@@ -381,6 +381,18 @@ The fantasy expansion also adds 8 core runes (`RuneCore_Rune_Tempest`, `_Glacier
 
 ---
 
+## 12. World Magic API
+
+`com.cookie.runecore.world` exposes the world magic layer:
+
+- `WorldMagicItems` — pure enum/id mapping for `Artifact` (`EmberHeart`, `FrostSigil`, `GaleFeather`, `VoidEye`) and `WorldRune` (`Ember`, `Frost`, `Storm`, `Void`), plus `isReady(now, readyAt)` / `remainingSeconds(now, readyAt)` helpers.
+- `WorldMagicService` — `init()` registers the artifact and world rune item suffixes with `RuneCoreItemManager`. Right-click artifacts call `RuneCore_GenericItemUse` → artifact handler (per-player cooldown, AoE/support/blink/void effects, localized messages). `useAltar(playerRef, entityRef, world, store, blockPos, heldItem)` returns an `AltarResult` (`ACTIVATED`, `RECHARGED`, `INFO`, `ON_COOLDOWN`) and runs the altar ritual or artifact recharge; `rechargeArtifact(uuid, artifact)` clears a cooldown.
+- `RuneCoreAltarInteraction` — registered as the `RuneCore_UseAltar` block interaction codec; delegates to `WorldMagicService.useAltar`, then consumes one held world rune via `InteractionContext.getHeldItemContainer()`/`getHeldItemSlot()` when the result is `ACTIVATED`.
+
+All hostile world magic uses `SpellArea.enemiesInSphere` (ally filtering from `CombatRelations`) and `SpellVisuals` for rings/arcs/particles; feedback strings are localized under `runecore.world.*` in both `runecore.lang` files. `RuneCore_RuneAltar` is a workbench-crafted block item using the custom `Common/Blocks/RuneAltar.blockymodel`/texture and the `Use` interaction `RuneCore_UseAltar`.
+
+---
+
 ## 🔮 Pro Tips
 
 1.  **Unique IDs:** Always use `playerRef.getUuid().toString()` as the UID for buffs to ensure they are correctly removed when the player disconnects.

@@ -548,7 +548,7 @@ public final class FantasySpellEffects {
         return ctx.world;
     }
 
-    static void pullToward(Ref<EntityStore> ref, Vector3d center, double strength, Store<EntityStore> store) {
+    public static void pullToward(Ref<EntityStore> ref, Vector3d center, double strength, Store<EntityStore> store) {
         if (ref == null || !ref.isValid()) return;
         Vector3d pos = SpellVisuals.positionOf(ref, store);
         if (pos == null) return;

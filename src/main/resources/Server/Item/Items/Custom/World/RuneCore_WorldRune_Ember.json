@@ -1,0 +1,61 @@
+{
+  "TranslationProperties": {
+    "Name": "Ember World Rune",
+    "Description": "World rune. Offer at a Rune Altar to unleash a burning pyre that scorches enemies and heals allies."
+  },
+  "Categories": [
+    "Items.Ingredients"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_WorldRune_Ember.png",
+  "Quality": "Epic",
+  "ItemLevel": 25,
+  "Model": "Items/RuneStone.blockymodel",
+  "Texture": "Items/World/RuneCore_WorldRune_Ember_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
+  },
+  "MaxStack": 5,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Interactions": {
+    "Primary": "RuneCore_GenericItemUse",
+    "Secondary": "RuneCore_GenericItemUse"
+  },
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Fire_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Chaos_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

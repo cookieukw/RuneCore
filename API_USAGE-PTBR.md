@@ -385,6 +385,18 @@ A expansão de fantasia também adiciona 8 runas de núcleo (`RuneCore_Rune_Temp
 
 ---
 
+## 12. API de Magia no Mundo
+
+`com.cookie.runecore.world` expõe a camada de magia no mundo:
+
+- `WorldMagicItems` — mapeamento puro de enums/ids para `Artifact` (`EmberHeart`, `FrostSigil`, `GaleFeather`, `VoidEye`) e `WorldRune` (`Ember`, `Frost`, `Storm`, `Void`), mais `isReady(now, readyAt)` / `remainingSeconds(now, readyAt)`.
+- `WorldMagicService` — `init()` registra os sufixos dos itens de artefato e runa de mundo no `RuneCoreItemManager`. Cliques direitos em artefatos usam `RuneCore_GenericItemUse` → handler do artefato (recarga por jogador, efeitos de área/suporte/blink/vazio, mensagens localizadas). `useAltar(playerRef, entityRef, world, store, blockPos, heldItem)` devolve um `AltarResult` (`ACTIVATED`, `RECHARGED`, `INFO`, `ON_COOLDOWN`) e executa o ritual do altar ou recarrega o artefato; `rechargeArtifact(uuid, artifact)` limpa a recarga.
+- `RuneCoreAltarInteraction` — registrado como codec da interação de bloco `RuneCore_UseAltar`; delega para `WorldMagicService.useAltar` e consome uma runa de mundo em mão via `InteractionContext.getHeldItemContainer()`/`getHeldItemSlot()` quando o resultado é `ACTIVATED`.
+
+Toda magia hostil no mundo usa `SpellArea.enemiesInSphere` (filtro de aliados de `CombatRelations`) e `SpellVisuals` para anéis/arcos/partículas; os textos de feedback ficam em `runecore.world.*` nos dois arquivos `runecore.lang`. `RuneCore_RuneAltar` é um item de bloco craftável na Workbench usando o `Common/Blocks/RuneAltar.blockymodel`/textura próprios e a interação `Use` `RuneCore_UseAltar`.
+
+---
+
 ## 🔮 Dicas de Especialista
 
 1.  **IDs Únicos:** Sempre use `playerRef.getUuid().toString()` como UID para buffs para garantir que eles sejam removidos corretamente quando o jogador desconectar.

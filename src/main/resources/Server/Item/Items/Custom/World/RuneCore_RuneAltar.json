@@ -1,0 +1,99 @@
+{
+  "TranslationProperties": {
+    "Name": "Rune Altar",
+    "Description": "Place in the world and use with a World Rune to channel a great elemental ritual, or with an Artifact to refresh its cooldown."
+  },
+  "Categories": [
+    "Furniture.Benches"
+  ],
+  "Recipe": {
+    "TimeSeconds": 4.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Metal_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Crystal_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Earth_Essence",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/RuneAltar.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/RuneAltar_texture.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Bench_Alchemy",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Benches"
+      }
+    },
+    "BlockParticleSetId": "Stone",
+    "ParticleColor": "#6e4a2f",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "BlockSoundSetId": "Stone",
+    "PhysicalMaterialId": "Stone",
+    "TextureComputedColor": "#4A3728",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "RuneCore_UseAltar"
+          }
+        ]
+      }
+    }
+  },
+  "Icon": "Icons/ItemsGenerated/RuneCore_RuneAltar.png",
+  "IconProperties": {
+    "Scale": 0.35,
+    "Rotation": [
+      22.5,
+      45.0,
+      22.5
+    ],
+    "Translation": [
+      11.4,
+      -18.6
+    ]
+  },
+  "PlayerAnimationsId": "Block",
+  "Tags": {
+    "Type": [
+      "Bench"
+    ]
+  },
+  "MaxStack": 1,
+  "ItemLevel": 20,
+  "Quality": "Rare",
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

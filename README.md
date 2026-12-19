@@ -627,6 +627,30 @@ All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting
 
 ---
 
+## 8.3 World Magic: Artifacts, World Runes and Rune Altar
+
+World magic adds four right-click **Artifacts**, four **World Runes** and the placeable **Rune Altar (`RuneCore_RuneAltar`)**. Artifacts are portable active items with per-player cooldowns; world runes are offerings consumed at an altar for large elemental rituals; altars also refresh an artifact's cooldown when offered that artifact.
+
+### Artifacts (right-click, generic item use)
+| Artifact | Item id | Cooldown | Effect | Recipe (`Workbench`) |
+| :--- | :--- | :---: | :--- | :--- |
+| Ember Heart | `RuneCore_Artifact_EmberHeart` | 8s | 6m ember nova: 10 fire damage + burn (5s) to enemies, +2 health to nearby allies | 2 Fire + 1 Blood + 1 Crystal |
+| Frost Sigil | `RuneCore_Artifact_FrostSigil` | 10s | 5.5m frost ward: +5 health and resistance (6s) to allies; 4 damage + slow (4s) to enemies | 2 Ice + 1 Mind + 1 Crystal |
+| Gale Feather | `RuneCore_Artifact_GaleFeather` | 7s | 10m wind-step blink along look direction with slow falling (3s) and wind VFX | 2 Wind + 1 Aether + 1 Crystal |
+| Void Eye | `RuneCore_Artifact_VoidEye` | 11s | 7m void pulse: 6 damage + `RuneCore_Corruption` (6s) + `RuneCore_Mark` (6s) to enemies | 2 Void + 1 Shadow + 1 Crystal |
+
+### World Runes and Altar rituals
+| World Rune | Item id | Altar ritual (8m / 10m storm chain) | Recipe (`Workbench`) |
+| :--- | :--- | :--- | :--- |
+| Ember World Rune | `RuneCore_WorldRune_Ember` | 14 damage + burn (6s) to enemies; allies heal 4 + regeneration (5s) | 2 Fire + 1 Chaos + 1 Crystal |
+| Frost World Rune | `RuneCore_WorldRune_Frost` | 8 damage + freeze (2.5s) + slow (6s) to enemies; allies heal 4 + resistance (6s) | 2 Ice + 1 Aether + 1 Crystal |
+| Storm World Rune | `RuneCore_WorldRune_Storm` | Arcs to up to 4 enemies within 10m: 8 damage + electric stun (2.5s); allies gain strength (5s) | 2 Lightning + 1 Wind + 1 Crystal |
+| Void World Rune | `RuneCore_WorldRune_Void` | Pulls and hits up to 14 enemies: 8 damage + corruption (6s); allies gain slow falling (4s) | 2 Void + 1 Shadow + 1 Crystal |
+
+**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, Workbench), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the existing custom `RuneAltar.blockymodel`/texture plus a generated icon. All artifacts and world runes use custom models/textures/icons under `Common/Models/World`, `Common/Items/World` and `Common/Icons/ItemsGenerated`.
+
+---
+
 ## 9. Build Setup & Tooling
 
 Set up project paths before compiling:

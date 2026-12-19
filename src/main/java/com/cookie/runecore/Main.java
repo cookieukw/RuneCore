@@ -40,6 +40,8 @@ import com.cookie.runecore.commands.RuneCommand;
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.system.RuneCore;
 import com.cookie.runecore.systems.EffectTickSystemBridge;
+import com.cookie.runecore.world.RuneCoreAltarInteraction;
+import com.cookie.runecore.world.WorldMagicService;
 
 import javax.annotation.Nonnull;
 
@@ -85,6 +87,12 @@ public class Main extends JavaPlugin {
                 GenericPotionSplashInteraction.CODEC
         );
 
+        Interaction.CODEC.register(
+                "RuneCore_UseAltar",
+                RuneCoreAltarInteraction.class,
+                RuneCoreAltarInteraction.CODEC
+        );
+
         String[] splashEffects = {
             "speed", "slowness", "haste", "mining_fatigue", "jump_boost", "high_jump",
             "slow_falling", "levitation", "regeneration", "poison", "decay", "burn",
@@ -110,6 +118,7 @@ public class Main extends JavaPlugin {
 
         // Initialize RuneCore engine defaults
         RuneCore.get().initDefaults();
+        WorldMagicService.init();
 
         this.getCommandRegistry().registerCommand(new RuneStatsCommand());
         this.getCommandRegistry().registerCommand(new CombatStatsCommand());
