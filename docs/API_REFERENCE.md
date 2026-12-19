@@ -1182,7 +1182,7 @@ first `maxPassiveRunes` distinct passives are active.
 `FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `NPCOwner.setOwner`; `void_portal` uses `Teleport.createForPlayer` with a transform fallback.
 
 ### RuneAlchemy creation rolls and visuals
-`RuneAlchemyRolls.profileIdFor(itemId, tierId)` maps gear to `Server/Itemization/RollProfiles/RuneCore_Roll_{Arcane,Ember}_{T1,T2,T3}.json`; `RuneAlchemyCraftingListener` applies `ItemRoller.roll` to newly crafted un-itemized stacks after `PlayerCraftEvent`. Custom blockymodels/textures/icons live under `Common/Models/Itemization`, `Common/Blocks/Itemization` and `Common/Icons/ItemsGenerated`.
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` maps gear to `Server/Itemization/RollProfiles/RuneCore_Roll_{Arcane,Ember}_{T1,T2,T3}.json`; `RuneAlchemyCraftingListener` applies `ItemRoller.roll` to newly crafted un-itemized stacks after `PlayerCraftEvent`. Custom blockymodels/textures/icons live under `Common/Items/Itemization`, `Common/Blocks/Itemization` and `Common/Icons/ItemsGenerated`.
 
 ### World magic
 `WorldMagicItems` defines `Artifact` and `WorldRune` ids/cooldowns; `WorldMagicService` registers generic item-use handlers, runs artifact effects and altar rituals, and manages per-player/per-altar cooldowns; `RuneCoreAltarInteraction` is the `RuneCore_UseAltar` block interaction consuming one world rune on activation. Items live in `Server/Item/Items/Custom/World/` and feedback keys under `runecore.world.*` (en-US and pt-BR).

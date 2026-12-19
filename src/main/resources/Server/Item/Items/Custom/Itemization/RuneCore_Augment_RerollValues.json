@@ -38,8 +38,8 @@
       "Type": "RerollAffixValues"
     }
   },
-  "Model": "Models/Itemization/RuneCore_Augment.blockymodel",
-  "Texture": "Models/Itemization/RuneCore_Augment_RerollValues_Texture.png",
+  "Model": "Items/Itemization/RuneCore_Augment.blockymodel",
+  "Texture": "Items/Itemization/RuneCore_Augment_RerollValues_Texture.png",
   "Icon": "Icons/ItemsGenerated/RuneCore_Augment_RerollValues.png",
   "IconProperties": {
     "Scale": 1.0,

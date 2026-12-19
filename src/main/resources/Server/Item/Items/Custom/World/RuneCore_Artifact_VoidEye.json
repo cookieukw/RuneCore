@@ -11,7 +11,7 @@
   "ItemLevel": 25,
   "MaxStack": 1,
   "Scale": 0.8,
-  "Model": "Models/World/RuneCore_Artifact.blockymodel",
+  "Model": "Items/World/RuneCore_Artifact.blockymodel",
   "Texture": "Items/World/RuneCore_Artifact_VoidEye_Texture.png",
   "PlayerAnimationsId": "Item",
   "IconProperties": {

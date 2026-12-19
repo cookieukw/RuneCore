@@ -61,8 +61,8 @@
       }
     }
   },
-  "Model": "Models/Itemization/RuneCore_Arcane_Staff.blockymodel",
-  "Texture": "Models/Itemization/RuneCore_Arcane_Staff_Texture.png",
+  "Model": "Items/Itemization/RuneCore_Arcane_Staff.blockymodel",
+  "Texture": "Items/Itemization/RuneCore_Arcane_Staff_Texture.png",
   "Icon": "Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png",
   "IconProperties": {
     "Scale": 1.0,

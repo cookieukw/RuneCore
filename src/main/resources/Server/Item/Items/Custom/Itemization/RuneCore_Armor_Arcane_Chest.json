@@ -62,8 +62,8 @@
     },
     "GearSetId": "RuneCore_Set_Arcane"
   },
-  "Model": "Models/Itemization/RuneCore_Armor_Arcane_Chest.blockymodel",
-  "Texture": "Models/Itemization/RuneCore_Armor_Arcane_Chest_Texture.png",
+  "Model": "Items/Itemization/RuneCore_Armor_Arcane_Chest.blockymodel",
+  "Texture": "Items/Itemization/RuneCore_Armor_Arcane_Chest_Texture.png",
   "Icon": "Icons/ItemsGenerated/RuneCore_Armor_Arcane_Chest.png",
   "IconProperties": {
     "Scale": 1.0,

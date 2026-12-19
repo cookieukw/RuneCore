@@ -12,7 +12,7 @@ Os assets ficam em `Server/Itemization/` (definições) e os itens em `Server/It
 As peças usam os modelos nativos do Hytale como `Parent` apenas para herdar atributos/comportamento; os visuais são modelos, texturas e ícones próprios do RuneCore.
 
 ### Conjunto Arcano (`RuneCore_Set_Arcane`)
-Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Arcane_*` (blockymodels + texturas) e ícones próprios.
+Visuais próprios: `Common/Items/Itemization/RuneCore_Armor_Arcane_*` (blockymodels + texturas) e ícones próprios.
 
 | Item | Arquivo | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Arcane_*` (blockymo
 | Calças Arcanas | `RuneCore_Armor_Arcane_Legs` | 3 Mente + 1 Cristal + 4 Bolt of Silk |
 
 ### Conjunto Ígneo (`RuneCore_Set_Ember`)
-Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Ember_*` (blockymodels + texturas) e ícones próprios.
+Visuais próprios: `Common/Items/Itemization/RuneCore_Armor_Ember_*` (blockymodels + texturas) e ícones próprios.
 
 | Item | Arquivo | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Ember_*` (blockymod
 | Calças Ígneas | `RuneCore_Armor_Ember_Legs` | 3 Fogo + 1 Cristal + 4 Bolt of Cindercloth |
 
 ### Cajado Arcano
-`RuneCore_Weapon_Arcane_Staff` — usa o modelo próprio `Common/Models/Itemization/RuneCore_Arcane_Staff.blockymodel`, com textura e ícone próprios.
+`RuneCore_Weapon_Arcane_Staff` — usa o modelo próprio `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel`, com textura e ícone próprios.
 Receita: 3 Mente + 2 Cristal + 2 Cobalt Bar. Pode receber afixos do pool Arcano, mas não conta para gear set (apenas armaduras contam).
 
 Todos os equipamentos acima começam no **RuneCore Tier I** e podem subir até o **Tier III** usando o augment de upgrade de tier mais os materiais da tabela.
@@ -98,7 +98,7 @@ Bônus de gear set contam apenas peças de armadura equipadas (cajado e item de 
 
 ## 5. Itens de augment
 
-Craftáveis na `Workbench`; empilham até 25 unidades. Usam o modelo próprio `Common/Models/Itemization/RuneCore_Augment.blockymodel` com cinco texturas e ícones próprios (um por família de augment), mantendo `Ingredient_Rune_Shard` como pai para compatibilidade de receita/comportamento.
+Craftáveis na `Workbench`; empilham até 25 unidades. Usam o modelo próprio `Common/Items/Itemization/RuneCore_Augment.blockymodel` com cinco texturas e ícones próprios (um por família de augment), mantendo `Ingredient_Rune_Shard` como pai para compatibilidade de receita/comportamento.
 
 | Item | Ação nativa | Receita (`Workbench`) |
 | :--- | :--- | :--- |

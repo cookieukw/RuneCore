@@ -12,7 +12,7 @@ Definitions live under `Server/Itemization/`; items live under `Server/Item/Item
 Pieces inherit native Hytale models through `Parent`, while adding their own name, recipe, gear set and Itemization config.
 
 ### Arcane set (`RuneCore_Set_Arcane`)
-Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Arcane_*` blockymodels and textures, plus custom icons. The native silk parents are kept only for armor stats/behavior inheritance.
+Uses custom RuneCore visuals: `Common/Items/Itemization/RuneCore_Armor_Arcane_*` blockymodels and textures, plus custom icons. The native silk parents are kept only for armor stats/behavior inheritance.
 
 | Item | Item id | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Arcane_*
 | Arcane Leggings | `RuneCore_Armor_Arcane_Legs` | 3 Mind + 1 Crystal + 4 Bolt of Silk |
 
 ### Ember set (`RuneCore_Set_Ember`)
-Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Ember_*` blockymodels and textures, plus custom icons. The native cindercloth parents are kept only for armor stats/behavior inheritance.
+Uses custom RuneCore visuals: `Common/Items/Itemization/RuneCore_Armor_Ember_*` blockymodels and textures, plus custom icons. The native cindercloth parents are kept only for armor stats/behavior inheritance.
 
 | Item | Item id | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Ember_*`
 | Ember Leggings | `RuneCore_Armor_Ember_Legs` | 3 Fire + 1 Crystal + 4 Bolt of Cindercloth |
 
 ### Arcane Staff
-`RuneCore_Weapon_Arcane_Staff` — uses the custom `Common/Models/Itemization/RuneCore_Arcane_Staff.blockymodel` model, its own texture and icon.
+`RuneCore_Weapon_Arcane_Staff` — uses the custom `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel` model, its own texture and icon.
 Recipe: 3 Mind + 2 Crystal + 2 Cobalt Bar. It can roll Arcane pool affixes but does not count toward a gear set (only armor counts).
 
 All pieces above start at **RuneCore Tier I** and can upgrade to **Tier III** using the tier-upgrade augment plus the listed materials.
@@ -98,7 +98,7 @@ Gear set bonuses count only equipped armor pieces; the staff and active utility 
 
 ## 5. Augment items
 
-Crafted at the `Workbench`; stack up to 25. Uses the custom `Common/Models/Itemization/RuneCore_Augment.blockymodel` shard model with five distinct custom textures and icons (one per augment family), while retaining `Ingredient_Rune_Shard` as parent for recipe/behavior compatibility.
+Crafted at the `Workbench`; stack up to 25. Uses the custom `Common/Items/Itemization/RuneCore_Augment.blockymodel` shard model with five distinct custom textures and icons (one per augment family), while retaining `Ingredient_Rune_Shard` as parent for recipe/behavior compatibility.
 
 | Item | Native action | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
