@@ -100,6 +100,10 @@ public class RuneCore {
         return effectRegistry.get(id);
     }
 
+    public Collection<String> getEffectIds() {
+        return Collections.unmodifiableSet(effectRegistry.keySet());
+    }
+
     public List<Essence> getEssencesForElement(RuneElement element) {
         return Collections.unmodifiableList(essencesByElement.getOrDefault(element, List.of()));
     }

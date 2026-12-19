@@ -55,29 +55,48 @@ public class RuneCoreHud extends CustomUIHud {
             builder.append("Effects/BlindnessOverlay.ui");
         }
 
-        // Status Effects List
+        // Status Effects List. Every slot is rendered through the pure slot contract so an
+        // effect without a StatusEffects.ui icon node (including effects restored after a world
+        // reload) always uses the generic fallback and never sends a missing selector to the client.
         builder.append("StatusEffects.ui");
-        for (int i = 0; i < 8; i++) {
+        List<SlotView> slots = slotViews(activeBuffsList, MAX_SLOT_COUNT);
+        for (int i = 0; i < slots.size(); i++) {
+            SlotView slot = slots.get(i);
             String prefix = "#Effect" + (i + 1);
-            if (i < activeBuffsList.size()) {
-                ActiveBuff buff = activeBuffsList.get(i);
-                builder.set(prefix + ".Visible", true);
-                String iconName = iconNameFor(buff.effectId);
-                if (iconName != null) {
-                    builder.set(prefix + " #" + iconName + "Icon.Visible", true);
-                    builder.set(prefix + " #FallbackText.Visible", false);
-                } else {
-                    // Effects without a registered slot icon (for example healing_aura or
-                    // spore_blight) use the generic text fallback instead of addressing a
-                    // missing selector, which disconnects the client HUD.
-                    builder.set(prefix + " #FallbackText.Visible", true);
-                    builder.set(prefix + " #FallbackText.Text", fallbackLabel(buff.effectId));
-                }
-                builder.set(prefix + " #Time.Text", formatTicksToTime(buff.remainingTicks));
+            builder.set(prefix + ".Visible", slot.visible());
+            if (!slot.visible()) continue;
+            if (slot.iconName() != null) {
+                builder.set(prefix + " #" + slot.iconName() + "Icon.Visible", true);
+                builder.set(prefix + " #FallbackText.Visible", false);
             } else {
-                builder.set(prefix + ".Visible", false);
+                builder.set(prefix + " #FallbackText.Visible", true);
+                builder.set(prefix + " #FallbackText.Text", slot.fallbackText());
             }
+            builder.set(prefix + " #Time.Text", slot.timeText());
         }
+    }
+
+    static final int MAX_SLOT_COUNT = 8;
+
+    /** Rendered state for one StatusEffects.ui slot, independent of the Hytale UI builder. */
+    record SlotView(boolean visible, String iconName, String fallbackText, String timeText) {}
+
+    static List<SlotView> slotViews(List<ActiveBuff> buffs, int maxSlots) {
+        List<SlotView> views = new ArrayList<>(Math.max(0, maxSlots));
+        int count = buffs == null ? 0 : buffs.size();
+        for (int i = 0; i < maxSlots; i++) {
+            if (i >= count) {
+                views.add(new SlotView(false, null, "", ""));
+                continue;
+            }
+            ActiveBuff buff = buffs.get(i);
+            String id = buff == null ? null : buff.effectId;
+            String icon = iconNameFor(id);
+            String fallback = icon == null ? fallbackLabel(id) : "";
+            views.add(new SlotView(true, icon, fallback,
+                    formatTicksToTime(buff == null ? 0 : buff.remainingTicks)));
+        }
+        return views;
     }
 
     public void setMana(float current, float max) {
@@ -177,7 +196,7 @@ public class RuneCoreHud extends CustomUIHud {
         return current + "/" + max;
     }
 
-    private String formatTicksToTime(int ticks) {
+    static String formatTicksToTime(int ticks) {
         int seconds = Math.max(0, ticks / 20);
         if (seconds < 60) {
             return seconds + "s";
@@ -226,10 +245,14 @@ public class RuneCoreHud extends CustomUIHud {
     }
 
     /** Must match the icon nodes declared in Common/UI/Custom/StatusEffects.ui. */
-    private static final java.util.Set<String> KNOWN_SLOT_ICONS = java.util.Set.of(
+    static final java.util.Set<String> KNOWN_SLOT_ICONS = java.util.Set.of(
             "Bleeding", "Blindness", "Burn", "Darkness", "Decay", "Electrified",
             "FireResistance", "Frozen", "Glowing", "Haste", "HighJump", "Invisibility",
             "JumpBoost", "Levitation", "MiningFatigue", "Nausea", "NightVision", "Poison",
             "Regeneration", "Resistance", "SlowFalling", "Slowness", "Speed", "Strength",
             "WaterBreathing", "Weakness");
+
+    static java.util.Set<String> knownSlotIcons() {
+        return KNOWN_SLOT_ICONS;
+    }
 }
