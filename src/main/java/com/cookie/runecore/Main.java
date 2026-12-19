@@ -34,6 +34,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.cookie.runemagic.MagicListener;
 import com.cookie.runemagic.SwitchSpellCommand;
 import com.cookie.runecore.commands.CustomTimeCommand;
+import com.cookie.runecore.commands.GrimoireCommand;
 import com.cookie.runecore.commands.RuneCommand;
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.system.RuneCore;
@@ -113,6 +114,7 @@ public class Main extends JavaPlugin {
         this.getCommandRegistry().registerCommand(new CustomTimeCommand());
         this.getCommandRegistry().registerCommand(new TestUICommand());
         this.getCommandRegistry().registerCommand(new SwitchSpellCommand());
+        this.getCommandRegistry().registerCommand(new GrimoireCommand());
         this.getCommandRegistry().registerCommand(new RuneCommand());
 
         // Register custom player data component

@@ -42,3 +42,16 @@ tooltip.magic_damage = \n+{value} Magic Damage
 tooltip.true_damage = \n+{value} True Damage
 tooltip.armor_pen = \n+{value} Armor Penetration
 tooltip.magic_pen = \n+{value} Magic Penetration
+
+grimoire.no_grimoire = Hold a grimoire to choose a spell.
+grimoire.usage = Usage: /grimoire <list|search|select|current|next|prev> [spell|query]
+grimoire.usage_examples = Examples: /grimoire list, /grimoire search frost, /grimoire select chain_lightning, /grimoire 7
+grimoire.list_header = Grimoire spells ({count}):
+grimoire.search_header = Spells matching "{query}" ({count}):
+grimoire.no_matches = No spells match "{query}".
+grimoire.active = Active spell: {spell} ({index}/{total})
+grimoire.selected = Selected {spell} ({index}/{total}).
+grimoire.spell_info = Mana cost: {mana} | Cooldown: {cooldown}
+grimoire.ambiguous = Multiple spells match "{query}": {matches}
+grimoire.not_found = Spell not found: {query}
+grimoire.out_of_range = Index out of range: {query} (1-{total})

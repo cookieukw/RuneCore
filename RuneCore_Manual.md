@@ -239,7 +239,10 @@ unregistered books fall back to the default `runecore_grimoire` list (`fireball`
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
 `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` cycles the active
-index stored in `PlayerDataComponent.activeSpellIndex`. `RuneCore_Grimoire` uses the native
+index stored in `PlayerDataComponent.activeSpellIndex`. The searchable `/grimoire` command adds
+`list`, `search`, `select`, `current`, `next` and `prev`, resolves exact ids, unique fragments or
+1-based indexes (`GrimoireSelection`), suggests spell ids in the command argument and reports the
+selected slot with mana/cooldown feedback. `RuneCore_Grimoire` uses the native
 `RuneCore_CastGrimoire` interaction (`Root_RuneCore_Grimoire_Cast`), which supplies the
 `CommandBuffer` for projectiles; `MagicListener` skips this item and keeps serving other books.
 

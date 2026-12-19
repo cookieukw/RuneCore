@@ -239,7 +239,10 @@ itens não registrados caem na lista padrão `runecore_grimoire` (`fireball`, `t
 `frost_bolt`, `mend`, `entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`,
 `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`,
 `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`). `/switchspell` alterna o índice
-ativo salvo em `PlayerDataComponent.activeSpellIndex`. O `RuneCore_Grimoire` usa a interação
+ativo salvo em `PlayerDataComponent.activeSpellIndex`. O comando pesquisável `/grimoire` adiciona
+`list`, `search`, `select`, `current`, `next` e `prev`, resolve ids exatos, fragmentos únicos ou
+índices 1-based (`GrimoireSelection`), sugere ids no argumento e informa a posição selecionada com
+custo de mana/recarga. O `RuneCore_Grimoire` usa a interação
 nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer`
 para os projéteis; `MagicListener` ignora esse item e continua atendendo outros grimórios.
 

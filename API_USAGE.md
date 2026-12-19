@@ -282,6 +282,17 @@ expanded spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lan
 interaction (`Root_RuneCore_Grimoire_Cast`), which provides the `CommandBuffer` for
 `Spell.projectile(...)`; other grimoires keep using `MagicListener` as fallback.
 
+Grimoire spell selection can be driven from commands without losing the old cycling flow:
+
+- `/switchspell` cycles to the next spell (kept for backwards compatibility).
+- `/grimoire list [filter]` shows the held grimoire's spell list with the active marker, mana and cooldown.
+- `/grimoire search <query>` filters by normalized id fragments (`frost nova`, `frost-nova` and `frost_nova` match).
+- `/grimoire select <spell|index>` (or `/grimoire <spell|index>`) selects an exact id, unique fragment or 1-based index and reports the active slot. The `select`/`query` arguments are searchable with spell-id suggestions.
+- `/grimoire current`, `/grimoire next` and `/grimoire prev` read or step the selection.
+
+The lookup logic lives in `GrimoireSelection` (`resolve`, `filter`, `suggest`) and can be reused by UIs or
+other commands; feedback strings are localized in `runecore.lang` (en-US and pt-BR).
+
 ### Core rune
 
 Create a `RootInteraction` in the asset pack pointing at RuneCore's interaction:

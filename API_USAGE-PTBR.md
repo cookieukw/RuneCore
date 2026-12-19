@@ -282,6 +282,17 @@ expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, 
 (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` para `Spell.projectile(...)`;
 outros grimórios continuam usando `MagicListener` como fallback.
 
+A seleção de feitiços do grimório pode ser feita por comando, mantendo o fluxo antigo:
+
+- `/switchspell` avança para o próximo feitiço (mantido por compatibilidade).
+- `/grimoire list [filtro]` mostra a lista do grimório em mão com marcador de ativo, mana e recarga.
+- `/grimoire search <busca>` filtra por fragmentos normalizados (`frost nova`, `frost-nova` e `frost_nova` funcionam).
+- `/grimoire select <feitiço|índice>` (ou `/grimoire <feitiço|índice>`) seleciona por id exato, fragmento único ou índice 1-based e informa a posição ativa. Os argumentos `select`/`query` têm autocompletar com sugestões de ids.
+- `/grimoire current`, `/grimoire next` e `/grimoire prev` leem ou avançam a seleção.
+
+A lógica de busca fica em `GrimoireSelection` (`resolve`, `filter`, `suggest`) e pode ser reutilizada por UIs ou
+outros comandos; as mensagens estão localizadas em `runecore.lang` (en-US e pt-BR).
+
 ### Runa de núcleo
 
 Crie um `RootInteraction` no asset pack apontando para a interação do RuneCore:

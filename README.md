@@ -490,7 +490,7 @@ if (poison != null) {
 
 RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
 
-The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 17 registered spells. Every cast validates mana, essences, target (when required) and cooldown.
+The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1 Light + 1 Shadow). Right-click while holding it to cast; use `/switchspell` to cycle through the 17 registered spells, or use the searchable `/grimoire` command to list, search and directly select a spell (`/grimoire list`, `/grimoire search frost`, `/grimoire select chain_lightning`, `/grimoire 7`, `/grimoire current`, `/grimoire next|prev`). The `select` and `query` arguments offer spell-id autocomplete, and every selection reports the active spell, slot and mana/cooldown in the player's language. Every cast validates mana, essences, target (when required) and cooldown.
 
 | Spell | Cost | Cooldown | Effect |
 | :--- | :--- | :---: | :--- |
