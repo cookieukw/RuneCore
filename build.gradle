@@ -81,6 +81,7 @@ tasks.withType(JavaCompile) {
 
 tasks.named('test') {
     useJUnitPlatform()
+    jvmArgs '-Djava.util.logging.manager=com.hypixel.hytale.logger.backend.HytaleLogManager'
     testLogging {
         events 'passed', 'skipped', 'failed'
     }

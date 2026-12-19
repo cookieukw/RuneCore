@@ -33,6 +33,9 @@ public class GrimoireCommand extends AbstractPlayerCommand {
     private final RequiredArg<String> actionArg;
     private final OptionalArg<String> queryArg;
 
+    /** Resolved command action plus its optional query, decoupled from Hytale's argument parsing. */
+    record Route(String action, String query) {}
+
     public GrimoireCommand() {
         super("grimoire", "List, search or directly select the active grimoire spell");
         this.actionArg = this.withRequiredArg("action", "list|search|select|current|next|prev", new SpellArgumentTypes.GrimoireAction());
@@ -60,10 +63,9 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         }
         if (itemId != null) data.setActiveGrimoireId(itemId);
 
-        String action = value(actionArg, ctx).trim().toLowerCase(Locale.ROOT);
-        String query = ctx.provided(queryArg)
-                ? ctx.get(queryArg)
-                : (isKnownAction(action) ? null : ctx.get(actionArg));
+        Route route = resolveRoute(ctx);
+        String action = route.action();
+        String query = route.query();
 
         int activeIndex = Math.floorMod(data.getActiveSpellIndex(), spells.size());
 
@@ -101,16 +103,88 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         }
     }
 
-    private static boolean isKnownAction(String action) {
-        return switch (action) {
-            case "list", "search", "select", "current", "next", "prev", "previous" -> true;
-            default -> false;
-        };
+    /**
+     * Routes the command from the real Hytale argument text. Hytale populates optional arguments
+     * only through named syntax, not positionally, so the trailing positional tokens are read
+     * from {@link CommandContext#getInputString()}. Trailing ':' is tolerated because the client
+     * can deliver commands such as {@code grimoire list:}.
+     */
+    Route resolveRoute(CommandContext ctx) {
+        String rawAction = value(actionArg, ctx);
+        String action = normalizeAction(rawAction);
+        String tail = positionalTail(ctx.getInputString(), rawAction);
+        String query = null;
+        if (ctx.provided(queryArg)) {
+            String provided = ctx.get(queryArg);
+            if (provided != null && !provided.isBlank()) query = stripQuotes(provided.trim());
+        }
+        if (query == null && tail != null && !tail.isBlank()) {
+            query = stripQuotes(tail.trim());
+        }
+        if (isKnownAction(action)) {
+            return new Route("previous".equals(action) ? "prev" : action, query);
+        }
+        String shorthand = cleanActionToken(rawAction);
+        if (tail != null && !tail.isBlank()) {
+            shorthand = shorthand.isBlank() ? tail.trim() : shorthand + " " + tail.trim();
+        }
+        return new Route("select", shorthand.isBlank() ? query : shorthand);
     }
 
     private static String value(RequiredArg<String> arg, CommandContext ctx) {
         String value = ctx.get(arg);
         return value == null ? "" : value;
+    }
+
+    private static String cleanActionToken(String raw) {
+        if (raw == null) return "";
+        String token = raw.trim();
+        while (token.endsWith(":")) {
+            token = token.substring(0, token.length() - 1).trim();
+        }
+        return token;
+    }
+
+    private static String normalizeAction(String raw) {
+        return cleanActionToken(raw).toLowerCase(Locale.ROOT);
+    }
+
+    private static String stripQuotes(String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.length() >= 2) {
+            char first = trimmed.charAt(0);
+            char last = trimmed.charAt(trimmed.length() - 1);
+            if ((first == '"' && last == '"') || (first == '\'' && last == '\'')) {
+                return trimmed.substring(1, trimmed.length() - 1).trim();
+            }
+        }
+        return trimmed;
+    }
+
+    /**
+     * Returns the raw text after the positional action token. Hytale's command input string starts
+     * with the invoked command token (for example {@code grimoire list frost}); the fallback also
+     * accepts an input string that already starts at the action token.
+     */
+    private static String positionalTail(String inputString, String rawAction) {
+        if (inputString == null || inputString.isBlank()) return null;
+        String trimmed = inputString.trim();
+        String[] parts = trimmed.split("\\s+", 3);
+        String actionToken = rawAction == null ? "" : rawAction.trim();
+        if (parts.length >= 2 && parts[1].equalsIgnoreCase(actionToken)) {
+            return parts.length >= 3 ? parts[2].trim() : null;
+        }
+        if (parts.length >= 1 && parts[0].equalsIgnoreCase(actionToken)) {
+            return trimmed.length() > parts[0].length() ? trimmed.substring(parts[0].length()).trim() : null;
+        }
+        return null;
+    }
+
+    private static boolean isKnownAction(String action) {
+        return switch (action) {
+            case "list", "search", "select", "current", "next", "prev", "previous" -> true;
+            default -> false;
+        };
     }
 
     private void sendUsage(PlayerRef playerRef) {
