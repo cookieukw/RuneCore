@@ -4,6 +4,7 @@ import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.api.CastContext;
 import com.cookie.runecore.api.EffectHelper;
 import com.cookie.runecore.api.SpellArea;
+import com.cookie.runecore.api.SpellAudio;
 import com.cookie.runecore.api.SpellVisuals;
 import com.cookie.runecore.api.StatHelper;
 import com.cookie.runecore.systems.EffectTickSystem;
@@ -68,6 +69,8 @@ public final class FantasySpellEffects {
 
             SpellVisuals.spawnParticleNow(store, "Example_Tornado", fieldCenter);
             SpellVisuals.spawnRingNow(store, fieldCenter, "Dust_Sparkles_Fine", radius, 12);
+            SpellAudio.play(store, "SFX_Emit_Wind_Gusts", fieldCenter);
+            SpellAudio.play(store, "SFX_Ability_Wind_Strike_Slash", fieldCenter);
             for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 12, store)) {
                 pullToward(enemy, fieldCenter, 1.0, store);
                 StatHelper.subtractHealth(enemy, initialDamage);
@@ -79,6 +82,12 @@ public final class FantasySpellEffects {
                 if (s == null) return;
                 SpellVisuals.spawnParticleNow(s, "Example_Tornado", fieldCenter);
                 SpellVisuals.spawnRingNow(s, fieldCenter, "Dust_Sparkles_Fine", radius * 0.65, 8);
+                if (tick % 4 == 0) {
+                    SpellAudio.play(s, "SFX_Emit_Wind_Gusts", fieldCenter);
+                }
+                if (tick % 8 == 0) {
+                    SpellAudio.play(s, "SFX_Ability_Wind_Strike_Slash", fieldCenter);
+                }
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 12, s)) {
                     pullToward(enemy, fieldCenter, 1.2, s);
                     StatHelper.subtractHealth(enemy, tickDamage);
@@ -113,6 +122,8 @@ public final class FantasySpellEffects {
 
             SpellVisuals.spawnParticleNow(store, "Effect_Snow", fieldCenter);
             SpellVisuals.spawnRingNow(store, fieldCenter, "Ice_Blast", radius, 12);
+            SpellAudio.play(store, "SFX_Emit_Wind_Gusts", fieldCenter);
+            SpellAudio.play(store, "SFX_Z3_Emit_Cave_Snow_Crackle", fieldCenter);
             for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 14, store)) {
                 EffectHelper.applyVisualEffect(enemy, "Ability_Frost_Slow", 3.0f);
                 StatHelper.subtractHealth(enemy, initialDamage);
@@ -122,6 +133,10 @@ public final class FantasySpellEffects {
                 Store<EntityStore> s = anchor.getStore();
                 if (s == null) return;
                 SpellVisuals.spawnParticleNow(s, "Effect_Snow", fieldCenter);
+                if (tick % 3 == 0) {
+                    SpellVisuals.spawnParticleNow(s, "Snow_Storm", fieldCenter);
+                    SpellAudio.play(s, "SFX_Z3_Emit_Cave_Snow_Crackle", fieldCenter);
+                }
                 for (int i = 0; i < 4; i++) {
                     double angle = (Math.PI * 2.0 * i / 4.0) + tick * 0.7;
                     Vector3d offset = new Vector3d(
@@ -161,6 +176,8 @@ public final class FantasySpellEffects {
             Vector3d center = SpellVisuals.positionOf(casterRef, store);
             if (center != null) {
                 SpellVisuals.spawnRingNow(store, center, "Block_Break_Branches", radius * 0.65, 10);
+                SpellVisuals.spawnParticleNow(store, "Heal_Stick_ThornsUp", center);
+                SpellAudio.play(store, "SFX_Branch_Break", center);
             }
             startField(ctx, "thorns", duration, 20, (anchor, tick) -> {
                 Store<EntityStore> s = anchor.getStore();
@@ -168,6 +185,10 @@ public final class FantasySpellEffects {
                 Vector3d c = SpellVisuals.positionOf(anchor, s);
                 if (c == null) return;
                 SpellVisuals.spawnRingNow(s, c, "Block_Break_Branches", radius * 0.65, 8);
+                if (tick % 4 == 0) {
+                    SpellVisuals.spawnParticleNow(s, "Heal_Stick_ThornsUp", c);
+                    SpellAudio.play(s, "SFX_Branch_Break", c);
+                }
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, c, radius, 10, s)) {
                     StatHelper.subtractHealth(enemy, tickDamage);
                     EffectHelper.applyVisualEffect(enemy, "Root", 1.5f);
@@ -199,7 +220,10 @@ public final class FantasySpellEffects {
             Vector3d fieldCenter = new Vector3d(center);
 
             SpellVisuals.spawnRingNow(store, fieldCenter, "Block_Break_Branches", radius * 0.75, 10);
+            SpellVisuals.spawnParticleNow(store, "Heal_Stick_ThornsUp", fieldCenter);
             SpellVisuals.spawnParticleNow(store, "Block_Break_Leaves_Round_Light", fieldCenter);
+            SpellAudio.play(store, "SFX_Emit_Tree_Creak", fieldCenter);
+            SpellAudio.play(store, "SFX_Branch_Break", fieldCenter);
             for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 10, store)) {
                 StatHelper.subtractHealth(enemy, initialDamage);
                 EffectHelper.applyVisualEffect(enemy, "Root", 4.0f);
@@ -209,6 +233,10 @@ public final class FantasySpellEffects {
                 Store<EntityStore> s = anchor.getStore();
                 if (s == null) return;
                 SpellVisuals.spawnRingNow(s, fieldCenter, "Block_Break_Branches", radius * 0.6, 8);
+                if (tick % 4 == 0) {
+                    SpellVisuals.spawnParticleNow(s, "Heal_Stick_ThornsUp", fieldCenter);
+                    SpellAudio.play(s, "SFX_Emit_Tree_Creak", fieldCenter);
+                }
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 10, s)) {
                     StatHelper.subtractHealth(enemy, tickDamage);
                     EffectHelper.applyVisualEffect(enemy, "Root", 1.5f);
@@ -239,6 +267,7 @@ public final class FantasySpellEffects {
             if (center == null) return;
             Vector3d trapCenter = new Vector3d(center);
             SpellVisuals.spawnParticleNow(store, "Fire_Trap_Preview", trapCenter);
+            SpellAudio.play(store, "SFX_Staff_Flame_Trap_Deploy", trapCenter);
 
             startField(ctx, "fire_trap", duration, 5, (anchor, tick) -> {
                 Store<EntityStore> s = anchor.getStore();
@@ -251,8 +280,9 @@ public final class FantasySpellEffects {
                 Vector3d blastCenter = SpellVisuals.positionOf(victim, s);
                 if (blastCenter == null) blastCenter = trapCenter;
                 SpellVisuals.spawnParticleNow(s, "Fire_AoE_Spawn", blastCenter);
-                SpellVisuals.spawnParticleNow(s, "Explosion_Small", blastCenter);
+                SpellVisuals.spawnParticleNow(s, "Explosion_Medium", blastCenter);
                 SpellVisuals.spawnRingNow(s, blastCenter, "Fire_AoE", blastRadius, 10);
+                SpellAudio.play(s, "SFX_Explosion_Boomshroom", blastCenter);
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, blastCenter, blastRadius, 12, s)) {
                     StatHelper.subtractHealth(enemy, blastDamage);
                     EffectHelper.applyVisualEffect(enemy, "Flame_Staff_Burn", 6.0f);
@@ -278,10 +308,20 @@ public final class FantasySpellEffects {
         world.execute(() -> {
             if (!casterRef.isValid()) return;
             applyFlameCone(casterRef, store, range, tickDamage);
+            Vector3d castPos = SpellVisuals.positionOf(casterRef, store);
+            if (castPos != null) {
+                SpellAudio.play(store, "SFX_Gobliterator_Flamethrower_Ignite", castPos);
+            }
             startField(ctx, "flamethrower", duration, 4, (anchor, tick) -> {
                 Store<EntityStore> s = anchor.getStore();
                 if (s == null || !anchor.isValid()) return;
                 applyFlameCone(anchor, s, range, tickDamage);
+                if (tick % 10 == 0) {
+                    Vector3d soundPos = SpellVisuals.positionOf(anchor, s);
+                    if (soundPos != null) {
+                        SpellAudio.play(s, "SFX_Staff_Flame_Flamethrower_Impact", soundPos);
+                    }
+                }
             });
         });
     }
@@ -411,6 +451,12 @@ public final class FantasySpellEffects {
                         }
                     }
                     SpellVisuals.spawnParticleNow(store, "Praetorian_Summon_Spawn", position);
+                    SpellVisuals.spawnParticleNow(store, "Praetorian_Summon_Energy", position);
+                    SpellVisuals.spawnRingNow(store, position, "Praetorian_Summon_Energy", 0.8, 6);
+                    // Two seals, two distinct low notes (first and second summon).
+                    SpellAudio.play(store, i == 0
+                            ? "SFX_Eye_Void_Attack_Summon"
+                            : "SFX_Emit_Dungeon_Goblin_Void_Strike", position);
                     SpellVisuals.spawnParticleNow(store, "Magic_Hit", position);
                     EffectHelper.applyVisualEffect(summonRef, "Regeneration", 5.0f);
                     spawnedCount++;
@@ -477,9 +523,15 @@ public final class FantasySpellEffects {
 
             SpellVisuals.spawnParticleNow(store, "Teleport", origin);
             SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", origin);
+            SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", origin);
             SpellVisuals.spawnParticleNow(store, "Teleport", destination);
             SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", destination);
+            SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", destination);
             SpellVisuals.spawnRingNow(store, destination, "MagicPortal_VoidKeyArt", 1.4, 8);
+            // Eclipse tear at origin and destination: void opening, suction and inverted static.
+            SpellAudio.play(store, "SFX_Dungeon_Goblin_Portal_Void_Teleport_Cinematic", origin);
+            SpellAudio.play(store, "SFX_Portal_Neutral_Open", destination);
+            SpellAudio.play(store, "SFX_Emit_Void_Whispers", destination);
 
             boolean teleported = false;
             try {

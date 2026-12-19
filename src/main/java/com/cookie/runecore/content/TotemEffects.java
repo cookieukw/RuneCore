@@ -89,12 +89,12 @@ public final class TotemEffects {
             String key = effectKey(healing);
 
             if (healing) {
-                SpellVisuals.spawnParticleNow(store, "Totem_Heal_GroundSpawn", fieldCenter);
-                SpellVisuals.spawnRingNow(store, fieldCenter, "Heal_Rays", radius * 0.45, 8);
+                SpellVisuals.spawnParticleNow(store, "Totem_Heal_Simple_Test", fieldCenter);
+                SpellVisuals.spawnRingNow(store, fieldCenter, "Aura_Heal", radius * 0.45, 8);
                 SpellAudio.play(store, "SFX_Deployable_Totem_Heal_Spawn", fieldCenter);
             } else {
-                SpellVisuals.spawnParticleNow(store, "Totem_Slow_GroundSpawn", fieldCenter);
-                SpellVisuals.spawnRingNow(store, fieldCenter, "Bubbles_Corrupted", radius * 0.45, 8);
+                SpellVisuals.spawnParticleNow(store, "Totem_Slow_Simple_Test", fieldCenter);
+                SpellVisuals.spawnRingNow(store, fieldCenter, "Dungeon_Goblin_Void_Glow", radius * 0.45, 8);
                 SpellAudio.play(store, "SFX_Deployable_Totem_Slowing_Spawn", fieldCenter);
             }
             pulse(ctx, casterRef, store, fieldCenter, radius, healing, 0);
@@ -128,10 +128,10 @@ public final class TotemEffects {
                       Vector3d center, double radius, boolean healing, int pulseIndex) {
         if (store == null || center == null) return;
         if (healing) {
-            SpellVisuals.spawnParticleNow(store, "Totem_Heal_Ground_Constant", center);
+            SpellVisuals.spawnParticleNow(store, "Totem_Heal_Simple_Test", center);
             SpellVisuals.spawnParticleNow(store, "Totem_Heal_AoE", center);
-            SpellVisuals.spawnRingNow(store, center, "Heal_Rays", radius * 0.35, 6);
-            SpellAudio.play(store, "SFX_Deployable_Totem_Heal_Effect_Local", center);
+            SpellVisuals.spawnRingNow(store, center, "Aura_Heal", radius * 0.35, 6);
+            SpellAudio.play(store, "SFX_Potion_Drink_Success", center);
             List<Ref<EntityStore>> allies = SpellArea.alliesInSphere(
                     casterRef, center, radius, 12, store);
             float heal = (float) (HEAL_PER_PULSE * Math.max(0.05, ctx.power));
@@ -140,10 +140,10 @@ public final class TotemEffects {
                 EffectHelper.applyVisualEffect(ally, "RuneCore_HealingAura", 1.2f);
             }
         } else {
-            SpellVisuals.spawnParticleNow(store, "Totem_Slow_Ground_Constant", center);
-            SpellVisuals.spawnParticleNow(store, "Totem_Slow_SmokeFlat_Constant", center);
-            SpellVisuals.spawnRingNow(store, center, "Bubbles_Corrupted", radius * 0.35, 6);
-            SpellAudio.play(store, "SFX_Deployable_Totem_Slowing_Effect_Local", center);
+            SpellVisuals.spawnParticleNow(store, "Totem_Slow_Simple_Test", center);
+            SpellVisuals.spawnParticleNow(store, "Totem_Slow_Extra", center);
+            SpellVisuals.spawnRingNow(store, center, "Dungeon_Goblin_Void_Glow", radius * 0.35, 6);
+            SpellAudio.play(store, "SFX_Emit_Void_Whispers", center);
             List<Ref<EntityStore>> enemies = SpellArea.enemiesInSphere(
                     casterRef, center, radius, 12, store);
             for (Ref<EntityStore> enemy : enemies) {

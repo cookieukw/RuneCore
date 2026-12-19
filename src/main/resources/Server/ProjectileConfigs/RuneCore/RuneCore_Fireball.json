@@ -19,6 +19,10 @@
             "WorldParticles": [
               {
                 "SystemId": "Impact_Fire"
+              },
+              {
+                "SystemId": "Explosion_Medium",
+                "Scale": 0.45
               }
             ],
             "WorldSoundEventId": "SFX_Fireball_Death"
@@ -71,5 +75,8 @@
         }
       ]
     }
-  }
+  },
+  "Model": "RuneCore_Fireball",
+  "LaunchWorldSoundEventId": "SFX_Staff_Flame_Fireball_Launch",
+  "LaunchLocalSoundEventId": "SFX_Staff_Flame_Fireball_Launch_Local"
 }

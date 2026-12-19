@@ -37,6 +37,10 @@
             "WorldParticles": [
               {
                 "SystemId": "Impact_Ice"
+              },
+              {
+                "SystemId": "Ice_Blast",
+                "Scale": 0.4
               }
             ],
             "WorldSoundEventId": "SFX_Ice_Break"
@@ -83,5 +87,7 @@
         }
       ]
     }
-  }
+  },
+  "Model": "RuneCore_Ice_Lance",
+  "LaunchWorldSoundEventId": "SFX_Staff_Ice_Shoot"
 }

@@ -1,0 +1,24 @@
+{
+  "Model": "VFX/Projectiles/RuneCore_Wind_Blade.blockymodel",
+  "Texture": "VFX/Projectiles/RuneCore_Wind_Blade.png",
+  "HitBox": {
+    "Max": {
+      "X": 0.4375,
+      "Y": 0.4375,
+      "Z": 0.75
+    },
+    "Min": {
+      "X": -0.4375,
+      "Y": -0.4375,
+      "Z": -0.375
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Particles": [
+    {
+      "SystemId": "Ability_Windstrikes",
+      "Scale": 0.2
+    }
+  ]
+}

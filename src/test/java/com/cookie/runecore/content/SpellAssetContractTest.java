@@ -49,7 +49,8 @@ class SpellAssetContractTest {
     @Test
     void sporeBlightHasDedicatedEffectAsset() throws Exception {
         String effect = read("Server/Entity/Effects/RuneCore_SporeBlight.json");
-        assertTrue(effect.contains("Goblin_Spore_Cloud"));
+        assertTrue(effect.contains("Dungeon_Goblin_Spores_Orange"));
+        assertTrue(effect.contains("Effect_Poison"));
         assertTrue(effect.contains("\"Debuff\": true"));
     }
 }

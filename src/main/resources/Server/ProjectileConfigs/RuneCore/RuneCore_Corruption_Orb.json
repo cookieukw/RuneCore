@@ -1,5 +1,5 @@
 {
-  "Model": "Skeleton_Mage_Corruption_Orb",
+  "Model": "RuneCore_Corruption_Orb",
   "LaunchForce": 30,
   "Physics": {
     "Type": "Standard",
@@ -34,14 +34,15 @@
           "DamageEffects": {
             "WorldParticles": [
               {
-                "SystemId": "Bubbles_Corrupted"
+                "SystemId": "Dungeon_Goblin_Void_Rift",
+                "Scale": 0.6
               },
               {
-                "SystemId": "Dungeon_Goblin_Void_Rift_Vortex1",
-                "Scale": 0.35
+                "SystemId": "Dungeon_Goblin_Void_Dissolve",
+                "Scale": 0.55
               }
             ],
-            "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"
+            "WorldSoundEventId": "SFX_Eye_Void_Attack_Blast"
           }
         },
         {
@@ -66,7 +67,8 @@
           "Effects": {
             "WorldParticles": [
               {
-                "SystemId": "Bubbles_Corrupted"
+                "SystemId": "Dungeon_Goblin_Void_Rift",
+                "Scale": 0.45
               }
             ],
             "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"

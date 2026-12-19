@@ -35,9 +35,11 @@
             },
             "WorldParticles": [
               {
-                "SystemId": "Impact_Sword_Basic"
+                "SystemId": "Ability_Windstrikes",
+                "Scale": 0.45
               }
-            ]
+            ],
+            "WorldSoundEventId": "SFX_Ability_Wind_Strike_Slash"
           }
         },
         {
@@ -63,5 +65,7 @@
         }
       ]
     }
-  }
+  },
+  "Model": "RuneCore_Wind_Blade",
+  "LaunchWorldSoundEventId": "SFX_Ability_Wind_Strike_Slash"
 }

@@ -1,0 +1,24 @@
+{
+  "Model": "VFX/Projectiles/RuneCore_Ice_Lance.blockymodel",
+  "Texture": "VFX/Projectiles/RuneCore_Ice_Lance.png",
+  "HitBox": {
+    "Max": {
+      "X": 0.5425,
+      "Y": 0.5425,
+      "Z": 0.9299999999999999
+    },
+    "Min": {
+      "X": -0.5425,
+      "Y": -0.5425,
+      "Z": -0.46499999999999997
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Particles": [
+    {
+      "SystemId": "Impact_Ice",
+      "Scale": 0.22
+    }
+  ]
+}

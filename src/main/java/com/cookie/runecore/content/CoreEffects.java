@@ -572,6 +572,7 @@ public class CoreEffects {
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
                 float tickDamage = (float) (1.5 * ctx.power);
+                int[] tickCounter = {0};
                 return ActiveBuff.builder(uid, "spore_blight", 160)
                     .interval(20)
                     .onTick(ref -> {
@@ -580,7 +581,8 @@ public class CoreEffects {
                         if (store != null) {
                             Vector3d pos = SpellVisuals.positionOf(ref, store);
                             if (pos != null) {
-                                SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Spores_Yellow", pos);
+                                int[] tick = {tickCounter[0]++};
+                                SpellArt.tick("toxic_spores", store, pos, tick[0]);
                             }
                         }
                     })
@@ -702,13 +704,22 @@ public class CoreEffects {
                 Vector3d casterPos = SpellVisuals.positionOf(casterRef, store);
                 List<SpellVisuals.ArcPath> arcs = SpellVisuals.planChainArcs(casterPos, from, jumpPositions);
                 for (SpellVisuals.ArcPath arc : arcs) {
-                    SpellVisuals.spawnArcNow(store, arc.from(), arc.to(),
-                            arc.jump() ? "Void_Lightning" : "Lightning", 0.55);
-                    SpellVisuals.spawnParticleNow(store, arc.jump() ? "Lightning_Poof" : "Lightning_Start", arc.to());
+                    List<Vector3d> points = SpellVisuals.sampleArcPoints(arc.from(), arc.to(), 0.55);
+                    for (int i = 0; i < points.size(); i++) {
+                        Vector3d point = points.get(i);
+                        SpellVisuals.spawnParticleNow(store, "Lightning", point);
+                        if (arc.jump() && i % 2 == 0) {
+                            SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", point);
+                        }
+                    }
+                    SpellVisuals.spawnParticleNow(store, "Magic_Hit", arc.to());
                 }
                 SpellAudio.play(store, "SFX_Emit_Goblin_Electric_Fence_Zap", from);
                 if (!jumps.isEmpty()) {
-                    SpellAudio.play(store, "SFX_Emit_Dungeon_Goblin_Void_Thunder_Deep", from);
+                    SpellAudio.play(store, "SFX_Emit_Dungeon_Goblin_Void_Strike", from);
+                    for (Vector3d jumpPos : jumpPositions) {
+                        SpellAudio.play(store, "SFX_Emit_Goblin_Electric_Sparks", jumpPos);
+                    }
                 }
                 for (Ref<EntityStore> ref : jumps) {
                     if (!ref.isValid()) continue;
@@ -767,9 +778,19 @@ public class CoreEffects {
             .withAsset("RuneCore_HealingAura")
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
+                int[] tickCounter = {0};
                 return ActiveBuff.builder(uid, "healing_aura", 200)
                     .interval(20)
-                    .onTick(ref -> StatHelper.addHealth(ref, 2.0f))
+                    .onTick(ref -> {
+                        StatHelper.addHealth(ref, 2.0f);
+                        Store<EntityStore> store = ref.getStore();
+                        if (store != null) {
+                            Vector3d pos = SpellVisuals.positionOf(ref, store);
+                            if (pos != null) {
+                                SpellArt.tick("healing_aura", store, pos, tickCounter[0]++);
+                            }
+                        }
+                    })
                     .build();
             })
         );

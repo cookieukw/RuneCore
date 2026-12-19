@@ -1,5 +1,5 @@
 {
-  "Model": "Scarak_Seeker_Spitball",
+  "Model": "RuneCore_Toxic_Bolt",
   "LaunchForce": 55,
   "Physics": {
     "Type": "Standard",
@@ -15,7 +15,7 @@
     "Y": 0.1,
     "Z": 0.5
   },
-  "LaunchWorldSoundEventId": "SFX_Effect_Poison_World",
+  "LaunchWorldSoundEventId": "SFX_Scarak_Spitball_Fire",
   "Interactions": {
     "ProjectileHit": {
       "Cooldown": {
@@ -34,6 +34,10 @@
             "WorldParticles": [
               {
                 "SystemId": "Impact_Poison"
+              },
+              {
+                "SystemId": "Effect_Poison",
+                "Scale": 0.35
               }
             ],
             "WorldSoundEventId": "SFX_Effect_Poison_World"
@@ -73,5 +77,6 @@
         }
       ]
     }
-  }
+  },
+  "LaunchLocalSoundEventId": "SFX_Ability_Poison_Imbue_Local"
 }

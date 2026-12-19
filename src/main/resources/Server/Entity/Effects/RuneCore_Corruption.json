@@ -1,13 +1,14 @@
 {
   "StatusEffectIcon": "UI/StatusEffects/Poison.png",
   "ApplicationEffects": {
-    "EntityTopTint": "#7d5cff",
+    "EntityTopTint": "#8c5cff",
     "EntityBottomTint": "#1d1233",
     "ScreenEffect": "ScreenEffects/Poison.png",
+    "WorldSoundEventId": "SFX_Eye_Void_Attack_Blast",
     "Particles": [
       {
-        "SystemId": "GreenOrb",
-        "Scale": 0.6
+        "SystemId": "Dungeon_Goblin_Void_Glow",
+        "Scale": 0.55
       }
     ]
   },
@@ -19,5 +20,14 @@
   },
   "Duration": 8.0,
   "OverlapBehavior": "Extend",
-  "Debuff": true
+  "Debuff": true,
+  "DamageEffects": {
+    "WorldSoundEventId": "SFX_Eye_Void_Attack_Blast",
+    "WorldParticles": [
+      {
+        "SystemId": "Dungeon_Goblin_Void_Rift",
+        "Scale": 0.35
+      }
+    ]
+  }
 }

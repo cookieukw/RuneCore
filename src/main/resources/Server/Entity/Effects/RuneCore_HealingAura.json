@@ -7,6 +7,10 @@
       {
         "SystemId": "Aura_Heal",
         "TargetEntityPart": "Entity"
+      },
+      {
+        "SystemId": "Hearts_Subtle",
+        "Scale": 0.35
       }
     ]
   },

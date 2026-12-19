@@ -1,12 +1,18 @@
 {
-  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Signature.png",
+  "StatusEffectIcon": "UI/StatusEffects/Burn.png",
   "ApplicationEffects": {
-    "EntityTopTint": "#8265db",
-    "EntityBottomTint": "#8265db",
+    "EntityTopTint": "#ff3b30",
+    "EntityBottomTint": "#5b0d0d",
+    "WorldSoundEventId": "SFX_Ability_Charged_Shot_Crack",
     "Particles": [
       {
-        "SystemId": "Effect_Poison",
-        "Scale": 0.4
+        "SystemId": "Effect_Fire",
+        "Scale": 0.35,
+        "Color": "#ff3b30"
+      },
+      {
+        "SystemId": "Magic_Hit",
+        "Scale": 0.5
       }
     ]
   },

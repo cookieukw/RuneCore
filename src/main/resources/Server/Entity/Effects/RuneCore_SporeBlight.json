@@ -7,8 +7,12 @@
     "WorldSoundEventId": "SFX_Effect_Poison_World",
     "Particles": [
       {
-        "SystemId": "Goblin_Spore_Cloud",
-        "Scale": 0.6
+        "SystemId": "Dungeon_Goblin_Spores_Orange",
+        "Scale": 0.55
+      },
+      {
+        "SystemId": "Effect_Poison",
+        "Scale": 0.35
       }
     ]
   },

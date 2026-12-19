@@ -39,7 +39,8 @@
                 "SystemId": "Impact_Ice"
               },
               {
-                "SystemId": "IceBall_Explosion"
+                "SystemId": "IceBall_Explosion",
+                "Scale": 0.6
               }
             ],
             "WorldSoundEventId": "SFX_Ice_Ball_Death"
@@ -89,5 +90,7 @@
         }
       ]
     }
-  }
+  },
+  "Model": "RuneCore_Frost_Bolt",
+  "LaunchWorldSoundEventId": "SFX_Staff_Ice_Shoot"
 }

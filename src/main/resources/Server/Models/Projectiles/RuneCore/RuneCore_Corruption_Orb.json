@@ -1,0 +1,24 @@
+{
+  "Model": "VFX/Projectiles/RuneCore_Corruption_Orb.blockymodel",
+  "Texture": "VFX/Projectiles/RuneCore_Corruption_Orb.png",
+  "HitBox": {
+    "Max": {
+      "X": 0.42,
+      "Y": 0.42,
+      "Z": 0.72
+    },
+    "Min": {
+      "X": -0.42,
+      "Y": -0.42,
+      "Z": -0.36
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Particles": [
+    {
+      "SystemId": "Dungeon_Goblin_Void_Glow",
+      "Scale": 0.35
+    }
+  ]
+}
