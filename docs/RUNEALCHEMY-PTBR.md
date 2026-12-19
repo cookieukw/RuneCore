@@ -9,10 +9,10 @@ Os assets ficam em `Server/Itemization/` (definições) e os itens em `Server/It
 
 ## 1. Equipamentos encantáveis
 
-As peças usam os modelos nativos do Hytale como `Parent`, mas ganham nome, receita, conjunto e configuração de Itemization próprios.
+As peças usam os modelos nativos do Hytale como `Parent` apenas para herdar atributos/comportamento; os visuais são modelos, texturas e ícones próprios do RuneCore.
 
 ### Conjunto Arcano (`RuneCore_Set_Arcane`)
-Base visual: armadura de seda (`Armor_Cloth_Silk_*`).
+Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Arcane_*` (blockymodels + texturas) e ícones próprios.
 
 | Item | Arquivo | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Base visual: armadura de seda (`Armor_Cloth_Silk_*`).
 | Calças Arcanas | `RuneCore_Armor_Arcane_Legs` | 3 Mente + 1 Cristal + 4 Bolt of Silk |
 
 ### Conjunto Ígneo (`RuneCore_Set_Ember`)
-Base visual: armadura de cindercloth (`Armor_Cloth_Cindercloth_*`).
+Visuais próprios: `Common/Models/Itemization/RuneCore_Armor_Ember_*` (blockymodels + texturas) e ícones próprios.
 
 | Item | Arquivo | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -32,10 +32,21 @@ Base visual: armadura de cindercloth (`Armor_Cloth_Cindercloth_*`).
 | Calças Ígneas | `RuneCore_Armor_Ember_Legs` | 3 Fogo + 1 Cristal + 4 Bolt of Cindercloth |
 
 ### Cajado Arcano
-`RuneCore_Weapon_Arcane_Staff` — usa o modelo do `Weapon_Staff_Wizard`.
+`RuneCore_Weapon_Arcane_Staff` — usa o modelo próprio `Common/Models/Itemization/RuneCore_Arcane_Staff.blockymodel`, com textura e ícone próprios.
 Receita: 3 Mente + 2 Cristal + 2 Cobalt Bar. Pode receber afixos do pool Arcano, mas não conta para gear set (apenas armaduras contam).
 
 Todos os equipamentos acima começam no **RuneCore Tier I** e podem subir até o **Tier III** usando o augment de upgrade de tier mais os materiais da tabela.
+
+### Roll profiles de criação
+Equipamentos RuneCore recém-fabricados são sorteados automaticamente pelo `ItemRoller` nativo do Hytale usando um `RollProfile` em `Server/Itemization/RollProfiles/`:
+
+| Perfil | Tier alvo | Afixos aleatórios sorteados |
+| :--- | :--- | :--- |
+| `RuneCore_Roll_Arcane_T1` / `RuneCore_Roll_Ember_T1` | I | 1 |
+| `RuneCore_Roll_Arcane_T2` / `RuneCore_Roll_Ember_T2` | II | 2 (60%) ou 3 (40%) |
+| `RuneCore_Roll_Arcane_T3` / `RuneCore_Roll_Ember_T3` | III | 3 (40%), 4 (40%) ou 5 (20%) |
+
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolve a família Arcano/Ígneo e o tier. `RuneAlchemyCraftingListener` roda depois de `PlayerCraftEvent`, encontra pilhas recém-criadas do output principal da receita que ainda não tenham metadados de `Itemization`, sorteia com `ItemRoller.roll` e informa as pilhas no idioma do jogador. Pilhas já itemizadas ou itens fora dos pools RuneAlchemy não são tocados. Teste qualquer perfil diretamente com o comando nativo `/itemization give <item> <rollProfile>`.
 
 ---
 
@@ -87,7 +98,7 @@ Bônus de gear set contam apenas peças de armadura equipadas (cajado e item de 
 
 ## 5. Itens de augment
 
-Craftáveis na `Workbench`; empilham até 25 unidades. O item usa o modelo/ícone de `Ingredient_Rune_Shard`.
+Craftáveis na `Workbench`; empilham até 25 unidades. Usam o modelo próprio `Common/Models/Itemization/RuneCore_Augment.blockymodel` com cinco texturas e ícones próprios (um por família de augment), mantendo `Ingredient_Rune_Shard` como pai para compatibilidade de receita/comportamento.
 
 | Item | Ação nativa | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -105,7 +116,7 @@ O `UpgradeItemTier` consome também os materiais definidos em `Itemization.ItemT
 
 `RuneCore_Enchanting_Bench` é uma bancada craftável na `Workbench`:
 - Receita: 2 Metal + 2 Cristal + 2 Mente.
-- Usa o modelo visual de `Bench_Arcane`.
+- Usa o modelo próprio `Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel`, textura e ícone próprios (o `Parent` `Bench_Arcane` é mantido apenas para registro de comportamento do item).
 - A interação `Use` executa `OpenItemizationBench`, abrindo a interface nativa de Itemization do Hytale.
 
 Fluxo:

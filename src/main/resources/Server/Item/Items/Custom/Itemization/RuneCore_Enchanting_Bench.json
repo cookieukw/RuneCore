@@ -35,10 +35,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Benches/ArcaneTable.blockymodel",
+    "CustomModel": "Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Benches/ArcaneTable_Texture.png",
+        "Texture": "Blocks/Itemization/RuneCore_Enchanting_Bench_Texture.png",
         "Weight": 1
       }
     ],
@@ -68,17 +68,6 @@
         "BenchBlock": {}
       }
     },
-    "State": {
-      "Definitions": {
-        "CraftCompleted": {
-          "CustomModelAnimation": "Blocks/Benches/Alchemy_Crafting.blockyanim",
-          "Looping": true
-        },
-        "CraftCompletedInstant": {
-          "CustomModelAnimation": "Blocks/Benches/Alchemy_Crafting.blockyanim"
-        }
-      }
-    },
     "Gathering": {
       "Breaking": {
         "GatherType": "Benches"
@@ -105,5 +94,18 @@
         ]
       }
     }
+  },
+  "Icon": "Icons/ItemsGenerated/RuneCore_Enchanting_Bench.png",
+  "IconProperties": {
+    "Scale": 0.35,
+    "Rotation": [
+      22.5,
+      45.0,
+      22.5
+    ],
+    "Translation": [
+      11.4,
+      -18.6
+    ]
   }
 }

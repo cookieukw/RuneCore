@@ -26,6 +26,7 @@ import com.cookie.runecore.systems.PotionDrinkInteraction;
 import com.cookie.runecore.systems.PotionHitSystem;
 import com.cookie.runecore.systems.PotionListener;
 import com.cookie.runecore.systems.PassiveRuneSystem;
+import com.cookie.runecore.systems.RuneAlchemyCraftingListener;
 import com.cookie.runecore.systems.RuneCoreCastSpellInteraction;
 import com.cookie.runecore.systems.RuneCoreGrimoireCastInteraction;
 import com.cookie.runecore.systems.ui.RuneCoreHudManager;
@@ -42,6 +43,7 @@ import com.cookie.runecore.systems.EffectTickSystemBridge;
 
 import javax.annotation.Nonnull;
 
+@SuppressWarnings("removal")
 public class Main extends JavaPlugin {
 
     public Main(@Nonnull JavaPluginInit init) {
@@ -144,6 +146,9 @@ public class Main extends JavaPlugin {
             }
         });
         new EffectTimerListener(this.getEventRegistry());
+        this.getEventRegistry().registerGlobal(
+                com.hypixel.hytale.server.core.event.events.player.PlayerCraftEvent.class,
+                RuneAlchemyCraftingListener::onPlayerCraft);
         new MagicListener(this.getEventRegistry());
         new FrozenInteractionListener(this.getEventRegistry());
         new CombatStatsManager(this.getEventRegistry());

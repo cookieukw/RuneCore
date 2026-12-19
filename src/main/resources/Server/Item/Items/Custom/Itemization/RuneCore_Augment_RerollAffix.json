@@ -37,5 +37,20 @@
     "Action": {
       "Type": "RerollAffix"
     }
+  },
+  "Model": "Models/Itemization/RuneCore_Augment.blockymodel",
+  "Texture": "Models/Itemization/RuneCore_Augment_RerollAffix_Texture.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Augment_RerollAffix.png",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
   }
 }

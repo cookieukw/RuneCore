@@ -61,5 +61,20 @@
       }
     },
     "GearSetId": "RuneCore_Set_Arcane"
+  },
+  "Model": "Models/Itemization/RuneCore_Armor_Arcane_Head.blockymodel",
+  "Texture": "Models/Itemization/RuneCore_Armor_Arcane_Head_Texture.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Armor_Arcane_Head.png",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
   }
 }

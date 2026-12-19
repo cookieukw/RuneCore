@@ -1,0 +1,15 @@
+{
+  "ItemTierWeights": [
+    {
+      "ItemTierId": "RuneCore_Tier_I",
+      "Weight": 1.0
+    }
+  ],
+  "RolledAffixCountWeights": [
+    {
+      "Count": 1,
+      "Weight": 1.0
+    }
+  ],
+  "FixedAffixes": []
+}

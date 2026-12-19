@@ -37,5 +37,20 @@
     "Action": {
       "Type": "AddAffix"
     }
+  },
+  "Model": "Models/Itemization/RuneCore_Augment.blockymodel",
+  "Texture": "Models/Itemization/RuneCore_Augment_AddAffix_Texture.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Augment_AddAffix.png",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
   }
 }

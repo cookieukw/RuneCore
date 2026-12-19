@@ -12,7 +12,7 @@ Definitions live under `Server/Itemization/`; items live under `Server/Item/Item
 Pieces inherit native Hytale models through `Parent`, while adding their own name, recipe, gear set and Itemization config.
 
 ### Arcane set (`RuneCore_Set_Arcane`)
-Uses the silk armor visuals (`Armor_Cloth_Silk_*`).
+Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Arcane_*` blockymodels and textures, plus custom icons. The native silk parents are kept only for armor stats/behavior inheritance.
 
 | Item | Item id | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Uses the silk armor visuals (`Armor_Cloth_Silk_*`).
 | Arcane Leggings | `RuneCore_Armor_Arcane_Legs` | 3 Mind + 1 Crystal + 4 Bolt of Silk |
 
 ### Ember set (`RuneCore_Set_Ember`)
-Uses the cindercloth armor visuals (`Armor_Cloth_Cindercloth_*`).
+Uses custom RuneCore visuals: `Common/Models/Itemization/RuneCore_Armor_Ember_*` blockymodels and textures, plus custom icons. The native cindercloth parents are kept only for armor stats/behavior inheritance.
 
 | Item | Item id | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
@@ -32,10 +32,21 @@ Uses the cindercloth armor visuals (`Armor_Cloth_Cindercloth_*`).
 | Ember Leggings | `RuneCore_Armor_Ember_Legs` | 3 Fire + 1 Crystal + 4 Bolt of Cindercloth |
 
 ### Arcane Staff
-`RuneCore_Weapon_Arcane_Staff` — uses the `Weapon_Staff_Wizard` model.
+`RuneCore_Weapon_Arcane_Staff` — uses the custom `Common/Models/Itemization/RuneCore_Arcane_Staff.blockymodel` model, its own texture and icon.
 Recipe: 3 Mind + 2 Crystal + 2 Cobalt Bar. It can roll Arcane pool affixes but does not count toward a gear set (only armor counts).
 
 All pieces above start at **RuneCore Tier I** and can upgrade to **Tier III** using the tier-upgrade augment plus the listed materials.
+
+### Creation roll profiles
+Newly crafted RuneCore equipment is automatically rolled through Hytale's native `ItemRoller` using a `RollProfile` from `Server/Itemization/RollProfiles/`:
+
+| Profile | Target tier | Rolled random affixes |
+| :--- | :--- | :--- |
+| `RuneCore_Roll_Arcane_T1` / `RuneCore_Roll_Ember_T1` | I | 1 |
+| `RuneCore_Roll_Arcane_T2` / `RuneCore_Roll_Ember_T2` | II | 2 (60%) or 3 (40%) |
+| `RuneCore_Roll_Arcane_T3` / `RuneCore_Roll_Ember_T3` | III | 3 (40%), 4 (40%) or 5 (20%) |
+
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolves the Arcane/Ember family and tier. `RuneAlchemyCraftingListener` runs after `PlayerCraftEvent`, finds freshly crafted stacks of the recipe's primary output that do not yet carry `Itemization` metadata, rolls them with `ItemRoller.roll` and reports the rolled stacks in the player's language. Stacks with existing itemization metadata or items outside RuneAlchemy pools are never touched. Test any profile directly with the native `/itemization give <item> <rollProfile>` command.
 
 ---
 
@@ -87,7 +98,7 @@ Gear set bonuses count only equipped armor pieces; the staff and active utility 
 
 ## 5. Augment items
 
-Crafted at the `Workbench`; stack up to 25. Uses the `Ingredient_Rune_Shard` model/icon.
+Crafted at the `Workbench`; stack up to 25. Uses the custom `Common/Models/Itemization/RuneCore_Augment.blockymodel` shard model with five distinct custom textures and icons (one per augment family), while retaining `Ingredient_Rune_Shard` as parent for recipe/behavior compatibility.
 
 | Item | Native action | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
@@ -105,7 +116,7 @@ Crafted at the `Workbench`; stack up to 25. Uses the `Ingredient_Rune_Shard` mod
 
 `RuneCore_Enchanting_Bench` is a craftable bench:
 - Recipe: 2 Metal + 2 Crystal + 2 Mind.
-- Uses the `Bench_Arcane` visual model.
+- Uses the custom `Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel`, custom texture and custom icon (the `Bench_Arcane` parent is kept only for item behavior registration).
 - Its `Use` interaction runs `OpenItemizationBench`, opening Hytale's native Itemization UI.
 
 Flow:

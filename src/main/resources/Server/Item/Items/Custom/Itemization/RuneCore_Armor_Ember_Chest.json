@@ -61,5 +61,20 @@
       }
     },
     "GearSetId": "RuneCore_Set_Ember"
+  },
+  "Model": "Models/Itemization/RuneCore_Armor_Ember_Chest.blockymodel",
+  "Texture": "Models/Itemization/RuneCore_Armor_Ember_Chest_Texture.png",
+  "Icon": "Icons/ItemsGenerated/RuneCore_Armor_Ember_Chest.png",
+  "IconProperties": {
+    "Scale": 1.0,
+    "Rotation": [
+      0,
+      0,
+      0
+    ],
+    "Translation": [
+      0,
+      0
+    ]
   }
 }

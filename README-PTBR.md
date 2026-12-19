@@ -572,11 +572,11 @@ O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemizatio
 ### Equipamentos encantáveis
 | Conjunto | Itens | Receita (`Workbench`) |
 | :--- | :--- | :--- |
-| **Arcano** (`RuneCore_Set_Arcane`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Arcane_*`) | Mente + Cristal + Bolt of Silk |
-| **Ígneo** (`RuneCore_Set_Ember`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Ember_*`) | Fogo + Cristal + Bolt of Cindercloth |
-| **Cajado Arcano** (`RuneCore_Weapon_Arcane_Staff`) | Cajado (modelo `Weapon_Staff_Wizard`) | 3 Mente + 2 Cristal + 2 Cobalt Bar |
+| **Arcano** (`RuneCore_Set_Arcane`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Arcane_*`), modelos/texturas/ícones próprios | Mente + Cristal + Bolt of Silk |
+| **Ígneo** (`RuneCore_Set_Ember`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Ember_*`), modelos/texturas/ícones próprios | Fogo + Cristal + Bolt of Cindercloth |
+| **Cajado Arcano** (`RuneCore_Weapon_Arcane_Staff`) | Cajado com modelo/textura/ícone próprios | 3 Mente + 2 Cristal + 2 Cobalt Bar |
 
-Todos começam no **RuneCore Tier I** e sobem até o **Tier III**.
+Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar um equipamento RuneCore novo, o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`).
 
 ### Tiers e slots
 | Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |
@@ -616,7 +616,7 @@ Todos começam no **RuneCore Tier I** e sobem até o **Tier III**.
 | `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — avança para o próximo tier | 2 Metal + 1 Éter + 1 Cristal |
 
 ### Bancada de Encantamento
-`RuneCore_Enchanting_Bench` é craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente), usa o modelo visual de `Bench_Arcane` e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
+`RuneCore_Enchanting_Bench` é craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente), usa blockymodel/textura/ícone próprios (`Blocks/Itemization/RuneCore_Enchanting_Bench*`) e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
 
 ---
 

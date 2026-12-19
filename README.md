@@ -579,11 +579,11 @@ RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and 
 ### Enchantable equipment
 | Set | Items | Recipe (`Workbench`) |
 | :--- | :--- | :--- |
-| **Arcane** (`RuneCore_Set_Arcane`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Arcane_*`) | Mind + Crystal + Bolt of Silk |
-| **Ember** (`RuneCore_Set_Ember`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Ember_*`) | Fire + Crystal + Bolt of Cindercloth |
-| **Arcane Staff** (`RuneCore_Weapon_Arcane_Staff`) | Staff (`Weapon_Staff_Wizard` model) | 3 Mind + 2 Crystal + 2 Cobalt Bar |
+| **Arcane** (`RuneCore_Set_Arcane`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Arcane_*`), custom models/textures/icons | Mind + Crystal + Bolt of Silk |
+| **Ember** (`RuneCore_Set_Ember`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Ember_*`), custom models/textures/icons | Fire + Crystal + Bolt of Cindercloth |
+| **Arcane Staff** (`RuneCore_Weapon_Arcane_Staff`) | Staff with custom model/texture/icon | 3 Mind + 2 Crystal + 2 Cobalt Bar |
 
-All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**.
+All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting new RuneCore gear runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`).
 
 ### Tiers and slots
 | Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |
@@ -623,7 +623,7 @@ All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**.
 | `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — moves the item to the next tier | 2 Metal + 1 Aether + 1 Crystal |
 
 ### Enchanting Bench
-`RuneCore_Enchanting_Bench` is crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind), uses the `Bench_Arcane` visual model and explicitly declares `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` with `OpenItemizationBench`. Using it opens Hytale's native Itemization UI; Hytale validates slots, tier-compatible ranks, costs and materials.
+`RuneCore_Enchanting_Bench` is crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind), uses its custom blockymodel/texture/icon (`Blocks/Itemization/RuneCore_Enchanting_Bench*`) and explicitly declares `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` with `OpenItemizationBench`. Using it opens Hytale's native Itemization UI; Hytale validates slots, tier-compatible ranks, costs and materials.
 
 ---
 

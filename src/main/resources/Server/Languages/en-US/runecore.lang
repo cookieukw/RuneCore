@@ -56,3 +56,4 @@ grimoire.ambiguous = Multiple spells match "{query}": {matches}
 grimoire.not_found = Spell not found: {query}
 grimoire.out_of_range = Index out of range: {query} (1-{total})
 spell.summon = Summoned {count} familiar(s): {role}.
+runealchemy.rolled = RuneAlchemy rolled {item} with profile {profile} ({count} stack(s) newly itemized).
