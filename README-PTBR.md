@@ -504,8 +504,18 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | `chain_lightning` | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano, atordoamento e arcos visuais de raio; aliados são ignorados. |
 | `frost_nova` | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s), filtrada só para inimigos (aliados são ignorados). |
 | `purify` | 20 mana + 1 Vida | 4,0s | Autocentrado: limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
+| `tornado` | 28 mana + 2 Vento | 5,0s | Tornado ancorado no mundo (5,5m) por 5s: puxão/dano inicial e depois puxão, dano e fraqueza periódicos; ignora aliados. |
+| `blizzard` | 30 mana + 2 Gelo | 5,5s | Nevasca de 6,5m por 6s: dano de gelo, lentidão e pulsos de congelamento periódicos só em inimigos. |
+| `thorns` | 20 mana + 1 Terra | 4,5s | Aura de espinhos autocentrada por 10s: resistência, dano/raiz periódicos em inimigos a 4m e pequena cura no conjurador. |
+| `vine_prison` | 24 mana + 2 Terra | 4,5s | Prende o alvo e inimigos próximos num campo de vinhas de 4,5m por 4s com dano inicial e periódico. |
+| `fire_trap` | 22 mana + 1 Fogo | 4,0s | Coloca uma armadilha armada por 8s na posição do alvo; o primeiro inimigo a 2,4m dispara explosão de 4,5m com dano alto e queimadura (6s). |
+| `flamethrower` | 24 mana + 1 Fogo | 4,5s | Canal autocentrado de 3s: varre um cone de 8,5m a cada 0,2s com partículas de fogo, dano e queimadura curta em inimigos. |
+| `summon` | 30 mana + 1 Vida | 10,0s | Autocentrado: invoca 2 aliados nativos vinculados ao dono (lobo/kweebec/golem como fallback) perto do conjurador com VFX de invocação. |
+| `void_portal` | 26 mana + 1 Vazio | 6,0s | Autocentrado: abre VFX de portal e teleporta o conjurador ~9m na direção da mira com queda lenta (3s). |
 
 **Notas dos feitiços:**
+- Os 8 feitiços de fantasia são campos/cones/invocações/teleporte persistentes na thread do mundo em `FantasySpellEffects`. Campos ticam via `ActiveBuff`/`EffectTickSystem` em posições capturadas, respeitam o multiplicador nativo de `Duration` e o metadado `AoeScale`, e usam o filtro de aliados de `SpellArea`. `flamethrower`, `thorns`, `summon` e `void_portal` são autocentrados; os demais novos feitiços exigem alvo.
+- `summon` usa `NPCPlugin.spawnNPC` com fallbacks de papéis nativos garantidos e vincula a posse por `NPCOwner.setOwner`; `void_portal` usa o componente `Teleport` do Hytale para jogadores com fallback de transform direto para outras entidades.
 - Projéteis usam os configs próprios em `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` e `RuneCore_Corruption_Orb`. Os totens usam os configs nativos `Projectile_Config_Healing_Totem_Deploy` e `Projectile_Config_Slowness_Totem_Deploy`.
 - `RuneCore_Grimoire` usa a interação nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` necessário ao `ProjectileModule.spawnProjectile`. Outros livros/grimórios continuam usando o `MagicListener`, e feitiços de projétil têm fallback de efeito direto quando conjurados fora de uma interação.
 - Feitiços de projétil podem ser disparados sem alvo na mira (aponte para o chão/ar). Feitiços autocentrados usam o conjurador; os demais exigem um alvo válido dentro do alcance.

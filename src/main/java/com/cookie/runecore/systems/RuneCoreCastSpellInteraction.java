@@ -98,11 +98,13 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction {
 
         float damageMultiplier = modifiers != null ? modifiers.getAttribute("Damage", 1f) : 1f;
         float durationMultiplier = modifiers != null ? modifiers.getAttribute("Duration", 1f) : 1f;
+        float aoeScale = modifiers != null ? modifiers.getAttribute("AoeScale", 1f) : 1f;
 
         World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
         CastContext ctx = new CastContext(playerRef, targetRef, world, Math.max(0.05, damageMultiplier));
         ctx.metadata.put("nativeAbility", Boolean.TRUE);
         ctx.metadata.put("durationMultiplier", durationMultiplier);
+        ctx.metadata.put("aoeScale", aoeScale);
         if (modifiers != null && modifiers.getElementalCauseId() != null) {
             ctx.metadata.put("elementalCause", modifiers.getElementalCauseId());
         }

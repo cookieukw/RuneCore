@@ -55,3 +55,4 @@ grimoire.spell_info = Custo de mana: {mana} | Recarga: {cooldown}
 grimoire.ambiguous = Vários feitiços correspondem a "{query}": {matches}
 grimoire.not_found = Feitiço não encontrado: {query}
 grimoire.out_of_range = Índice fora do intervalo: {query} (1-{total})
+spell.summon = {count} invocação(ões) criada(s): {role}.

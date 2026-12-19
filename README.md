@@ -511,8 +511,18 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 | `chain_lightning` | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage, stun and visible lightning arcs; allies are skipped. |
 | `frost_nova` | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s), filtered to enemies only (allies skipped). |
 | `purify` | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects, heals 4 and applies regeneration (5s). |
+| `tornado` | 28 mana + 2 Wind | 5.0s | World-anchored 5.5m whirlwind for 5s: initial pull/damage, then periodic pull, damage and weakness; allies are skipped. |
+| `blizzard` | 30 mana + 2 Ice | 5.5s | 6.5m snowstorm for 6s: periodic ice damage, slow and freeze pulses on enemies only. |
+| `thorns` | 20 mana + 1 Earth | 4.5s | Self-targeted thorn aura for 10s: resistance, periodic damage/root to enemies in 4m and light self-heal. |
+| `vine_prison` | 24 mana + 2 Earth | 4.5s | Roots the target and nearby enemies in a 4.5m vine field for 4s with initial and periodic damage. |
+| `fire_trap` | 22 mana + 1 Fire | 4.0s | Places an armed fire trap for 8s at the target position; the first enemy in 2.4m triggers a 4.5m blast with heavy damage and burn (6s). |
+| `flamethrower` | 24 mana + 1 Fire | 4.5s | Self-targeted 3s channel: sweeps an 8.5m cone every 0.2s with fire particles, damage and short burn on enemies. |
+| `summon` | 30 mana + 1 Life | 10.0s | Self-targeted: summons 2 owner-bound native allies (wolf/kweebec/golem fallback) near the caster with summon VFX. |
+| `void_portal` | 26 mana + 1 Void | 6.0s | Self-targeted: opens portal VFX and teleports the caster ~9m along the look direction with slow falling (3s). |
 
 **Spell notes:**
+- The 8 fantasy spells are persistent world-thread fields/cones/summons/teleport built in `FantasySpellEffects`. Fields tick through `ActiveBuff`/`EffectTickSystem` on captured positions, honor the native `Duration` support multiplier and `AoeScale` metadata, and use `SpellArea` ally filtering. `flamethrower`, `thorns`, `summon` and `void_portal` are self-targeted; the other new spells require a target.
+- `summon` uses `NPCPlugin.spawnNPC` with guaranteed native role fallbacks and binds ownership through `NPCOwner.setOwner`; `void_portal` uses Hytale's `Teleport` component for players with a direct transform fallback for other entities.
 - Projectiles use the custom configs in `Server/ProjectileConfigs/RuneCore/`: `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`, `RuneCore_Wind_Blade` and `RuneCore_Corruption_Orb`. Totems use the native `Projectile_Config_Healing_Totem_Deploy` and `Projectile_Config_Slowness_Totem_Deploy` configs.
 - `RuneCore_Grimoire` uses the native `RuneCore_CastGrimoire` interaction (`Root_RuneCore_Grimoire_Cast`), which supplies the `CommandBuffer` needed by `ProjectileModule.spawnProjectile`. Other books/grimoires keep using `MagicListener`, and projectile spells fall back to direct effects when cast outside an interaction.
 - Projectile spells can be fired at open air (aim at the ground/air). Self-targeted spells use the caster; other spells require a valid target within range.
@@ -653,4 +663,5 @@ Refer to [**API_USAGE.md**](API_USAGE.md) for step-by-step examples and [**docs/
 
 ## 11. License
 
-Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons
+Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+Icons located under `/icons` follow the same license terms.

@@ -130,6 +130,60 @@ public class CoreSpells {
                 .addEffect("purify", 20)
                 .addEffect("regeneration", 100);
 
+        // Fantasy expansion: tornado, blizzard, thorns, vine prison, fire trap, flamethrower,
+        // summon and void portal. Persistent fields tick on the caster's world thread.
+        Spell tornado = new Spell("tornado", (ctx) -> true)
+                .addCost("mana", 28)
+                .addEssenceRequirement(RuneElement.WIND, 2)
+                .cooldown(100)
+                .addEffect("tornado", 100);
+
+        Spell blizzard = new Spell("blizzard", (ctx) -> true)
+                .addCost("mana", 30)
+                .addEssenceRequirement(RuneElement.ICE, 2)
+                .cooldown(110)
+                .addEffect("blizzard", 120);
+
+        Spell thorns = new Spell("thorns", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 20)
+                .addEssenceRequirement(RuneElement.EARTH, 1)
+                .cooldown(90)
+                .addEffect("thorns", 200);
+
+        Spell vinePrison = new Spell("vine_prison", (ctx) -> true)
+                .addCost("mana", 24)
+                .addEssenceRequirement(RuneElement.EARTH, 2)
+                .cooldown(90)
+                .addEffect("vine_prison", 80);
+
+        Spell fireTrap = new Spell("fire_trap", (ctx) -> true)
+                .addCost("mana", 22)
+                .addEssenceRequirement(RuneElement.FIRE, 1)
+                .cooldown(80)
+                .addEffect("fire_trap", 160);
+
+        Spell flamethrower = new Spell("flamethrower", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 24)
+                .addEssenceRequirement(RuneElement.FIRE, 1)
+                .cooldown(90)
+                .addEffect("flamethrower", 60);
+
+        Spell summon = new Spell("summon", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 30)
+                .addEssenceRequirement(RuneElement.LIFE, 1)
+                .cooldown(200)
+                .addEffect("summon");
+
+        Spell voidPortal = new Spell("void_portal", (ctx) -> true)
+                .selfTarget()
+                .addCost("mana", 26)
+                .addEssenceRequirement(RuneElement.VOID, 1)
+                .cooldown(120)
+                .addEffect("void_portal");
+
         // RuneCore core runes. Mana and cooldown are paid by Hytale's native Ability system;
         // these spell definitions only contain the effect payload executed by the rune.
         Spell emberRune = new Spell("rune_ember", (ctx) -> true)
@@ -177,6 +231,14 @@ public class CoreSpells {
         core.registerSpell(chainLightning);
         core.registerSpell(frostNova);
         core.registerSpell(purify);
+        core.registerSpell(tornado);
+        core.registerSpell(blizzard);
+        core.registerSpell(thorns);
+        core.registerSpell(vinePrison);
+        core.registerSpell(fireTrap);
+        core.registerSpell(flamethrower);
+        core.registerSpell(summon);
+        core.registerSpell(voidPortal);
         core.registerSpell(emberRune);
         core.registerSpell(venomRune);
         core.registerSpell(vitalRune);
@@ -189,6 +251,8 @@ public class CoreSpells {
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
                 "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
                 "healing_totem", "slowness_totem",
-                "chain_lightning", "frost_nova", "purify"));
+                "chain_lightning", "frost_nova", "purify",
+                "tornado", "blizzard", "thorns", "vine_prison", "fire_trap",
+                "flamethrower", "summon", "void_portal"));
     }
 }

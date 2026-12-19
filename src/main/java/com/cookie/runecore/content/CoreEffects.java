@@ -743,5 +743,15 @@ public class CoreEffects {
         core.registerEffect(new RuneEffect("vulnerable_mark", 120)
             .withAsset("RuneCore_Mark")
         );
+
+        // Fantasy grimoire expansion: world-anchored fields, cones, summons and teleportation.
+        core.registerEffect(new RuneEffect("tornado", true, 0, FantasySpellEffects::tornado));
+        core.registerEffect(new RuneEffect("blizzard", true, 0, FantasySpellEffects::blizzard));
+        core.registerEffect(new RuneEffect("thorns", true, 0, FantasySpellEffects::thorns));
+        core.registerEffect(new RuneEffect("vine_prison", true, 0, FantasySpellEffects::vinePrison));
+        core.registerEffect(new RuneEffect("fire_trap", true, 0, FantasySpellEffects::fireTrap));
+        core.registerEffect(new RuneEffect("flamethrower", true, 0, FantasySpellEffects::flamethrower));
+        core.registerEffect(new RuneEffect("summon", true, 0, FantasySpellEffects::summon));
+        core.registerEffect(new RuneEffect("void_portal", true, 0, FantasySpellEffects::voidPortal));
     }
 }

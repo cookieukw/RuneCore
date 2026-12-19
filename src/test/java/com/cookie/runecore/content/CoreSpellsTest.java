@@ -28,7 +28,35 @@ class CoreSpellsTest {
                 "entangling_roots", "toxic_spores", "lightning_shock", "ice_lance",
                 "wind_blade", "corruption_orb", "healing_aura", "vulnerable_mark",
                 "healing_totem", "slowness_totem",
-                "chain_lightning", "frost_nova", "purify"), spells);
+                "chain_lightning", "frost_nova", "purify",
+                "tornado", "blizzard", "thorns", "vine_prison", "fire_trap",
+                "flamethrower", "summon", "void_portal"), spells);
+    }
+
+    @Test
+    void fantasySpellsHaveExpectedConfig() {
+        assertSpell("tornado", 28, RuneElement.WIND, 2, 100, Map.of("tornado", 100));
+        assertSpell("blizzard", 30, RuneElement.ICE, 2, 110, Map.of("blizzard", 120));
+        assertSpell("thorns", 20, RuneElement.EARTH, 90, Map.of("thorns", 200));
+        assertSpell("vine_prison", 24, RuneElement.EARTH, 2, 90, Map.of("vine_prison", 80));
+        assertSpell("fire_trap", 22, RuneElement.FIRE, 80, Map.of("fire_trap", 160));
+        assertSpell("flamethrower", 24, RuneElement.FIRE, 90, Map.of("flamethrower", 60));
+
+        Spell summon = RuneCore.get().getSpell("summon");
+        assertNotNull(summon);
+        assertTrue(summon.isSelfTargeted());
+        assertEquals(30, summon.getResourceCost().get("mana"));
+        assertEquals(1, summon.getEssenceCost().get(RuneElement.LIFE));
+        assertEquals(200, summon.getCooldownTicks());
+        assertEquals(List.of("summon"), summon.getEffectIds());
+
+        Spell portal = RuneCore.get().getSpell("void_portal");
+        assertNotNull(portal);
+        assertTrue(portal.isSelfTargeted());
+        assertEquals(26, portal.getResourceCost().get("mana"));
+        assertEquals(1, portal.getEssenceCost().get(RuneElement.VOID));
+        assertEquals(120, portal.getCooldownTicks());
+        assertEquals(List.of("void_portal"), portal.getEffectIds());
     }
 
     @Test
@@ -114,10 +142,15 @@ class CoreSpellsTest {
 
     private static void assertSpell(String id, int mana, RuneElement essence, int cooldown,
                                     Map<String, Integer> effects) {
+        assertSpell(id, mana, essence, 1, cooldown, effects);
+    }
+
+    private static void assertSpell(String id, int mana, RuneElement essence, int essenceAmount,
+                                    int cooldown, Map<String, Integer> effects) {
         Spell spell = RuneCore.get().getSpell(id);
         assertNotNull(spell, "missing spell " + id);
         assertEquals(mana, spell.getResourceCost().get("mana"), id + " mana");
-        assertEquals(1, spell.getEssenceCost().get(essence), id + " essence");
+        assertEquals(essenceAmount, spell.getEssenceCost().get(essence), id + " essence");
         assertEquals(cooldown, spell.getCooldownTicks(), id + " cooldown");
         assertEquals(effects.keySet(), new java.util.HashSet<>(spell.getEffectIds()), id + " effects");
         effects.forEach((effectId, duration) ->
