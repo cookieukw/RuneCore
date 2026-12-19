@@ -64,7 +64,7 @@ public class MagicListener {
             return;
         }
 
-        float range = spell instanceof CombatSpell combat ? combat.getRange() : SpellTargeting.DEFAULT_RANGE;
+        float range = spell.getRange();
         Ref<EntityStore> targetRef = SpellTargeting.resolve(
                 entityRef, event.getTargetEntityRef(), range, store, spell.isSelfTargeted());
         if (targetRef == null) {

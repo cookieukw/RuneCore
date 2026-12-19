@@ -99,9 +99,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        float range = spell instanceof com.cookie.runemagic.CombatSpell combat
-                ? combat.getRange()
-                : SpellTargeting.DEFAULT_RANGE;
+        float range = spell.getRange();
         World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
 
         CastContext ctx;

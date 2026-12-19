@@ -27,6 +27,7 @@ import com.cookie.runecore.systems.PotionHitSystem;
 import com.cookie.runecore.systems.PotionListener;
 import com.cookie.runecore.systems.PassiveRuneSystem;
 import com.cookie.runecore.systems.RuneAlchemyCraftingListener;
+import com.cookie.runecore.systems.RuneCoreApplyEffectInteraction;
 import com.cookie.runecore.systems.RuneCoreCastSpellInteraction;
 import com.cookie.runecore.systems.RuneCoreGrimoireCastInteraction;
 import com.cookie.runecore.systems.ui.RuneCoreHudManager;
@@ -73,6 +74,12 @@ public class Main extends JavaPlugin {
                 "RuneCore_CastSpell",
                 RuneCoreCastSpellInteraction.class,
                 RuneCoreCastSpellInteraction.CODEC
+        );
+
+        Interaction.CODEC.register(
+                "RuneCore_ApplyEffect",
+                RuneCoreApplyEffectInteraction.class,
+                RuneCoreApplyEffectInteraction.CODEC
         );
 
         Interaction.CODEC.register(

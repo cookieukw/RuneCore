@@ -34,16 +34,19 @@
           "DamageEffects": {
             "WorldParticles": [
               {
-                "SystemId": "GreenOrbImpact"
+                "SystemId": "Bubbles_Corrupted"
+              },
+              {
+                "SystemId": "Dungeon_Goblin_Void_Rift_Vortex1",
+                "Scale": 0.35
               }
             ],
             "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"
           }
         },
         {
-          "Type": "ApplyEffect",
-          "Entity": "Target",
-          "EffectId": "Poison_T1",
+          "Type": "RuneCore_ApplyEffect",
+          "EffectId": "RuneCore_Corruption",
           "Duration": 8.0
         },
         {
@@ -63,7 +66,7 @@
           "Effects": {
             "WorldParticles": [
               {
-                "SystemId": "GreenOrbImpact"
+                "SystemId": "Bubbles_Corrupted"
               }
             ],
             "WorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact"

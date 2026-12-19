@@ -44,6 +44,7 @@ public class CoreSpells {
                 .addCost("mana", 18)
                 .addEssenceRequirement(RuneElement.EARTH, 1)
                 .cooldown(60)
+                .range(32.0f)
                 .addEffect("rooted", 100);
 
         Spell toxicSpores = new Spell("toxic_spores", (ctx) -> true)
@@ -97,15 +98,13 @@ public class CoreSpells {
                 .addCost("mana", 25)
                 .addEssenceRequirement(RuneElement.LIFE, 1)
                 .cooldown(100)
-                .projectile("Projectile_Config_Healing_Totem_Deploy")
-                .addEffect("launch_healing_totem");
+                .addEffect("deploy_healing_totem");
 
         Spell slownessTotem = new Spell("slowness_totem", (ctx) -> true)
                 .addCost("mana", 20)
                 .addEssenceRequirement(RuneElement.EARTH, 1)
                 .cooldown(90)
-                .projectile("Projectile_Config_Slowness_Totem_Deploy")
-                .addEffect("launch_slowness_totem");
+                .addEffect("deploy_slowness_totem");
 
         // Second wave: chained lightning, self-centred frost nova and cleanse.
         Spell chainLightning = new Spell("chain_lightning", (ctx) -> true)
@@ -246,6 +245,7 @@ public class CoreSpells {
 
         // Native core-rune payloads covering the 13 grimoire spells added before the fantasy wave.
         Spell rootsRune = new Spell("rune_entangling_roots", (ctx) -> true)
+                .range(32.0f)
                 .addEffect("rooted", 100);
 
         Spell sporesRune = new Spell("rune_toxic_spores", (ctx) -> true)
@@ -275,12 +275,10 @@ public class CoreSpells {
                 .addEffect("vulnerable_mark", 120);
 
         Spell sanctuaryRune = new Spell("rune_healing_totem", (ctx) -> true)
-                .projectile("Projectile_Config_Healing_Totem_Deploy")
-                .addEffect("launch_healing_totem");
+                .addEffect("deploy_healing_totem");
 
         Spell mireRune = new Spell("rune_slowness_totem", (ctx) -> true)
-                .projectile("Projectile_Config_Slowness_Totem_Deploy")
-                .addEffect("launch_slowness_totem");
+                .addEffect("deploy_slowness_totem");
 
         Spell arcRune = new Spell("rune_chain_lightning", (ctx) -> true)
                 .addEffect("lightning_shock", 60)

@@ -40,8 +40,7 @@
           }
         },
         {
-          "Type": "ApplyEffect",
-          "Entity": "Target",
+          "Type": "RuneCore_ApplyEffect",
           "EffectId": "Poison_T1",
           "Duration": 7.0
         },

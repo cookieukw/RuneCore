@@ -19,7 +19,29 @@ import java.util.List;
  */
 public final class SpellVisuals {
 
+    /** One visible chain-lightning segment; jumps use a distinct arcing style. */
+    public record ArcPath(Vector3d from, Vector3d to, boolean jump) {}
+
     private SpellVisuals() {}
+
+    /**
+     * Plans visible chain-lightning arcs: always caster->primary when the caster position is
+     * available, then primary->jump1->jump2 for every secondary target.
+     */
+    public static List<ArcPath> planChainArcs(Vector3d caster, Vector3d primary, List<Vector3d> jumps) {
+        List<ArcPath> arcs = new ArrayList<>();
+        if (primary == null) return arcs;
+        if (caster != null) arcs.add(new ArcPath(new Vector3d(caster), new Vector3d(primary), false));
+        Vector3d previous = new Vector3d(primary);
+        if (jumps != null) {
+            for (Vector3d jump : jumps) {
+                if (jump == null) continue;
+                arcs.add(new ArcPath(new Vector3d(previous), new Vector3d(jump), true));
+                previous = new Vector3d(jump);
+            }
+        }
+        return arcs;
+    }
 
     /** Current position of an entity, or null when the ref/transform is unavailable. */
     public static Vector3d positionOf(Ref<EntityStore> ref, Store<EntityStore> store) {

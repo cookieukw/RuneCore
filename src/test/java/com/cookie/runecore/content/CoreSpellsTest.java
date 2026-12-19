@@ -12,6 +12,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CoreSpellsTest {
@@ -73,6 +74,14 @@ class CoreSpellsTest {
     }
 
     @Test
+    void entanglingRootsHasItsSpecificLongerRange() {
+        assertEquals(32.0f, RuneCore.get().getSpell("entangling_roots").getRange());
+        assertEquals(32.0f, RuneCore.get().getSpell("rune_entangling_roots").getRange());
+        assertEquals(com.cookie.runecore.api.SpellTargeting.DEFAULT_RANGE,
+                RuneCore.get().getSpell("toxic_bolt").getRange());
+    }
+
+    @Test
     void priorWaveCoreRunesCoverTheThirteenEarlierSpells() {
         assertRunePayload("rune_entangling_roots", false, "rooted", 100);
         assertRunePayload("rune_toxic_spores", false, "spore_blight", 160);
@@ -91,12 +100,10 @@ class CoreSpellsTest {
         assertEquals(200, aura.getEffectDurationTicks("healing_aura"));
 
         assertRunePayload("rune_vulnerable_mark", false, "vulnerable_mark", 120);
-        assertRunePayload("rune_healing_totem", false, "launch_healing_totem", null);
-        assertEquals("Projectile_Config_Healing_Totem_Deploy",
-                RuneCore.get().getSpell("rune_healing_totem").getProjectileConfigId());
-        assertRunePayload("rune_slowness_totem", false, "launch_slowness_totem", null);
-        assertEquals("Projectile_Config_Slowness_Totem_Deploy",
-                RuneCore.get().getSpell("rune_slowness_totem").getProjectileConfigId());
+        assertRunePayload("rune_healing_totem", false, "deploy_healing_totem", null);
+        assertNull(RuneCore.get().getSpell("rune_healing_totem").getProjectileConfigId());
+        assertRunePayload("rune_slowness_totem", false, "deploy_slowness_totem", null);
+        assertNull(RuneCore.get().getSpell("rune_slowness_totem").getProjectileConfigId());
 
         Spell arc = RuneCore.get().getSpell("rune_chain_lightning");
         assertNotNull(arc);
@@ -147,10 +154,20 @@ class CoreSpellsTest {
         assertProjectileSpell("corruption_orb", 22, RuneElement.VOID, 55,
                 "RuneCore_Corruption_Orb", List.of("launch_corruption_orb"));
         assertSpell("vulnerable_mark", 16, RuneElement.SHADOW, 60, Map.of("vulnerable_mark", 120));
-        assertProjectileSpell("healing_totem", 25, RuneElement.LIFE, 100,
-                "Projectile_Config_Healing_Totem_Deploy", List.of("launch_healing_totem"));
-        assertProjectileSpell("slowness_totem", 20, RuneElement.EARTH, 90,
-                "Projectile_Config_Slowness_Totem_Deploy", List.of("launch_slowness_totem"));
+        Spell healingTotem = RuneCore.get().getSpell("healing_totem");
+        Spell slownessTotem = RuneCore.get().getSpell("slowness_totem");
+        assertNotNull(healingTotem);
+        assertNotNull(slownessTotem);
+        assertEquals(List.of("deploy_healing_totem"), healingTotem.getEffectIds());
+        assertEquals(List.of("deploy_slowness_totem"), slownessTotem.getEffectIds());
+        assertNull(healingTotem.getProjectileConfigId());
+        assertNull(slownessTotem.getProjectileConfigId());
+        assertEquals(25, healingTotem.getResourceCost().get("mana"));
+        assertEquals(1, healingTotem.getEssenceCost().get(RuneElement.LIFE));
+        assertEquals(100, healingTotem.getCooldownTicks());
+        assertEquals(20, slownessTotem.getResourceCost().get("mana"));
+        assertEquals(1, slownessTotem.getEssenceCost().get(RuneElement.EARTH));
+        assertEquals(90, slownessTotem.getCooldownTicks());
     }
 
     @Test

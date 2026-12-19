@@ -134,9 +134,7 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction imple
                 ? modifiers.getAttribute(attributeOrDefault(aoeScaleAttribute, DEFAULT_AOE_SCALE_ATTRIBUTE), 1f)
                 : 1f;
 
-        float range = spell instanceof com.cookie.runemagic.CombatSpell combat
-                ? combat.getRange()
-                : SpellTargeting.DEFAULT_RANGE;
+        float range = spell.getRange();
         World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
         CastContext ctx;
         Ref<EntityStore> targetRef;

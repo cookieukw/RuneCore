@@ -14,6 +14,7 @@ public class Spell {
     private final List<String> effectIds;
     private final Map<String, Integer> effectDurationTicks;
     private int cooldownTicks = 0;
+    private float range = SpellTargeting.DEFAULT_RANGE;
     private boolean selfTargeted = false;
     private String projectileConfigId = null;
 
@@ -53,6 +54,12 @@ public class Spell {
         return this;
     }
 
+    /** Overrides the target/raycast range for this spell only (default 20 blocks). */
+    public Spell range(float blocks) {
+        this.range = blocks > 0f ? blocks : SpellTargeting.DEFAULT_RANGE;
+        return this;
+    }
+
     /** Marks the spell as affecting the caster rather than the current target. */
     public Spell selfTarget() {
         this.selfTargeted = true;
@@ -73,6 +80,7 @@ public class Spell {
     public Map<RuneElement, Integer> getEssenceCost() { return essenceCost; }
     public List<String> getEffectIds() { return effectIds; }
     public int getCooldownTicks() { return cooldownTicks; }
+    public float getRange() { return range; }
     public boolean isSelfTargeted() { return selfTargeted; }
     public String getProjectileConfigId() { return projectileConfigId; }
     public Integer getEffectDurationTicks(String effectId) { return effectDurationTicks.get(effectId); }

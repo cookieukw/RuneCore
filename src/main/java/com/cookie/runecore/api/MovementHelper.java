@@ -14,6 +14,8 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
  * Helpers for movement-based status effects: speed, jump, levitation, slow falling, frozen.
  */
@@ -197,6 +199,77 @@ public final class MovementHelper {
         }
 
         EffectHelper.spawnParticleEffect(ref, "hytale:ice_shards");
+    }
+
+
+    // ── Rooted ────────────────────────────────────────────────────────────────
+
+    /** Saved movement settings so rooting can restore a player's prior speed exactly. */
+    private record RootState(float baseSpeed, float jumpForce, float acceleration) {}
+    private static final ConcurrentHashMap<Ref<EntityStore>, RootState> ROOT_STATES = new ConcurrentHashMap<>();
+
+    public static void applyRooted(Ref<EntityStore> ref) {
+        if (ref == null) return;
+        Store<EntityStore> store = ref.getStore();
+        if (store == null) return;
+        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+        Runnable task = () -> {
+            if (!ref.isValid()) return;
+            Velocity vc = store.getComponent(ref, Velocity.getComponentType());
+            if (vc != null) vc.setZero();
+            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
+            MovementSettings settings = mm != null ? mm.getSettings() : null;
+            if (settings != null) {
+                ROOT_STATES.putIfAbsent(ref, new RootState(settings.baseSpeed, settings.jumpForce, settings.acceleration));
+                settings.baseSpeed = 0f;
+                settings.jumpForce = 0f;
+                settings.acceleration = 0f;
+                EffectHelper.syncSettings(store, ref, settings);
+            }
+            clearMovementStates(store, ref);
+        };
+        if (world != null) {
+            world.execute(task);
+        } else {
+            try { task.run(); } catch (IllegalStateException ignored) { }
+        }
+    }
+
+    public static void onRootedTick(Ref<EntityStore> ref) {
+        if (ref == null) return;
+        Store<EntityStore> store = ref.getStore();
+        if (store == null) return;
+        EffectHelper.worldExecute(ref, () -> {
+            Velocity vc = store.getComponent(ref, Velocity.getComponentType());
+            if (vc != null) vc.setZero();
+            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
+            MovementSettings settings = mm != null ? mm.getSettings() : null;
+            if (settings != null) {
+                settings.baseSpeed = 0f;
+                settings.jumpForce = 0f;
+                settings.acceleration = 0f;
+                EffectHelper.syncSettings(store, ref, settings);
+            }
+            clearMovementStates(store, ref);
+        });
+    }
+
+    public static void revertRooted(Ref<EntityStore> ref) {
+        if (ref == null) return;
+        RootState state = ROOT_STATES.remove(ref);
+        if (state == null) return;
+        Store<EntityStore> store = ref.getStore();
+        if (store == null) return;
+        EffectHelper.worldExecute(ref, () -> {
+            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
+            MovementSettings settings = mm != null ? mm.getSettings() : null;
+            if (settings != null) {
+                settings.baseSpeed = state.baseSpeed();
+                settings.jumpForce = state.jumpForce();
+                settings.acceleration = state.acceleration();
+                EffectHelper.syncSettings(store, ref, settings);
+            }
+        });
     }
 
     // ── Internal ─────────────────────────────────────────────────────────────

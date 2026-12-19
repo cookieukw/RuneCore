@@ -7,6 +7,7 @@ import com.cookie.runecore.api.MovementHelper;
 import com.cookie.runecore.api.RuneEffect;
 import com.cookie.runecore.systems.InvisibilityManager;
 import com.cookie.runecore.api.SpellArea;
+import com.cookie.runecore.api.SpellAudio;
 import com.cookie.runecore.api.SpellVisuals;
 import com.cookie.runecore.api.StatHelper;
 import com.cookie.runecore.api.StatusEffectHelper;
@@ -550,10 +551,41 @@ public class CoreEffects {
 
         core.registerEffect(new RuneEffect("rooted", 100)
             .withAsset("Root")
+            .withAction(ctx -> {
+                if (ctx.target instanceof Ref<?> raw) {
+                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
+                    MovementHelper.applyRooted(ref);
+                }
+            })
+            .withBuff(ctx -> {
+                String uid = getPlayerUuid(ctx);
+                return ActiveBuff.builder(uid, "rooted", 100)
+                    .interval(1)
+                    .onTick(ref -> MovementHelper.onRootedTick(ref))
+                    .onExpire(ref -> MovementHelper.revertRooted(ref))
+                    .build();
+            })
         );
 
         core.registerEffect(new RuneEffect("spore_blight", 160)
-            .withAsset("Poison_T2")
+            .withAsset("RuneCore_SporeBlight")
+            .withBuff(ctx -> {
+                String uid = getPlayerUuid(ctx);
+                float tickDamage = (float) (1.5 * ctx.power);
+                return ActiveBuff.builder(uid, "spore_blight", 160)
+                    .interval(20)
+                    .onTick(ref -> {
+                        StatHelper.subtractHealth(ref, tickDamage);
+                        Store<EntityStore> store = ref.getStore();
+                        if (store != null) {
+                            Vector3d pos = SpellVisuals.positionOf(ref, store);
+                            if (pos != null) {
+                                SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Spores_Yellow", pos);
+                            }
+                        }
+                    })
+                    .build();
+            })
         );
 
         core.registerEffect(new RuneEffect("lightning_shock", 60)
@@ -638,16 +670,9 @@ public class CoreEffects {
             }
         }));
 
-        // Native deployable totems (weapons/deployables projectile configs).
-        core.registerEffect(new RuneEffect("launch_healing_totem", true, 0, ctx ->
-            launchProjectile(ctx, "Projectile_Config_Healing_Totem_Deploy")
-        ));
-
-        core.registerEffect(new RuneEffect("launch_slowness_totem", true, 0, ctx -> {
-            if (!launchProjectile(ctx, "Projectile_Config_Slowness_Totem_Deploy")) {
-                fallbackEffects(ctx, "slowness");
-            }
-        }));
+        // Persistent server-owned totem deployments (do not depend on vanilla deploy-item chain).
+        core.registerEffect(new RuneEffect("deploy_healing_totem", true, 0, TotemEffects::healingTotem));
+        core.registerEffect(new RuneEffect("deploy_slowness_totem", true, 0, TotemEffects::slownessTotem));
 
         // Second wave: chain lightning, frost nova and purify.
         core.registerEffect(new RuneEffect("chain_lightning_jump", true, 0, ctx -> {
@@ -669,15 +694,24 @@ public class CoreEffects {
                 excluded.add(primaryTarget);
                 List<Ref<EntityStore>> jumps = SpellArea.enemiesInSphere(
                         casterRef, from, 5.0, 2, store, excluded);
-                Vector3d previous = from;
+                List<Vector3d> jumpPositions = new java.util.ArrayList<>();
+                for (Ref<EntityStore> ref : jumps) {
+                    Vector3d targetPos = SpellVisuals.positionOf(ref, store);
+                    if (targetPos != null) jumpPositions.add(targetPos);
+                }
+                Vector3d casterPos = SpellVisuals.positionOf(casterRef, store);
+                List<SpellVisuals.ArcPath> arcs = SpellVisuals.planChainArcs(casterPos, from, jumpPositions);
+                for (SpellVisuals.ArcPath arc : arcs) {
+                    SpellVisuals.spawnArcNow(store, arc.from(), arc.to(),
+                            arc.jump() ? "Void_Lightning" : "Lightning", 0.55);
+                    SpellVisuals.spawnParticleNow(store, arc.jump() ? "Lightning_Poof" : "Lightning_Start", arc.to());
+                }
+                SpellAudio.play(store, "SFX_Emit_Goblin_Electric_Fence_Zap", from);
+                if (!jumps.isEmpty()) {
+                    SpellAudio.play(store, "SFX_Emit_Dungeon_Goblin_Void_Thunder_Deep", from);
+                }
                 for (Ref<EntityStore> ref : jumps) {
                     if (!ref.isValid()) continue;
-                    Vector3d targetPos = SpellVisuals.positionOf(ref, store);
-                    if (targetPos != null) {
-                        SpellVisuals.spawnArcNow(store, previous, targetPos, "Lightning", 0.35);
-                        SpellVisuals.spawnParticleNow(store, "Lightning", targetPos);
-                        previous = targetPos;
-                    }
                     StatHelper.subtractHealth(ref, damage);
                     EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", 2.0f);
                 }
