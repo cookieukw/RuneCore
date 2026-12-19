@@ -112,7 +112,10 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction imple
         PlayerRef playerRef = store.getComponent(casterRef, PlayerRef.getComponentType());
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
-            if (playerRef != null) playerRef.sendMessage(Message.raw("[RuneCore] Unknown rune spell: " + spellId));
+            if (playerRef != null) {
+                playerRef.sendMessage(Message.translation("runecore.cast.unknown_spell")
+                        .param("spell", spellId));
+            }
             context.getState().state = InteractionState.Failed;
             return;
         }
@@ -151,7 +154,7 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction imple
             targetRef = SpellTargeting.resolve(
                     casterRef, context.getTargetEntity(), range, store, spell.isSelfTargeted());
             if (targetRef == null) {
-                if (playerRef != null) playerRef.sendMessage(Message.raw("[RuneCore] No target in sight."));
+                if (playerRef != null) playerRef.sendMessage(Message.translation("runecore.cast.no_target"));
                 context.getState().state = InteractionState.Failed;
                 return;
             }
@@ -169,7 +172,7 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction imple
 
         CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
         if (!result.success()) {
-            if (playerRef != null) playerRef.sendMessage(Message.raw("[RuneCore] " + result.message()));
+            if (playerRef != null) playerRef.sendMessage(result.toMessage());
             context.getState().state = InteractionState.Failed;
             return;
         }

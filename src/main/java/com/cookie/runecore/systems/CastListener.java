@@ -51,7 +51,7 @@ public class CastListener {
         Ref<EntityStore> targetRef = SpellTargeting.resolve(
                 entityRef, event.getTargetEntityRef(), SpellTargeting.DEFAULT_RANGE, store, spell.isSelfTargeted());
         if (targetRef == null) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] No target in sight."));
+            playerRef.sendMessage(Message.translation("runecore.cast.no_target"));
             return;
         }
 
@@ -59,7 +59,7 @@ public class CastListener {
         CastContext ctx = new CastContext(playerRef, targetRef, world, 1.0);
         CastResult result = RuneCore.get().castSpellResult("fireball", ctx);
         if (!result.success()) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] " + result.message()));
+            playerRef.sendMessage(result.toMessage());
         }
     }
 }

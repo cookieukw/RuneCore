@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GrimoireLocalizationTest {
@@ -76,5 +77,20 @@ class GrimoireLocalizationTest {
             assertTrue(missing.contains("{have}"), locale + " missing have placeholder: " + missing);
             assertTrue(missing.contains("{needed}"), locale + " missing needed placeholder: " + missing);
         }
+    }
+
+    @Test
+    void allSmartCastPathsUseLocalizedMessages() throws IOException {
+        String interaction = Files.readString(Path.of(
+                "src/main/java/com/cookie/runecore/systems/RuneCoreCastSpellInteraction.java"));
+        String listener = Files.readString(Path.of(
+                "src/main/java/com/cookie/runecore/systems/CastListener.java"));
+        assertFalse(interaction.contains("Message.raw(\"[RuneCore]"));
+        assertFalse(listener.contains("Message.raw(\"[RuneMagic]"));
+        assertTrue(interaction.contains("runecore.cast.unknown_spell"));
+        assertTrue(interaction.contains("runecore.cast.no_target"));
+        assertTrue(interaction.contains("result.toMessage()"));
+        assertTrue(listener.contains("runecore.cast.no_target"));
+        assertTrue(listener.contains("result.toMessage()"));
     }
 }
