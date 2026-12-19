@@ -583,7 +583,7 @@ RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and 
 | **Ember** (`RuneCore_Set_Ember`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Ember_*`), custom models/textures/icons | Fire + Crystal + Bolt of Cindercloth |
 | **Arcane Staff** (`RuneCore_Weapon_Arcane_Staff`) | Staff with custom model/texture/icon | 3 Mind + 2 Crystal + 2 Cobalt Bar |
 
-All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting new RuneCore gear runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`).
+All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting new RuneCore gear snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected.
 
 ### Tiers and slots
 | Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |

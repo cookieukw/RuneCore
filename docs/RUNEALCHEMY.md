@@ -46,7 +46,7 @@ Newly crafted RuneCore equipment is automatically rolled through Hytale's native
 | `RuneCore_Roll_Arcane_T2` / `RuneCore_Roll_Ember_T2` | II | 2 (60%) or 3 (40%) |
 | `RuneCore_Roll_Arcane_T3` / `RuneCore_Roll_Ember_T3` | III | 3 (40%), 4 (40%) or 5 (20%) |
 
-`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolves the Arcane/Ember family and tier. `RuneAlchemyCraftingListener` runs after `PlayerCraftEvent`, finds freshly crafted stacks of the recipe's primary output that do not yet carry `Itemization` metadata, rolls them with `ItemRoller.roll` and reports the rolled stacks in the player's language. Stacks with existing itemization metadata or items outside RuneAlchemy pools are never touched. Test any profile directly with the native `/itemization give <item> <rollProfile>` command.
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolves the Arcane/Ember family and tier. `RuneAlchemyCraftingListener` is an ECS system on `CraftRecipeEvent.Post` (which fires before `giveOutput`): it snapshots the player's container slots, then completes on the world task queue after the crafted output is placed. Only slots where the recipe's primary output newly appeared (previously empty or holding a different item id) are rolled with `ItemRoller.roll`; pre-existing un-itemized items in other slots—or a slot that already held the same item id—are never selected, and stacks carrying `Itemization` metadata are skipped. Results are reported in the player's language. Test any profile directly with the native `/itemization give <item> <rollProfile>` command.
 
 ---
 

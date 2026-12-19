@@ -576,7 +576,7 @@ O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemizatio
 | **Ígneo** (`RuneCore_Set_Ember`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Ember_*`), modelos/texturas/ícones próprios | Fogo + Cristal + Bolt of Cindercloth |
 | **Cajado Arcano** (`RuneCore_Weapon_Arcane_Staff`) | Cajado com modelo/textura/ícone próprios | 3 Mente + 2 Cristal + 2 Cobalt Bar |
 
-Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar um equipamento RuneCore novo, o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`).
+Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar um equipamento RuneCore novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados.
 
 ### Tiers e slots
 | Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |

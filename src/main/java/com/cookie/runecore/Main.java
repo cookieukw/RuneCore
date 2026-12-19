@@ -155,9 +155,7 @@ public class Main extends JavaPlugin {
             }
         });
         new EffectTimerListener(this.getEventRegistry());
-        this.getEventRegistry().registerGlobal(
-                com.hypixel.hytale.server.core.event.events.player.PlayerCraftEvent.class,
-                RuneAlchemyCraftingListener::onPlayerCraft);
+        this.getEntityStoreRegistry().registerSystem(new RuneAlchemyCraftingListener());
         new MagicListener(this.getEventRegistry());
         new FrozenInteractionListener(this.getEventRegistry());
         new CombatStatsManager(this.getEventRegistry());

@@ -46,7 +46,7 @@ Equipamentos RuneCore recém-fabricados são sorteados automaticamente pelo `Ite
 | `RuneCore_Roll_Arcane_T2` / `RuneCore_Roll_Ember_T2` | II | 2 (60%) ou 3 (40%) |
 | `RuneCore_Roll_Arcane_T3` / `RuneCore_Roll_Ember_T3` | III | 3 (40%), 4 (40%) ou 5 (20%) |
 
-`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolve a família Arcano/Ígneo e o tier. `RuneAlchemyCraftingListener` roda depois de `PlayerCraftEvent`, encontra pilhas recém-criadas do output principal da receita que ainda não tenham metadados de `Itemization`, sorteia com `ItemRoller.roll` e informa as pilhas no idioma do jogador. Pilhas já itemizadas ou itens fora dos pools RuneAlchemy não são tocados. Teste qualquer perfil diretamente com o comando nativo `/itemization give <item> <rollProfile>`.
+`RuneAlchemyRolls.profileIdFor(itemId, tierId)` resolve a família Arcano/Ígneo e o tier. `RuneAlchemyCraftingListener` é um sistema ECS em `CraftRecipeEvent.Post` (que dispara antes de `giveOutput`): ele tira um snapshot dos slots dos contêineres do jogador e conclui na fila de tarefas do mundo depois que a saída fabricada é colocada no inventário. Só slots onde a saída principal da receita apareceu de novo (antes vazios ou com outro item id) são sorteados com `ItemRoller.roll`; itens pré-existentes não itemizados em outros slots — ou um slot que já tinha o mesmo item id — nunca são selecionados, e pilhas com metadados de `Itemization` são ignoradas. O resultado é informado no idioma do jogador. Teste qualquer perfil diretamente com o comando nativo `/itemization give <item> <rollProfile>`.
 
 ---
 
