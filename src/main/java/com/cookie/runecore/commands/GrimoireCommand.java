@@ -327,17 +327,14 @@ public class GrimoireCommand extends AbstractPlayerCommand {
     }
 
     private Message formatSpellLine(int index, int total, String spellId, boolean active) {
-        StringBuilder line = new StringBuilder();
-        line.append(active ? " -> " : "    ");
-        line.append('[').append(index + 1).append('/').append(total).append("] ").append(spellId);
         Spell spell = RuneCore.get().getSpell(spellId);
-        if (spell != null) {
-            int mana = spell.getResourceCost().getOrDefault("mana", 0);
-            if (mana > 0) line.append("  mana ").append(mana);
-            if (spell.getCooldownTicks() > 0) {
-                line.append("  cd ").append(String.format(Locale.ROOT, "%.2fs", spell.getCooldownTicks() / 20.0));
-            }
-        }
-        return Message.raw(line.toString());
+        String marker = active ? "-> " : "   ";
+        return Message.translation("runecore.grimoire.list_entry")
+                .param("marker", marker)
+                .param("index", index + 1)
+                .param("total", total)
+                .param("spell", spellId)
+                .param("mana", GrimoireFeedback.manaCost(spell))
+                .param("cooldown", GrimoireFeedback.cooldownText(spell));
     }
 }

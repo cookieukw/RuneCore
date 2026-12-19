@@ -60,7 +60,7 @@ public class MagicListener {
         }
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] Unknown spell: " + spellId));
+            playerRef.sendMessage(Message.translation("runecore.cast.unknown_spell").param("spell", spellId));
             return;
         }
 
@@ -68,7 +68,7 @@ public class MagicListener {
         Ref<EntityStore> targetRef = SpellTargeting.resolve(
                 entityRef, event.getTargetEntityRef(), range, store, spell.isSelfTargeted());
         if (targetRef == null) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] No target in sight."));
+            playerRef.sendMessage(Message.translation("runecore.cast.no_target"));
             return;
         }
 
@@ -76,9 +76,9 @@ public class MagicListener {
         CastContext ctx = new CastContext(playerRef, targetRef, world, 1.0);
         CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
         if (result.success()) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] Cast: " + spellId));
+            playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
         } else {
-            playerRef.sendMessage(Message.raw("[RuneMagic] " + result.message()));
+            playerRef.sendMessage(result.toMessage());
         }
     }
 }

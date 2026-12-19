@@ -20,7 +20,8 @@ public final class SpellArgumentTypes {
     /** Suggests registered spell ids (prefix matches first). Accepts raw text so indexes work too. */
     public static final class SpellId extends ArgumentType<String> {
         public SpellId() {
-            super(Message.raw("spell"), Message.raw("spell id, index, or search text"), 1,
+            super(Message.translation("runecore.grimoire.arg.spell.name"),
+                    Message.translation("runecore.grimoire.arg.spell.usage"), 1,
                     "fireball", "chain_lightning", "7");
         }
 
@@ -56,7 +57,8 @@ public final class SpellArgumentTypes {
         private static final String[] ACTIONS = {"list", "search", "select", "current", "next", "prev"};
 
         public GrimoireAction() {
-            super(Message.raw("action"), Message.raw("list, search, select, current, next or prev"), 1,
+            super(Message.translation("runecore.grimoire.arg.action.name"),
+                    Message.translation("runecore.grimoire.arg.action.usage"), 1,
                     ACTIONS);
         }
 

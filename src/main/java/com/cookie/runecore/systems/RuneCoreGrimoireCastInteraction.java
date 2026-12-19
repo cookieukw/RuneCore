@@ -94,7 +94,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
         }
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] Unknown spell: " + spellId));
+            playerRef.sendMessage(Message.translation("runecore.cast.unknown_spell").param("spell", spellId));
             context.getState().state = InteractionState.Failed;
             return;
         }
@@ -116,7 +116,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             Ref<EntityStore> targetRef = SpellTargeting.resolve(
                     casterRef, context.getTargetEntity(), range, store, spell.isSelfTargeted());
             if (targetRef == null) {
-                playerRef.sendMessage(Message.raw("[RuneMagic] No target in sight."));
+                playerRef.sendMessage(Message.translation("runecore.cast.no_target"));
                 context.getState().state = InteractionState.Failed;
                 return;
             }
@@ -126,10 +126,10 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
 
         CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
         if (!result.success()) {
-            playerRef.sendMessage(Message.raw("[RuneMagic] " + result.message()));
+            playerRef.sendMessage(result.toMessage());
             context.getState().state = InteractionState.Failed;
             return;
         }
-        playerRef.sendMessage(Message.raw("[RuneMagic] Cast: " + spellId));
+        playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
     }
 }

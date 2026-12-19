@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class SwitchSpellCommand extends AbstractCommand {
     public SwitchSpellCommand() {
-        super("switchspell", "Switch active spell for RuneMagic");
+        super("switchspell", "runecore.switchspell.command.description");
     }
 
     @Override
@@ -30,7 +30,7 @@ public class SwitchSpellCommand extends AbstractCommand {
             // Console/command-block sender; handled below.
         }
         if (playerEntityRef == null || !playerEntityRef.isValid()) {
-            ctx.sendMessage(Message.raw("You must be a player to use this command."));
+            ctx.sendMessage(Message.translation("runecore.grimoire.not_player"));
             return CompletableFuture.completedFuture(null);
         }
 
@@ -45,13 +45,13 @@ public class SwitchSpellCommand extends AbstractCommand {
         String itemId = held != null && !held.isEmpty() ? held.getItemId() : null;
         List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
         if (spells.isEmpty()) {
-            player.sendMessage(Message.raw("[RuneMagic] Hold a grimoire to choose a spell."));
+            player.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
             return CompletableFuture.completedFuture(null);
         }
 
         int newIndex = GrimoireSpellState.selectNext(data, spells.size());
         if (newIndex < 0) return CompletableFuture.completedFuture(null);
-        player.sendMessage(Message.raw("[RuneMagic] Active spell: " + spells.get(newIndex)));
+        GrimoireFeedback.sendSelected(player, spells, newIndex);
 
         return CompletableFuture.completedFuture(null);
     }

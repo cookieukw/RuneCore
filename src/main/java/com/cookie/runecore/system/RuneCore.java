@@ -7,6 +7,7 @@ import com.cookie.runecore.content.CoreSpells;
 import com.cookie.runecore.content.EquipmentRegistry;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -143,12 +144,16 @@ public class RuneCore {
         Spell spell = spellRegistry.get(spellId);
         if (spell == null) {
             LOG.warning("Spell not found: " + spellId);
-            return CastResult.failure("Unknown spell: " + spellId);
+            return CastResult.failure(
+                    Message.translation("runecore.cast.unknown_spell").param("spell", spellId),
+                    "Unknown spell: " + spellId);
         }
 
         if (!spell.checkConditions(ctx)) {
             LOG.fine("Spell condition failed: " + spellId);
-            return CastResult.failure("Spell conditions not met.");
+            return CastResult.failure(
+                    Message.translation("runecore.cast.conditions_not_met"),
+                    "Spell conditions not met.");
         }
 
         boolean nativeAbilityCast = Boolean.TRUE.equals(ctx.metadata.get("nativeAbility"));
@@ -156,9 +161,9 @@ public class RuneCore {
         UUID casterId = ctx.source != null ? ctx.source.getUuid() : null;
 
         if (!nativeAbilityCast && ctx.source != null) {
-            String resourceError = validateAndConsumeResources(spell, casterRef, casterId);
-            if (resourceError != null) {
-                return CastResult.failure(resourceError);
+            CastResult resourceFailure = validateAndConsumeResources(spell, casterRef, casterId);
+            if (resourceFailure != null) {
+                return resourceFailure;
             }
         }
 
@@ -209,11 +214,14 @@ public class RuneCore {
         if (playerId != null) spellCooldowns.remove(playerId);
     }
 
-    private String validateAndConsumeResources(Spell spell, Ref<EntityStore> casterRef, UUID casterId) {
+    private CastResult validateAndConsumeResources(Spell spell, Ref<EntityStore> casterRef, UUID casterId) {
         if (casterId != null) {
             int remaining = getRemainingCooldownTicks(casterId, spell.getId());
             if (remaining > 0) {
-                return String.format(Locale.ROOT, "On cooldown (%.1fs).", remaining / 20.0);
+                String seconds = String.format(Locale.ROOT, "%.1f", remaining / 20.0);
+                return CastResult.failure(
+                        Message.translation("runecore.cast.on_cooldown").param("seconds", seconds),
+                        "On cooldown (" + seconds + "s).");
             }
         }
 
@@ -235,7 +243,13 @@ public class RuneCore {
         if (manaCost > 0) {
             if (manaValue == null || manaValue.get() < manaCost) {
                 float current = manaValue != null ? manaValue.get() : 0f;
-                return String.format(Locale.ROOT, "Not enough mana (%.0f/%.0f).", current, (float) manaCost);
+                String currentText = String.format(Locale.ROOT, "%.0f", current);
+                String costText = String.format(Locale.ROOT, "%.0f", (float) manaCost);
+                return CastResult.failure(
+                        Message.translation("runecore.cast.not_enough_mana")
+                                .param("current", currentText)
+                                .param("cost", costText),
+                        "Not enough mana (" + currentText + "/" + costText + ").");
             }
         }
 
@@ -260,9 +274,16 @@ public class RuneCore {
             }
             for (Map.Entry<RuneElement, Integer> entry : remainingEssences.entrySet()) {
                 int have = found.getOrDefault(entry.getKey(), 0);
-                if (have < entry.getValue()) {
-                    return "Missing essence: " + entry.getKey().name().toLowerCase(Locale.ROOT)
-                            + " (" + have + "/" + entry.getValue() + ").";
+                int needed = entry.getValue();
+                if (have < needed) {
+                    RuneElement element = entry.getKey();
+                    Message localized = Message.translation("runecore.cast.missing_essence")
+                            .param("essence", Message.translation(essenceNameKey(element)))
+                            .param("have", have)
+                            .param("needed", needed);
+                    return CastResult.failure(localized,
+                            "Missing essence: " + element.name().toLowerCase(Locale.ROOT)
+                                    + " (" + have + "/" + needed + ").");
                 }
             }
         }
@@ -296,6 +317,20 @@ public class RuneCore {
         if (itemId == null) return null;
         Essence essence = essenceRegistry.get(itemId);
         return essence != null ? essence.element() : null;
+    }
+
+    /** Localized item-name translation key for an element's registered essence. */
+    String essenceNameKey(RuneElement element) {
+        if (element != null) {
+            List<Essence> essences = essencesByElement.get(element);
+            if (essences != null && !essences.isEmpty()) {
+                return "server.items." + essences.get(0).id() + ".name";
+            }
+            String name = element.name();
+            String pascal = name.charAt(0) + name.substring(1).toLowerCase(Locale.ROOT);
+            return "server.items.Ingredient_" + pascal + "_Essence.name";
+        }
+        return "server.items.Ingredient_Fire_Essence.name";
     }
 
     private static List<ItemContainer> inventoryContainers(Store<EntityStore> store, Ref<EntityStore> ref) {
