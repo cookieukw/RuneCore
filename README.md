@@ -548,6 +548,21 @@ The **Grimoire (`RuneCore_Grimoire`)** is crafted at the `Workbench` (2 Mind + 1
 | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passive | +6 physical damage | 2 Blood + 1 Earth |
 | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="32"> | **Aegis** (`RuneCore_Passive_Aegis`) | Passive | +5% damage reduction | 2 Metal + 1 Crystal |
 | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="32"> | **Piercing** (`RuneCore_Passive_Piercing`) | Passive | +8 armor penetration | 2 Crystal + 1 Blood |
+| <img src="icons/runes/RuneCore_Rune_Tempest.svg" height="32"> | **Tempest** (`RuneCore_Rune_Tempest`) | Core | 35 mana, 5s cooldown; casts `rune_tornado` (tornado field) | 2 Wind + 1 Crystal |
+| <img src="icons/runes/RuneCore_Rune_Glacier.svg" height="32"> | **Glacier** (`RuneCore_Rune_Glacier`) | Core | 35 mana, 6s cooldown; casts `rune_blizzard` (blizzard field) | 2 Ice + 1 Water |
+| <img src="icons/runes/RuneCore_Rune_Bramble.svg" height="32"> | **Bramble** (`RuneCore_Rune_Bramble`) | Core | 28 mana, 4.5s cooldown; casts `rune_thorns` (self thorn aura) | 2 Earth + 1 Life |
+| <img src="icons/runes/RuneCore_Rune_Vine.svg" height="32"> | **Vine** (`RuneCore_Rune_Vine`) | Core | 30 mana, 4.5s cooldown; casts `rune_vine_prison` (vine root field) | 2 Earth + 1 Poison |
+| <img src="icons/runes/RuneCore_Rune_Cinder.svg" height="32"> | **Cinder** (`RuneCore_Rune_Cinder`) | Core | 28 mana, 4s cooldown; casts `rune_fire_trap` (armed trap) | 2 Fire + 1 Earth |
+| <img src="icons/runes/RuneCore_Rune_Inferno.svg" height="32"> | **Inferno** (`RuneCore_Rune_Inferno`) | Core | 30 mana, 4.5s cooldown; casts `rune_flamethrower` (cone channel) | 2 Fire + 1 Chaos |
+| <img src="icons/runes/RuneCore_Rune_Beast.svg" height="32"> | **Beast** (`RuneCore_Rune_Beast`) | Core | 35 mana, 10s cooldown; casts `rune_summon` (two owned familiars) | 2 Life + 1 Blood |
+| <img src="icons/runes/RuneCore_Rune_Rift.svg" height="32"> | **Rift** (`RuneCore_Rune_Rift`) | Core | 32 mana, 6s cooldown; casts `rune_void_portal` (void blink + portal VFX) | 2 Void + 1 Aether |
+| <img src="icons/runes/RuneCore_Rune_Cascade.svg" height="32"> | **Cascade** (`RuneCore_Rune_Cascade`) | Support | +25% `AoeScale` (requires `Aoe`) | 1 Wind + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Venomous.svg" height="32"> | **Venomous** (`RuneCore_Rune_Venomous`) | Support | Poison abilities also apply `Poison_T1` (requires `Poison`) | 1 Poison + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Searing.svg" height="32"> | **Searing** (`RuneCore_Rune_Searing`) | Support | Fire abilities also apply `Flame_Staff_Burn` (requires `Fire`) | 1 Fire + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Channeling.svg" height="32"> | **Channeling** (`RuneCore_Rune_Channeling`) | Support | -20% mana cost (requires `Duration`) | 1 Time + 1 Mind |
+| <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passive | +4 armor and +3% damage reduction | 2 Metal + 1 Earth |
+| <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passive | +8 magic penetration | 2 Mind + 1 Crystal |
+| <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passive | +5 true damage | 2 Blood + 1 Crystal |
 
 **How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
 

@@ -60,6 +60,19 @@ public class PassiveRuneSystem extends EntityEventSystem<EntityStore, InventoryC
         Map<String, Float> piercing = new LinkedHashMap<>();
         piercing.put("armorPenetration", 8f);
         PASSIVES.put(PASSIVE_PREFIX + "Piercing", piercing);
+
+        Map<String, Float> bulwark = new LinkedHashMap<>();
+        bulwark.put("armor", 4f);
+        bulwark.put("damageReduction", 0.03f);
+        PASSIVES.put(PASSIVE_PREFIX + "Bulwark", bulwark);
+
+        Map<String, Float> sorcery = new LinkedHashMap<>();
+        sorcery.put("magicPenetration", 8f);
+        PASSIVES.put(PASSIVE_PREFIX + "Sorcery", sorcery);
+
+        Map<String, Float> executioner = new LinkedHashMap<>();
+        executioner.put("trueDamage", 5f);
+        PASSIVES.put(PASSIVE_PREFIX + "Executioner", executioner);
     }
 
     public PassiveRuneSystem() {

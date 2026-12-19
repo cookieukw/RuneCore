@@ -1,0 +1,67 @@
+{
+  "TranslationProperties": {
+    "Name": "Vine Rune",
+    "Description": "Core rune. Entombs the target in a vine prison that roots and damages nearby enemies."
+  },
+  "Categories": [
+    "Items.Ingredients"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_Rune_Vine.png",
+  "Quality": "Rare",
+  "ItemLevel": 15,
+  "Model": "Items/Runes/Rune_Ability.blockymodel",
+  "Texture": "Items/Runes/Rune_Textures/RuneCore_Rune_Vine.png",
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.75,
+    "Rotation": [
+      0,
+      30,
+      15
+    ],
+    "Translation": [
+      4,
+      -18
+    ]
+  },
+  "MaxStack": 1,
+  "Scale": 0.8,
+  "ItemSoundSetId": "ISS_Items_Gems",
+  "Ability": {
+    "Slot": "Core",
+    "Cooldown": 4.5,
+    "Cost": 30,
+    "CostType": "Mana",
+    "AbilityKeywords": [
+      "Damage",
+      "Elemental",
+      "Earth",
+      "Aoe",
+      "Duration"
+    ],
+    "Cast": "Root_RuneCore_Vine"
+  },
+  "Recipe": {
+    "TimeSeconds": 2.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Earth_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Poison_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

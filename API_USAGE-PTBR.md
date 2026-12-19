@@ -377,6 +377,11 @@ Passivas atuais:
 | `RuneCore_Passive_Battle` | +6 dano físico |
 | `RuneCore_Passive_Aegis` | +5% de redução de dano |
 | `RuneCore_Passive_Piercing` | +8 de penetração de armadura |
+| `RuneCore_Passive_Bulwark` | +4 armadura e +3% de redução de dano |
+| `RuneCore_Passive_Sorcery` | +8 de penetração mágica |
+| `RuneCore_Passive_Executioner` | +5 de dano verdadeiro |
+
+A expansão de fantasia também adiciona 8 runas de núcleo (`RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`) ligadas a `rune_tornado`, `rune_blizzard`, `rune_thorns`, `rune_vine_prison`, `rune_fire_trap`, `rune_flamethrower`, `rune_summon` e `rune_void_portal`, mais 4 runas de suporte (`_Cascade` escala `AoeScale`, `_Venomous` aplica `Poison_T1`, `_Searing` aplica `Flame_Staff_Burn`, `_Channeling` reduz custo de `Duration`). `RuneCoreCastSpellInteraction` agora encaminha `AoeScale` de `ImpactModifiers` em `ctx.metadata["aoeScale"]`, lido pelos efeitos persistentes de área.
 
 ---
 

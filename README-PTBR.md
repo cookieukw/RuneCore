@@ -541,6 +541,21 @@ O **Grimório (`RuneCore_Grimoire`)** é craftável na `Workbench` (2 Mente + 1 
 | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="32"> | **Battle** (`RuneCore_Passive_Battle`) | Passiva | +6 dano físico | 2 Sangue + 1 Terra |
 | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="32"> | **Aegis** (`RuneCore_Passive_Aegis`) | Passiva | +5% de redução de dano | 2 Metal + 1 Cristal |
 | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="32"> | **Piercing** (`RuneCore_Passive_Piercing`) | Passiva | +8 penetração de armadura | 2 Cristal + 1 Sangue |
+| <img src="icons/runes/RuneCore_Rune_Tempest.svg" height="32"> | **Tempest** (`RuneCore_Rune_Tempest`) | Núcleo | 35 mana, cooldown 5s; conjura `rune_tornado` (campo de tornado) | 2 Vento + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Glacier.svg" height="32"> | **Glacier** (`RuneCore_Rune_Glacier`) | Núcleo | 35 mana, cooldown 6s; conjura `rune_blizzard` (campo de nevasca) | 2 Gelo + 1 Água |
+| <img src="icons/runes/RuneCore_Rune_Bramble.svg" height="32"> | **Bramble** (`RuneCore_Rune_Bramble`) | Núcleo | 28 mana, cooldown 4,5s; conjura `rune_thorns` (aura de espinhos) | 2 Terra + 1 Vida |
+| <img src="icons/runes/RuneCore_Rune_Vine.svg" height="32"> | **Vine** (`RuneCore_Rune_Vine`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_vine_prison` (prisão de vinhas) | 2 Terra + 1 Veneno |
+| <img src="icons/runes/RuneCore_Rune_Cinder.svg" height="32"> | **Cinder** (`RuneCore_Rune_Cinder`) | Núcleo | 28 mana, cooldown 4s; conjura `rune_fire_trap` (armadilha de fogo) | 2 Fogo + 1 Terra |
+| <img src="icons/runes/RuneCore_Rune_Inferno.svg" height="32"> | **Inferno** (`RuneCore_Rune_Inferno`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_flamethrower` (cone de fogo) | 2 Fogo + 1 Caos |
+| <img src="icons/runes/RuneCore_Rune_Beast.svg" height="32"> | **Beast** (`RuneCore_Rune_Beast`) | Núcleo | 35 mana, cooldown 10s; conjura `rune_summon` (duas invocações) | 2 Vida + 1 Sangue |
+| <img src="icons/runes/RuneCore_Rune_Rift.svg" height="32"> | **Rift** (`RuneCore_Rune_Rift`) | Núcleo | 32 mana, cooldown 6s; conjura `rune_void_portal` (teleporte com portal) | 2 Vazio + 1 Éter |
+| <img src="icons/runes/RuneCore_Rune_Cascade.svg" height="32"> | **Cascade** (`RuneCore_Rune_Cascade`) | Suporte | +25% de `AoeScale` (requer `Aoe`) | 1 Vento + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Venomous.svg" height="32"> | **Venomous** (`RuneCore_Rune_Venomous`) | Suporte | Habilidades de Veneno também aplicam `Poison_T1` (requer `Poison`) | 1 Veneno + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Searing.svg" height="32"> | **Searing** (`RuneCore_Rune_Searing`) | Suporte | Habilidades de Fogo também aplicam `Flame_Staff_Burn` (requer `Fire`) | 1 Fogo + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Channeling.svg" height="32"> | **Channeling** (`RuneCore_Rune_Channeling`) | Suporte | -20% de custo de mana (requer `Duration`) | 1 Tempo + 1 Mente |
+| <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passiva | +4 armadura e +3% de redução de dano | 2 Metal + 1 Terra |
+| <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passiva | +8 penetração mágica | 2 Mente + 1 Cristal |
+| <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passiva | +5 de dano verdadeiro | 2 Sangue + 1 Cristal |
 
 **Como usar:** runas de núcleo são encaixadas na bancada de habilidades (`Bench_Abilities`) e usadas com `Ability2`/`Ability3` segurando uma arma; mana e cooldown são pagos pelo sistema nativo. Cada linha aceita 1 núcleo + até 2 suportes; suportes iguais empilham. Runas passivas ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até `maxPassiveRunes` em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga); passivas nos slots têm prioridade sobre as da mochila.
 

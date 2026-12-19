@@ -373,6 +373,11 @@ Current passives:
 | `RuneCore_Passive_Battle` | +6 physical damage |
 | `RuneCore_Passive_Aegis` | +5% damage reduction |
 | `RuneCore_Passive_Piercing` | +8 armor penetration |
+| `RuneCore_Passive_Bulwark` | +4 armor and +3% damage reduction |
+| `RuneCore_Passive_Sorcery` | +8 magic penetration |
+| `RuneCore_Passive_Executioner` | +5 true damage |
+
+The fantasy expansion also adds 8 core runes (`RuneCore_Rune_Tempest`, `_Glacier`, `_Bramble`, `_Vine`, `_Cinder`, `_Inferno`, `_Beast`, `_Rift`) mapped to `rune_tornado`, `rune_blizzard`, `rune_thorns`, `rune_vine_prison`, `rune_fire_trap`, `rune_flamethrower`, `rune_summon` and `rune_void_portal`, plus 4 support runes (`_Cascade` scaling `AoeScale`, `_Venomous` applying `Poison_T1`, `_Searing` applying `Flame_Staff_Burn`, `_Channeling` reducing `Duration` costs). `RuneCoreCastSpellInteraction` now forwards `AoeScale` from `ImpactModifiers` as `ctx.metadata["aoeScale"]`, which the persistent area effects read.
 
 ---
 

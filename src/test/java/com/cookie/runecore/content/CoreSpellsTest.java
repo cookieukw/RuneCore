@@ -60,6 +60,30 @@ class CoreSpellsTest {
     }
 
     @Test
+    void fantasyCoreRunesReferenceMatchingPayloads() {
+        assertRunePayload("rune_tornado", false, "tornado", 100);
+        assertRunePayload("rune_blizzard", false, "blizzard", 120);
+        assertRunePayload("rune_thorns", true, "thorns", 200);
+        assertRunePayload("rune_vine_prison", false, "vine_prison", 80);
+        assertRunePayload("rune_fire_trap", false, "fire_trap", 160);
+        assertRunePayload("rune_flamethrower", true, "flamethrower", 60);
+        assertRunePayload("rune_summon", true, "summon", null);
+        assertRunePayload("rune_void_portal", true, "void_portal", null);
+    }
+
+    private static void assertRunePayload(String id, boolean selfTargeted, String effectId, Integer duration) {
+        Spell spell = RuneCore.get().getSpell(id);
+        assertNotNull(spell, "missing rune spell " + id);
+        assertEquals(selfTargeted, spell.isSelfTargeted(), id + " self target");
+        assertEquals(List.of(effectId), spell.getEffectIds(), id + " effects");
+        assertTrue(spell.getResourceCost().isEmpty(), id + " mana is paid by the native ability");
+        assertEquals(0, spell.getCooldownTicks(), id + " cooldown is paid by the native ability");
+        if (duration != null) {
+            assertEquals(duration, spell.getEffectDurationTicks(effectId), id + " duration");
+        }
+    }
+
+    @Test
     void originalOffensiveSpellsLaunchProjectiles() {
         assertProjectileSpell("fireball", 20, RuneElement.FIRE, 40,
                 "RuneCore_Fireball", List.of("launch_fireball"));

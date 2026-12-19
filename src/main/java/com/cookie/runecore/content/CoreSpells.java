@@ -214,6 +214,36 @@ public class CoreSpells {
                 .addEffect("resistance", 240)
                 .addEffect("fire_resistance", 200);
 
+        // Native core-rune payloads for the fantasy expansion. Costs and cooldowns live on the
+        // Ability items and are paid by Hytale's native ability chain.
+        Spell tempestRune = new Spell("rune_tornado", (ctx) -> true)
+                .addEffect("tornado", 100);
+
+        Spell glacierRune = new Spell("rune_blizzard", (ctx) -> true)
+                .addEffect("blizzard", 120);
+
+        Spell brambleRune = new Spell("rune_thorns", (ctx) -> true)
+                .selfTarget()
+                .addEffect("thorns", 200);
+
+        Spell vineRune = new Spell("rune_vine_prison", (ctx) -> true)
+                .addEffect("vine_prison", 80);
+
+        Spell cinderRune = new Spell("rune_fire_trap", (ctx) -> true)
+                .addEffect("fire_trap", 160);
+
+        Spell infernoRune = new Spell("rune_flamethrower", (ctx) -> true)
+                .selfTarget()
+                .addEffect("flamethrower", 60);
+
+        Spell beastRune = new Spell("rune_summon", (ctx) -> true)
+                .selfTarget()
+                .addEffect("summon");
+
+        Spell riftRune = new Spell("rune_void_portal", (ctx) -> true)
+                .selfTarget()
+                .addEffect("void_portal");
+
         core.registerSpell(fireball);
         core.registerSpell(toxicBolt);
         core.registerSpell(frostBolt);
@@ -245,6 +275,14 @@ public class CoreSpells {
         core.registerSpell(frostRune);
         core.registerSpell(stormRune);
         core.registerSpell(wardRune);
+        core.registerSpell(tempestRune);
+        core.registerSpell(glacierRune);
+        core.registerSpell(brambleRune);
+        core.registerSpell(vineRune);
+        core.registerSpell(cinderRune);
+        core.registerSpell(infernoRune);
+        core.registerSpell(beastRune);
+        core.registerSpell(riftRune);
 
         core.registerGrimoire("runecore_grimoire", List.of(
                 "fireball", "toxic_bolt", "frost_bolt", "mend",

@@ -55,5 +55,12 @@ class PassiveRuneSystemTest {
         Set<String> selected = PassiveRuneSystem.selectPassiveRuneIds(
                 List.of(AEGIS), List.of(PIERCING), 8);
         assertEquals(List.of(AEGIS, PIERCING), List.copyOf(selected));
+
+        String bulwark = PassiveRuneSystem.PASSIVE_PREFIX + "Bulwark";
+        String sorcery = PassiveRuneSystem.PASSIVE_PREFIX + "Sorcery";
+        String executioner = PassiveRuneSystem.PASSIVE_PREFIX + "Executioner";
+        Set<String> expansion = PassiveRuneSystem.selectPassiveRuneIds(
+                List.of(bulwark, sorcery), List.of(executioner, "RuneCore_Rune_Tempest"), 8);
+        assertEquals(List.of(bulwark, sorcery, executioner), List.copyOf(expansion));
     }
 }
