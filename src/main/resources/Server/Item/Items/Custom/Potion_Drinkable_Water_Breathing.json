@@ -20,7 +20,7 @@
       "Color": "#144"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Water_Breathing.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Water_Breathing.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

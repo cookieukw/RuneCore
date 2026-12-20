@@ -20,7 +20,7 @@
       "Color": "#135"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Speed.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Speed.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

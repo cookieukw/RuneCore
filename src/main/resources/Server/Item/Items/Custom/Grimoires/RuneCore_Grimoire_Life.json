@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Weapons"
   ],
-  "Icon": "Icons/ItemsGenerated/RuneCore_Grimoire_Life.png",
+  "Icon": "Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png",
   "Quality": "Rare",
   "ItemLevel": 20,
   "Model": "Items/Weapons/Spellbook/Grimoire.blockymodel",

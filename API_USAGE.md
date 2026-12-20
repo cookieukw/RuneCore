@@ -367,8 +367,8 @@ and/or `OnHitEffects` (e.g. `"Burn"`) gated by keywords. Java-side integration w
   custom atlas textures `Common/Items/Runes/Rune_Textures/RuneCore_*.png` painted on
   the real UV regions (socket icon + glow overlay). Regenerate with
   `python3 scripts/generate_rune_textures.py`; `--check` verifies drift.
-- RuneCore icons: SVG sources in `icons/runes/` and 64×64 PNGs in
-  `Common/Icons/ItemsGenerated/RuneCore_*.png`.
+- RuneCore icons: SVG sources in `icons/runes/` and organized 64×64 PNGs in
+  `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` and `Common/Icons/Items/RuneCore/Passives/`.
 
 ---
 

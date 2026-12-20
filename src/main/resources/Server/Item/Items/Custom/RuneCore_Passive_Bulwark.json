@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Ingredients"
   ],
-  "Icon": "Icons/ItemsGenerated/RuneCore_Passive_Bulwark.png",
+  "Icon": "Icons/Items/RuneCore/Passives/RuneCore_Passive_Bulwark.png",
   "Quality": "Uncommon",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Modifier.blockymodel",

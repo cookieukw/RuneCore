@@ -60,7 +60,7 @@ class WorldMagicAssetsTest {
                     json.get("Model").getAsString(), name + " dedicated model");
             assertEquals("Items/World/RuneCore_Artifact_" + name + "_Texture.png",
                     json.get("Texture").getAsString(), name + " texture");
-            assertEquals("Icons/ItemsGenerated/RuneCore_Artifact_" + name + ".png",
+            assertEquals("Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_" + name + ".png",
                     json.get("Icon").getAsString(), name + " icon");
             assertEquals(0.2, json.get("Scale").getAsDouble(), 0.0001, name + " 4x model scale");
             assertEquals("RuneCore_GenericItemUse", json.getAsJsonObject("Interactions")
@@ -98,7 +98,7 @@ class WorldMagicAssetsTest {
                     json.get("Model").getAsString(), name + " dedicated model");
             assertEquals("Items/World/RuneCore_WorldRune_" + name + "_Texture.png",
                     json.get("Texture").getAsString(), name + " texture");
-            assertEquals("Icons/ItemsGenerated/RuneCore_WorldRune_" + name + ".png",
+            assertEquals("Icons/Items/RuneCore/WorldMagic/RuneCore_WorldRune_" + name + ".png",
                     json.get("Icon").getAsString(), name + " icon");
             assertEquals(0.2, json.get("Scale").getAsDouble(), 0.0001, name + " 4x model scale");
             assertEquals(5, json.get("MaxStack").getAsInt(), name + " max stack");
@@ -135,7 +135,7 @@ class WorldMagicAssetsTest {
         assertEquals("RuneCore_UseAltar", block.getAsJsonObject("Interactions").getAsJsonObject("Use")
                 .getAsJsonArray("Interactions").get(0).getAsJsonObject().get("Type").getAsString());
         assertTrue(json.has("Recipe"), "altar recipe must remain");
-        assertEquals("Icons/ItemsGenerated/RuneCore_RuneAltar.png", json.get("Icon").getAsString());
+        assertEquals("Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png", json.get("Icon").getAsString());
 
         validateModelAndAtlas("src/main/resources/Common/Blocks/RuneAltar.blockymodel", 21, 512, 512, false);
         BufferedImage atlas = ImageIO.read(Path.of("src/main/resources/Common/Blocks/RuneAltar_texture.png").toFile());
@@ -156,14 +156,14 @@ class WorldMagicAssetsTest {
     void allWorldMagicIconsAreDistinctAndGeneratorIsRepeatable() throws Exception {
         Set<String> hashes = new HashSet<>();
         for (String name : ARTIFACT_BOXES.keySet()) {
-            hashes.add(digest(Path.of("src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Artifact_"
+            hashes.add(digest(Path.of("src/main/resources/Common/Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_"
                     + name + ".png")));
         }
         for (String name : WORLD_RUNE_BOXES.keySet()) {
-            hashes.add(digest(Path.of("src/main/resources/Common/Icons/ItemsGenerated/RuneCore_WorldRune_"
+            hashes.add(digest(Path.of("src/main/resources/Common/Icons/Items/RuneCore/WorldMagic/RuneCore_WorldRune_"
                     + name + ".png")));
         }
-        hashes.add(digest(Path.of("src/main/resources/Common/Icons/ItemsGenerated/RuneCore_RuneAltar.png")));
+        hashes.add(digest(Path.of("src/main/resources/Common/Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png")));
         assertEquals(9, hashes.size(), "all 9 World Magic icons must be visually distinct");
         String script = Files.readString(Path.of("scripts/generate_artifact_assets.py"));
         assertTrue(script.contains("--check"), "generator must support --check");

@@ -12,11 +12,11 @@ item/block icons.
 Generated outputs:
   * Common/Items/Itemization/RuneCore_Augment.blockymodel
   * Common/Items/Itemization/RuneCore_Augment_*_Texture.png (5)
-  * Common/Icons/ItemsGenerated/RuneCore_Augment_*.png (5)
+  * Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Augment_*.png (5)
   * icons/runealchemy/RuneCore_Augment_*.png (5 gallery copies)
   * Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel
   * Common/Blocks/Itemization/RuneCore_Enchanting_Bench_Texture.png
-  * Common/Icons/ItemsGenerated/RuneCore_Enchanting_Bench.png
+  * Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Enchanting_Bench.png
   * icons/runealchemy/RuneCore_Enchanting_Bench.png
 
 The item JSONs keep the same IDs/recipes/interactions; they only set model
@@ -24,6 +24,11 @@ scales for high-resolution atlases:
   * each RuneCore_Augment_*.json: "Scale": 0.2 (4x model units, same size)
   * RuneCore_Enchanting_Bench.json: BlockType."CustomModelScale": 0.5
     (2x model units, same footprint)
+
+Item icons live under ``Common/Icons/Items/RuneCore/RuneAlchemy/``. Existing icon PNGs at
+those paths are preserved as editable source art; only missing icons fall back to
+the procedural drawing helpers, while the ``icons/runealchemy/`` gallery copies are
+always kept byte-identical to the RuneCore icons.
 
 Requires Python 3 with numpy and Pillow.
 
@@ -48,7 +53,7 @@ RES = ROOT / "src/main/resources"
 ITEM_DIR = RES / "Server/Item/Items/Custom/Itemization"
 AUG_MODEL = RES / "Common/Items/Itemization/RuneCore_Augment.blockymodel"
 BENCH_MODEL = RES / "Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel"
-ICON_DIR = RES / "Common/Icons/ItemsGenerated"
+ICON_DIR = RES / "Common/Icons/Items/RuneCore/RuneAlchemy"
 GALLERY_DIR = ROOT / "icons/runealchemy"
 
 FACES = ["back", "right", "front", "left", "top", "bottom"]
@@ -1118,14 +1123,17 @@ def main():
          png_bytes(bench_tex.image()))
 
     for suffix, symbol, crystal, trim in AUGMENTS:
-        icon = draw_augment_icon(crystal, symbol)
         name = f"RuneCore_Augment_{suffix}.png"
-        emit(ICON_DIR / name, png_bytes(icon))
-        emit(GALLERY_DIR / name, png_bytes(icon))
+        icon_path = ICON_DIR / name
+        icon_data = icon_path.read_bytes() if icon_path.exists() else png_bytes(draw_augment_icon(crystal, symbol))
+        emit(icon_path, icon_data)
+        emit(GALLERY_DIR / name, icon_data)
 
-    bench_icon = draw_bench_icon()
-    emit(ICON_DIR / "RuneCore_Enchanting_Bench.png", png_bytes(bench_icon))
-    emit(GALLERY_DIR / "RuneCore_Enchanting_Bench.png", png_bytes(bench_icon))
+    bench_name = "RuneCore_Enchanting_Bench.png"
+    bench_icon_path = ICON_DIR / bench_name
+    bench_icon_data = bench_icon_path.read_bytes() if bench_icon_path.exists() else png_bytes(draw_bench_icon())
+    emit(bench_icon_path, bench_icon_data)
+    emit(GALLERY_DIR / bench_name, bench_icon_data)
 
     if args.check:
         if changed:

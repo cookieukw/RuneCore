@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Fire Resistance"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Fire_Resistance.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Fire_Resistance.png",
   "IconProperties": {
     "Rotation": [
       22.5,

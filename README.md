@@ -42,6 +42,9 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 
 ## 2. Visual Gallery
 
+**Item icon tree:** all 145 local RuneCore item icons live under `Common/Icons/Items/RuneCore/`: `Essences/` (20), `Potions/Drinkable/` (26), `Potions/Throwable/` (26), `Potions/Base/` (2 base templates), `Runes/Core/` (27), `Runes/Support/` (11), `Passives/` (8), `Grimoires/` (9), `RuneAlchemy/` (7) and `WorldMagic/` (9). Item JSONs reference `Icons/Items/RuneCore/<Category>/<file>.png`; RuneCore no longer ships icons from `Common/Icons/ItemsGenerated/`. Native/override refs without a local file stay on valid native `Icons/ItemsGenerated/...` paths: `Food_Egg_DarkGreen/LightBlue/White`, `Ingredient_Life_Essence_Concentrated`, `Ingredient_Voidheart`, `Weapon_Spellbook_Grimoire_Purple` and `Weapon_Staff_Thorium` (8 item refs). Generators read/write the organized paths, preserve existing editable icon PNGs and keep external `icons/` gallery copies in sync; themed grimoire icons are still generated under `Grimoires/`. Hytale's native `Item.Icon` validator only permits the roots `Icons/ItemsGenerated/` and `Icons/Items/`, so the organized tree is nested under the valid `Icons/Items/` root as `Common/Icons/Items/RuneCore/` (and never under `Icons/ItemsGenerated/`). `ItemIconMigrationContractTest` guards the category counts, absence of the legacy local folder and every item icon reference.
+
+
 ### Elemental Essences
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -62,7 +65,7 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 
 ### Runes (46)
 
-All 46 current runes have custom vector icons in `icons/runes/*.svg` (64×64 PNGs in `Common/Icons/ItemsGenerated/`) and custom textures in `Common/Items/Runes/Rune_Textures/`. There are 27 core runes, 11 support runes and 8 passive runes; each gallery name links to its source SVG.
+All 46 current runes have custom vector icons in `icons/runes/*.svg` (organized 64×64 PNGs in `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` and `Common/Icons/Items/RuneCore/Passives/`) and custom textures in `Common/Items/Runes/Rune_Textures/`. There are 27 core runes, 11 support runes and 8 passive runes; each gallery name links to its source SVG.
 
 **Core runes (27):**
 | | | | | |
@@ -109,10 +112,10 @@ The nine craftable themed grimoires (the legacy `RuneCore_Grimoire` keeps the va
 | <img src="icons/grimoires/RuneCore_Grimoire_Earth.png" height="48" alt="Earth Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Life.png" height="48" alt="Life Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Void.png" height="48" alt="Void Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Shadow.png" height="48" alt="Shadow Grimoire"> | |
 | **Earth** | **Life** | **Void** | **Shadow** | |
 
-Gallery PNGs live in `icons/grimoires/` (copies of the icons in `Common/Icons/ItemsGenerated/`), the 64×64 textures in `Common/Items/Grimoires/` and vector emblems in `icons/grimoires/*.svg`; a combined contact sheet is generated at `icons/gallery/gallery_grimoires.png`.
+Gallery PNGs live in `icons/grimoires/` (copies of the icons in `Common/Icons/Items/RuneCore/Grimoires/`), the 64×64 textures in `Common/Items/Grimoires/` and vector emblems in `icons/grimoires/*.svg`; a combined contact sheet is generated at `icons/gallery/gallery_grimoires.png`.
 
 ### RuneAlchemy: Equipment, Augments and Bench
-Icons for the remaining enchantable equipment (Arcane Staff), 5 augments and the Enchanting Bench. Gallery files live in `icons/runealchemy/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
+Icons for the remaining enchantable equipment (Arcane Staff), 5 augments and the Enchanting Bench. Gallery files live in `icons/runealchemy/` (copies of the real PNGs in `Common/Icons/Items/RuneCore/RuneAlchemy/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -122,7 +125,7 @@ Icons for the remaining enchantable equipment (Arcane Staff), 5 augments and the
 | **Upgrade Item Tier Augment** | **Enchanting Bench** |  |  |  |
 
 ### World Magic: Artifacts, World Runes and Altar
-Icons for the 4 artifacts, 4 world runes and the Rune Altar. Gallery files live in `icons/worldmagic/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
+Icons for the 4 artifacts, 4 world runes and the Rune Altar. Gallery files live in `icons/worldmagic/` (copies of the real PNGs in `Common/Icons/Items/RuneCore/WorldMagic/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -578,7 +581,7 @@ RuneAlchemy and world magic icons are shown in the galleries above (`icons/runea
 
 ## 8.1 Runes and Grimoire
 
-RuneCore builds on Hytale's native `Ability` rune system. The **46 current runes** (27 core, 11 support and 8 passive) have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. The 3D atlases are generated by `scripts/generate_rune_textures.py` (`--check` verifies drift) on the real native UV layouts — 64×64 `Rune_Ability` with socket `(32,0)` + glow overlay `(4,38)`, and 96×32 `Rune_Modifier` with socket `(32,0)` + overlay `(58,0)` — preserving the SVG/PNG icons. The full gallery is in section 2 and the table below covers all 46 runes. All RuneCore items declare a native animation contract: runes, augments, artifacts and world runes use `Item`, the Arcane Staff uses `Staff`, grimoires use `Spellbook` with the native `DroppedItemAnimation`, Enchanting Bench and Rune Altar use `Block`, and the throwable potion template explicitly uses `Item` for its throw animation.
+RuneCore builds on Hytale's native `Ability` rune system. The **46 current runes** (27 core, 11 support and 8 passive) have **custom vector icons** in `icons/runes/*.svg` (exported as organized 64×64 PNGs in `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` and `Common/Icons/Items/RuneCore/Passives/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. The 3D atlases are generated by `scripts/generate_rune_textures.py` (`--check` verifies drift) on the real native UV layouts — 64×64 `Rune_Ability` with socket `(32,0)` + glow overlay `(4,38)`, and 96×32 `Rune_Modifier` with socket `(32,0)` + overlay `(58,0)` — preserving the SVG/PNG icons. The full gallery is in section 2 and the table below covers all 46 runes. All RuneCore items declare a native animation contract: runes, augments, artifacts and world runes use `Item`, the Arcane Staff uses `Staff`, grimoires use `Spellbook` with the native `DroppedItemAnimation`, Enchanting Bench and Rune Altar use `Block`, and the throwable potion template explicitly uses `Item` for its throw animation.
 
 RuneCore ships **nine themed grimoires** crafted at the `Workbench` (3s, no knowledge) with the native `RuneCore_CastGrimoire` interaction and the same persistent selection, visual selector and `/grimoire demo` flow as the legacy grimoire. Every one of the 25 spells belongs to exactly one themed grimoire (disjoint lists; no spell is lost), and each recipe uses **2× primary element essence + 1× Mind Essence + 1× thematic secondary essence** (4 essences total, matching the legacy recipe's cost tier):
 
@@ -709,7 +712,7 @@ RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and 
 | :--- | :--- | :--- |
 | **Arcane Staff** | `RuneCore_Weapon_Arcane_Staff` | 3 Mind + 2 Crystal + 2 Cobalt Bar |
 
-The Arcane Staff is the remaining enchantable RuneCore equipment item and uses its custom model, texture and icon under `Common/Items/Itemization/` and `Common/Icons/ItemsGenerated/` (gallery in `icons/runealchemy/`). Its model is generated at native staff proportions (~139 units, `R-Attachment` with origin sockets) with a packed 256×256 per-face procedural atlas by `scripts/generate_arcane_staff_assets.py` (`--check`). The eight Arcane/Ember armor pieces and both gear sets were removed; the staff is standalone and receives no gear-set bonus. It starts at **RuneCore Tier I** and upgrades up to **Tier III**. Crafting a new Arcane Staff snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane_T1/T2/T3` profile (1 rolled affix at T1; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected. The `RuneCore_Roll_Ember_T1/T2/T3` profiles remain defined for compatibility but no current item uses them.
+The Arcane Staff is the remaining enchantable RuneCore equipment item and uses its custom model/texture under `Common/Items/Itemization/` and editable icon under `Common/Icons/Items/RuneCore/RuneAlchemy/` (gallery in `icons/runealchemy/`). Its model is generated at native staff proportions (~139 units, `R-Attachment` with origin sockets) with a packed 256×256 per-face procedural atlas by `scripts/generate_arcane_staff_assets.py` (`--check`). The eight Arcane/Ember armor pieces and both gear sets were removed; the staff is standalone and receives no gear-set bonus. It starts at **RuneCore Tier I** and upgrades up to **Tier III**. Crafting a new Arcane Staff snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane_T1/T2/T3` profile (1 rolled affix at T1; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected. The `RuneCore_Roll_Ember_T1/T2/T3` profiles remain defined for compatibility but no current item uses them.
 
 ### Tiers and slots
 | Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |
@@ -772,7 +775,7 @@ World magic adds four right-click **Artifacts**, four **World Runes** and the pl
 | Storm World Rune | `RuneCore_WorldRune_Storm` | Arcs to up to 4 enemies within 10m: 8 damage + electric stun (2.5s); allies gain strength (5s) | 2 Lightning + 1 Wind + 1 Crystal |
 | Void World Rune | `RuneCore_WorldRune_Void` | Pulls and hits up to 14 enemies: 8 damage + corruption (6s); allies gain slow falling (4s) | 2 Void + 1 Shadow + 1 Crystal |
 
-**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, `Workbench`, 4s), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the custom model/texture `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` plus a generated icon. Artifacts and world runes use dedicated procedural models and per-item textures in `Common/Items/World/`; the altar model, texture and all nine icons are generated by `scripts/generate_artifact_assets.py`. All icons live in `Common/Icons/ItemsGenerated/` and in the `icons/worldmagic/` gallery.
+**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, `Workbench`, 4s), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the custom model/texture `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` plus a generated icon. Artifacts and world runes use dedicated procedural models and per-item textures in `Common/Items/World/`; the altar model, texture and all nine icons are generated by `scripts/generate_artifact_assets.py`. All nine icons live in `Common/Icons/Items/RuneCore/WorldMagic/` and in the `icons/worldmagic/` gallery.
 
 ---
 

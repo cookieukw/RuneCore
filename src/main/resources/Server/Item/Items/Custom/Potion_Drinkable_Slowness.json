@@ -20,7 +20,7 @@
       "Color": "#223"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Slowness.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Slowness.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

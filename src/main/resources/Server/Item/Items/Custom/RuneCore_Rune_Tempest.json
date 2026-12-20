@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Ingredients"
   ],
-  "Icon": "Icons/ItemsGenerated/RuneCore_Rune_Tempest.png",
+  "Icon": "Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Tempest.png",
   "Quality": "Rare",
   "ItemLevel": 15,
   "Model": "Items/Runes/Rune_Ability.blockymodel",

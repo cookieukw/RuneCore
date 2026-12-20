@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Void_Essence.name",
     "Description": "server.items.Ingredient_Void_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Void_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Void_Essence.png",
   "Quality": "Uncommon",
   "Categories": [
     "Items.Ingredients"

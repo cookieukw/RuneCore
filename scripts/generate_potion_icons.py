@@ -1,20 +1,34 @@
 #!/usr/bin/env python3
 """
-Generate tinted potion icons from base potion PNGs.
-- PotionSmall.png  -> Weapon_Bomb_Potion_{name}.png  (throwable)
-- PotionMedium.png -> Potion_Drinkable_{name}.png    (drinkable)
+Generate tinted potion icons from the preserved base potion PNGs.
 
-Usage: python3 scripts/generate_potion_icons.py
+Inputs (read-only source art):
+  Common/Icons/Items/RuneCore/Potions/Base/PotionSmall.png
+  Common/Icons/Items/RuneCore/Potions/Base/PotionMedium.png
+
+Outputs:
+  PotionSmall.png  -> Common/Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_{name}.png
+  PotionMedium.png -> Common/Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_{name}.png
+
+Usage:
+  python3 scripts/generate_potion_icons.py
+  python3 scripts/generate_potion_icons.py --check
 """
 
-from PIL import Image
-import numpy as np
+import argparse
+import io
 import os
 
+import numpy as np
+from PIL import Image
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ICONS_DIR = os.path.join(BASE_DIR, "../src/main/resources/Common/Icons/ItemsGenerated")
-SMALL_ICON = os.path.join(ICONS_DIR, "PotionSmall.png")
-MEDIUM_ICON = os.path.join(ICONS_DIR, "PotionMedium.png")
+ICONS_ROOT = os.path.join(BASE_DIR, "../src/main/resources/Common/Icons/Items/RuneCore/Potions")
+BASE_ICONS_DIR = os.path.join(ICONS_ROOT, "Base")
+THROWABLE_DIR = os.path.join(ICONS_ROOT, "Throwable")
+DRINKABLE_DIR = os.path.join(ICONS_ROOT, "Drinkable")
+SMALL_ICON = os.path.join(BASE_ICONS_DIR, "PotionSmall.png")
+MEDIUM_ICON = os.path.join(BASE_ICONS_DIR, "PotionMedium.png")
 
 POTION_COLORS = {
     "Bleeding":        (204, 34,  34),
@@ -72,30 +86,62 @@ def tint_potion(source_img, color):
     return Image.fromarray(pixels.astype(np.uint8), "RGBA")
 
 
-def generate_set(source_path, prefix, label):
+def png_bytes(img):
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def generate_set(source_path, prefix, output_dir, label, check):
     if not os.path.exists(source_path):
         print(f"  SKIP {label}: {source_path} not found")
-        return 0
+        return 0, 0
 
     source = Image.open(source_path).convert("RGBA")
     print(f"\n{label}: {os.path.basename(source_path)} ({source.size[0]}x{source.size[1]})")
 
     count = 0
+    changed = 0
     for name, color in POTION_COLORS.items():
-        output_path = os.path.join(ICONS_DIR, f"{prefix}{name}.png")
-        tinted = tint_potion(source, color)
-        tinted.save(output_path)
-        print(f"  {prefix}{name}.png  {color}")
+        output_path = os.path.join(output_dir, f"{prefix}{name}.png")
+        data = png_bytes(tint_potion(source, color))
+        if check:
+            ok = os.path.exists(output_path) and open(output_path, "rb").read() == data
+            if not ok:
+                print(f"  DRIFT {prefix}{name}.png")
+                changed += 1
+        else:
+            if not (os.path.exists(output_path) and open(output_path, "rb").read() == data):
+                os.makedirs(output_dir, exist_ok=True)
+                with open(output_path, "wb") as f:
+                    f.write(data)
+                changed += 1
+            print(f"  {prefix}{name}.png  {color}")
         count += 1
-    return count
+    return count, changed
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate tinted potion icons from the base potion art.")
+    parser.add_argument("--check", action="store_true",
+                        help="verify generated potion icons match the files on disk")
+    args = parser.parse_args()
     total = 0
-    total += generate_set(SMALL_ICON, "Weapon_Bomb_Potion_", "Throwable (small)")
-    total += generate_set(MEDIUM_ICON, "Potion_Drinkable_", "Drinkable (medium)")
-    print(f"\nDone! Generated {total} icons total.")
+    changed = 0
+    count, c = generate_set(SMALL_ICON, "Weapon_Bomb_Potion_", THROWABLE_DIR, "Throwable (small)", args.check)
+    total += count; changed += c
+    count, c = generate_set(MEDIUM_ICON, "Potion_Drinkable_", DRINKABLE_DIR, "Drinkable (medium)", args.check)
+    total += count; changed += c
+    if args.check:
+        if changed:
+            print(f"\n{changed}/{total} potion icons out of date", file=sys.stderr)
+            return 1
+        print(f"\nPotion icons up to date ({total} files).")
+        return 0
+    print(f"\nDone! Generated {total} icons total ({changed} updated).")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    raise SystemExit(main())

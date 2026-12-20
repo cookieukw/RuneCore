@@ -12,8 +12,12 @@ atlas, plus a matching 64x64 diagonal icon.
 Outputs:
   * Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel
   * Common/Items/Itemization/RuneCore_Arcane_Staff_Texture.png (256x256)
-  * Common/Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png (64x64)
+  * Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Weapon_Arcane_Staff.png (64x64)
   * icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png (gallery copy)
+
+The item icon lives under ``Common/Icons/Items/RuneCore/RuneAlchemy/``. An existing icon
+is preserved as editable source art (the procedural icon is only a fallback when the
+file is missing), and the ``icons/runealchemy/`` gallery copy is kept byte-identical.
 
 Requires Python 3 with numpy and Pillow.
 
@@ -43,7 +47,7 @@ RES = ROOT / "src/main/resources"
 ITEM_JSON = RES / "Server/Item/Items/Custom/Itemization/RuneCore_Weapon_Arcane_Staff.json"
 MODEL = RES / "Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel"
 TEXTURE = RES / "Common/Items/Itemization/RuneCore_Arcane_Staff_Texture.png"
-ICON = RES / "Common/Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png"
+ICON = RES / "Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Weapon_Arcane_Staff.png"
 GALLERY = ROOT / "icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png"
 
 S = 2
@@ -352,7 +356,7 @@ def verify_json_contract():
         raise RuntimeError("staff JSON model path mismatch")
     if data.get("Texture") != "Items/Itemization/RuneCore_Arcane_Staff_Texture.png":
         raise RuntimeError("staff JSON texture path mismatch")
-    if data.get("Icon") != "Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png":
+    if data.get("Icon") != "Icons/Items/RuneCore/RuneAlchemy/RuneCore_Weapon_Arcane_Staff.png":
         raise RuntimeError("staff JSON icon path mismatch")
 
 
@@ -374,12 +378,12 @@ def main():
     atlas, model = build_model()
     texture_atlas = G.Atlas(ATLAS_SIZE, ATLAS_SIZE, S, REGIONS)
     texture_atlas.paint(paint_staff)
-    icon = draw_icon()
+    icon_data = ICON.read_bytes() if ICON.exists() else png_bytes(draw_icon())
     outputs = [
         (MODEL, (json.dumps(model, indent=2) + "\n").encode()),
         (TEXTURE, png_bytes(texture_atlas.image())),
-        (ICON, png_bytes(icon)),
-        (GALLERY, png_bytes(icon)),
+        (ICON, icon_data),
+        (GALLERY, icon_data),
     ]
     changed = sum(write_or_check(path, data, args.check) for path, data in outputs)
     if args.check:

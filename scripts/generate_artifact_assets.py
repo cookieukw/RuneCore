@@ -25,16 +25,21 @@ and adds ``BlockType.CustomModelScale: 0.5`` for its 2x model units.
 Outputs:
   * Common/Items/World/RuneCore_Artifact_{EmberHeart,FrostSigil,GaleFeather,VoidEye}.blockymodel
   * Common/Items/World/RuneCore_Artifact_{...}_Texture.png (256x256)
-  * Common/Icons/ItemsGenerated/RuneCore_Artifact_{...}.png (64x64)
+  * Common/Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_{...}.png (64x64)
   * icons/worldmagic/RuneCore_Artifact_{...}.png (gallery copies)
   * Common/Items/World/RuneCore_WorldRune_{Ember,Frost,Storm,Void}.blockymodel
   * Common/Items/World/RuneCore_WorldRune_{...}_Texture.png (256x256)
-  * Common/Icons/ItemsGenerated/RuneCore_WorldRune_{...}.png (64x64)
+  * Common/Icons/Items/RuneCore/WorldMagic/RuneCore_WorldRune_{...}.png (64x64)
   * icons/worldmagic/RuneCore_WorldRune_{...}.png (gallery copies)
   * Common/Blocks/RuneAltar.blockymodel
   * Common/Blocks/RuneAltar_texture.png (512x512)
-  * Common/Icons/ItemsGenerated/RuneCore_RuneAltar.png (64x64)
+  * Common/Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png (64x64)
   * icons/worldmagic/RuneCore_RuneAltar.png (gallery copy)
+
+World Magic icons live under ``Common/Icons/Items/RuneCore/WorldMagic/``. Existing
+icon PNGs at those paths are preserved as editable source art; only missing icons
+fall back to the procedural drawing helpers, while the ``icons/worldmagic/``
+gallery copies are always kept byte-identical to the RuneCore icons.
 
 Requires Python 3 with numpy and Pillow.
 
@@ -63,7 +68,7 @@ ROOT = SCRIPT_DIR.parent
 RES = ROOT / "src/main/resources"
 ITEM_DIR = RES / "Server/Item/Items/Custom/World"
 TEX_DIR = RES / "Common/Items/World"
-ICON_DIR = RES / "Common/Icons/ItemsGenerated"
+ICON_DIR = RES / "Common/Icons/Items/RuneCore/WorldMagic"
 GALLERY_DIR = ROOT / "icons/worldmagic"
 
 S = 4
@@ -1551,7 +1556,7 @@ def verify_json_contract(name):
         raise RuntimeError(f"{path.name} must set \"Scale\": 0.2 for 4x model units")
     if data.get("Texture") != f"Items/World/RuneCore_Artifact_{name}_Texture.png":
         raise RuntimeError(f"{path.name} texture path mismatch")
-    if data.get("Icon") != f"Icons/ItemsGenerated/RuneCore_Artifact_{name}.png":
+    if data.get("Icon") != f"Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_{name}.png":
         raise RuntimeError(f"{path.name} icon path mismatch")
 
 
@@ -1564,7 +1569,7 @@ def verify_world_rune_contract(name):
         raise RuntimeError(f"{path.name} must set \"Scale\": 0.2 for 4x model units")
     if data.get("Texture") != f"Items/World/RuneCore_WorldRune_{name}_Texture.png":
         raise RuntimeError(f"{path.name} texture path mismatch")
-    if data.get("Icon") != f"Icons/ItemsGenerated/RuneCore_WorldRune_{name}.png":
+    if data.get("Icon") != f"Icons/Items/RuneCore/WorldMagic/RuneCore_WorldRune_{name}.png":
         raise RuntimeError(f"{path.name} icon path mismatch")
 
 
@@ -1579,7 +1584,7 @@ def verify_altar_contract():
         raise RuntimeError(f"{path.name} must keep Blocks/RuneAltar_texture.png")
     if abs(float(block.get("CustomModelScale", 0)) - 0.5) > 1e-6:
         raise RuntimeError(f"{path.name} must set BlockType.CustomModelScale = 0.5")
-    if data.get("Icon") != "Icons/ItemsGenerated/RuneCore_RuneAltar.png":
+    if data.get("Icon") != "Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png":
         raise RuntimeError(f"{path.name} icon path mismatch")
     interactions = block.get("Interactions", {}).get("Use", {}).get("Interactions", [])
     if not interactions or interactions[0].get("Type") != "RuneCore_UseAltar":
@@ -1626,10 +1631,11 @@ def main():
         tex_atlas.paint(spec["paint"])
         emit(TEX_DIR / f"RuneCore_Artifact_{name}_Texture.png", png_bytes(tex_atlas.image()))
 
-        icon = spec["icon"]()
         icon_name = f"RuneCore_Artifact_{name}.png"
-        emit(ICON_DIR / icon_name, png_bytes(icon))
-        emit(GALLERY_DIR / icon_name, png_bytes(icon))
+        icon_path = ICON_DIR / icon_name
+        icon_data = icon_path.read_bytes() if icon_path.exists() else png_bytes(spec["icon"]())
+        emit(icon_path, icon_data)
+        emit(GALLERY_DIR / icon_name, icon_data)
 
     for name, spec in WORLD_RUNES.items():
         atlas = G.Atlas(WORLD_RUNE_ATLAS, WORLD_RUNE_ATLAS, S, spec["regions"])
@@ -1644,10 +1650,11 @@ def main():
         tex_atlas.paint(lambda s, spec=spec: paint_world_rune(s, spec))
         emit(TEX_DIR / f"RuneCore_WorldRune_{name}_Texture.png", png_bytes(tex_atlas.image()))
 
-        icon = draw_world_rune_icon(spec["kind"], spec["icon"])
         icon_name = f"RuneCore_WorldRune_{name}.png"
-        emit(ICON_DIR / icon_name, png_bytes(icon))
-        emit(GALLERY_DIR / icon_name, png_bytes(icon))
+        icon_path = ICON_DIR / icon_name
+        icon_data = icon_path.read_bytes() if icon_path.exists() else png_bytes(draw_world_rune_icon(spec["kind"], spec["icon"]))
+        emit(icon_path, icon_data)
+        emit(GALLERY_DIR / icon_name, icon_data)
 
     altar_atlas = G.Atlas(ALTAR_ATLAS_SIZE, ALTAR_ATLAS_SIZE, S_ALTAR, ALTAR_REGIONS)
     altar_children = [G.mknode(i, n, size, pos, rot, key, altar_atlas)
@@ -1660,9 +1667,11 @@ def main():
     altar_tex.paint(paint_altar)
     emit(RES / "Common/Blocks/RuneAltar_texture.png", png_bytes(altar_tex.image()))
 
-    altar_icon = draw_altar_icon()
-    emit(ICON_DIR / "RuneCore_RuneAltar.png", png_bytes(altar_icon))
-    emit(GALLERY_DIR / "RuneCore_RuneAltar.png", png_bytes(altar_icon))
+    altar_name = "RuneCore_RuneAltar.png"
+    altar_icon_path = ICON_DIR / altar_name
+    altar_icon_data = altar_icon_path.read_bytes() if altar_icon_path.exists() else png_bytes(draw_altar_icon())
+    emit(altar_icon_path, altar_icon_data)
+    emit(GALLERY_DIR / altar_name, altar_icon_data)
 
     if args.check:
         if changed:

@@ -45,7 +45,7 @@ class ArcaneStaffAssetsTest {
         assertTrue(json.has("Recipe"), "recipe must remain");
         assertEquals("Items/Itemization/RuneCore_Arcane_Staff.blockymodel", json.get("Model").getAsString());
         assertEquals("Items/Itemization/RuneCore_Arcane_Staff_Texture.png", json.get("Texture").getAsString());
-        assertEquals("Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png", json.get("Icon").getAsString());
+        assertEquals("Icons/Items/RuneCore/RuneAlchemy/RuneCore_Weapon_Arcane_Staff.png", json.get("Icon").getAsString());
         JsonObject iconProps = json.getAsJsonObject("IconProperties");
         assertEquals(0.23, iconProps.get("Scale").getAsDouble(), 0.001);
         assertEquals(45.0, iconProps.getAsJsonArray("Rotation").get(0).getAsDouble(), 0.001);
@@ -137,7 +137,7 @@ class ArcaneStaffAssetsTest {
             }
         }
         assertTrue(opaque > 15_000, "staff atlas should be densely painted");
-        Path icon = Path.of("src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Weapon_Arcane_Staff.png");
+        Path icon = Path.of("src/main/resources/Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Weapon_Arcane_Staff.png");
         Path gallery = Path.of("icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png");
         BufferedImage image = ImageIO.read(icon.toFile());
         assertNotNull(image);

@@ -367,8 +367,8 @@ Java, `RuneCore.get().registerSpell(spell)` + `registerEffect(effect)` continuam
   com texturas de atlas próprias `Common/Items/Runes/Rune_Textures/RuneCore_*.png`
   pintadas nas regiões UV reais (ícone no socket + glyph de brilho no overlay).
   Regenere com `python3 scripts/generate_rune_textures.py`; `--check` valida drift.
-- Ícones do RuneCore: SVG em `icons/runes/` e PNG 64×64 em
-  `Common/Icons/ItemsGenerated/RuneCore_*.png`.
+- Ícones do RuneCore: SVG em `icons/runes/` e PNGs 64×64 organizados em
+  `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` e `Common/Icons/Items/RuneCore/Passives/`.
 
 ---
 

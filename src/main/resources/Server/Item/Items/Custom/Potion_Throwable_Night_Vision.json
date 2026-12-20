@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Night Vision"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Night_Vision.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Night_Vision.png",
   "IconProperties": {
     "Rotation": [
       22.5,

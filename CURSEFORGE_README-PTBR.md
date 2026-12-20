@@ -42,6 +42,9 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 
 ## 2. Galeria Visual
 
+**Árvore de ícones de item:** todos os 145 ícones locais de itens do RuneCore ficam em `Common/Icons/Items/RuneCore/`: `Essences/` (20), `Potions/Drinkable/` (26), `Potions/Throwable/` (26), `Potions/Base/` (2 templates-base), `Runes/Core/` (27), `Runes/Support/` (11), `Passives/` (8), `Grimoires/` (9), `RuneAlchemy/` (7) e `WorldMagic/` (9). Os JSONs de itens referenciam `Icons/Items/RuneCore/<Categoria>/<arquivo>.png`; o RuneCore não envia mais ícones em `Common/Icons/ItemsGenerated/`. Refs nativas/overrides sem arquivo local permanecem nos caminhos nativos válidos `Icons/ItemsGenerated/...`: `Food_Egg_DarkGreen/LightBlue/White`, `Ingredient_Life_Essence_Concentrated`, `Ingredient_Voidheart`, `Weapon_Spellbook_Grimoire_Purple` e `Weapon_Staff_Thorium` (8 refs de itens). Os geradores leem/gravam os caminhos organizados, preservam os PNGs de ícones editáveis existentes e mantêm sincronizadas as cópias externas das galerias em `icons/`; os ícones dos grimórios temáticos continuam sendo gerados em `Grimoires/`. O validador nativo de `Item.Icon` do Hytale só permite as raízes `Icons/ItemsGenerated/` e `Icons/Items/`, então a árvore organizada fica aninhada na raiz válida `Icons/Items/` como `Common/Icons/Items/RuneCore/` (e nunca em `Icons/ItemsGenerated/`). `ItemIconMigrationContractTest` protege as contagens por categoria, a ausência da pasta local legada e todas as referências de ícone dos itens.
+
+
 ### Essências Elementais
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -62,7 +65,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 
 ### Runas (46)
 
-As 46 runas atuais têm ícones vetoriais próprios em `icons/runes/*.svg` (PNG 64×64 em `Common/Icons/ItemsGenerated/`) e texturas próprias em `Common/Items/Runes/Rune_Textures/`. São 27 runas de núcleo, 11 de suporte e 8 passivas; cada nome na galeria linka para o SVG original.
+As 46 runas atuais têm ícones vetoriais próprios em `icons/runes/*.svg` (PNGs 64×64 organizados em `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` e `Common/Icons/Items/RuneCore/Passives/`) e texturas próprias em `Common/Items/Runes/Rune_Textures/`. São 27 runas de núcleo, 11 de suporte e 8 passivas; cada nome na galeria linka para o SVG original.
 
 **Runas de núcleo (27):**
 | | | | | |
@@ -109,10 +112,10 @@ Os nove grimórios temáticos craftáveis (o legado `RuneCore_Grimoire` mantém 
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/grimoires/RuneCore_Grimoire_Earth.png" height="48" alt="Grimório da Terra"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/grimoires/RuneCore_Grimoire_Life.png" height="48" alt="Grimório da Vida"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/grimoires/RuneCore_Grimoire_Void.png" height="48" alt="Grimório do Vazio"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/grimoires/RuneCore_Grimoire_Shadow.png" height="48" alt="Grimório das Sombras"> | |
 | **Terra** | **Vida** | **Vazio** | **Sombras** | |
 
-Os PNGs da galeria ficam em `icons/grimoires/` (cópias dos ícones em `Common/Icons/ItemsGenerated/`), as texturas 64×64 em `Common/Items/Grimoires/` e os emblemas vetoriais em `icons/grimoires/*.svg`; uma folha de contato combinada é gerada em `icons/gallery/gallery_grimoires.png`.
+Os PNGs da galeria ficam em `icons/grimoires/` (cópias dos ícones em `Common/Icons/Items/RuneCore/Grimoires/`), as texturas 64×64 em `Common/Items/Grimoires/` e os emblemas vetoriais em `icons/grimoires/*.svg`; uma folha de contato combinada é gerada em `icons/gallery/gallery_grimoires.png`.
 
 ### RuneAlchemy: Equipamentos, Augments e Bancada
-Ícones do equipamento encantável restante (Cajado Arcano), 5 augments e da Bancada de Encantamento. Os arquivos da galeria ficam em `icons/runealchemy/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
+Ícones do equipamento encantável restante (Cajado Arcano), 5 augments e da Bancada de Encantamento. Os arquivos da galeria ficam em `icons/runealchemy/` (cópias dos PNGs reais em `Common/Icons/Items/RuneCore/RuneAlchemy/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -122,7 +125,7 @@ Os PNGs da galeria ficam em `icons/grimoires/` (cópias dos ícones em `Common/I
 | **Augment: Subir Tier** | **Bancada de Encantamento** |  |  |  |
 
 ### Magia no Mundo: Artefatos, Runas de Mundo e Altar
-Ícones dos 4 artefatos, 4 runas de mundo e do Altar Rúnico. Os arquivos da galeria ficam em `icons/worldmagic/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
+Ícones dos 4 artefatos, 4 runas de mundo e do Altar Rúnico. Os arquivos da galeria ficam em `icons/worldmagic/` (cópias dos PNGs reais em `Common/Icons/Items/RuneCore/WorldMagic/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
@@ -571,7 +574,7 @@ Os ícones de RuneAlchemy e magia no mundo estão nas galerias acima (`icons/run
 
 ## 8.1 Runas e Grimório
 
-O RuneCore usa o sistema nativo de `Ability` do Hytale. As **46 runas atuais** (27 de núcleo, 11 de suporte e 8 passivas) têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. Os atlas 3D são gerados por `scripts/generate_rune_textures.py` (`--check` verifica drift) nos layouts UV nativos reais — `Rune_Ability` 64×64 com socket em `(32,0)` + overlay de brilho em `(4,38)`, e `Rune_Modifier` 96×32 com socket em `(32,0)` + overlay em `(58,0)` — preservando os ícones SVG/PNG. A galeria completa fica na seção 2 e a tabela abaixo cobre todas as 46 runas. Todos os itens RuneCore declaram um contrato de animação nativo: runas, augments, artefatos e runas de mundo usam `Item`, o Cajado Arcano usa `Staff`, grimórios usam `Spellbook` com o `DroppedItemAnimation` nativo, Bancada de Encantamento e Altar Rúnico usam `Block`, e o template de poção arremessável usa `Item` explicitamente para a animação de arremesso.
+O RuneCore usa o sistema nativo de `Ability` do Hytale. As **46 runas atuais** (27 de núcleo, 11 de suporte e 8 passivas) têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNGs 64×64 organizados em `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` e `Common/Icons/Items/RuneCore/Passives/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. Os atlas 3D são gerados por `scripts/generate_rune_textures.py` (`--check` verifica drift) nos layouts UV nativos reais — `Rune_Ability` 64×64 com socket em `(32,0)` + overlay de brilho em `(4,38)`, e `Rune_Modifier` 96×32 com socket em `(32,0)` + overlay em `(58,0)` — preservando os ícones SVG/PNG. A galeria completa fica na seção 2 e a tabela abaixo cobre todas as 46 runas. Todos os itens RuneCore declaram um contrato de animação nativo: runas, augments, artefatos e runas de mundo usam `Item`, o Cajado Arcano usa `Staff`, grimórios usam `Spellbook` com o `DroppedItemAnimation` nativo, Bancada de Encantamento e Altar Rúnico usam `Block`, e o template de poção arremessável usa `Item` explicitamente para a animação de arremesso.
 
 O RuneCore traz **nove grimórios temáticos** craftáveis na `Workbench` (3s, sem conhecimento) com a interação nativa `RuneCore_CastGrimoire` e o mesmo fluxo de seleção persistente, seletor visual e `/grimoire demo` do grimório legado. Cada um dos 25 feitiços pertence a exatamente um grimório temático (listas disjuntas; nenhum feitiço é perdido), e cada receita usa **2× essência do elemento principal + 1× Essência da Mente + 1× essência secundária temática** (4 essências no total, coerente com o custo do legado):
 
@@ -698,7 +701,7 @@ O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemizatio
 | :--- | :--- | :--- |
 | **Cajado Arcano** | `RuneCore_Weapon_Arcane_Staff` | 3 Mente + 2 Cristal + 2 Cobalt Bar |
 
-O Cajado Arcano é o equipamento encantável restante do RuneCore e usa modelo, textura e ícone próprios em `Common/Items/Itemization/` e `Common/Icons/ItemsGenerated/` (galeria em `icons/runealchemy/`). O modelo é gerado em proporções nativas de cajado (~139 unidades, raiz `R-Attachment` com sockets de origem) com atlas procedural por face 256×256 por `scripts/generate_arcane_staff_assets.py` (`--check`). As 8 armaduras Arcanas/Ígneas e os dois gear sets foram removidos; o cajado é standalone e não recebe bônus de conjunto. Ele começa no **RuneCore Tier I** e sobe até o **Tier III**. Ao fabricar um Cajado Arcano novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane_T1/T2/T3` correspondente (1 afixo sorteado no T1; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados. Os perfis `RuneCore_Roll_Ember_T1/T2/T3` permanecem definidos para compatibilidade, mas nenhum item atual os utiliza.
+O Cajado Arcano é o equipamento encantável restante do RuneCore e usa modelo/textura próprios em `Common/Items/Itemization/` e ícone editável em `Common/Icons/Items/RuneCore/RuneAlchemy/` (galeria em `icons/runealchemy/`). O modelo é gerado em proporções nativas de cajado (~139 unidades, raiz `R-Attachment` com sockets de origem) com atlas procedural por face 256×256 por `scripts/generate_arcane_staff_assets.py` (`--check`). As 8 armaduras Arcanas/Ígneas e os dois gear sets foram removidos; o cajado é standalone e não recebe bônus de conjunto. Ele começa no **RuneCore Tier I** e sobe até o **Tier III**. Ao fabricar um Cajado Arcano novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane_T1/T2/T3` correspondente (1 afixo sorteado no T1; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados. Os perfis `RuneCore_Roll_Ember_T1/T2/T3` permanecem definidos para compatibilidade, mas nenhum item atual os utiliza.
 
 ### Tiers e slots
 | Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |
@@ -761,7 +764,7 @@ A magia no mundo adiciona quatro **Artefatos** de uso com clique direito, quatro
 | Runa de Mundo da Tempestade | `RuneCore_WorldRune_Storm` | Arcos em até 4 inimigos a 10m: 8 de dano + atordoamento elétrico (2,5s); aliados ganham força (5s) | 2 Trovão + 1 Vento + 1 Cristal |
 | Runa de Mundo do Vazio | `RuneCore_WorldRune_Void` | Puxa e atinge até 14 inimigos: 8 de dano + corrupção (6s); aliados ganham queda lenta (4s) | 2 Vazio + 1 Sombra + 1 Cristal |
 
-**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, `Workbench`, 4s), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o modelo/textura próprios `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` e um ícone gerado. Os artefatos e as runas de mundo usam modelos procedurais próprios e texturas por item em `Common/Items/World/`; o modelo, a textura e os nove ícones do altar são gerados por `scripts/generate_artifact_assets.py`. Todos os ícones ficam em `Common/Icons/ItemsGenerated/` e na galeria `icons/worldmagic/`.
+**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, `Workbench`, 4s), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o modelo/textura próprios `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` e um ícone gerado. Os artefatos e as runas de mundo usam modelos procedurais próprios e texturas por item em `Common/Items/World/`; o modelo, a textura e os nove ícones do altar são gerados por `scripts/generate_artifact_assets.py`. Todos os nove ícones ficam em `Common/Icons/Items/RuneCore/WorldMagic/` e na galeria `icons/worldmagic/`.
 
 
 ---

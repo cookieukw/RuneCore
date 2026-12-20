@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Time_Essence.name",
     "Description": "server.items.Ingredient_Time_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Time_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Time_Essence.png",
   "Quality": "Uncommon",
   "Categories": [
     "Items.Ingredients"

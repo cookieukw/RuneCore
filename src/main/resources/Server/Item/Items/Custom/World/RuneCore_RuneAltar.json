@@ -74,7 +74,7 @@
       }
     }
   },
-  "Icon": "Icons/ItemsGenerated/RuneCore_RuneAltar.png",
+  "Icon": "Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png",
   "IconProperties": {
     "Scale": 0.35,
     "Rotation": [

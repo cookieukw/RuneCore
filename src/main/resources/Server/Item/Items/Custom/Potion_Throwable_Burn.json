@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Fire / Burn"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Burn.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Burn.png",
   "IconProperties": {
     "Rotation": [
       22.5,

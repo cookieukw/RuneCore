@@ -23,8 +23,9 @@ from the real UV layout:
    from the original vector SVG when available (18 classic runes) or extracted
    from the icon colours (remaining runes).
 
-The 2D SVG/PNG icons are preserved as-is; only the 3D atlas textures are
-generated. Requires Pillow and Inkscape (for the classic vector glyphs).
+Item icons are read from ``Common/Icons/Items/RuneCore/{Runes/Core,Runes/Support,Passives}``
+and are preserved as-is; only the 3D atlas textures are generated. Requires Pillow
+and Inkscape (for the classic vector glyphs).
 
 Usage:
     python3 scripts/generate_rune_textures.py
@@ -45,7 +46,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-ICON_DIR = ROOT / "src/main/resources/Common/Icons/ItemsGenerated"
+ICONS_ROOT = ROOT / "src/main/resources/Common/Icons/Items/RuneCore"
 SVG_DIR = ROOT / "icons/runes"
 ITEM_DIR = ROOT / "src/main/resources/Server/Item/Items/Custom"
 OUT_DIR = ROOT / "src/main/resources/Common/Items/Runes/Rune_Textures"
@@ -329,7 +330,13 @@ def main() -> int:
                 if tex_name != f"{stem}.png":
                     print(f"unexpected texture name for {stem}: {tex_name}", file=sys.stderr)
                     return 1
-                icon = Image.open(ICON_DIR / f"{stem}.png").convert("RGBA")
+                if stem.startswith("RuneCore_Passive_"):
+                    icon_dir = ICONS_ROOT / "Passives"
+                elif expected_slot == "Core":
+                    icon_dir = ICONS_ROOT / "Runes" / "Core"
+                else:
+                    icon_dir = ICONS_ROOT / "Runes" / "Support"
+                icon = Image.open(icon_dir / f"{stem}.png").convert("RGBA")
                 glyph = render_vector_glyph(stem, tmp) or extract_raster_glyph(icon)
                 atlas = generate_one(stem, model, icon, glyph)
                 target = OUT_DIR / tex_name

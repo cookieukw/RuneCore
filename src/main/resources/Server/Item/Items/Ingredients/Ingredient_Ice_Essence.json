@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Ice_Essence.name",
     "Description": "server.items.Ingredient_Ice_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Ice_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Ice_Essence.png",
   "Quality": "Uncommon",
   "Categories": [
     "Items.Ingredients"

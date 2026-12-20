@@ -273,7 +273,7 @@ Padrão `8`; `0` desliga; máximo `50`. Só contam passivas únicas; slots de su
 sobre a mochila. Reinicie o servidor após alterar o valor.
 
 Modelos 3D usam as formas nativas `Rune_Ability.blockymodel` / `Rune_Modifier.blockymodel` com texturas de atlas UV próprias `Common/Items/Runes/Rune_Textures/RuneCore_*.png` geradas por `scripts/generate_rune_textures.py` (`--check` valida drift); os
-ícones ficam em `icons/runes/*.svg` e `Common/Icons/ItemsGenerated/RuneCore_*.png`. Veja a tabela
+ícones ficam em `icons/runes/*.svg` e as árvores organizadas `Common/Icons/Items/RuneCore/Runes/{Core,Support}/` + `Common/Icons/Items/RuneCore/Passives/`. Veja a tabela
 completa de runas e receitas no README (seção 8.1) e exemplos em `API_USAGE-PTBR.md`.
 
 

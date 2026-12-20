@@ -20,7 +20,7 @@
       "Color": "#333"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Resistance.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Resistance.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

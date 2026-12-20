@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Water_Essence.name",
     "Description": "server.items.Ingredient_Water_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Water_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Water_Essence.png",
   "Quality": "Uncommon",
   "Categories": [
     "Items.Ingredients"

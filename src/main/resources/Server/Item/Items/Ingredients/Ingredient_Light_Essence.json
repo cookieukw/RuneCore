@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Light_Essence.name",
     "Description": "server.items.Ingredient_Light_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Light_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Light_Essence.png",
   "Quality": "Uncommon",
   "Categories": ["Items.Ingredients"],
   "Model": "Resources/Ingredients/Essence.blockymodel",

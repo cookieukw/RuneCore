@@ -3,7 +3,7 @@
     "Name": "server.items.Ingredient_Acid_Essence.name",
     "Description": "server.items.Ingredient_Acid_Essence.description"
   },
-  "Icon": "Icons/ItemsGenerated/Ingredient_Acid_Essence.png",
+  "Icon": "Icons/Items/RuneCore/Essences/Ingredient_Acid_Essence.png",
   "Quality": "Uncommon",
   "Categories": [
     "Items.Ingredients"

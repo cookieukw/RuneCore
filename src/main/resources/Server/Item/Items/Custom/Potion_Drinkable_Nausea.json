@@ -20,7 +20,7 @@
       "Color": "#241"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Nausea.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Nausea.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

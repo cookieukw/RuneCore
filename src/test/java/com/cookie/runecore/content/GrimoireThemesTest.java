@@ -180,7 +180,7 @@ class GrimoireThemesTest {
         Set<String> iconHashes = new HashSet<>();
         Set<String> textureHashes = new HashSet<>();
         for (String itemId : EXPECTED_RECIPES.keySet()) {
-            Path icon = Path.of("src/main/resources/Common/Icons/ItemsGenerated", itemId + ".png");
+            Path icon = Path.of("src/main/resources/Common/Icons/Items/RuneCore/Grimoires", itemId + ".png");
             Path texture = Path.of("src/main/resources/Common/Items/Grimoires", itemId + "_Texture.png");
             iconHashes.add(java.util.Arrays.toString(java.security.MessageDigest.getInstance("SHA-256")
                     .digest(Files.readAllBytes(icon))));

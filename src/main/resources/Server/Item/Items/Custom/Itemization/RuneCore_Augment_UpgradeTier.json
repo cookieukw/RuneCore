@@ -42,7 +42,7 @@
   },
   "Model": "Items/Itemization/RuneCore_Augment.blockymodel",
   "Texture": "Items/Itemization/RuneCore_Augment_UpgradeTier_Texture.png",
-  "Icon": "Icons/ItemsGenerated/RuneCore_Augment_UpgradeTier.png",
+  "Icon": "Icons/Items/RuneCore/RuneAlchemy/RuneCore_Augment_UpgradeTier.png",
   "IconProperties": {
     "Scale": 1.0,
     "Rotation": [

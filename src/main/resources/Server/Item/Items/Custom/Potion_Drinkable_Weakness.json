@@ -20,7 +20,7 @@
       "Color": "#332"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Weakness.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Weakness.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

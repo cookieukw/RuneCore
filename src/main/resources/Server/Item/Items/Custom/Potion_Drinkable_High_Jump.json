@@ -20,7 +20,7 @@
       "Color": "#151"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_High_Jump.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_High_Jump.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

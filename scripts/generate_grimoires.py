@@ -7,7 +7,7 @@ cover to a deterministic element/effect palette, and emits:
 
   - icons/grimoires/RuneCore_Grimoire_<Theme>.svg      vector emblem/source art
   - icons/grimoires/RuneCore_Grimoire_<Theme>.png      gallery/source icon
-  - src/main/resources/Common/Icons/ItemsGenerated/RuneCore_Grimoire_<Theme>.png
+  - src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_<Theme>.png
   - src/main/resources/Common/Items/Grimoires/RuneCore_Grimoire_<Theme>_Texture.png
   - src/main/resources/Server/Item/Items/Custom/Grimoires/RuneCore_Grimoire_<Theme>.json
   - src/main/java/com/cookie/runecore/content/GrimoireThemes.java
@@ -51,7 +51,7 @@ SOURCE_ICON_DEFAULT = ROOT / "scripts/assets/grimoires/base_grimoire_icon.png"
 SOURCE_TEXTURE_DEFAULT = ROOT / "scripts/assets/grimoires/base_grimoire_texture.png"
 
 GALLERY_DIR = ROOT / "icons/grimoires"
-RES_ICON_DIR = ROOT / "src/main/resources/Common/Icons/ItemsGenerated"
+RES_ICON_DIR = ROOT / "src/main/resources/Common/Icons/Items/RuneCore/Grimoires"
 RES_TEXTURE_DIR = ROOT / "src/main/resources/Common/Items/Grimoires"
 ITEMS_DIR = ROOT / "src/main/resources/Server/Item/Items/Custom/Grimoires"
 LEGACY_ITEM_PATH = ROOT / "src/main/resources/Server/Item/Items/Custom/RuneCore_Grimoire.json"
@@ -527,7 +527,7 @@ def build_outputs(source_icon: Path, source_texture: Path, global_mode: str) -> 
         outputs[RES_TEXTURE_DIR / f"{item_id}_Texture.png"] = texture_png
         outputs[ITEMS_DIR / f"{item_id}.json"] = item_json(
             item_id,
-            f"Icons/ItemsGenerated/{item_id}.png",
+            f"Icons/Items/RuneCore/Grimoires/{item_id}.png",
             f"Items/Grimoires/{item_id}_Texture.png",
             recipe_for(theme),
         ).encode("utf-8")

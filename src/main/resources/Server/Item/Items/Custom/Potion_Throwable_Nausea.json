@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Nausea"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Nausea.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Nausea.png",
   "IconProperties": {
     "Rotation": [
       22.5,

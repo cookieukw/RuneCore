@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Resistance"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Regeneration.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Regeneration.png",
   "IconProperties": {
     "Rotation": [
       22.5,

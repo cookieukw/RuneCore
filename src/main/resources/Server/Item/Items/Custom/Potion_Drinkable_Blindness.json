@@ -20,7 +20,7 @@
       "Color": "#111"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Blindness.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Blindness.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

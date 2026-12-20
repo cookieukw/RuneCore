@@ -20,7 +20,7 @@
       "Color": "#541"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Haste.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Haste.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

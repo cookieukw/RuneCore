@@ -106,7 +106,7 @@
       }
     }
   },
-  "Icon": "Icons/ItemsGenerated/RuneCore_Enchanting_Bench.png",
+  "Icon": "Icons/Items/RuneCore/RuneAlchemy/RuneCore_Enchanting_Bench.png",
   "IconProperties": {
     "Scale": 0.35,
     "Rotation": [

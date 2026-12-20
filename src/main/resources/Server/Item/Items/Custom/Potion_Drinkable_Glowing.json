@@ -20,7 +20,7 @@
       "Color": "#553"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Glowing.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Glowing.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

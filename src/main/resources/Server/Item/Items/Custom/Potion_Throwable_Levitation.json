@@ -3,7 +3,7 @@
   "TranslationProperties": {
     "Name": "Splash Potion of Levitation"
   },
-  "Icon": "Icons/ItemsGenerated/Weapon_Bomb_Potion_Levitation.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Throwable/Weapon_Bomb_Potion_Levitation.png",
   "IconProperties": {
     "Rotation": [
       22.5,

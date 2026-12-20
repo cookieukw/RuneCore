@@ -6,7 +6,7 @@
   "Categories": [
     "Items.Ingredients"
   ],
-  "Icon": "Icons/ItemsGenerated/RuneCore_Artifact_VoidEye.png",
+  "Icon": "Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_VoidEye.png",
   "Quality": "Epic",
   "ItemLevel": 25,
   "MaxStack": 1,

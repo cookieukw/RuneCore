@@ -20,7 +20,7 @@
       "Color": "#345"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Slow_Falling.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Slow_Falling.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

@@ -20,7 +20,7 @@
       "Color": "#511"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Instant_Health.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Instant_Health.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [

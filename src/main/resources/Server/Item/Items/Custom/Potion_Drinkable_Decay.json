@@ -20,7 +20,7 @@
       "Color": "#321"
     }
   },
-  "Icon": "Icons/ItemsGenerated/Potion_Drinkable_Decay.png",
+  "Icon": "Icons/Items/RuneCore/Potions/Drinkable/Potion_Drinkable_Decay.png",
   "InteractionVars": {
     "Effect": {
       "Interactions": [
