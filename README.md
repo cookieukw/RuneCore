@@ -685,7 +685,7 @@ Right-click while holding the grimoire to cast; use `/switchspell` to cycle thro
 
 **How to use:** core runes are socketed at the ability bench (`Bench_Abilities`) and cast with `Ability2`/`Ability3` while holding a weapon; mana and cooldown are paid by the native ability system. Each line takes 1 core + up to 2 supports; duplicate supports stack. Passive runes apply while socketed in a support slot or carried in the `RuneBag`, up to `maxPassiveRunes` in `runecore-config.json` (default: 8 unique passives; `0` disables them); socketed passives take priority over bag passives.
 
-For testing, the native `/abilities give` command grants the available ability runes. The config file lives in the plugin data directory (`runecore-config.json`); restart the server after changing `maxPassiveRunes`.
+For testing, the native `/abilities give` command grants the available ability runes. Contract tests (`RuneFunctionalityContractTest`, `PassiveRuneAssetsTest`) verify all 27 core casts (existing `Root_RuneCore_*` root, registered payload spell and `Damage`/`Duration`/`AoeScale` bindings), all 11 support requirements against core keywords plus their modifier/OnHit effects, and all 8 passive rune ids across `AbilitySlots`/`RuneBag`. Native `Bench_Abilities` provides the `Ability2`/`Ability3` socket lines; the Enchanting Bench is wired with `BenchBlock` + `OpenItemizationBench`, and new staff crafts are rolled by native `ItemRoller` through `RuneAlchemyCraftingListener`. The config file lives in the plugin data directory (`runecore-config.json`); restart the server after changing `maxPassiveRunes`.
 
 ---
 

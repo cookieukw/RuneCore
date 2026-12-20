@@ -678,7 +678,7 @@ Segure e clique com o botão direito para conjurar; use `/switchspell` para alte
 
 **Como usar:** runas de núcleo são encaixadas na bancada de habilidades (`Bench_Abilities`) e usadas com `Ability2`/`Ability3` segurando uma arma; mana e cooldown são pagos pelo sistema nativo. Cada linha aceita 1 núcleo + até 2 suportes; suportes iguais empilham. Runas passivas ficam ativas nos slots de suporte ou guardadas na `RuneBag`, até `maxPassiveRunes` em `runecore-config.json` (padrão: 8 passivas únicas; `0` desliga); passivas nos slots têm prioridade sobre as da mochila.
 
-Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
+Para testes, o comando nativo `/abilities give` entrega as runas de habilidade disponíveis. Testes de contrato (`RuneFunctionalityContractTest`, `PassiveRuneAssetsTest`) verificam todas as 27 conjurações de núcleo (root `Root_RuneCore_*` existente, feitiço de payload registrado e bindings `Damage`/`Duration`/`AoeScale`), todos os 11 requisitos de suporte contra keywords de núcleo e seus modificadores/OnHit, e todos os 8 ids de runas passivas em `AbilitySlots`/`RuneBag`. A `Bench_Abilities` nativa fornece as linhas de encaixe `Ability2`/`Ability3`; a Bancada de Encantamento usa `BenchBlock` + `OpenItemizationBench`, e novos cajados são rolados pelo `ItemRoller` nativo via `RuneAlchemyCraftingListener`. O arquivo de configuração fica no diretório de dados do plugin (`runecore-config.json`); reinicie o servidor após alterar `maxPassiveRunes`.
 
 ---
 
