@@ -18,7 +18,7 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 >
 > - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
 > - **API:** Fase de testes.
-> - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas, texturas 3D próprias para os modelos de runa e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
+> - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das 46 runas, ícones/emblemas dos 9 grimórios temáticos, ícones de equipamentos/augments/bancada de RuneAlchemy e de artefatos/runas de mundo/altar, modelos/texturas 3D próprios para runas, grimórios, equipamentos, projéteis e blocos, e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requisitos:** Hytale **0.9.0** (pré-release; a partir de **0.9.0-pre.2+** e Java **27**).
 > - **Próximos Passos:** Passe de balanceamento, ajustes in-game dos novos feitiços/magia no mundo e polimento extra de localização.
 
@@ -32,6 +32,8 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 
 - **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
 - **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list` abre um seletor visual nativo (com `--text`/`--chat` para a lista no chat), `/grimoire select` sem id abre o mesmo seletor, e `/grimoire select <id>` ou `--query=<id>` seleciona direto com autocompletar e feedback localizado EN/PT.
+- **46 runas e nove grimórios temáticos:** 27 runas de núcleo, 11 de suporte e 8 passivas; nove grimórios temáticos craftáveis na `Workbench` dividem os 25 feitiços sem sobreposição.
+- **Magia no mundo e estações de crafting:** 4 artefatos, 4 runas de mundo e o Altar Rúnico colocável, além de receitas na Mesa de Alquimia, `Workbench`, Bancada de Habilidades e Bancada de Encantamento própria.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
 - **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
 - **Base atualizada:** Hytale `0.9.0` (pré-release; a partir de `0.9.0-pre.2+`) e Java 27.
@@ -58,19 +60,48 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 | <img src="icons/potions/Potion_Drinkable_Night_Vision.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Water_Breathing.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Fire_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Strength.png" height="48"> |
 | <img src="icons/potions/Potion_Drinkable_Weakness.png" height="48"> | | | | |
 
-### Runas
+### Runas (46)
+
+As 46 runas atuais têm ícones vetoriais próprios em `icons/runes/*.svg` (PNG 64×64 em `Common/Icons/ItemsGenerated/`) e texturas próprias em `Common/Items/Runes/Rune_Textures/`. São 27 runas de núcleo, 11 de suporte e 8 passivas; cada nome na galeria linka para o SVG original.
+
+**Runas de núcleo (27):**
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital"> | <img src="icons/runes/RuneCore_Rune_Frost.svg" height="48" alt="Frost"> | <img src="icons/runes/RuneCore_Rune_Storm.svg" height="48" alt="Storm"> |
-| **Ember** (Núcleo) | **Venom** (Núcleo) | **Vital** (Núcleo) | **Frost** (Núcleo) | **Storm** (Núcleo) |
-| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="48" alt="Ward"> | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling"> | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended"> |
-| **Ward** (Núcleo) | **Empower** (Suporte) | **Efficiency** (Suporte) | **Kindling** (Suporte) | **Extended** (Suporte) |
-| <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="48" alt="Frostbite"> | <img src="icons/runes/RuneCore_Rune_Overload.svg" height="48" alt="Overload"> | <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="48" alt="Accelerate"> | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian"> |
-| **Frostbite** (Suporte) | **Overload** (Suporte) | **Accelerate** (Suporte) | **Arcane** (Passiva) | **Guardian** (Passiva) |
-| <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle"> | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="48" alt="Aegis"> | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="48" alt="Piercing"> |
-| **Battle** (Passiva) | **Aegis** (Passiva) | **Piercing** (Passiva) |
+| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Frost.svg" height="48" alt="Frost (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Storm.svg" height="48" alt="Storm (Núcleo)"> |
+| [**Ember (Núcleo)**](icons/runes/RuneCore_Rune_Ember.svg) | [**Venom (Núcleo)**](icons/runes/RuneCore_Rune_Venom.svg) | [**Vital (Núcleo)**](icons/runes/RuneCore_Rune_Vital.svg) | [**Frost (Núcleo)**](icons/runes/RuneCore_Rune_Frost.svg) | [**Storm (Núcleo)**](icons/runes/RuneCore_Rune_Storm.svg) |
+| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="48" alt="Ward (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Tempest.svg" height="48" alt="Tempest (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Glacier.svg" height="48" alt="Glacier (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Bramble.svg" height="48" alt="Bramble (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Vine.svg" height="48" alt="Vine (Núcleo)"> |
+| [**Ward (Núcleo)**](icons/runes/RuneCore_Rune_Ward.svg) | [**Tempest (Núcleo)**](icons/runes/RuneCore_Rune_Tempest.svg) | [**Glacier (Núcleo)**](icons/runes/RuneCore_Rune_Glacier.svg) | [**Bramble (Núcleo)**](icons/runes/RuneCore_Rune_Bramble.svg) | [**Vine (Núcleo)**](icons/runes/RuneCore_Rune_Vine.svg) |
+| <img src="icons/runes/RuneCore_Rune_Cinder.svg" height="48" alt="Cinder (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Inferno.svg" height="48" alt="Inferno (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Beast.svg" height="48" alt="Beast (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Rift.svg" height="48" alt="Rift (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Roots.svg" height="48" alt="Roots (Núcleo)"> |
+| [**Cinder (Núcleo)**](icons/runes/RuneCore_Rune_Cinder.svg) | [**Inferno (Núcleo)**](icons/runes/RuneCore_Rune_Inferno.svg) | [**Beast (Núcleo)**](icons/runes/RuneCore_Rune_Beast.svg) | [**Rift (Núcleo)**](icons/runes/RuneCore_Rune_Rift.svg) | [**Roots (Núcleo)**](icons/runes/RuneCore_Rune_Roots.svg) |
+| <img src="icons/runes/RuneCore_Rune_Spores.svg" height="48" alt="Spores (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Shock.svg" height="48" alt="Shock (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Lance.svg" height="48" alt="Lance (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Zephyr.svg" height="48" alt="Zephyr (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Corruption.svg" height="48" alt="Corruption (Núcleo)"> |
+| [**Spores (Núcleo)**](icons/runes/RuneCore_Rune_Spores.svg) | [**Shock (Núcleo)**](icons/runes/RuneCore_Rune_Shock.svg) | [**Lance (Núcleo)**](icons/runes/RuneCore_Rune_Lance.svg) | [**Zephyr (Núcleo)**](icons/runes/RuneCore_Rune_Zephyr.svg) | [**Corruption (Núcleo)**](icons/runes/RuneCore_Rune_Corruption.svg) |
+| <img src="icons/runes/RuneCore_Rune_Aura.svg" height="48" alt="Aura (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Hex.svg" height="48" alt="Hex (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Sanctuary.svg" height="48" alt="Sanctuary (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Mire.svg" height="48" alt="Mire (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Arc.svg" height="48" alt="Arc (Núcleo)"> |
+| [**Aura (Núcleo)**](icons/runes/RuneCore_Rune_Aura.svg) | [**Hex (Núcleo)**](icons/runes/RuneCore_Rune_Hex.svg) | [**Sanctuary (Núcleo)**](icons/runes/RuneCore_Rune_Sanctuary.svg) | [**Mire (Núcleo)**](icons/runes/RuneCore_Rune_Mire.svg) | [**Arc (Núcleo)**](icons/runes/RuneCore_Rune_Arc.svg) |
+| <img src="icons/runes/RuneCore_Rune_Nova.svg" height="48" alt="Nova (Núcleo)"> | <img src="icons/runes/RuneCore_Rune_Cleanse.svg" height="48" alt="Cleanse (Núcleo)"> |  |  |  |
+| [**Nova (Núcleo)**](icons/runes/RuneCore_Rune_Nova.svg) | [**Cleanse (Núcleo)**](icons/runes/RuneCore_Rune_Cleanse.svg) |  |  |  |
 
-### Grimórios
+**Runas de suporte (11):**
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="48" alt="Frostbite (Suporte)"> |
+| [**Empower (Suporte)**](icons/runes/RuneCore_Rune_Empower.svg) | [**Efficiency (Suporte)**](icons/runes/RuneCore_Rune_Efficiency.svg) | [**Kindling (Suporte)**](icons/runes/RuneCore_Rune_Kindling.svg) | [**Extended (Suporte)**](icons/runes/RuneCore_Rune_Extended.svg) | [**Frostbite (Suporte)**](icons/runes/RuneCore_Rune_Frostbite.svg) |
+| <img src="icons/runes/RuneCore_Rune_Overload.svg" height="48" alt="Overload (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="48" alt="Accelerate (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Cascade.svg" height="48" alt="Cascade (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Venomous.svg" height="48" alt="Venomous (Suporte)"> | <img src="icons/runes/RuneCore_Rune_Searing.svg" height="48" alt="Searing (Suporte)"> |
+| [**Overload (Suporte)**](icons/runes/RuneCore_Rune_Overload.svg) | [**Accelerate (Suporte)**](icons/runes/RuneCore_Rune_Accelerate.svg) | [**Cascade (Suporte)**](icons/runes/RuneCore_Rune_Cascade.svg) | [**Venomous (Suporte)**](icons/runes/RuneCore_Rune_Venomous.svg) | [**Searing (Suporte)**](icons/runes/RuneCore_Rune_Searing.svg) |
+| <img src="icons/runes/RuneCore_Rune_Channeling.svg" height="48" alt="Channeling (Suporte)"> |  |  |  |  |
+| [**Channeling (Suporte)**](icons/runes/RuneCore_Rune_Channeling.svg) |  |  |  |  |
+
+**Runas passivas (8):**
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="48" alt="Aegis (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="48" alt="Piercing (Passiva)"> |
+| [**Arcane (Passiva)**](icons/runes/RuneCore_Passive_Arcane.svg) | [**Guardian (Passiva)**](icons/runes/RuneCore_Passive_Guardian.svg) | [**Battle (Passiva)**](icons/runes/RuneCore_Passive_Battle.svg) | [**Aegis (Passiva)**](icons/runes/RuneCore_Passive_Aegis.svg) | [**Piercing (Passiva)**](icons/runes/RuneCore_Passive_Piercing.svg) |
+| <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="48" alt="Bulwark (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="48" alt="Sorcery (Passiva)"> | <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="48" alt="Executioner (Passiva)"> |  |  |
+| [**Bulwark (Passiva)**](icons/runes/RuneCore_Passive_Bulwark.svg) | [**Sorcery (Passiva)**](icons/runes/RuneCore_Passive_Sorcery.svg) | [**Executioner (Passiva)**](icons/runes/RuneCore_Passive_Executioner.svg) |  |  |
+
+### Grimórios (9 temáticos)
+
+Os nove grimórios temáticos craftáveis (o legado `RuneCore_Grimoire` mantém a arte vanilla roxa):
+
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="icons/grimoires/RuneCore_Grimoire_Fire.png" height="48" alt="Grimório de Fogo"> | <img src="icons/grimoires/RuneCore_Grimoire_Ice.png" height="48" alt="Grimório de Gelo"> | <img src="icons/grimoires/RuneCore_Grimoire_Lightning.png" height="48" alt="Grimório do Trovão"> | <img src="icons/grimoires/RuneCore_Grimoire_Poison.png" height="48" alt="Grimório de Veneno"> | <img src="icons/grimoires/RuneCore_Grimoire_Wind.png" height="48" alt="Grimório do Vento"> |
@@ -78,7 +109,29 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 | <img src="icons/grimoires/RuneCore_Grimoire_Earth.png" height="48" alt="Grimório da Terra"> | <img src="icons/grimoires/RuneCore_Grimoire_Life.png" height="48" alt="Grimório da Vida"> | <img src="icons/grimoires/RuneCore_Grimoire_Void.png" height="48" alt="Grimório do Vazio"> | <img src="icons/grimoires/RuneCore_Grimoire_Shadow.png" height="48" alt="Grimório das Sombras"> | |
 | **Terra** | **Vida** | **Vazio** | **Sombras** | |
 
-A arte vetorial de emblema fica em `icons/grimoires/*.svg`; uma folha de contato combinada é gerada em `icons/gallery/gallery_grimoires.png`.
+Os PNGs da galeria ficam em `icons/grimoires/` (cópias dos ícones em `Common/Icons/ItemsGenerated/`), as texturas 64×64 em `Common/Items/Grimoires/` e os emblemas vetoriais em `icons/grimoires/*.svg`; uma folha de contato combinada é gerada em `icons/gallery/gallery_grimoires.png`.
+
+### RuneAlchemy: Equipamentos, Augments e Bancada
+Ícones dos 9 equipamentos encantáveis (8 armaduras + Cajado Arcano), 5 augments e da Bancada de Encantamento. Os arquivos da galeria ficam em `icons/runealchemy/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runealchemy/RuneCore_Armor_Arcane_Head.png" height="48" alt="Capuz Arcano"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Chest.png" height="48" alt="Manto Arcano"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Hands.png" height="48" alt="Luvas Arcanas"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Legs.png" height="48" alt="Calças Arcanas"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Head.png" height="48" alt="Capuz Ígneo"> |
+| **Capuz Arcano** | **Manto Arcano** | **Luvas Arcanas** | **Calças Arcanas** | **Capuz Ígneo** |
+| <img src="icons/runealchemy/RuneCore_Armor_Ember_Chest.png" height="48" alt="Manto Ígneo"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Hands.png" height="48" alt="Luvas Ígneas"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Legs.png" height="48" alt="Calças Ígneas"> | <img src="icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Cajado Arcano"> | <img src="icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Augment: Adicionar Afixo"> |
+| **Manto Ígneo** | **Luvas Ígneas** | **Calças Ígneas** | **Cajado Arcano** | **Augment: Adicionar Afixo** |
+| <img src="icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Augment: Trocar Afixo"> | <img src="icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Augment: Sortear Valores"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Augment: Subir Rank"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Augment: Subir Tier"> | <img src="icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Bancada de Encantamento"> |
+| **Augment: Trocar Afixo** | **Augment: Sortear Valores** | **Augment: Subir Rank** | **Augment: Subir Tier** | **Bancada de Encantamento** |
+
+### Magia no Mundo: Artefatos, Runas de Mundo e Altar
+Ícones dos 4 artefatos, 4 runas de mundo e do Altar Rúnico. Os arquivos da galeria ficam em `icons/worldmagic/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/worldmagic/RuneCore_Artifact_EmberHeart.png" height="48" alt="Coração de Brasa"> | <img src="icons/worldmagic/RuneCore_Artifact_FrostSigil.png" height="48" alt="Sigilo de Gelo"> | <img src="icons/worldmagic/RuneCore_Artifact_GaleFeather.png" height="48" alt="Pena de Vendaval"> | <img src="icons/worldmagic/RuneCore_Artifact_VoidEye.png" height="48" alt="Olho do Vazio"> | <img src="icons/worldmagic/RuneCore_WorldRune_Ember.png" height="48" alt="Runa de Mundo da Brasa"> |
+| **Coração de Brasa** | **Sigilo de Gelo** | **Pena de Vendaval** | **Olho do Vazio** | **Runa de Mundo da Brasa** |
+| <img src="icons/worldmagic/RuneCore_WorldRune_Frost.png" height="48" alt="Runa de Mundo do Gelo"> | <img src="icons/worldmagic/RuneCore_WorldRune_Storm.png" height="48" alt="Runa de Mundo da Tempestade"> | <img src="icons/worldmagic/RuneCore_WorldRune_Void.png" height="48" alt="Runa de Mundo do Vazio"> | <img src="icons/worldmagic/RuneCore_RuneAltar.png" height="48" alt="Altar Rúnico"> |  |
+| **Runa de Mundo do Gelo** | **Runa de Mundo da Tempestade** | **Runa de Mundo do Vazio** | **Altar Rúnico** |  |
 
 ### Efeitos de Status
 | | | | | |
@@ -301,6 +354,10 @@ Criaturas possuem chance de dropar essências ao serem derrotadas por jogadores 
 - **API Modular:** Registro direto de essências, feitiços e efeitos de status.
 - **Efeitos de Status Persistentes:** Sistema de ticks de buff/debuff com lógica integrada ao mundo.
 - **Gerenciamento de Recursos:** Rastreamento de mana, stamina e atributos customizados.
+- **Grimório e runas:** 25 feitiços, 9 grimórios temáticos craftáveis + grimório legado, 46 runas (27 de núcleo, 11 de suporte e 8 passivas) e comando admin `/grimoire demo [stop]`.
+- **RuneAlchemy/Itemization:** 9 equipamentos (8 armaduras + Cajado Arcano), 8 afixos em 3 ranks, Tiers I–III, 2 gear sets, 5 augments e Bancada de Encantamento.
+- **Magia no mundo:** 4 artefatos, 4 runas de mundo e o Altar Rúnico com rituais e recarga de artefatos.
+- **Estações de crafting:** Mesa de Alquimia, `Workbench`, Bancada de Habilidades, Bancada de Encantamento e Altar Rúnico (detalhes e receitas na seção 8.0).
 
 Para detalhes mecânicos de cada elemento, veja [**ELEMENTS-PTBR.md**](docs/ELEMENTS-PTBR.md).
 
@@ -489,9 +546,23 @@ if (poison != null) {
 
 ---
 
+## 8.0 Mesas, bancadas e estações de crafting
+
+| Estação | Tipo / acesso | O que faz / receitas |
+| :--- | :--- | :--- |
+| **Mesa de Alquimia** (`Alchemy Bench`) | Nativa do Hytale | Cria as poções da seção 6 (frasco + essência + material secundário; 4s base). |
+| **Bancada de Trabalho** (`Workbench` / `Workbench_Crafting`) | Nativa do Hytale | 9 grimórios temáticos (3s), 46 runas (2s), 8 armaduras + Cajado Arcano (3s), 5 augments (2s), 4 artefatos + 4 runas de mundo (2s), Bancada de Encantamento (4s) e Altar Rúnico (4s); sem conhecimento. |
+| **Bancada de Habilidades** (`Bench_Abilities`) | Nativa do Hytale | Encaixe de runas de núcleo/suporte; passivas também ficam ativas na `RuneBag` até `maxPassiveRunes`. |
+| **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Mente | Bloco próprio (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + textura + ícone) que abre a interface nativa de Itemization (`OpenItemizationBench`) para afixos, augments e upgrades de tier. |
+| **Altar Rúnico** (`RuneCore_RuneAltar`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Terra | Bloco próprio (`Blocks/RuneAltar.blockymodel` + textura + ícone): consome Runas de Mundo em rituais (4s de recarga por altar) ou renova a recarga de um Artefato. |
+
+Os ícones de RuneAlchemy e magia no mundo estão nas galerias acima (`icons/runealchemy/` e `icons/worldmagic/`). Os modelos/texturas próprios ficam em `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` e `Common/Blocks/` (além dos configs/modelos de projétil em `Server/Models/Projectiles/RuneCore/`).
+
+---
+
 ## 8.1 Runas e Grimório
 
-O RuneCore usa o sistema nativo de `Ability` do Hytale. As runas têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
+O RuneCore usa o sistema nativo de `Ability` do Hytale. As **46 runas atuais** (27 de núcleo, 11 de suporte e 8 passivas) têm **ícones vetoriais próprios** em `icons/runes/*.svg` (exportados como PNG 64×64 em `Common/Icons/ItemsGenerated/`) e usam as formas dos modelos nativos `Rune_Ability.blockymodel` e `Rune_Modifier.blockymodel` com texturas próprias em `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. A galeria completa fica na seção 2 e a tabela abaixo cobre todas as 46 runas.
 
 O RuneCore traz **nove grimórios temáticos** craftáveis na `Workbench` (3s, sem conhecimento) com a interação nativa `RuneCore_CastGrimoire` e o mesmo fluxo de seleção persistente, seletor visual e `/grimoire demo` do grimório legado. Cada um dos 25 feitiços pertence a exatamente um grimório temático (listas disjuntas; nenhum feitiço é perdido), e cada receita usa **2× essência do elemento principal + 1× Essência da Mente + 1× essência secundária temática** (4 essências no total, coerente com o custo do legado):
 
@@ -552,6 +623,8 @@ Segure e clique com o botão direito para conjurar; use `/switchspell` para alte
 - Feitiços de projétil podem ser disparados sem alvo na mira (aponte para o chão/ar). Feitiços autocentrados usam o conjurador; os demais exigem um alvo válido dentro do alcance.
 - `purify` remove status negativos nativos e do RuneCore (veneno, queimadura, raízes, congelamento, atordoamento, lentidão, fraqueza, vulnerabilidade, corrupção, marca, sangramento, cegueira etc.) e cancela os buffs internos correspondentes.
 
+### Tabela de runas (46)
+
 | Ícone | Runa | Tipo | Efeito | Receita (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
 | <img src="icons/runes/RuneCore_Rune_Ember.svg" height="32"> | **Ember** (`RuneCore_Rune_Ember`) | Núcleo | 25 mana, cooldown 3s; dano de fogo + queimadura (6s) | 2 Fogo + 1 Cristal |
@@ -587,20 +660,19 @@ Segure e clique com o botão direito para conjurar; use `/switchspell` para alte
 | <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passiva | +4 armadura e +3% de redução de dano | 2 Metal + 1 Terra |
 | <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passiva | +8 penetração mágica | 2 Mente + 1 Cristal |
 | <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passiva | +5 de dano verdadeiro | 2 Sangue + 1 Cristal |
-
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Roots.svg" height="32"> | **Roots** (`RuneCore_Rune_Roots`) | Núcleo | 24 mana, cooldown 4s; conjura `rune_entangling_roots` (raiz 5s) | 2 Terra + 1 Veneno |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Spores.svg" height="32"> | **Spores** (`RuneCore_Rune_Spores`) | Núcleo | 24 mana, cooldown 3s; conjura `rune_toxic_spores` (praga 8s) | 2 Veneno + 1 Mente |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Shock.svg" height="32"> | **Shock** (`RuneCore_Rune_Shock`) | Núcleo | 26 mana, cooldown 3,5s; conjura `rune_lightning_shock` (atordoamento 3s) | 2 Trovão + 1 Vento |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Lance.svg" height="32"> | **Lance** (`RuneCore_Rune_Lance`) | Núcleo | 24 mana, cooldown 3s; conjura `rune_ice_lance` (projétil) | 2 Gelo + 1 Metal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Zephyr.svg" height="32"> | **Zephyr** (`RuneCore_Rune_Zephyr`) | Núcleo | 20 mana, cooldown 2s; conjura `rune_wind_blade` (projétil) | 2 Vento + 1 Cristal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Corruption.svg" height="32"> | **Corruption** (`RuneCore_Rune_Corruption`) | Núcleo | 28 mana, cooldown 3,5s; conjura `rune_corruption_orb` (projétil) | 2 Vazio + 1 Sombra |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Aura.svg" height="32"> | **Aura** (`RuneCore_Rune_Aura`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_healing_aura` (cura + aura 10s) | 2 Vida + 1 Cristal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Hex.svg" height="32"> | **Hex** (`RuneCore_Rune_Hex`) | Núcleo | 22 mana, cooldown 4s; conjura `rune_vulnerable_mark` (marca 6s) | 2 Sombra + 1 Mente |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Sanctuary.svg" height="32"> | **Sanctuary** (`RuneCore_Rune_Sanctuary`) | Núcleo | 30 mana, cooldown 6s; conjura `rune_healing_totem` (totem nativo) | 2 Vida + 1 Terra |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Mire.svg" height="32"> | **Mire** (`RuneCore_Rune_Mire`) | Núcleo | 26 mana, cooldown 5,5s; conjura `rune_slowness_totem` (totem nativo) | 2 Terra + 1 Água |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Arc.svg" height="32"> | **Arc** (`RuneCore_Rune_Arc`) | Núcleo | 32 mana, cooldown 5s; conjura `rune_chain_lightning` (salto em cadeia) | 2 Trovão + 1 Caos |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Nova.svg" height="32"> | **Nova** (`RuneCore_Rune_Nova`) | Núcleo | 28 mana, cooldown 4,5s; conjura `rune_frost_nova` (nova de 5m) | 2 Gelo + 1 Água |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Cleanse.svg" height="32"> | **Cleanse** (`RuneCore_Rune_Cleanse`) | Núcleo | 24 mana, cooldown 5s; conjura `rune_purify` (limpeza + regen 5s) | 2 Vida + 1 Éter |
+| <img src="icons/runes/RuneCore_Rune_Roots.svg" height="32"> | **Roots** (`RuneCore_Rune_Roots`) | Núcleo | 24 mana, cooldown 4s; conjura `rune_entangling_roots` (raiz 5s) | 2 Terra + 1 Veneno |
+| <img src="icons/runes/RuneCore_Rune_Spores.svg" height="32"> | **Spores** (`RuneCore_Rune_Spores`) | Núcleo | 24 mana, cooldown 3s; conjura `rune_toxic_spores` (praga 8s) | 2 Veneno + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Shock.svg" height="32"> | **Shock** (`RuneCore_Rune_Shock`) | Núcleo | 26 mana, cooldown 3,5s; conjura `rune_lightning_shock` (atordoamento 3s) | 2 Trovão + 1 Vento |
+| <img src="icons/runes/RuneCore_Rune_Lance.svg" height="32"> | **Lance** (`RuneCore_Rune_Lance`) | Núcleo | 24 mana, cooldown 3s; conjura `rune_ice_lance` (projétil) | 2 Gelo + 1 Metal |
+| <img src="icons/runes/RuneCore_Rune_Zephyr.svg" height="32"> | **Zephyr** (`RuneCore_Rune_Zephyr`) | Núcleo | 20 mana, cooldown 2s; conjura `rune_wind_blade` (projétil) | 2 Vento + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Corruption.svg" height="32"> | **Corruption** (`RuneCore_Rune_Corruption`) | Núcleo | 28 mana, cooldown 3,5s; conjura `rune_corruption_orb` (projétil) | 2 Vazio + 1 Sombra |
+| <img src="icons/runes/RuneCore_Rune_Aura.svg" height="32"> | **Aura** (`RuneCore_Rune_Aura`) | Núcleo | 30 mana, cooldown 4,5s; conjura `rune_healing_aura` (cura + aura 10s) | 2 Vida + 1 Cristal |
+| <img src="icons/runes/RuneCore_Rune_Hex.svg" height="32"> | **Hex** (`RuneCore_Rune_Hex`) | Núcleo | 22 mana, cooldown 4s; conjura `rune_vulnerable_mark` (marca 6s) | 2 Sombra + 1 Mente |
+| <img src="icons/runes/RuneCore_Rune_Sanctuary.svg" height="32"> | **Sanctuary** (`RuneCore_Rune_Sanctuary`) | Núcleo | 30 mana, cooldown 6s; conjura `rune_healing_totem` (totem nativo) | 2 Vida + 1 Terra |
+| <img src="icons/runes/RuneCore_Rune_Mire.svg" height="32"> | **Mire** (`RuneCore_Rune_Mire`) | Núcleo | 26 mana, cooldown 5,5s; conjura `rune_slowness_totem` (totem nativo) | 2 Terra + 1 Água |
+| <img src="icons/runes/RuneCore_Rune_Arc.svg" height="32"> | **Arc** (`RuneCore_Rune_Arc`) | Núcleo | 32 mana, cooldown 5s; conjura `rune_chain_lightning` (salto em cadeia) | 2 Trovão + 1 Caos |
+| <img src="icons/runes/RuneCore_Rune_Nova.svg" height="32"> | **Nova** (`RuneCore_Rune_Nova`) | Núcleo | 28 mana, cooldown 4,5s; conjura `rune_frost_nova` (nova de 5m) | 2 Gelo + 1 Água |
+| <img src="icons/runes/RuneCore_Rune_Cleanse.svg" height="32"> | **Cleanse** (`RuneCore_Rune_Cleanse`) | Núcleo | 24 mana, cooldown 5s; conjura `rune_purify` (limpeza + regen 5s) | 2 Vida + 1 Éter |
 
 **Cobertura de feitiços por runas de núcleo:** as 6 runas de núcleo originais cobrem o conjunto elemental original, as 8 runas de fantasia (`Tempest`, `Glacier`, `Bramble`, `Vine`, `Cinder`, `Inferno`, `Beast`, `Rift`) conjuram os 8 feitiços de fantasia, e as 13 runas da expansão anterior (`Roots`, `Spores`, `Shock`, `Lance`, `Zephyr`, `Corruption`, `Aura`, `Hex`, `Sanctuary`, `Mire`, `Arc`, `Nova`, `Cleanse`) conjuram os 13 feitiços `rune_entangling_roots`, `rune_toxic_spores`, `rune_lightning_shock`, `rune_ice_lance`, `rune_wind_blade`, `rune_corruption_orb`, `rune_healing_aura`, `rune_vulnerable_mark`, `rune_healing_totem`, `rune_slowness_totem`, `rune_chain_lightning`, `rune_frost_nova` e `rune_purify` pelos payloads reais (incluindo projéteis e totens nativos).
 
@@ -617,13 +689,19 @@ Para testes, o comando nativo `/abilities give` entrega as runas de habilidade d
 O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemization/` e `Server/Item/Items/Custom/Itemization/`).
 
 ### Equipamentos encantáveis
-| Conjunto | Itens | Receita (`Workbench`) |
-| :--- | :--- | :--- |
-| **Arcano** (`RuneCore_Set_Arcane`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Arcane_*`), modelos/texturas/ícones próprios | Mente + Cristal + Bolt of Silk |
-| **Ígneo** (`RuneCore_Set_Ember`) | Capuz, Manto, Luvas e Calças (`RuneCore_Armor_Ember_*`), modelos/texturas/ícones próprios | Fogo + Cristal + Bolt of Cindercloth |
-| **Cajado Arcano** (`RuneCore_Weapon_Arcane_Staff`) | Cajado com modelo/textura/ícone próprios | 3 Mente + 2 Cristal + 2 Cobalt Bar |
+| Item | ID do item | Conjunto | Receita (`Workbench`, 3s) |
+| :--- | :--- | :--- | :--- |
+| **Capuz Arcano** | `RuneCore_Armor_Arcane_Head` | Arcano | 2 Mente + 1 Cristal + 3 Bolt of Silk |
+| **Manto Arcano** | `RuneCore_Armor_Arcane_Chest` | Arcano | 3 Mente + 2 Cristal + 6 Bolt of Silk |
+| **Luvas Arcanas** | `RuneCore_Armor_Arcane_Hands` | Arcano | 2 Mente + 1 Cristal + 2 Bolt of Silk |
+| **Calças Arcanas** | `RuneCore_Armor_Arcane_Legs` | Arcano | 3 Mente + 1 Cristal + 4 Bolt of Silk |
+| **Capuz Ígneo** | `RuneCore_Armor_Ember_Head` | Ígneo | 2 Fogo + 1 Cristal + 3 Bolt of Cindercloth |
+| **Manto Ígneo** | `RuneCore_Armor_Ember_Chest` | Ígneo | 3 Fogo + 2 Cristal + 6 Bolt of Cindercloth |
+| **Luvas Ígneas** | `RuneCore_Armor_Ember_Hands` | Ígneo | 2 Fogo + 1 Cristal + 2 Bolt of Cindercloth |
+| **Calças Ígneas** | `RuneCore_Armor_Ember_Legs` | Ígneo | 3 Fogo + 1 Cristal + 4 Bolt of Cindercloth |
+| **Cajado Arcano** | `RuneCore_Weapon_Arcane_Staff` | — | 3 Mente + 2 Cristal + 2 Cobalt Bar |
 
-Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar um equipamento RuneCore novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados.
+Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. As 8 armaduras e o Cajado Arcano usam modelos, texturas e ícones próprios em `Common/Items/Itemization/` e `Common/Icons/ItemsGenerated/` (galeria em `icons/runealchemy/`). Ao fabricar um equipamento RuneCore novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados.
 
 ### Tiers e slots
 | Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |
@@ -662,8 +740,10 @@ Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. Ao fabricar u
 | `RuneCore_Augment_UpgradeRank` | `UpgradeAffixRank` — sobe o afixo para o próximo rank | 2 Éter + 1 Mente + 1 Cristal |
 | `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — avança para o próximo tier | 2 Metal + 1 Éter + 1 Cristal |
 
+Cada augment é craftável na `Workbench` em 2s, sem conhecimento, e usa o modelo próprio `Common/Items/Itemization/RuneCore_Augment.blockymodel` com textura e ícone por augment (galeria em `icons/runealchemy/`).
+
 ### Bancada de Encantamento
-`RuneCore_Enchanting_Bench` é craftável na `Workbench` (2 Metal + 2 Cristal + 2 Mente), usa blockymodel/textura/ícone próprios (`Blocks/Itemization/RuneCore_Enchanting_Bench*`) e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
+`RuneCore_Enchanting_Bench` é craftável na `Workbench` em 4s (2 Metal + 2 Cristal + 2 Mente), usa blockymodel, textura e ícone próprios (`Common/Blocks/Itemization/RuneCore_Enchanting_Bench*`, galeria em `icons/runealchemy/`) e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
 
 ---
 
@@ -687,7 +767,7 @@ A magia no mundo adiciona quatro **Artefatos** de uso com clique direito, quatro
 | Runa de Mundo da Tempestade | `RuneCore_WorldRune_Storm` | Arcos em até 4 inimigos a 10m: 8 de dano + atordoamento elétrico (2,5s); aliados ganham força (5s) | 2 Trovão + 1 Vento + 1 Cristal |
 | Runa de Mundo do Vazio | `RuneCore_WorldRune_Void` | Puxa e atinge até 14 inimigos: 8 de dano + corrupção (6s); aliados ganham queda lenta (4s) | 2 Vazio + 1 Sombra + 1 Cristal |
 
-**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, Workbench), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o `RuneAltar.blockymodel`/textura próprios já existentes e um ícone gerado. Todos os artefatos e runas de mundo usam modelos/texturas/ícones próprios em `Common/Items/World`, `Common/Items/World` e `Common/Icons/ItemsGenerated`.
+**Como usar:** fabrique e coloque `RuneCore_RuneAltar` (2 Metal + 2 Cristal + 2 Terra, `Workbench`, 4s), depois use o bloco segurando uma Runa de Mundo para consumir uma runa e disparar seu ritual (recarga de 4s por altar, feedback localizado). Clicar com o botão direito em uma Runa de Mundo fora do altar apenas lembra o jogador de levá-la a um Altar Rúnico. Segurar um Artefato e usar o altar renova a recarga dele (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); todos os acertos hostis dos rituais usam o filtro de aliados de `SpellArea`. O altar usa o modelo/textura próprios `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` e um ícone gerado. Os artefatos usam o modelo próprio `Common/Items/World/RuneCore_Artifact.blockymodel` com texturas por artefato em `Common/Items/World/`; as runas de mundo usam o modelo nativo `Items/RuneStone.blockymodel` com texturas próprias em `Common/Items/World/`. Todos os ícones ficam em `Common/Icons/ItemsGenerated/` e na galeria `icons/worldmagic/`.
 
 ---
 

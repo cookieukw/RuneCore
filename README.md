@@ -18,7 +18,7 @@ Extensible magic system engine and framework for Hytale mods.
 >
 > - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
 > - **API:** Testing phase.
-> - **Visuals:** Custom logo, essence icons, vector rune icons, custom 3D textures for the rune models and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
+> - **Visuals:** Custom logo, essence icons, vector icons for all 46 runes, icons/emblems for the 9 themed grimoires, RuneAlchemy equipment/augment/bench icons, artifact/world rune/altar icons, custom 3D models/textures for runes, grimoires, equipment, projectiles and blocks, and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requirements:** Hytale **0.9.0** (pre-release; supported from **0.9.0-pre.2+** with Java **27**).
 > - **Next Steps:** Balance pass, in-game tuning of the new fantasy/world magic and additional localization polish.
 
@@ -32,6 +32,8 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 
 - **Complete RuneAlchemy using 0.9 native Itemization:** Arcane and Ember sets, Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, pools, 2 gear sets, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
 - **Expanded grimoire with 25 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) launch real native projectiles, 13 expansion spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) and 8 fantasy spells (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) bring persistent fields, cones, summons and teleportation. `/grimoire list` opens a native visual selector (with `--text`/`--chat` for the chat list), `/grimoire select` without an id opens the same selector, and `/grimoire select <id>` or `--query=<id>` selects directly with autocomplete and localized EN/PT feedback.
+- **46 runes and nine themed grimoires:** 27 core runes, 11 support runes and 8 passive runes; nine Workbench-crafted themed grimoires partition all 25 spells without overlap.
+- **World magic and crafting stations:** 4 artifacts, 4 world runes and the placeable Rune Altar, plus recipes at the Alchemy Bench, Workbench, Ability Bench and custom Enchanting Bench.
 - **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
 - **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
 - **Updated base:** Hytale `0.9.0` (pre-release; supported from `0.9.0-pre.2+`) and Java 27.
@@ -58,19 +60,48 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 | <img src="icons/potions/Potion_Drinkable_Night_Vision.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Water_Breathing.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Fire_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Resistance.png" height="48"> | <img src="icons/potions/Potion_Drinkable_Strength.png" height="48"> |
 | <img src="icons/potions/Potion_Drinkable_Weakness.png" height="48"> | | | | |
 
-### Runes
+### Runes (46)
+
+All 46 current runes have custom vector icons in `icons/runes/*.svg` (64×64 PNGs in `Common/Icons/ItemsGenerated/`) and custom textures in `Common/Items/Runes/Rune_Textures/`. There are 27 core runes, 11 support runes and 8 passive runes; each gallery name links to its source SVG.
+
+**Core runes (27):**
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital"> | <img src="icons/runes/RuneCore_Rune_Frost.svg" height="48" alt="Frost"> | <img src="icons/runes/RuneCore_Rune_Storm.svg" height="48" alt="Storm"> |
-| **Ember** (Core) | **Venom** (Core) | **Vital** (Core) | **Frost** (Core) | **Storm** (Core) |
-| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="48" alt="Ward"> | <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling"> | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended"> |
-| **Ward** (Core) | **Empower** (Support) | **Efficiency** (Support) | **Kindling** (Support) | **Extended** (Support) |
-| <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="48" alt="Frostbite"> | <img src="icons/runes/RuneCore_Rune_Overload.svg" height="48" alt="Overload"> | <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="48" alt="Accelerate"> | <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian"> |
-| **Frostbite** (Support) | **Overload** (Support) | **Accelerate** (Support) | **Arcane** (Passive) | **Guardian** (Passive) |
-| <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle"> | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="48" alt="Aegis"> | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="48" alt="Piercing"> |
-| **Battle** (Passive) | **Aegis** (Passive) | **Piercing** (Passive) |
+| <img src="icons/runes/RuneCore_Rune_Ember.svg" height="48" alt="Ember (Core)"> | <img src="icons/runes/RuneCore_Rune_Venom.svg" height="48" alt="Venom (Core)"> | <img src="icons/runes/RuneCore_Rune_Vital.svg" height="48" alt="Vital (Core)"> | <img src="icons/runes/RuneCore_Rune_Frost.svg" height="48" alt="Frost (Core)"> | <img src="icons/runes/RuneCore_Rune_Storm.svg" height="48" alt="Storm (Core)"> |
+| [**Ember (Core)**](icons/runes/RuneCore_Rune_Ember.svg) | [**Venom (Core)**](icons/runes/RuneCore_Rune_Venom.svg) | [**Vital (Core)**](icons/runes/RuneCore_Rune_Vital.svg) | [**Frost (Core)**](icons/runes/RuneCore_Rune_Frost.svg) | [**Storm (Core)**](icons/runes/RuneCore_Rune_Storm.svg) |
+| <img src="icons/runes/RuneCore_Rune_Ward.svg" height="48" alt="Ward (Core)"> | <img src="icons/runes/RuneCore_Rune_Tempest.svg" height="48" alt="Tempest (Core)"> | <img src="icons/runes/RuneCore_Rune_Glacier.svg" height="48" alt="Glacier (Core)"> | <img src="icons/runes/RuneCore_Rune_Bramble.svg" height="48" alt="Bramble (Core)"> | <img src="icons/runes/RuneCore_Rune_Vine.svg" height="48" alt="Vine (Core)"> |
+| [**Ward (Core)**](icons/runes/RuneCore_Rune_Ward.svg) | [**Tempest (Core)**](icons/runes/RuneCore_Rune_Tempest.svg) | [**Glacier (Core)**](icons/runes/RuneCore_Rune_Glacier.svg) | [**Bramble (Core)**](icons/runes/RuneCore_Rune_Bramble.svg) | [**Vine (Core)**](icons/runes/RuneCore_Rune_Vine.svg) |
+| <img src="icons/runes/RuneCore_Rune_Cinder.svg" height="48" alt="Cinder (Core)"> | <img src="icons/runes/RuneCore_Rune_Inferno.svg" height="48" alt="Inferno (Core)"> | <img src="icons/runes/RuneCore_Rune_Beast.svg" height="48" alt="Beast (Core)"> | <img src="icons/runes/RuneCore_Rune_Rift.svg" height="48" alt="Rift (Core)"> | <img src="icons/runes/RuneCore_Rune_Roots.svg" height="48" alt="Roots (Core)"> |
+| [**Cinder (Core)**](icons/runes/RuneCore_Rune_Cinder.svg) | [**Inferno (Core)**](icons/runes/RuneCore_Rune_Inferno.svg) | [**Beast (Core)**](icons/runes/RuneCore_Rune_Beast.svg) | [**Rift (Core)**](icons/runes/RuneCore_Rune_Rift.svg) | [**Roots (Core)**](icons/runes/RuneCore_Rune_Roots.svg) |
+| <img src="icons/runes/RuneCore_Rune_Spores.svg" height="48" alt="Spores (Core)"> | <img src="icons/runes/RuneCore_Rune_Shock.svg" height="48" alt="Shock (Core)"> | <img src="icons/runes/RuneCore_Rune_Lance.svg" height="48" alt="Lance (Core)"> | <img src="icons/runes/RuneCore_Rune_Zephyr.svg" height="48" alt="Zephyr (Core)"> | <img src="icons/runes/RuneCore_Rune_Corruption.svg" height="48" alt="Corruption (Core)"> |
+| [**Spores (Core)**](icons/runes/RuneCore_Rune_Spores.svg) | [**Shock (Core)**](icons/runes/RuneCore_Rune_Shock.svg) | [**Lance (Core)**](icons/runes/RuneCore_Rune_Lance.svg) | [**Zephyr (Core)**](icons/runes/RuneCore_Rune_Zephyr.svg) | [**Corruption (Core)**](icons/runes/RuneCore_Rune_Corruption.svg) |
+| <img src="icons/runes/RuneCore_Rune_Aura.svg" height="48" alt="Aura (Core)"> | <img src="icons/runes/RuneCore_Rune_Hex.svg" height="48" alt="Hex (Core)"> | <img src="icons/runes/RuneCore_Rune_Sanctuary.svg" height="48" alt="Sanctuary (Core)"> | <img src="icons/runes/RuneCore_Rune_Mire.svg" height="48" alt="Mire (Core)"> | <img src="icons/runes/RuneCore_Rune_Arc.svg" height="48" alt="Arc (Core)"> |
+| [**Aura (Core)**](icons/runes/RuneCore_Rune_Aura.svg) | [**Hex (Core)**](icons/runes/RuneCore_Rune_Hex.svg) | [**Sanctuary (Core)**](icons/runes/RuneCore_Rune_Sanctuary.svg) | [**Mire (Core)**](icons/runes/RuneCore_Rune_Mire.svg) | [**Arc (Core)**](icons/runes/RuneCore_Rune_Arc.svg) |
+| <img src="icons/runes/RuneCore_Rune_Nova.svg" height="48" alt="Nova (Core)"> | <img src="icons/runes/RuneCore_Rune_Cleanse.svg" height="48" alt="Cleanse (Core)"> |  |  |  |
+| [**Nova (Core)**](icons/runes/RuneCore_Rune_Nova.svg) | [**Cleanse (Core)**](icons/runes/RuneCore_Rune_Cleanse.svg) |  |  |  |
 
-### Grimoires
+**Support runes (11):**
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runes/RuneCore_Rune_Empower.svg" height="48" alt="Empower (Support)"> | <img src="icons/runes/RuneCore_Rune_Efficiency.svg" height="48" alt="Efficiency (Support)"> | <img src="icons/runes/RuneCore_Rune_Kindling.svg" height="48" alt="Kindling (Support)"> | <img src="icons/runes/RuneCore_Rune_Extended.svg" height="48" alt="Extended (Support)"> | <img src="icons/runes/RuneCore_Rune_Frostbite.svg" height="48" alt="Frostbite (Support)"> |
+| [**Empower (Support)**](icons/runes/RuneCore_Rune_Empower.svg) | [**Efficiency (Support)**](icons/runes/RuneCore_Rune_Efficiency.svg) | [**Kindling (Support)**](icons/runes/RuneCore_Rune_Kindling.svg) | [**Extended (Support)**](icons/runes/RuneCore_Rune_Extended.svg) | [**Frostbite (Support)**](icons/runes/RuneCore_Rune_Frostbite.svg) |
+| <img src="icons/runes/RuneCore_Rune_Overload.svg" height="48" alt="Overload (Support)"> | <img src="icons/runes/RuneCore_Rune_Accelerate.svg" height="48" alt="Accelerate (Support)"> | <img src="icons/runes/RuneCore_Rune_Cascade.svg" height="48" alt="Cascade (Support)"> | <img src="icons/runes/RuneCore_Rune_Venomous.svg" height="48" alt="Venomous (Support)"> | <img src="icons/runes/RuneCore_Rune_Searing.svg" height="48" alt="Searing (Support)"> |
+| [**Overload (Support)**](icons/runes/RuneCore_Rune_Overload.svg) | [**Accelerate (Support)**](icons/runes/RuneCore_Rune_Accelerate.svg) | [**Cascade (Support)**](icons/runes/RuneCore_Rune_Cascade.svg) | [**Venomous (Support)**](icons/runes/RuneCore_Rune_Venomous.svg) | [**Searing (Support)**](icons/runes/RuneCore_Rune_Searing.svg) |
+| <img src="icons/runes/RuneCore_Rune_Channeling.svg" height="48" alt="Channeling (Support)"> |  |  |  |  |
+| [**Channeling (Support)**](icons/runes/RuneCore_Rune_Channeling.svg) |  |  |  |  |
+
+**Passive runes (8):**
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runes/RuneCore_Passive_Arcane.svg" height="48" alt="Arcane (Passive)"> | <img src="icons/runes/RuneCore_Passive_Guardian.svg" height="48" alt="Guardian (Passive)"> | <img src="icons/runes/RuneCore_Passive_Battle.svg" height="48" alt="Battle (Passive)"> | <img src="icons/runes/RuneCore_Passive_Aegis.svg" height="48" alt="Aegis (Passive)"> | <img src="icons/runes/RuneCore_Passive_Piercing.svg" height="48" alt="Piercing (Passive)"> |
+| [**Arcane (Passive)**](icons/runes/RuneCore_Passive_Arcane.svg) | [**Guardian (Passive)**](icons/runes/RuneCore_Passive_Guardian.svg) | [**Battle (Passive)**](icons/runes/RuneCore_Passive_Battle.svg) | [**Aegis (Passive)**](icons/runes/RuneCore_Passive_Aegis.svg) | [**Piercing (Passive)**](icons/runes/RuneCore_Passive_Piercing.svg) |
+| <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="48" alt="Bulwark (Passive)"> | <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="48" alt="Sorcery (Passive)"> | <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="48" alt="Executioner (Passive)"> |  |  |
+| [**Bulwark (Passive)**](icons/runes/RuneCore_Passive_Bulwark.svg) | [**Sorcery (Passive)**](icons/runes/RuneCore_Passive_Sorcery.svg) | [**Executioner (Passive)**](icons/runes/RuneCore_Passive_Executioner.svg) |  |  |
+
+### Grimoires (9 themed)
+
+The nine craftable themed grimoires (the legacy `RuneCore_Grimoire` keeps the vanilla purple art):
+
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="icons/grimoires/RuneCore_Grimoire_Fire.png" height="48" alt="Fire Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Ice.png" height="48" alt="Ice Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Lightning.png" height="48" alt="Lightning Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Poison.png" height="48" alt="Poison Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Wind.png" height="48" alt="Wind Grimoire"> |
@@ -78,7 +109,29 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 | <img src="icons/grimoires/RuneCore_Grimoire_Earth.png" height="48" alt="Earth Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Life.png" height="48" alt="Life Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Void.png" height="48" alt="Void Grimoire"> | <img src="icons/grimoires/RuneCore_Grimoire_Shadow.png" height="48" alt="Shadow Grimoire"> | |
 | **Earth** | **Life** | **Void** | **Shadow** | |
 
-Vector emblem source art is under `icons/grimoires/*.svg`; a combined contact sheet is generated at `icons/gallery/gallery_grimoires.png`.
+Gallery PNGs live in `icons/grimoires/` (copies of the icons in `Common/Icons/ItemsGenerated/`), the 64×64 textures in `Common/Items/Grimoires/` and vector emblems in `icons/grimoires/*.svg`; a combined contact sheet is generated at `icons/gallery/gallery_grimoires.png`.
+
+### RuneAlchemy: Equipment, Augments and Bench
+Icons for the 9 enchantable equipment pieces (8 armor pieces + Arcane Staff), 5 augments and the Enchanting Bench. Gallery files live in `icons/runealchemy/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/runealchemy/RuneCore_Armor_Arcane_Head.png" height="48" alt="Arcane Hood"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Chest.png" height="48" alt="Arcane Robe"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Hands.png" height="48" alt="Arcane Gloves"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Legs.png" height="48" alt="Arcane Leggings"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Head.png" height="48" alt="Ember Hood"> |
+| **Arcane Hood** | **Arcane Robe** | **Arcane Gloves** | **Arcane Leggings** | **Ember Hood** |
+| <img src="icons/runealchemy/RuneCore_Armor_Ember_Chest.png" height="48" alt="Ember Robe"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Hands.png" height="48" alt="Ember Gloves"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Legs.png" height="48" alt="Ember Leggings"> | <img src="icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Arcane Staff"> | <img src="icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Add Affix Augment"> |
+| **Ember Robe** | **Ember Gloves** | **Ember Leggings** | **Arcane Staff** | **Add Affix Augment** |
+| <img src="icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Reroll Affix Augment"> | <img src="icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Reroll Affix Values Augment"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Upgrade Affix Rank Augment"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Upgrade Item Tier Augment"> | <img src="icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Enchanting Bench"> |
+| **Reroll Affix Augment** | **Reroll Affix Values Augment** | **Upgrade Affix Rank Augment** | **Upgrade Item Tier Augment** | **Enchanting Bench** |
+
+### World Magic: Artifacts, World Runes and Altar
+Icons for the 4 artifacts, 4 world runes and the Rune Altar. Gallery files live in `icons/worldmagic/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="icons/worldmagic/RuneCore_Artifact_EmberHeart.png" height="48" alt="Ember Heart"> | <img src="icons/worldmagic/RuneCore_Artifact_FrostSigil.png" height="48" alt="Frost Sigil"> | <img src="icons/worldmagic/RuneCore_Artifact_GaleFeather.png" height="48" alt="Gale Feather"> | <img src="icons/worldmagic/RuneCore_Artifact_VoidEye.png" height="48" alt="Void Eye"> | <img src="icons/worldmagic/RuneCore_WorldRune_Ember.png" height="48" alt="Ember World Rune"> |
+| **Ember Heart** | **Frost Sigil** | **Gale Feather** | **Void Eye** | **Ember World Rune** |
+| <img src="icons/worldmagic/RuneCore_WorldRune_Frost.png" height="48" alt="Frost World Rune"> | <img src="icons/worldmagic/RuneCore_WorldRune_Storm.png" height="48" alt="Storm World Rune"> | <img src="icons/worldmagic/RuneCore_WorldRune_Void.png" height="48" alt="Void World Rune"> | <img src="icons/worldmagic/RuneCore_RuneAltar.png" height="48" alt="Rune Altar"> |  |
+| **Frost World Rune** | **Storm World Rune** | **Void World Rune** | **Rune Altar** |  |
 
 ### Status Effects
 | | | | | |
@@ -308,6 +361,10 @@ Creatures drop elemental essences when defeated by a player (default base drop r
 - **Modular API:** Direct registration for custom essences, spells, and status effects.
 - **Persistent Status Effects:** Ticking buff/debuff system (Poison, Regeneration, Frozen, Bleeding, etc.) supporting custom world logic.
 - **Resource Management:** Player stat trackers for mana, stamina, and custom attributes.
+- **Grimoire and runes:** 25 spells, 9 craftable themed grimoires + legacy grimoire, 46 runes (27 core, 11 support and 8 passive) and the admin `/grimoire demo [stop]` command.
+- **RuneAlchemy/Itemization:** 9 equipment pieces (8 armor pieces + Arcane Staff), 8 affixes across 3 ranks, Tiers I–III, 2 gear sets, 5 augments and the Enchanting Bench.
+- **World magic:** 4 artifacts, 4 world runes and the Rune Altar with rituals and artifact cooldown refresh.
+- **Crafting stations:** Alchemy Bench, Workbench, Ability Bench, Enchanting Bench and Rune Altar (details and recipes in section 8.0).
 
 For element details and design notes, refer to [**ELEMENTS.md**](docs/ELEMENTS.md).
 
@@ -496,9 +553,23 @@ if (poison != null) {
 
 ---
 
+## 8.0 Crafting Stations, Benches and Altar
+
+| Station | Type / access | What it does / recipes |
+| :--- | :--- | :--- |
+| **Alchemy Bench** | Native Hytale station | Brews the potions from section 6 (bottle + essence + secondary material; 4s base). |
+| **Workbench** (`Workbench` / `Workbench_Crafting`) | Native Hytale station | 9 themed grimoires (3s), 46 runes (2s), 8 armor pieces + Arcane Staff (3s), 5 augments (2s), 4 artifacts + 4 world runes (2s), Enchanting Bench (4s) and Rune Altar (4s); no knowledge required. |
+| **Ability Bench** (`Bench_Abilities`) | Native Hytale station | Sockets core/support runes; passives also stay active from the `RuneBag` up to `maxPassiveRunes`. |
+| **Enchanting Bench** (`RuneCore_Enchanting_Bench`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Mind | Custom block (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + texture + icon) that opens the native Itemization UI (`OpenItemizationBench`) for affixes, augments and tier upgrades. |
+| **Rune Altar** (`RuneCore_RuneAltar`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Earth | Custom block (`Blocks/RuneAltar.blockymodel` + texture + icon): consumes World Runes in rituals (4s cooldown per altar) or refreshes an Artifact cooldown. |
+
+RuneAlchemy and world magic icons are shown in the galleries above (`icons/runealchemy/` and `icons/worldmagic/`). Custom models/textures live under `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` and `Common/Blocks/` (with projectile configs/models under `Server/Models/Projectiles/RuneCore/`).
+
+---
+
 ## 8.1 Runes and Grimoire
 
-RuneCore builds on Hytale's native `Ability` rune system. Runes have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`.
+RuneCore builds on Hytale's native `Ability` rune system. The **46 current runes** (27 core, 11 support and 8 passive) have **custom vector icons** in `icons/runes/*.svg` (exported as 64×64 PNGs in `Common/Icons/ItemsGenerated/`) and use the native model shapes `Rune_Ability.blockymodel` and `Rune_Modifier.blockymodel` with custom textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png`. The full gallery is in section 2 and the table below covers all 46 runes.
 
 RuneCore ships **nine themed grimoires** crafted at the `Workbench` (3s, no knowledge) with the native `RuneCore_CastGrimoire` interaction and the same persistent selection, visual selector and `/grimoire demo` flow as the legacy grimoire. Every one of the 25 spells belongs to exactly one themed grimoire (disjoint lists; no spell is lost), and each recipe uses **2× primary element essence + 1× Mind Essence + 1× thematic secondary essence** (4 essences total, matching the legacy recipe's cost tier):
 
@@ -559,6 +630,8 @@ Right-click while holding the grimoire to cast; use `/switchspell` to cycle thro
 - Projectile spells can be fired at open air (aim at the ground/air). Self-targeted spells use the caster; other spells require a valid target within range.
 - `purify` removes native and RuneCore harmful statuses (poison, burn, roots, freeze, stun, slow, weakness, vulnerability, corruption, mark, bleeding, blindness, etc.) and cancels the matching internal buffs.
 
+### Rune table (46)
+
 | Icon | Rune | Type | Effect | Recipe (`Workbench`) |
 | :---: | :--- | :---: | :--- | :--- |
 | <img src="icons/runes/RuneCore_Rune_Ember.svg" height="32"> | **Ember** (`RuneCore_Rune_Ember`) | Core | 25 mana, 3s cooldown; fire damage + burn (6s) | 2 Fire + 1 Crystal |
@@ -594,20 +667,19 @@ Right-click while holding the grimoire to cast; use `/switchspell` to cycle thro
 | <img src="icons/runes/RuneCore_Passive_Bulwark.svg" height="32"> | **Bulwark** (`RuneCore_Passive_Bulwark`) | Passive | +4 armor and +3% damage reduction | 2 Metal + 1 Earth |
 | <img src="icons/runes/RuneCore_Passive_Sorcery.svg" height="32"> | **Sorcery** (`RuneCore_Passive_Sorcery`) | Passive | +8 magic penetration | 2 Mind + 1 Crystal |
 | <img src="icons/runes/RuneCore_Passive_Executioner.svg" height="32"> | **Executioner** (`RuneCore_Passive_Executioner`) | Passive | +5 true damage | 2 Blood + 1 Crystal |
-
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Roots.svg" height="32"> | **Roots** (`RuneCore_Rune_Roots`) | Core | 24 mana, 4s cooldown; casts `rune_entangling_roots` (root 5s) | 2 Earth + 1 Poison |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Spores.svg" height="32"> | **Spores** (`RuneCore_Rune_Spores`) | Core | 24 mana, 3s cooldown; casts `rune_toxic_spores` (blight 8s) | 2 Poison + 1 Mind |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Shock.svg" height="32"> | **Shock** (`RuneCore_Rune_Shock`) | Core | 26 mana, 3.5s cooldown; casts `rune_lightning_shock` (stun 3s) | 2 Lightning + 1 Wind |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Lance.svg" height="32"> | **Lance** (`RuneCore_Rune_Lance`) | Core | 24 mana, 3s cooldown; casts `rune_ice_lance` (projectile) | 2 Ice + 1 Metal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Zephyr.svg" height="32"> | **Zephyr** (`RuneCore_Rune_Zephyr`) | Core | 20 mana, 2s cooldown; casts `rune_wind_blade` (projectile) | 2 Wind + 1 Crystal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Corruption.svg" height="32"> | **Corruption** (`RuneCore_Rune_Corruption`) | Core | 28 mana, 3.5s cooldown; casts `rune_corruption_orb` (projectile) | 2 Void + 1 Shadow |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Aura.svg" height="32"> | **Aura** (`RuneCore_Rune_Aura`) | Core | 30 mana, 4.5s cooldown; casts `rune_healing_aura` (heal + aura 10s) | 2 Life + 1 Crystal |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Hex.svg" height="32"> | **Hex** (`RuneCore_Rune_Hex`) | Core | 22 mana, 4s cooldown; casts `rune_vulnerable_mark` (mark 6s) | 2 Shadow + 1 Mind |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Sanctuary.svg" height="32"> | **Sanctuary** (`RuneCore_Rune_Sanctuary`) | Core | 30 mana, 6s cooldown; casts `rune_healing_totem` (native totem) | 2 Life + 1 Earth |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Mire.svg" height="32"> | **Mire** (`RuneCore_Rune_Mire`) | Core | 26 mana, 5.5s cooldown; casts `rune_slowness_totem` (native totem) | 2 Earth + 1 Water |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Arc.svg" height="32"> | **Arc** (`RuneCore_Rune_Arc`) | Core | 32 mana, 5s cooldown; casts `rune_chain_lightning` (chain jump) | 2 Lightning + 1 Chaos |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Nova.svg" height="32"> | **Nova** (`RuneCore_Rune_Nova`) | Core | 28 mana, 4.5s cooldown; casts `rune_frost_nova` (5m nova) | 2 Ice + 1 Water |
-| <img src="src/main/resources/Common/icons/runes/RuneCore_Rune_Cleanse.svg" height="32"> | **Cleanse** (`RuneCore_Rune_Cleanse`) | Core | 24 mana, 5s cooldown; casts `rune_purify` (cleanse + regen 5s) | 2 Life + 1 Aether |
+| <img src="icons/runes/RuneCore_Rune_Roots.svg" height="32"> | **Roots** (`RuneCore_Rune_Roots`) | Core | 24 mana, 4s cooldown; casts `rune_entangling_roots` (root 5s) | 2 Earth + 1 Poison |
+| <img src="icons/runes/RuneCore_Rune_Spores.svg" height="32"> | **Spores** (`RuneCore_Rune_Spores`) | Core | 24 mana, 3s cooldown; casts `rune_toxic_spores` (blight 8s) | 2 Poison + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Shock.svg" height="32"> | **Shock** (`RuneCore_Rune_Shock`) | Core | 26 mana, 3.5s cooldown; casts `rune_lightning_shock` (stun 3s) | 2 Lightning + 1 Wind |
+| <img src="icons/runes/RuneCore_Rune_Lance.svg" height="32"> | **Lance** (`RuneCore_Rune_Lance`) | Core | 24 mana, 3s cooldown; casts `rune_ice_lance` (projectile) | 2 Ice + 1 Metal |
+| <img src="icons/runes/RuneCore_Rune_Zephyr.svg" height="32"> | **Zephyr** (`RuneCore_Rune_Zephyr`) | Core | 20 mana, 2s cooldown; casts `rune_wind_blade` (projectile) | 2 Wind + 1 Crystal |
+| <img src="icons/runes/RuneCore_Rune_Corruption.svg" height="32"> | **Corruption** (`RuneCore_Rune_Corruption`) | Core | 28 mana, 3.5s cooldown; casts `rune_corruption_orb` (projectile) | 2 Void + 1 Shadow |
+| <img src="icons/runes/RuneCore_Rune_Aura.svg" height="32"> | **Aura** (`RuneCore_Rune_Aura`) | Core | 30 mana, 4.5s cooldown; casts `rune_healing_aura` (heal + aura 10s) | 2 Life + 1 Crystal |
+| <img src="icons/runes/RuneCore_Rune_Hex.svg" height="32"> | **Hex** (`RuneCore_Rune_Hex`) | Core | 22 mana, 4s cooldown; casts `rune_vulnerable_mark` (mark 6s) | 2 Shadow + 1 Mind |
+| <img src="icons/runes/RuneCore_Rune_Sanctuary.svg" height="32"> | **Sanctuary** (`RuneCore_Rune_Sanctuary`) | Core | 30 mana, 6s cooldown; casts `rune_healing_totem` (native totem) | 2 Life + 1 Earth |
+| <img src="icons/runes/RuneCore_Rune_Mire.svg" height="32"> | **Mire** (`RuneCore_Rune_Mire`) | Core | 26 mana, 5.5s cooldown; casts `rune_slowness_totem` (native totem) | 2 Earth + 1 Water |
+| <img src="icons/runes/RuneCore_Rune_Arc.svg" height="32"> | **Arc** (`RuneCore_Rune_Arc`) | Core | 32 mana, 5s cooldown; casts `rune_chain_lightning` (chain jump) | 2 Lightning + 1 Chaos |
+| <img src="icons/runes/RuneCore_Rune_Nova.svg" height="32"> | **Nova** (`RuneCore_Rune_Nova`) | Core | 28 mana, 4.5s cooldown; casts `rune_frost_nova` (5m nova) | 2 Ice + 1 Water |
+| <img src="icons/runes/RuneCore_Rune_Cleanse.svg" height="32"> | **Cleanse** (`RuneCore_Rune_Cleanse`) | Core | 24 mana, 5s cooldown; casts `rune_purify` (cleanse + regen 5s) | 2 Life + 1 Aether |
 
 **Core-rune spell coverage:** the 6 original core runes cover the original element set, the 8 fantasy core runes (`Tempest`, `Glacier`, `Bramble`, `Vine`, `Cinder`, `Inferno`, `Beast`, `Rift`) cast the 8 fantasy spells, and the 13 earlier-expansion core runes (`Roots`, `Spores`, `Shock`, `Lance`, `Zephyr`, `Corruption`, `Aura`, `Hex`, `Sanctuary`, `Mire`, `Arc`, `Nova`, `Cleanse`) cast the 13 spells `rune_entangling_roots`, `rune_toxic_spores`, `rune_lightning_shock`, `rune_ice_lance`, `rune_wind_blade`, `rune_corruption_orb`, `rune_healing_aura`, `rune_vulnerable_mark`, `rune_healing_totem`, `rune_slowness_totem`, `rune_chain_lightning`, `rune_frost_nova` and `rune_purify` through their real payloads (including native projectiles and totems).
 
@@ -624,13 +696,19 @@ For testing, the native `/abilities give` command grants the available ability r
 RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and `Server/Item/Items/Custom/Itemization/`).
 
 ### Enchantable equipment
-| Set | Items | Recipe (`Workbench`) |
-| :--- | :--- | :--- |
-| **Arcane** (`RuneCore_Set_Arcane`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Arcane_*`), custom models/textures/icons | Mind + Crystal + Bolt of Silk |
-| **Ember** (`RuneCore_Set_Ember`) | Hood, Robe, Gloves and Leggings (`RuneCore_Armor_Ember_*`), custom models/textures/icons | Fire + Crystal + Bolt of Cindercloth |
-| **Arcane Staff** (`RuneCore_Weapon_Arcane_Staff`) | Staff with custom model/texture/icon | 3 Mind + 2 Crystal + 2 Cobalt Bar |
+| Item | Item ID | Set | Recipe (`Workbench`, 3s) |
+| :--- | :--- | :--- | :--- |
+| **Arcane Hood** | `RuneCore_Armor_Arcane_Head` | Arcane | 2 Mind + 1 Crystal + 3 Bolt of Silk |
+| **Arcane Robe** | `RuneCore_Armor_Arcane_Chest` | Arcane | 3 Mind + 2 Crystal + 6 Bolt of Silk |
+| **Arcane Gloves** | `RuneCore_Armor_Arcane_Hands` | Arcane | 2 Mind + 1 Crystal + 2 Bolt of Silk |
+| **Arcane Leggings** | `RuneCore_Armor_Arcane_Legs` | Arcane | 3 Mind + 1 Crystal + 4 Bolt of Silk |
+| **Ember Hood** | `RuneCore_Armor_Ember_Head` | Ember | 2 Fire + 1 Crystal + 3 Bolt of Cindercloth |
+| **Ember Robe** | `RuneCore_Armor_Ember_Chest` | Ember | 3 Fire + 2 Crystal + 6 Bolt of Cindercloth |
+| **Ember Gloves** | `RuneCore_Armor_Ember_Hands` | Ember | 2 Fire + 1 Crystal + 2 Bolt of Cindercloth |
+| **Ember Leggings** | `RuneCore_Armor_Ember_Legs` | Ember | 3 Fire + 1 Crystal + 4 Bolt of Cindercloth |
+| **Arcane Staff** | `RuneCore_Weapon_Arcane_Staff` | — | 3 Mind + 2 Crystal + 2 Cobalt Bar |
 
-All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting new RuneCore gear snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected.
+All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. The 8 armor pieces and the Arcane Staff use custom models, textures and icons under `Common/Items/Itemization/` and `Common/Icons/ItemsGenerated/` (gallery in `icons/runealchemy/`). Crafting new RuneCore gear snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected.
 
 ### Tiers and slots
 | Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |
@@ -669,8 +747,10 @@ All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. Crafting
 | `RuneCore_Augment_UpgradeRank` | `UpgradeAffixRank` — upgrades an affix to the next rank | 2 Aether + 1 Mind + 1 Crystal |
 | `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — moves the item to the next tier | 2 Metal + 1 Aether + 1 Crystal |
 
+Each augment is crafted at the `Workbench` in 2s with no knowledge required, and uses the shared custom model `Common/Items/Itemization/RuneCore_Augment.blockymodel` with per-augment textures and icons (gallery in `icons/runealchemy/`).
+
 ### Enchanting Bench
-`RuneCore_Enchanting_Bench` is crafted at the `Workbench` (2 Metal + 2 Crystal + 2 Mind), uses its custom blockymodel/texture/icon (`Blocks/Itemization/RuneCore_Enchanting_Bench*`) and explicitly declares `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` with `OpenItemizationBench`. Using it opens Hytale's native Itemization UI; Hytale validates slots, tier-compatible ranks, costs and materials.
+`RuneCore_Enchanting_Bench` is crafted at the `Workbench` in 4s (2 Metal + 2 Crystal + 2 Mind), uses its custom blockymodel, texture and icon (`Common/Blocks/Itemization/RuneCore_Enchanting_Bench*`, gallery in `icons/runealchemy/`) and explicitly declares `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` with `OpenItemizationBench`. Using it opens Hytale's native Itemization UI; Hytale validates slots, tier-compatible ranks, costs and materials.
 
 ---
 
@@ -694,7 +774,7 @@ World magic adds four right-click **Artifacts**, four **World Runes** and the pl
 | Storm World Rune | `RuneCore_WorldRune_Storm` | Arcs to up to 4 enemies within 10m: 8 damage + electric stun (2.5s); allies gain strength (5s) | 2 Lightning + 1 Wind + 1 Crystal |
 | Void World Rune | `RuneCore_WorldRune_Void` | Pulls and hits up to 14 enemies: 8 damage + corruption (6s); allies gain slow falling (4s) | 2 Void + 1 Shadow + 1 Crystal |
 
-**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, Workbench), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the existing custom `RuneAltar.blockymodel`/texture plus a generated icon. All artifacts and world runes use custom models/textures/icons under `Common/Items/World`, `Common/Items/World` and `Common/Icons/ItemsGenerated`.
+**How to use:** craft and place `RuneCore_RuneAltar` (2 Metal + 2 Crystal + 2 Earth, `Workbench`, 4s), then use the block while holding a World Rune to consume one rune and trigger its ritual (4s per-altar cooldown, localized feedback). Right-clicking a World Rune away from an altar only reminds the player to bring it to a Rune Altar. Holding an Artifact and using the altar refreshes that artifact's cooldown (`RuneCoreAltarInteraction` → `WorldMagicService.useAltar`); all hostile ritual hits use `SpellArea` ally filtering. The altar uses the custom model/texture `Common/Blocks/RuneAltar.blockymodel`/`RuneAltar_texture.png` plus a generated icon. Artifacts use the custom model `Common/Items/World/RuneCore_Artifact.blockymodel` with per-artifact textures in `Common/Items/World/`; world runes use the native `Items/RuneStone.blockymodel` with custom textures in `Common/Items/World/`. All icons live in `Common/Icons/ItemsGenerated/` and in the `icons/worldmagic/` gallery.
 
 ---
 
