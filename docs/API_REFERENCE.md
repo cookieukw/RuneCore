@@ -1002,10 +1002,12 @@ RuneCore uses Hytale's native `Ability` item system for active runes:
   `_Channeling`) are `Slot: "Support"` ability items.
 - **Passive runes** (`RuneCore_Passive_*`) are support-slot ability items handled by
   `PassiveRuneSystem` (see section 27).
-- Models use native shapes `Items/Runes/Rune_Ability.blockymodel` and
-  `Items/Runes/Rune_Modifier.blockymodel` with custom face textures in
-  `Common/Items/Runes/Rune_Textures/RuneCore_*.png`; item icons are custom SVG/PNG assets
-  under `icons/runes/` and `Common/Icons/ItemsGenerated/`.
+- Models use native shapes `Items/Runes/Rune_Ability.blockymodel` (core, 64×64 UV atlas)
+  and `Items/Runes/Rune_Modifier.blockymodel` (support/passive, 96×32 UV atlas) with
+  custom atlas textures in `Common/Items/Runes/Rune_Textures/RuneCore_*.png` painted per
+  UV region (socket icon + overlay glyph) by `scripts/generate_rune_textures.py`
+  (`--check` validates drift); item icons are custom SVG/PNG assets under `icons/runes/`
+  and `Common/Icons/ItemsGenerated/`.
 
 ### Core rune interaction
 

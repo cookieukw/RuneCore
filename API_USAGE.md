@@ -362,9 +362,11 @@ and/or `OnHitEffects` (e.g. `"Burn"`) gated by keywords. Java-side integration w
 
 ### Models and icons
 
-- 3D models: native shapes `Items/Runes/Rune_Ability.blockymodel` (core) and
-  `Items/Runes/Rune_Modifier.blockymodel` (support/passive), with custom textures
-  `Common/Items/Runes/Rune_Textures/RuneCore_*.png` matching the icons.
+- 3D models: native shapes `Items/Runes/Rune_Ability.blockymodel` (core, 64×64 atlas)
+  and `Items/Runes/Rune_Modifier.blockymodel` (support/passive, 96×32 atlas), with
+  custom atlas textures `Common/Items/Runes/Rune_Textures/RuneCore_*.png` painted on
+  the real UV regions (socket icon + glow overlay). Regenerate with
+  `python3 scripts/generate_rune_textures.py`; `--check` verifies drift.
 - RuneCore icons: SVG sources in `icons/runes/` and 64×64 PNGs in
   `Common/Icons/ItemsGenerated/RuneCore_*.png`.
 
