@@ -519,6 +519,8 @@ Shared utilities used by all effect helper classes. Contains movement modificati
 |---|---|---|
 | `modifyMovement(ref, modifier)` | `Ref<EntityStore>`, `MovementModifier` | Safely modifies movement settings on the world thread and syncs to client. |
 | `worldExecute(ref, action)` | `Ref<EntityStore>`, `Runnable` | Runs a `Runnable` on the world thread with entity validity check. |
+| `applyVisualEffect(ref, effectId, durationSeconds)` | `Ref<EntityStore>`, `String`, `float` | Applies a native `EntityEffect` on the world thread (bare id, then `runecore:` fallback). |
+| `removeVisualEffect(ref, effectId)` | `Ref<EntityStore>`, `String` | Removes a native `EntityEffect` before its duration ends. |
 
 ### MovementModifier Interface
 
@@ -538,12 +540,16 @@ EffectHelper.modifyMovement(ref, settings -> {
 });
 ```
 
+### HUD utility
+
+`EffectHelper.updateHud(ref, action)` updates the connected player's custom HUD only; it does not
+apply gameplay effects. Invoke it on the world thread. Missing players/HUD managers are ignored.
+
 ### Package-Private Utilities (used by sibling helpers)
 
 | Method | Description |
 |---|---|
 | `syncSettings(store, ref, settings)` | Sends `UpdateMovementSettings` packet to client. |
-| `updateHud(ref, action)` | Gets `RuneCoreHud` for the player and applies the action. |
 | `spawnParticleEffect(ref, particleId)` | Spawns particle at entity position. |
 | `spawnParticleEffect(ref, id, offX, offY, offZ)` | Spawns particle with offset. |
 | `getEffectIndex(id)` | Looks up `EntityEffect` asset index with `runecore:` fallback. |
@@ -608,15 +614,30 @@ Static helpers for gameplay status effects.
 
 | Method | Description |
 |---|---|
-| `applyHaste(ref)` | Applies `1.5x` MULTIPLICATIVE modifier to `attack_speed` and `mining_speed`. Shows HUD. |
-| `revertHaste(ref)` | Removes stat modifiers. Hides HUD. |
+| `applyHaste(ref)` | Applies/refreshes native `Haste` for 60s and shows HUD. `MiningEffectSystem` multiplies actual block damage by `1.5`. |
+| `revertHaste(ref)` | Removes the native effect and hides HUD. |
 
 ### Mining Fatigue
 
 | Method | Description |
 |---|---|
-| `applyMiningFatigue(ref)` | Applies `0.3x` MULTIPLICATIVE modifier to `attack_speed` and `mining_speed`. Shows HUD. |
-| `revertMiningFatigue(ref)` | Removes stat modifiers. Hides HUD. |
+| `applyMiningFatigue(ref)` | Applies/refreshes native `Mining_Fatigue` for 60s and shows HUD. Actual block damage is multiplied by `0.3`. |
+| `revertMiningFatigue(ref)` | Removes the native effect and hides HUD. |
+
+Neither effect changes stamina, walking speed or attack animation speed. For timed casts with
+custom HUD cleanup, use the registered `RuneEffect` instead of invoking a helper without its
+matching revert. See [status effects](STATUS_EFFECTS.md).
+
+### Strength, Weakness and Resistance
+
+| Method | Description |
+|---|---|
+| `applyStrength(ref)` / `revertStrength(ref)` | Applies native `Strength` for 60s / removes it: +20% outgoing Physical/Projectile damage. |
+| `applyWeakness(ref)` / `revertWeakness(ref)` | Applies native `Weakness` for 30s / removes it: -20% outgoing Physical/Projectile damage. |
+| `applyResistance(ref)` / `revertResistance(ref)` | Applies native `Resistance` for 60s / removes it: 20% native resistance for Physical/Projectile/Elemental/Environmental causes. |
+
+These effects do not change maximum health. Reapplication overwrites the same native effect id.
+RuneCore's base damage calculation runs before the engine's native damage filters.
 
 ### Invisibility
 
@@ -666,8 +687,8 @@ Direct stat manipulation utilities.
 
 | Method | Parameters | Description |
 |---|---|---|
-| `addHealth(ref, amount)` | `Ref<EntityStore>`, `float` | Heals (capped at `100`). |
-| `subtractHealth(ref, amount)` | `Ref<EntityStore>`, `float` | Damages (capped at `0`). |
+| `addHealth(ref, amount)` | `Ref<EntityStore>`, `float` | Heals (clamped to the entity's Health stat min/max). |
+| `subtractHealth(ref, amount)` | `Ref<EntityStore>`, `float` | Damages (clamped to the entity's Health stat min/max). |
 
 ### Stat Modifier Methods
 
@@ -678,15 +699,19 @@ Direct stat manipulation utilities.
 
 **CalculationType values:** `MULTIPLICATIVE`, `ADDITIVE`
 
+> **Note:** Haste, Mining Fatigue, Strength, Weakness and Resistance are native `EntityEffect`
+> assets, not stat modifiers. Attack/mining speed are not built-in entity stats. See
+> [status effects](STATUS_EFFECTS.md).
+
 ### Example
 
 ```java
-// +50% attack speed
-StatHelper.applyStatModifier(ref, "hytale:attack_speed", "MyBuff",
-    1.5f, StaticModifier.CalculationType.MULTIPLICATIVE);
+// +20 maximum health; this is an actual registered native entity stat.
+StatHelper.applyStatModifier(ref, "Health", "mymod:extra_health",
+    20f, StaticModifier.CalculationType.ADDITIVE);
 
 // Remove it later
-StatHelper.removeStatModifier(ref, "hytale:attack_speed", "MyBuff");
+StatHelper.removeStatModifier(ref, "Health", "mymod:extra_health");
 ```
 
 ---
@@ -703,9 +728,10 @@ Manages all active `ActiveBuff` instances. Called every server tick.
 | Method | Parameters | Return | Description |
 |---|---|---|---|
 | `getInstance()` | — | `EffectTickSystem` | Singleton access. |
-| `applyBuff(buff, ref)` | `ActiveBuff`, `Ref<EntityStore>` | `void` | Registers a buff. Key = `playerId|effectId`. |
-| `cancelBuff(playerId, effectId)` | `String`, `String` | `void` | Removes a specific buff. |
-| `cancelAllBuffs(playerId)` | `String` | `void` | Removes all buffs for a player. |
+| `applyBuff(buff, ref)` | `ActiveBuff`, `Ref<EntityStore>` | `void` | Registers a buff. Key = `playerId\|effectId`. |
+| `cancelBuff(playerId, effectId)` | `String`, `String` | `void` | Removes a specific buff and invokes its expiry/revert callback once. |
+| `cancelBuffAndExpire(playerId, effectId)` | `String`, `String` | `void` | Demo-cleanup alias that removes a specific buff and runs its expiry/revert callback. |
+| `cancelAllBuffs(playerId)` | `String` | `void` | Removes all buffs for a player and invokes their expiry/revert callbacks. |
 | `hasBuff(playerId, effectId)` | `String`, `String` | `boolean` | Checks if a buff is active. |
 | `getBuff(playerId, effectId)` | `String`, `String` | `ActiveBuff` or `null` | Gets a specific active buff. |
 | `getBuffsForPlayer(playerId)` | `String` | `List<ActiveBuff>` | Lists all active buffs for a player. |

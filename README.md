@@ -4,7 +4,7 @@
   <img src="icons/logo/runecore-logo.png" alt="RuneCore" height="200">
 </p>
 
-_Read this in [Portuguese](README-PTBR.md) · [API Guide](API_USAGE.md) · [API Reference](docs/API_REFERENCE.md) · [Technical Docs](docs/ELEMENTS.md) · [Manual](RuneCore_Manual.md) · [RuneAlchemy](docs/RUNEALCHEMY.md)_
+_Read this in [Portuguese](README-PTBR.md) · [API Guide](API_USAGE.md) · [API Reference](docs/API_REFERENCE.md) · [Technical Docs](docs/ELEMENTS.md) · [Status Effects](docs/STATUS_EFFECTS.md) · [Manual](RuneCore_Manual.md) · [RuneAlchemy](docs/RUNEALCHEMY.md)_
 
 **RuneCore** is an elemental magic engine and modding framework for Hytale. It begins with a simple loop — defeat creatures, gather elemental essences — and unfolds into a complete arcane progression: brew potions at the Alchemy Bench, choose one of nine themed grimoires, cast 25 distinct spells, socket 46 runes, enchant an Arcane Staff up to Tier III, and offer World Runes at the Rune Altar.
 
@@ -47,7 +47,7 @@ This README is written for **players**. If you run a server or develop mods:
 - **46 runes and nine themed grimoires:** 27 core runes, 11 support runes and 8 passive runes; nine Workbench-crafted themed grimoires partition all 25 spells without overlap.
 - **World magic and crafting stations:** 4 artifacts, 4 world runes and the placeable Rune Altar, plus recipes at the Alchemy Bench, Workbench, Ability Bench and custom Enchanting Bench.
 - **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
-- **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
+- **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, native combat/mining status modifiers, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
 - **Updated base:** Hytale `0.9.0` (pre-release; supported from `0.9.0-pre.2+`) and Java 27.
 
 ### Key features
@@ -714,6 +714,8 @@ Supported identifiers: `armor`, `magicresist` (`mr`), `reduction` (`dr`), `physd
 
 ### Status effects and testing
 
+> **Native status mechanics:** Haste and Mining Fatigue scale real block damage per hit (`×1.5` / `×0.3`); Strength and Weakness change outgoing Physical/Projectile damage (`+20%` / `-20%`); Resistance grants native `20%` resistance to Physical, Projectile, Elemental and Environmental damage. These effects no longer alter maximum Health/Stamina, walking speed or attack animation speed. Reapplication refreshes the effect (`Overwrite`), and `cancelBuff` now runs its cleanup callback. See [status-effect behavior and test checklist](docs/STATUS_EFFECTS.md).
+
 In-game testing command:
 
 ```text
@@ -724,8 +726,8 @@ In-game testing command:
 | :---: | :---: | :--- | :--- | :--- |
 | <img src="icons/128x/speed.png" height="32"> | [x] | `speed` | Speed | Movement speed boost. |
 | <img src="icons/128x/slowness.png" height="32"> | [x] | `slowness` | Slowness | Reduces movement speed. |
-| <img src="icons/128x/haste.png" height="32"> | [ ] | `haste` | Haste | Attack/Mining speed modifier (+50%). |
-| <img src="icons/128x/mining_fatigue.png" height="32"> | [ ] | `mining_fatigue`| Mining_Fatigue | Attack/Mining speed reduction (-70%). |
+| <img src="icons/128x/haste.png" height="32"> | [ ] | `haste` | Haste | Mining damage per hit +50%; attack speed unchanged. In-game check pending. |
+| <img src="icons/128x/mining_fatigue.png" height="32"> | [ ] | `mining_fatigue`| Mining_Fatigue | Mining damage per hit -70%; attack speed unchanged. In-game check pending. |
 | <img src="icons/128x/jump_boost.png" height="32"> | [x] | `jump_boost` | Jump_Boost | Increases jump height. |
 | <img src="icons/128x/high_jump.png" height="32"> | [x] | `high_jump` | High_Jump | Significantly increases jump height. |
 | <img src="icons/128x/slow_falling.png" height="32"> | [x] | `slow_falling` | Slow_Falling | Decreases fall velocity. |
@@ -745,6 +747,9 @@ In-game testing command:
 | <img src="icons/128x/blindness.png" height="32"> | [x] | `blindness` | Blindness | Restricts camera vision overlay. |
 | <img src="icons/128x/night_vision.png" height="32"> | [x] | `night_vision` | NightVision | Applies night vision visual light. |
 | <img src="icons/128x/fire_resistance.png" height="32"> | [x] | `fire_resistance`| FireResistance | Prevents fire damage. |
+| <img src="icons/128x/strength.png" height="32"> | [ ] | `strength` | Strength | Outgoing Physical/Projectile damage +20%; does not change max health. In-game check pending. |
+| <img src="icons/128x/weakness.png" height="32"> | [ ] | `weakness` | Weakness | Outgoing Physical/Projectile damage -20%; does not change max health. In-game check pending. |
+| <img src="icons/128x/resistance.png" height="32"> | [ ] | `resistance` | Resistance | Native 20% resistance to Physical/Projectile/Elemental/Environmental damage; does not change max health. In-game check pending. |
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |

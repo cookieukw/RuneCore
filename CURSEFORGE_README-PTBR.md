@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/logo/runecore-logo.png" alt="RuneCore" height="200">
 </p>
 
-_Leia em [Inglês](https://raw.githubusercontent.com/cookieukw/RuneCore/main/README.md) · [Guia da API](https://raw.githubusercontent.com/cookieukw/RuneCore/main/API_USAGE-PTBR.md) · [Referência da API](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/API_REFERENCE.md) · [Docs Técnicos](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/ELEMENTS-PTBR.md) · [Manual](https://raw.githubusercontent.com/cookieukw/RuneCore/main/RuneCore_Manual-PTBR.md) · [RuneAlchemy](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/RUNEALCHEMY-PTBR.md)_
+_Leia em [Inglês](https://raw.githubusercontent.com/cookieukw/RuneCore/main/README.md) · [Guia da API](https://raw.githubusercontent.com/cookieukw/RuneCore/main/API_USAGE-PTBR.md) · [Referência da API](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/API_REFERENCE.md) · [Docs Técnicos](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/ELEMENTS-PTBR.md) · [Efeitos de Status](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/STATUS_EFFECTS-PTBR.md) · [Manual](https://raw.githubusercontent.com/cookieukw/RuneCore/main/RuneCore_Manual-PTBR.md) · [RuneAlchemy](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/RUNEALCHEMY-PTBR.md)_
 
 **RuneCore** é um motor de magia elemental e framework de modding para Hytale. Começa num ciclo simples — derrote criaturas, colete essências elementais — e se abre numa progressão arcana completa: prepare poções na Mesa de Alquimia, escolha um entre nove grimórios temáticos, conjure 25 feitiços distintos, encaixe 46 runas, encante um Cajado Arcano até o Tier III e ofereça Runas de Mundo no Altar Rúnico.
 
@@ -47,7 +47,7 @@ Este README é escrito para **jogadores**. Se você administra um servidor ou de
 - **46 runas e nove grimórios temáticos:** 27 runas de núcleo, 11 de suporte e 8 passivas; nove grimórios temáticos craftáveis na `Workbench` dividem os 25 feitiços sem sobreposição.
 - **Magia no mundo e estações de crafting:** 4 artefatos, 4 runas de mundo e o Altar Rúnico colocável, além de receitas na Mesa de Alquimia, `Workbench`, Bancada de Habilidades e Bancada de Encantamento própria.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
-- **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
+- **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, modificadores nativos de status para combate/mineração, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
 - **Base atualizada:** Hytale `0.9.0` (pré-release; a partir de `0.9.0-pre.2+`) e Java 27.
 
 ### Recursos principais
@@ -714,6 +714,8 @@ Identificadores suportados: `armor`, `magicresist` (`mr`), `reduction` (`dr`), `
 
 ### Efeitos de status e testes
 
+> **Mecânicas nativas de status:** Haste e Fadiga de Mineração escalam o dano real ao bloco por golpe (`×1,5` / `×0,3`); Força e Fraqueza alteram o dano físico/projétil causado (`+20%` / `-20%`); Resistência concede `20%` de resistência nativa a dano físico, projétil, elemental e ambiental. Esses efeitos não alteram mais vida/stamina máximas, velocidade de caminhada ou velocidade de ataque/animação. Reaplicar renova o efeito (`Overwrite`), e `cancelBuff` agora executa o callback de limpeza. Veja [comportamento dos efeitos e checklist de teste](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/STATUS_EFFECTS-PTBR.md).
+
 Comando de teste in-game:
 
 ```text
@@ -724,8 +726,8 @@ Comando de teste in-game:
 | :---: | :---: | :--- | :--- | :--- |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/speed.png" height="32"> | [x] | `speed` | Speed | Aumenta velocidade de movimento. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/slowness.png" height="32"> | [x] | `slowness` | Slowness | Reduz velocidade de movimento. |
-| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/haste.png" height="32"> | [ ] | `haste` | Haste | Modificador de velocidade de ataque/mineração (+50%). |
-| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/mining_fatigue.png" height="32"> | [ ] | `mining_fatigue`| Mining_Fatigue | Redução de velocidade de ataque/mineração (-70%). |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/haste.png" height="32"> | [ ] | `haste` | Haste | Dano de mineração por golpe +50%; ataque inalterado. Teste em jogo pendente. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/mining_fatigue.png" height="32"> | [ ] | `mining_fatigue`| Mining_Fatigue | Dano de mineração por golpe -70%; ataque inalterado. Teste em jogo pendente. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/jump_boost.png" height="32"> | [x] | `jump_boost` | Jump_Boost | Aumenta a altura do pulo. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/high_jump.png" height="32"> | [x] | `high_jump` | High_Jump | Aumenta significativamente a altura do pulo. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/slow_falling.png" height="32"> | [x] | `slow_falling` | Slow_Falling | Reduz a velocidade de queda. |
@@ -745,6 +747,9 @@ Comando de teste in-game:
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/blindness.png" height="32"> | [x] | `blindness` | Blindness | Restringe a visão na câmera. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/night_vision.png" height="32"> | [x] | `night_vision` | NightVision | Aplica luz visual de visão noturna. |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/fire_resistance.png" height="32"> | [x] | `fire_resistance`| FireResistance | Previne dano por fogo. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/strength.png" height="32"> | [ ] | `strength` | Strength | Dano físico/projétil causado +20%; não altera vida máxima. Teste em jogo pendente. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/weakness.png" height="32"> | [ ] | `weakness` | Weakness | Dano físico/projétil causado -20%; não altera vida máxima. Teste em jogo pendente. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/128x/resistance.png" height="32"> | [ ] | `resistance` | Resistance | Resistência nativa de 20% a dano físico/projétil/elemental/ambiental; não altera vida máxima. Teste em jogo pendente. |
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |

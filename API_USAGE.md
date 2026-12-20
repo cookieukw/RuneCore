@@ -77,7 +77,7 @@ The `EffectHelper` provides standardized methods for modifying entity stats and 
 
 *   **Health:** `addHealth(ref, amount)`, `subtractHealth(ref, amount)`
 *   **Movement:** `applySpeed(ref, amount)`, `applySlowness(ref, amount)`, `revertSpeed(ref)`
-*   **Mining:** `applyHaste(ref, amount)`, `revertHaste(ref)`
+*   **Mining:** `StatusEffectHelper.applyHaste(ref)`, `revertHaste(ref)`. Haste changes block damage per hit, not attack animation speed. See [effect behavior](docs/STATUS_EFFECTS.md).
 
 ---
 

@@ -77,7 +77,7 @@ O `EffectHelper` fornece métodos padronizados para modificar os atributos das e
 
 *   **Vida:** `addHealth(ref, amount)`, `subtractHealth(ref, amount)`
 *   **Movimento:** `applySpeed(ref, amount)`, `applySlowness(ref, amount)`, `revertSpeed(ref)`
-*   **Mineração:** `applyHaste(ref, amount)`, `revertHaste(ref)`
+*   **Mineração:** `StatusEffectHelper.applyHaste(ref)`, `revertHaste(ref)`. Haste altera o dano ao bloco por golpe, não a velocidade da animação de ataque. Veja [comportamento dos efeitos](docs/STATUS_EFFECTS-PTBR.md).
 
 ---
 
