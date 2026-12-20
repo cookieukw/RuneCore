@@ -10,7 +10,7 @@
   "Quality": "Epic",
   "ItemLevel": 25,
   "MaxStack": 1,
-  "Scale": 0.2,
+  "Scale": 1.0,
   "Model": "Items/World/RuneCore_Artifact_GaleFeather.blockymodel",
   "Texture": "Items/World/RuneCore_Artifact_GaleFeather_Texture.png",
   "PlayerAnimationsId": "Item",

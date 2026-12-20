@@ -62,12 +62,12 @@ class RuneAlchemyAssetsTest {
     void augmentModelAndFiveTexturesUsePackedPerFaceUvAndMatchingIcons() throws Exception {
         validateModelAndAtlas(
                 "src/main/resources/Common/Items/Itemization/RuneCore_Augment.blockymodel",
-                6, 256, 256);
+                6, 256, 256, "R-Attachment", true, 5.0);
         Set<String> hashes = new HashSet<>();
         for (String suffix : AUGMENT_SUFFIXES) {
             JsonObject json = parse("src/main/resources/Server/Item/Items/Custom/Itemization/RuneCore_Augment_"
                     + suffix + ".json");
-            assertEquals(0.2, json.get("Scale").getAsDouble(), 0.0001, suffix + " model scale");
+            assertEquals(1.0, json.get("Scale").getAsDouble(), 0.0001, suffix + " baked item scale");
             assertEquals("Items/Itemization/RuneCore_Augment.blockymodel", json.get("Model").getAsString());
             String texture = "src/main/resources/Common/" + json.get("Texture").getAsString();
             BufferedImage atlas = ImageIO.read(Path.of(texture).toFile());
@@ -82,10 +82,28 @@ class RuneAlchemyAssetsTest {
     }
 
     @Test
+    void augmentModelUsesNativeHeldUnitsAndGroundedPivot() throws Exception {
+        JsonObject doc = parse("src/main/resources/Common/Items/Itemization/RuneCore_Augment.blockymodel");
+        JsonObject root = doc.getAsJsonArray("nodes").get(0).getAsJsonObject();
+        assertEquals("R-Attachment", root.get("name").getAsString());
+        assertTrue(root.getAsJsonObject("shape").getAsJsonObject("settings")
+                .get("isPiece").getAsBoolean());
+        double[] bounds = modelBounds(root);
+        assertTrue(bounds[1] >= -0.01 && bounds[1] <= 0.05,
+                "augment lowest vertex must sit on the hand origin: " + bounds[1]);
+        double width = bounds[3] - bounds[0];
+        double height = bounds[4] - bounds[1];
+        double depth = bounds[5] - bounds[2];
+        assertTrue(height >= 9 && height <= 15, "augment must be held-item sized, not 4x raw: " + height);
+        assertTrue(width >= 9 && width <= 15, "augment width: " + width);
+        assertTrue(depth >= 4 && depth <= 9, "augment depth: " + depth);
+    }
+
+    @Test
     void benchModelAndTextureUsePackedPerFaceUvAndMatchingIcon() throws Exception {
         validateModelAndAtlas(
                 "src/main/resources/Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel",
-                20, 512, 512);
+                20, 512, 512, "bench_root", false, 1.0);
         JsonObject json = parse("src/main/resources/Server/Item/Items/Custom/Itemization/RuneCore_Enchanting_Bench.json");
         JsonObject block = json.getAsJsonObject("BlockType");
         assertEquals(0.5, block.get("CustomModelScale").getAsDouble(), 0.0001);
@@ -108,12 +126,17 @@ class RuneAlchemyAssetsTest {
         assertTrue(bounds[2] >= 30 && bounds[2] <= 38, "bench depth should match native benches (~32): " + bounds[2]);
     }
 
-    private static void validateModelAndAtlas(String modelPath, int expectedBoxes, int atlasW, int atlasH)
-            throws Exception {
+    private static void validateModelAndAtlas(String modelPath, int expectedBoxes, int atlasW, int atlasH,
+                                              String expectedRoot, boolean expectPiece,
+                                              double pixelsPerModelUnit) throws Exception {
         JsonObject doc = JsonParser.parseString(Files.readString(Path.of(modelPath))).getAsJsonObject();
         JsonArray roots = doc.getAsJsonArray("nodes");
         assertEquals(1, roots.size(), modelPath);
-        JsonArray boxes = roots.get(0).getAsJsonObject().getAsJsonArray("children");
+        JsonObject root = roots.get(0).getAsJsonObject();
+        assertEquals(expectedRoot, root.get("name").getAsString(), modelPath + " root");
+        assertEquals(expectPiece, root.getAsJsonObject("shape").getAsJsonObject("settings")
+                .get("isPiece").getAsBoolean(), modelPath + " piece flag");
+        JsonArray boxes = root.getAsJsonArray("children");
         assertEquals(expectedBoxes, boxes.size(), modelPath);
         int faces = 0;
         for (JsonElement element : boxes) {
@@ -124,11 +147,16 @@ class RuneAlchemyAssetsTest {
             for (var entry : FACE_SIZES.entrySet()) {
                 JsonObject face = layout.getAsJsonObject(entry.getKey());
                 assertNotNull(face, entry.getKey());
-                int w = size.get(entry.getValue()[0]).getAsInt();
-                int h = size.get(entry.getValue()[1]).getAsInt();
+                double sizeW = size.get(entry.getValue()[0]).getAsDouble();
+                double sizeH = size.get(entry.getValue()[1]).getAsDouble();
+                int w = (int) Math.round(sizeW * pixelsPerModelUnit);
+                int h = (int) Math.round(sizeH * pixelsPerModelUnit);
                 JsonObject offset = face.getAsJsonObject("offset");
                 int x = offset.get("x").getAsInt();
                 int y = offset.get("y").getAsInt();
+                JsonObject mirror = face.getAsJsonObject("mirror");
+                assertFalse(mirror.get("x").getAsBoolean(), modelPath + " " + entry.getKey() + " mirror.x must be false");
+                assertFalse(mirror.get("y").getAsBoolean(), modelPath + " " + entry.getKey() + " mirror.y must be false");
                 assertTrue(w > 0 && h > 0, "face size");
                 assertTrue(x >= 0 && y >= 0 && x + w <= atlasW && y + h <= atlasH,
                         "UV out of bounds: " + entry.getKey() + " " + x + "," + y + " " + w + "x" + h);
@@ -138,6 +166,55 @@ class RuneAlchemyAssetsTest {
         assertEquals(expectedBoxes * 6, faces);
         String script = Files.readString(Path.of("scripts/generate_itemization_assets.py"));
         assertTrue(script.contains("--check"));
+    }
+
+    private static double[] modelBounds(JsonObject root) {
+        double[] bounds = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE,
+                -Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+        for (JsonElement element : root.getAsJsonArray("children")) {
+            JsonObject node = element.getAsJsonObject();
+            JsonObject shape = node.getAsJsonObject("shape");
+            if (!"box".equals(shape.get("type").getAsString())) continue;
+            JsonObject size = shape.getAsJsonObject("settings").getAsJsonObject("size");
+            JsonObject pos = node.getAsJsonObject("position");
+            JsonObject ori = node.getAsJsonObject("orientation");
+            double[] q = {ori.get("x").getAsDouble(), ori.get("y").getAsDouble(),
+                    ori.get("z").getAsDouble(), ori.get("w").getAsDouble()};
+            double hx = size.get("x").getAsDouble() / 2;
+            double hy = size.get("y").getAsDouble() / 2;
+            double hz = size.get("z").getAsDouble() / 2;
+            for (int sx = -1; sx <= 1; sx += 2) {
+                for (int sy = -1; sy <= 1; sy += 2) {
+                    for (int sz = -1; sz <= 1; sz += 2) {
+                        double[] r = rotate(q, new double[]{sx * hx, sy * hy, sz * hz});
+                        double[] w = {r[0] + pos.get("x").getAsDouble(),
+                                r[1] + pos.get("y").getAsDouble(),
+                                r[2] + pos.get("z").getAsDouble()};
+                        for (int i = 0; i < 3; i++) {
+                            bounds[i] = Math.min(bounds[i], w[i]);
+                            bounds[i + 3] = Math.max(bounds[i + 3], w[i]);
+                        }
+                    }
+                }
+            }
+        }
+        return bounds;
+    }
+
+    private static double[] rotate(double[] q, double[] v) {
+        double qx = q[0], qy = q[1], qz = q[2], qw = q[3];
+        double vx = v[0], vy = v[1], vz = v[2];
+        double cx = qy * vz - qz * vy;
+        double cy = qz * vx - qx * vz;
+        double cz = qx * vy - qy * vx;
+        double tx = cx + qw * vx;
+        double ty = cy + qw * vy;
+        double tz = cz + qw * vz;
+        return new double[]{
+                vx + 2.0 * (qy * tz - qz * ty),
+                vy + 2.0 * (qz * tx - qx * tz),
+                vz + 2.0 * (qx * ty - qy * tx)
+        };
     }
 
     private static void assertIconAndGalleryMatch(JsonObject json, String context) throws Exception {

@@ -2,7 +2,7 @@
   "nodes": [
     {
       "id": "1",
-      "name": "storm_rune_root",
+      "name": "R-Attachment",
       "position": {
         "x": 0,
         "y": 0,
@@ -40,9 +40,9 @@
           "id": "2",
           "name": "Tablet",
           "position": {
-            "x": 0,
-            "y": -1.2,
-            "z": 0
+            "x": 0.0,
+            "y": 4.8,
+            "z": 0.0
           },
           "orientation": {
             "x": 0,
@@ -65,9 +65,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 28,
-                "y": 36,
-                "z": 12
+                "x": 5.6000000000000005,
+                "y": 7.2,
+                "z": 2.4000000000000004
               }
             },
             "textureLayout": {
@@ -149,9 +149,9 @@
           "id": "3",
           "name": "Cap_Top",
           "position": {
-            "x": 0,
-            "y": 18.8,
-            "z": 0
+            "x": 0.0,
+            "y": 8.8,
+            "z": 0.0
           },
           "orientation": {
             "x": 0,
@@ -174,9 +174,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 32,
-                "y": 8,
-                "z": 16
+                "x": 6.4,
+                "y": 1.6,
+                "z": 3.2
               }
             },
             "textureLayout": {
@@ -258,9 +258,9 @@
           "id": "4",
           "name": "Cap_Bottom",
           "position": {
-            "x": 0,
-            "y": -21.2,
-            "z": 0
+            "x": 0.0,
+            "y": 0.8,
+            "z": 0.0
           },
           "orientation": {
             "x": 0,
@@ -283,9 +283,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 32,
-                "y": 8,
-                "z": 16
+                "x": 6.4,
+                "y": 1.6,
+                "z": 3.2
               }
             },
             "textureLayout": {
@@ -367,9 +367,9 @@
           "id": "5",
           "name": "Storm_Gem",
           "position": {
-            "x": 0,
-            "y": 1.0,
-            "z": 7.0
+            "x": 0.0,
+            "y": 5.24,
+            "z": 1.4000000000000001
           },
           "orientation": {
             "x": 0.0,
@@ -392,9 +392,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 16,
-                "z": 8
+                "x": 3.2,
+                "y": 3.2,
+                "z": 1.6
               }
             },
             "textureLayout": {
@@ -476,9 +476,9 @@
           "id": "6",
           "name": "Storm_Wing_L",
           "position": {
-            "x": -18.4,
-            "y": 6.8,
-            "z": 0
+            "x": -3.6799999999999997,
+            "y": 6.4,
+            "z": 0.0
           },
           "orientation": {
             "x": 0.0,
@@ -501,9 +501,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 12,
-                "y": 24,
-                "z": 8
+                "x": 2.4000000000000004,
+                "y": 4.800000000000001,
+                "z": 1.6
               }
             },
             "textureLayout": {
@@ -585,9 +585,9 @@
           "id": "7",
           "name": "Storm_Wing_R",
           "position": {
-            "x": 18.4,
-            "y": 6.8,
-            "z": 0
+            "x": 3.6799999999999997,
+            "y": 6.4,
+            "z": 0.0
           },
           "orientation": {
             "x": 0.0,
@@ -610,9 +610,9 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 12,
-                "y": 24,
-                "z": 8
+                "x": 2.4000000000000004,
+                "y": 4.800000000000001,
+                "z": 1.6
               }
             },
             "textureLayout": {

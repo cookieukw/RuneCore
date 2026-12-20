@@ -17,10 +17,12 @@ albedo materials with baked edge/height lighting, valid Hytale
                    floating central crystal.
 
 IDs, recipes, cooldowns, rituals and right-click interactions stay untouched.
-Artifact and world-rune JSONs only point at their dedicated models and use
-``Scale: 0.2`` for the 4x model units (same apparent item size as before);
-the altar keeps ``Blocks/RuneAltar.blockymodel`` / ``Blocks/RuneAltar_texture.png``
-and adds ``BlockType.CustomModelScale: 0.5`` for its 2x model units.
+Artifacts and world runes are authored directly in native held-item units
+(``Scale: 1.0``, ``R-Attachment`` root, bottom grounded at y=0) because Hytale
+does not apply the item JSON ``Scale`` to the model rendered in the hand; the
+atlas still uses 4x pixel density for crisp per-face textures. The altar keeps
+``Blocks/RuneAltar.blockymodel`` / ``Blocks/RuneAltar_texture.png`` and uses
+``BlockType.CustomModelScale: 0.5`` with solid, embedded, non-coplanar boxes.
 
 Outputs:
   * Common/Items/World/RuneCore_Artifact_{EmberHeart,FrostSigil,GaleFeather,VoidEye}.blockymodel
@@ -1588,8 +1590,8 @@ def verify_json_contract(name):
     data = json.loads(path.read_text())
     if data.get("Model") != f"Items/World/RuneCore_Artifact_{name}.blockymodel":
         raise RuntimeError(f"{path.name} must point at its dedicated artifact model")
-    if abs(float(data.get("Scale", 0)) - 0.2) > 1e-6:
-        raise RuntimeError(f"{path.name} must set \"Scale\": 0.2 for 4x model units")
+    if abs(float(data.get("Scale", 0)) - 1.0) > 1e-6:
+        raise RuntimeError(f"{path.name} must set \"Scale\": 1.0 (baked native item units)")
     if data.get("Texture") != f"Items/World/RuneCore_Artifact_{name}_Texture.png":
         raise RuntimeError(f"{path.name} texture path mismatch")
     if data.get("Icon") != f"Icons/Items/RuneCore/WorldMagic/RuneCore_Artifact_{name}.png":
@@ -1601,8 +1603,8 @@ def verify_world_rune_contract(name):
     data = json.loads(path.read_text())
     if data.get("Model") != f"Items/World/RuneCore_WorldRune_{name}.blockymodel":
         raise RuntimeError(f"{path.name} must point at its dedicated world rune model")
-    if abs(float(data.get("Scale", 0)) - 0.2) > 1e-6:
-        raise RuntimeError(f"{path.name} must set \"Scale\": 0.2 for 4x model units")
+    if abs(float(data.get("Scale", 0)) - 1.0) > 1e-6:
+        raise RuntimeError(f"{path.name} must set \"Scale\": 1.0 (baked native item units)")
     if data.get("Texture") != f"Items/World/RuneCore_WorldRune_{name}_Texture.png":
         raise RuntimeError(f"{path.name} texture path mismatch")
     if data.get("Icon") != f"Icons/Items/RuneCore/WorldMagic/RuneCore_WorldRune_{name}.png":
@@ -1658,9 +1660,10 @@ def main():
     for name, spec in ARTIFACTS.items():
         atlas = G.Atlas(ATLAS_SIZE, ATLAS_SIZE, S, spec["regions"])
         boxes = spec["boxes"]()
-        children = [G.mknode(i, n, size, pos, rot, key, atlas)
+        children = [G.mknode(i, n, size, pos, rot, key, atlas, model_scale=G.HELD_ITEM_MODEL_SCALE)
                     for i, (n, key, size, pos, rot) in enumerate(boxes, start=2)]
-        model = {"nodes": [G.root_node(f"{name.lower()}_root", True, children)]}
+        G.ground_item_nodes(children)
+        model = {"nodes": [G.root_node("R-Attachment", True, children)]}
         emit(TEX_DIR / f"RuneCore_Artifact_{name}.blockymodel",
              (json.dumps(clean_negative_zero(model), indent=2) + "\n").encode())
 
@@ -1677,9 +1680,10 @@ def main():
     for name, spec in WORLD_RUNES.items():
         atlas = G.Atlas(WORLD_RUNE_ATLAS, WORLD_RUNE_ATLAS, S, spec["regions"])
         boxes = spec["boxes"]()
-        children = [G.mknode(i, n, size, pos, rot, key, atlas)
+        children = [G.mknode(i, n, size, pos, rot, key, atlas, model_scale=G.HELD_ITEM_MODEL_SCALE)
                     for i, (n, key, size, pos, rot) in enumerate(boxes, start=2)]
-        model = {"nodes": [G.root_node(f"{name.lower()}_rune_root", True, children)]}
+        G.ground_item_nodes(children)
+        model = {"nodes": [G.root_node("R-Attachment", True, children)]}
         emit(TEX_DIR / f"RuneCore_WorldRune_{name}.blockymodel",
              (json.dumps(clean_negative_zero(model), indent=2) + "\n").encode())
 

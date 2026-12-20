@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Contracts for the rebuilt 3D projectile models, atlases, hitboxes and spawn offsets. */
@@ -104,6 +105,13 @@ class ProjectileAssetContractTest {
                 assertEquals(FACES, layout.keySet(), name + " " + node.get("name") + " faces");
                 for (Map.Entry<String, JsonElement> face : layout.entrySet()) {
                     JsonObject tl = face.getValue().getAsJsonObject();
+                    JsonObject mirror = tl.getAsJsonObject("mirror");
+                    assertFalse(mirror.get("x").getAsBoolean(),
+                            name + " " + node.get("name") + "/" + face.getKey() + " mirror.x must be false");
+                    assertFalse(mirror.get("y").getAsBoolean(),
+                            name + " " + node.get("name") + "/" + face.getKey() + " mirror.y must be false");
+                    assertEquals(0, tl.get("angle").getAsInt(),
+                            name + " " + node.get("name") + "/" + face.getKey() + " UV angle");
                     double ox = tl.getAsJsonObject("offset").get("x").getAsDouble();
                     double oy = tl.getAsJsonObject("offset").get("y").getAsDouble();
                     int fw = (int) Math.round((face.getKey().equals("left") || face.getKey().equals("right") ? sz : sx)

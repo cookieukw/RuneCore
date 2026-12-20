@@ -19,9 +19,11 @@ Generated outputs:
   * Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Enchanting_Bench.png
   * icons/runealchemy/RuneCore_Enchanting_Bench.png
 
-The item JSONs keep the same IDs/recipes/interactions; they only set model
-scales for high-resolution atlases:
-  * each RuneCore_Augment_*.json: "Scale": 0.2 (4x model units, same size)
+The item JSONs keep the same IDs/recipes/interactions. Held items are authored
+directly in native item units (``R-Attachment`` root, bottom grounded at y=0,
+``Scale`` 1.0) because Hytale renders the hand model without applying the item
+JSON ``Scale``; the atlas keeps 4x pixel density for crisp per-face textures:
+  * each RuneCore_Augment_*.json: "Scale": 1.0 (baked item units)
   * RuneCore_Enchanting_Bench.json: BlockType."CustomModelScale": 0.5
     (2x model units, same footprint)
 
@@ -343,6 +345,9 @@ def setm(s, mat):
 
 # ---------------------------------------------------------------- augment model
 S_AUG = 4
+# Held items are emitted directly in native item units (baked), because the item
+# JSON Scale field is not applied to the model rendered in the hand.
+HELD_ITEM_MODEL_SCALE = 0.8
 AUG_ATLAS_SIZE = 256
 AUG_REGIONS = {
     "core": (7, 9, 6),
@@ -790,10 +795,18 @@ def paint_bench(s):
 
 
 # ---------------------------------------------------------------- models
-def mknode(nid, name, size, pos, rot, key, atlas):
+def mknode(nid, name, size, pos, rot, key, atlas, model_scale=None):
+    """Build one box node.
+
+    ``atlas.S`` controls atlas pixels per authored unit and is independent from
+    the model-unit scale. Held items pass ``model_scale=0.8`` (native item units)
+    because Hytale does not apply the item JSON ``Scale`` to the held model; the
+    previous 4x geometry + ``Scale: 0.2`` compensation rendered huge and below
+    the player's feet. Block/projectile callers keep the default atlas scale.
+    """
     q = quat(*rot) if rot else (0, 0, 0, 1)
     tl = {}
-    S = atlas.S
+    geom_scale = atlas.S if model_scale is None else model_scale
     assert tuple(atlas.size[key]) == tuple(size), f"{name}: {size} != {atlas.size[key]}"
     for face in FACES:
         x, y, _, _ = atlas.placements[(key, face)]
@@ -802,13 +815,13 @@ def mknode(nid, name, size, pos, rot, key, atlas):
     return {
         "id": str(nid),
         "name": name,
-        "position": {"x": pos[0] * S, "y": pos[1] * S, "z": pos[2] * S},
+        "position": {"x": pos[0] * geom_scale, "y": pos[1] * geom_scale, "z": pos[2] * geom_scale},
         "orientation": {"x": round(q[0], 5), "y": round(q[1], 5), "z": round(q[2], 5), "w": round(q[3], 5)},
         "shape": {
             "type": "box",
             "offset": {"x": 0, "y": 0, "z": 0},
             "stretch": {"x": 1, "y": 1, "z": 1},
-            "settings": {"isPiece": False, "size": {"x": size[0] * S, "y": size[1] * S, "z": size[2] * S}},
+            "settings": {"isPiece": False, "size": {"x": size[0] * geom_scale, "y": size[1] * geom_scale, "z": size[2] * geom_scale}},
             "textureLayout": tl,
             "unwrapMode": "custom",
             "visible": True,
@@ -817,6 +830,56 @@ def mknode(nid, name, size, pos, rot, key, atlas):
         },
         "children": [],
     }
+
+
+def qrot_local(q, v):
+    x, y, z, w = q
+    vx, vy, vz = v
+    cx = y * vz - z * vy
+    cy = z * vx - x * vz
+    cz = x * vy - y * vx
+    tx = cx + w * vx
+    ty = cy + w * vy
+    tz = cz + w * vz
+    return (vx + 2 * (y * tz - z * ty), vy + 2 * (z * tx - x * tz), vz + 2 * (x * ty - y * tx))
+
+
+def node_bounds(children):
+    """Axis-aligned bounds of direct box children (positions/orientations included)."""
+    lo = [float("inf")] * 3
+    hi = [float("-inf")] * 3
+    for node in children:
+        shape = node.get("shape", {})
+        size = shape.get("settings", {}).get("size") or {}
+        if shape.get("type") != "box" or not all(k in size for k in "xyz"):
+            continue
+        pos = node.get("position", {})
+        px, py, pz = pos.get("x", 0), pos.get("y", 0), pos.get("z", 0)
+        ori = node.get("orientation", {})
+        q = (ori.get("x", 0), ori.get("y", 0), ori.get("z", 0), ori.get("w", 1))
+        hx, hy, hz = size["x"] / 2, size["y"] / 2, size["z"] / 2
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                for sz in (-1, 1):
+                    r = qrot_local(q, (sx * hx, sy * hy, sz * hz))
+                    w = (px + r[0], py + r[1], pz + r[2])
+                    for i in range(3):
+                        lo[i] = min(lo[i], w[i])
+                        hi[i] = max(hi[i], w[i])
+    return lo, hi
+
+
+def ground_item_nodes(children):
+    """Put the lowest vertex on y=0 (palm/pivot) like native held ingredients."""
+    lo, hi = node_bounds(children)
+    shift = -lo[1]
+    if abs(shift) > 1e-9:
+        for node in children:
+            pos = node.get("position")
+            if pos is not None:
+                y = round(pos.get("y", 0) + shift, 4)
+                pos["y"] = 0.0 if y == 0 else y
+    return node_bounds(children)
 
 
 def root_node(name, is_piece, children):
@@ -842,9 +905,10 @@ def root_node(name, is_piece, children):
 
 def build_models():
     aug_atlas = Atlas(AUG_ATLAS_SIZE, AUG_ATLAS_SIZE, S_AUG, AUG_REGIONS)
-    aug_children = [mknode(i, name, size, pos, rot, key, aug_atlas)
+    aug_children = [mknode(i, name, size, pos, rot, key, aug_atlas, model_scale=HELD_ITEM_MODEL_SCALE)
                     for i, (name, key, size, pos, rot) in enumerate(AUG_BOXES, start=2)]
-    aug_doc = {"nodes": [root_node("augment_root", True, aug_children)]}
+    ground_item_nodes(aug_children)
+    aug_doc = {"nodes": [root_node("R-Attachment", True, aug_children)]}
 
     bench_atlas = Atlas(BENCH_ATLAS_SIZE, BENCH_ATLAS_SIZE, S_BENCH, BENCH_REGIONS)
     bench_children = [mknode(i, name, size, pos, None, key, bench_atlas)
@@ -1080,11 +1144,21 @@ def verify_scale_flags():
     for suffix, _, _, _ in AUGMENTS:
         p = ITEM_DIR / f"RuneCore_Augment_{suffix}.json"
         data = json.loads(p.read_text())
-        if abs(float(data.get("Scale", 0)) - 0.2) > 1e-6:
-            raise RuntimeError(f"{p.name} must set \"Scale\": 0.2 for 4x model units")
+        if abs(float(data.get("Scale", 0)) - 1.0) > 1e-6:
+            raise RuntimeError(f"{p.name} must set \"Scale\": 1.0 (baked native item units)")
     bench = json.loads((ITEM_DIR / "RuneCore_Enchanting_Bench.json").read_text())
     if abs(float(bench["BlockType"].get("CustomModelScale", 0)) - 0.5) > 1e-6:
         raise RuntimeError("RuneCore_Enchanting_Bench.json must set BlockType.CustomModelScale = 0.5")
+
+
+def clean_negative_zero(value):
+    if isinstance(value, float) and value == 0.0:
+        return 0.0
+    if isinstance(value, dict):
+        return {k: clean_negative_zero(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [clean_negative_zero(v) for v in value]
+    return value
 
 
 def write_or_check(path: Path, data: bytes, check: bool):
@@ -1114,8 +1188,8 @@ def main():
         total += 1
         changed += write_or_check(path, data, args.check)
 
-    emit(AUG_MODEL, (json.dumps(aug_doc, indent=2) + "\n").encode())
-    emit(BENCH_MODEL, (json.dumps(bench_doc, indent=2) + "\n").encode())
+    emit(AUG_MODEL, (json.dumps(clean_negative_zero(aug_doc), indent=2) + "\n").encode())
+    emit(BENCH_MODEL, (json.dumps(clean_negative_zero(bench_doc), indent=2) + "\n").encode())
 
     for suffix, symbol, crystal, trim in AUGMENTS:
         atlas = Atlas(AUG_ATLAS_SIZE, AUG_ATLAS_SIZE, S_AUG, AUG_REGIONS)

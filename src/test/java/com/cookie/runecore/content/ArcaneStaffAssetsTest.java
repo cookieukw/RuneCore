@@ -16,6 +16,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -99,14 +100,21 @@ class ArcaneStaffAssetsTest {
             for (var entry : FACE_SIZES.entrySet()) {
                 JsonObject face = layout.getAsJsonObject(entry.getKey());
                 assertNotNull(face, entry.getKey());
-                int w = size.get(entry.getValue()[0]).getAsInt();
-                int h = size.get(entry.getValue()[1]).getAsInt();
+                // Staff geometry is authored in native model units while the atlas
+                // packs 2 pixels per authored unit.
+                double sizeW = size.get(entry.getValue()[0]).getAsDouble();
+                double sizeH = size.get(entry.getValue()[1]).getAsDouble();
+                int w = (int) Math.round(sizeW * 2.0);
+                int h = (int) Math.round(sizeH * 2.0);
                 JsonObject offset = face.getAsJsonObject("offset");
                 int ox = offset.get("x").getAsInt();
                 int oy = offset.get("y").getAsInt();
+                JsonObject mirror = face.getAsJsonObject("mirror");
+                assertFalse(mirror.get("x").getAsBoolean(), "staff " + entry.getKey() + " mirror.x");
+                assertFalse(mirror.get("y").getAsBoolean(), "staff " + entry.getKey() + " mirror.y");
                 assertTrue(w > 0 && h > 0);
                 assertTrue(ox >= 0 && oy >= 0 && ox + w <= 256 && oy + h <= 256,
-                        "UV out of bounds: " + entry.getKey());
+                        "UV out of bounds: " + entry.getKey() + " " + ox + "," + oy + " " + w + "x" + h);
             }
         }
         assertEquals(18, boxes, "staff box count");
