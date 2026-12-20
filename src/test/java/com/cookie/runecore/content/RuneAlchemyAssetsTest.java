@@ -103,7 +103,7 @@ class RuneAlchemyAssetsTest {
     void benchModelAndTextureUsePackedPerFaceUvAndMatchingIcon() throws Exception {
         validateModelAndAtlas(
                 "src/main/resources/Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel",
-                20, 512, 512, "bench_root", false, 1.0);
+                19, 512, 512, "bench_root", false, 1.0);
         JsonObject json = parse("src/main/resources/Server/Item/Items/Custom/Itemization/RuneCore_Enchanting_Bench.json");
         JsonObject block = json.getAsJsonObject("BlockType");
         assertEquals(0.5, block.get("CustomModelScale").getAsDouble(), 0.0001);
@@ -137,11 +137,15 @@ class RuneAlchemyAssetsTest {
         assertEquals(expectPiece, root.getAsJsonObject("shape").getAsJsonObject("settings")
                 .get("isPiece").getAsBoolean(), modelPath + " piece flag");
         JsonArray boxes = root.getAsJsonArray("children");
-        assertEquals(expectedBoxes, boxes.size(), modelPath);
+        int boxCount = 0;
         int faces = 0;
         for (JsonElement element : boxes) {
             JsonObject shape = element.getAsJsonObject().getAsJsonObject("shape");
+            if ("none".equals(shape.get("type").getAsString())) {
+                continue; // Empty anchor/placeholder nodes carry no geometry or UVs.
+            }
             assertEquals("box", shape.get("type").getAsString());
+            boxCount++;
             JsonObject size = shape.getAsJsonObject("settings").getAsJsonObject("size");
             JsonObject layout = shape.getAsJsonObject("textureLayout");
             for (var entry : FACE_SIZES.entrySet()) {
@@ -163,6 +167,7 @@ class RuneAlchemyAssetsTest {
                 faces++;
             }
         }
+        assertEquals(expectedBoxes, boxCount, modelPath);
         assertEquals(expectedBoxes * 6, faces);
         String script = Files.readString(Path.of("scripts/generate_itemization_assets.py"));
         assertTrue(script.contains("--check"));
