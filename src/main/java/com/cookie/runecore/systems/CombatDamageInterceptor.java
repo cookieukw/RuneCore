@@ -14,6 +14,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
@@ -24,7 +25,8 @@ import com.cookie.runecore.systems.CreatureCombatRegistry.DamageProfile;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 
 import com.hypixel.hytale.component.dependency.Dependency;
-import com.hypixel.hytale.component.dependency.RootDependency;
+import com.hypixel.hytale.component.dependency.Order;
+import com.hypixel.hytale.component.dependency.SystemGroupDependency;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -47,7 +49,9 @@ public class CombatDamageInterceptor extends DamageEventSystem {
 
     @Override
     public Set<Dependency<EntityStore>> getDependencies() {
-        return RootDependency.firstSet();
+        // RuneCore replaces the engine's base amount on tracked hits. Run before
+        // native filters so OutgoingDamage/DamageResistance aren't overwritten.
+        return Set.of(new SystemGroupDependency<>(Order.BEFORE, DamageModule.get().getFilterDamageGroup()));
     }
 
     @Nullable

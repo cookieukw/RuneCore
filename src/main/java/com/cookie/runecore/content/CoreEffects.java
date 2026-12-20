@@ -195,7 +195,8 @@ public class CoreEffects {
             .withAction(ctx -> {
                 if (ctx.target instanceof Ref<?> raw) {
                     @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatusEffectHelper.applyHaste(ref);
+                    // RuneEffect applies the native asset once; this hook only mirrors its HUD.
+                    EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setHaste(true)));
                 }
             })
             .withBuff(ctx -> {
@@ -211,7 +212,7 @@ public class CoreEffects {
             .withAction(ctx -> {
                 if (ctx.target instanceof Ref<?> raw) {
                     @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatusEffectHelper.applyMiningFatigue(ref);
+                    EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setMiningFatigue(true)));
                 }
             })
             .withBuff(ctx -> {
@@ -520,12 +521,6 @@ public class CoreEffects {
 
         core.registerEffect(new RuneEffect("resistance", 1200)
             .withAsset("Resistance")
-            .withAction(ctx -> {
-                if (ctx.target instanceof Ref<?> raw) {
-                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatusEffectHelper.applyResistance(ref);
-                }
-            })
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
                 return ActiveBuff.builder(uid, "resistance", 1200)
@@ -536,12 +531,6 @@ public class CoreEffects {
 
         core.registerEffect(new RuneEffect("strength", 1200)
             .withAsset("Strength")
-            .withAction(ctx -> {
-                if (ctx.target instanceof Ref<?> raw) {
-                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatusEffectHelper.applyStrength(ref);
-                }
-            })
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
                 return ActiveBuff.builder(uid, "strength", 1200)
@@ -552,12 +541,6 @@ public class CoreEffects {
 
         core.registerEffect(new RuneEffect("weakness", 600)
             .withAsset("Weakness")
-            .withAction(ctx -> {
-                if (ctx.target instanceof Ref<?> raw) {
-                    @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatusEffectHelper.applyWeakness(ref);
-                }
-            })
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
                 return ActiveBuff.builder(uid, "weakness", 600)

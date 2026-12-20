@@ -21,6 +21,7 @@ import com.cookie.runecore.systems.ItemTooltipInjector;
 import com.cookie.runecore.systems.EffectTimerListener;
 import com.cookie.runecore.systems.FrozenInteractionListener;
 import com.cookie.runecore.systems.MobDropSystem;
+import com.cookie.runecore.systems.MiningEffectSystem;
 import com.cookie.runecore.systems.GenericPotionSplashInteraction;
 import com.cookie.runecore.systems.PotionDrinkInteraction;
 import com.cookie.runecore.systems.PotionHitSystem;
@@ -150,6 +151,7 @@ public class Main extends JavaPlugin {
                 PlayerDataComponent.CODEC);
 
         this.getEntityStoreRegistry().registerSystem(new MobDropSystem());
+        this.getEntityStoreRegistry().registerSystem(new MiningEffectSystem());
         PotionHitSystem potionHitSystem = new PotionHitSystem();
         this.getEntityStoreRegistry().registerSystem(potionHitSystem);
         this.getEntityStoreRegistry().registerSystem(new EffectTickSystemBridge());

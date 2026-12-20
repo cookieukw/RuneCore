@@ -4,6 +4,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.function.Consumer;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ActiveBuff {
     public final String effectId;
@@ -14,6 +15,7 @@ public class ActiveBuff {
 
     private final Consumer<Ref<EntityStore>> onTick;
     private final Consumer<Ref<EntityStore>> onExpire;
+    private final AtomicBoolean expired = new AtomicBoolean();
 
     public ActiveBuff(String playerId, String effectId, int durationTicks, int intervalTicks,
                       Consumer<Ref<EntityStore>> onTick, Consumer<Ref<EntityStore>> onExpire) {
@@ -27,6 +29,7 @@ public class ActiveBuff {
     }
 
     public boolean tick(Ref<EntityStore> ref) {
+        if (expired.get()) return false;
         remainingTicks--;
         ticksSinceLastApply++;
 
@@ -57,7 +60,7 @@ public class ActiveBuff {
      * cleanup keyed on the player UUID rather than the ref do its job.
      */
     public void expire(Ref<EntityStore> ref) {
-        if (onExpire != null) {
+        if (expired.compareAndSet(false, true) && onExpire != null) {
             onExpire.accept(ref);
         }
     }

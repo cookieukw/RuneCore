@@ -13,7 +13,8 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 /**
- * Helpers for entity stat modification (attack speed, mining speed) and HP delta.
+ * Helpers for registered native entity stat modifiers and HP deltas.
+ * Attack/mining speed are not built-in entity stats; mining effects use DamageBlockEvent.
  */
 public final class StatHelper {
 

@@ -1,68 +1,59 @@
 package com.cookie.runecore.api;
 
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.server.core.modules.entitystats.modifier.StaticModifier;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 /**
- * Effects that work by attaching a named modifier to a native entity stat.
- * <p>
- * Each pair shares one modifier id, so applying twice replaces rather than stacks, and reverting
- * removes exactly what was added.
+ * Public-helper implementation for native combat effects and mining effects.
+ * Mechanics belong to the EntityEffect asset (and MiningEffectSystem), not to
+ * unrelated Health/Stamina maximum modifiers. Native effects overwrite their
+ * own id on reapplication and clean up without changing equipment or base stats.
  */
 final class StatModifierEffects {
-
-    private static final String STAMINA = "Stamina";
-    private static final String HEALTH = "Health";
 
     private StatModifierEffects() {}
 
     static void applyHaste(Ref<EntityStore> ref) {
-        EffectHelper.updateHud(ref, hud -> hud.setHaste(true));
-        StatHelper.applyStatModifier(ref, STAMINA, "Haste", 1.5f,
-                StaticModifier.CalculationType.MULTIPLICATIVE);
+        EffectHelper.applyVisualEffect(ref, "Haste", 60f);
+        EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setHaste(true)));
     }
 
     static void revertHaste(Ref<EntityStore> ref) {
-        EffectHelper.updateHud(ref, hud -> hud.setHaste(false));
-        StatHelper.removeStatModifier(ref, STAMINA, "Haste");
+        EffectHelper.removeVisualEffect(ref, "Haste");
+        EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setHaste(false)));
     }
 
     static void applyMiningFatigue(Ref<EntityStore> ref) {
-        EffectHelper.updateHud(ref, hud -> hud.setMiningFatigue(true));
-        StatHelper.applyStatModifier(ref, STAMINA, "Mining_Fatigue", 0.3f,
-                StaticModifier.CalculationType.MULTIPLICATIVE);
+        EffectHelper.applyVisualEffect(ref, "Mining_Fatigue", 60f);
+        EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setMiningFatigue(true)));
     }
 
     static void revertMiningFatigue(Ref<EntityStore> ref) {
-        EffectHelper.updateHud(ref, hud -> hud.setMiningFatigue(false));
-        StatHelper.removeStatModifier(ref, STAMINA, "Mining_Fatigue");
+        EffectHelper.removeVisualEffect(ref, "Mining_Fatigue");
+        EffectHelper.worldExecute(ref, () -> EffectHelper.updateHud(ref, hud -> hud.setMiningFatigue(false)));
     }
 
     static void applyStrength(Ref<EntityStore> ref) {
-        StatHelper.applyStatModifier(ref, HEALTH, "Strength", 20f,
-                StaticModifier.CalculationType.ADDITIVE);
+        EffectHelper.applyVisualEffect(ref, "Strength", 60f);
     }
 
     static void revertStrength(Ref<EntityStore> ref) {
-        StatHelper.removeStatModifier(ref, HEALTH, "Strength");
+        EffectHelper.removeVisualEffect(ref, "Strength");
     }
 
     static void applyWeakness(Ref<EntityStore> ref) {
-        StatHelper.applyStatModifier(ref, HEALTH, "Weakness", -20f,
-                StaticModifier.CalculationType.ADDITIVE);
+        EffectHelper.applyVisualEffect(ref, "Weakness", 30f);
     }
 
     static void revertWeakness(Ref<EntityStore> ref) {
-        StatHelper.removeStatModifier(ref, HEALTH, "Weakness");
+        EffectHelper.removeVisualEffect(ref, "Weakness");
     }
 
     static void applyResistance(Ref<EntityStore> ref) {
-        StatHelper.applyStatModifier(ref, HEALTH, "Resistance", 1.2f,
-                StaticModifier.CalculationType.MULTIPLICATIVE);
+        EffectHelper.applyVisualEffect(ref, "Resistance", 60f);
     }
 
     static void revertResistance(Ref<EntityStore> ref) {
-        StatHelper.removeStatModifier(ref, HEALTH, "Resistance");
+        EffectHelper.removeVisualEffect(ref, "Resistance");
     }
 }

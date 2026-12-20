@@ -62,7 +62,7 @@ public final class StatusEffectHelper {
         NauseaEffect.onTick(ref, time);
     }
 
-    // ── Stat modifiers ────────────────────────────────────────────────────────
+    // ── Native combat and mining effects ──────────────────────────────────────
 
     public static void applyHaste(Ref<EntityStore> ref) {
         StatModifierEffects.applyHaste(ref);

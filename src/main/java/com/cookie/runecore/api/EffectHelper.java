@@ -157,12 +157,15 @@ public final class EffectHelper {
         }
     }
 
-    static void updateHud(Ref<EntityStore> ref, Consumer<RuneCoreHud> action) {
+    /** Updates only the custom HUD; does not apply an effect or change gameplay stats. */
+    public static void updateHud(Ref<EntityStore> ref, Consumer<RuneCoreHud> action) {
+        if (ref == null || !ref.isValid() || action == null) return;
         Store<EntityStore> store = ref.getStore();
         if (store == null) return;
         PlayerRef pr = (PlayerRef) store.getComponent(ref, PlayerRef.getComponentType());
-        if (pr != null) {
-            RuneCoreHud hud = RuneCoreHudManager.get().getHud(pr.getUuid());
+        RuneCoreHudManager manager = RuneCoreHudManager.get();
+        if (pr != null && manager != null) {
+            RuneCoreHud hud = manager.getHud(pr.getUuid());
             if (hud != null) action.accept(hud);
         }
     }
