@@ -1,5 +1,7 @@
 {
   "StatusEffectIcon": "UI/StatusEffects/Resistance.png",
+  "Duration": 60.0,
+  "OverlapBehavior": "Overwrite",
   "ApplicationEffects": {
     "EntityBottomTint": "#4a86c7",
     "EntityTopTint": "#6ca6e7"
@@ -7,29 +9,26 @@
   "DamageResistance": {
     "Physical": [
       {
-        "CalculationType": "Flat",
-        "Amount": 20
+        "CalculationType": "Percent",
+        "Amount": 0.2
       }
     ],
     "Projectile": [
       {
-        "CalculationType": "Flat",
-        "Amount": 20
+        "CalculationType": "Percent",
+        "Amount": 0.2
+      }
+    ],
+    "Elemental": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.2
       }
     ],
     "Environmental": [
       {
-        "CalculationType": "Flat",
-        "Amount": 10
-      }
-    ]
-  },
-  "RawStatModifiers": {
-    "Health": [
-      {
-        "Amount": 1.2,
-        "CalculationType": "Multiplicative",
-        "Target": "Max"
+        "CalculationType": "Percent",
+        "Amount": 0.2
       }
     ]
   }

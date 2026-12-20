@@ -1,16 +1,22 @@
 {
   "StatusEffectIcon": "UI/StatusEffects/Strength.png",
+  "Duration": 60.0,
+  "OverlapBehavior": "Overwrite",
   "ApplicationEffects": {
-    "KnockbackMultiplier": 1.5,
     "EntityBottomTint": "#8b0000",
     "EntityTopTint": "#cc3333"
   },
-  "RawStatModifiers": {
-    "Health": [
+  "OutgoingDamage": {
+    "Physical": [
       {
-        "Amount": 20,
-        "CalculationType": "Additive",
-        "Target": "Max"
+        "Amount": 0.2,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Projectile": [
+      {
+        "Amount": 0.2,
+        "CalculationType": "Percent"
       }
     ]
   }
