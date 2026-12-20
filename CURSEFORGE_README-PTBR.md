@@ -344,6 +344,8 @@ Criaturas possuem chance de dropar essências ao serem derrotadas por jogadores 
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/essences/Ingredient_Crystal_Essence.png" height="32"> | **Cristal** | Golem de Cristal, Scarak |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/essences/Ingredient_Poison_Essence.png" height="32"> | **Veneno** | Cobra, Aranha, Escorpião |
 
+**Essências apenas de crafting:** a **Essência do Tempo** (`Ingredient_Time_Essence`) é fabricada na `Workbench` (`Workbench_Crafting`) com 1 Essência do Éter + 1 Essência da Mente + 1 Essência de Cristal; a **Essência de Ácido** (`Ingredient_Acid_Essence`) é fabricada lá com 1 Essência de Veneno + 1 Essência de Água. As duas receitas usam apenas essências obtidas por drop e mantêm acessíveis as runas e augments de Tempo.
+
 ---
 
 ## 5. Recursos Principais

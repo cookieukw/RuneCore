@@ -343,6 +343,8 @@ Creatures drop elemental essences when defeated by a player (default base drop r
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/essences/Ingredient_Crystal_Essence.png" height="32"> | **Crystal** | Crystal Golem, Scarak |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/essences/Ingredient_Poison_Essence.png" height="32"> | **Poison** | Snake, Spider, Scorpion |
 
+**Craft-only essences:** **Time Essence** (`Ingredient_Time_Essence`) is crafted at the `Workbench` (`Workbench_Crafting`) from 1 Aether Essence + 1 Mind Essence + 1 Crystal Essence; **Acid Essence** (`Ingredient_Acid_Essence`) is crafted there from 1 Poison Essence + 1 Water Essence. Both recipes use only dropped essences and are required to keep Time-based runes and augments accessible.
+
 ---
 
 ## 5. Key Features
