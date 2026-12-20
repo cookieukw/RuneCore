@@ -27,7 +27,7 @@ class WorldMagicItemsTest {
         assertNull(WorldMagicItems.artifactOf(""));
         assertNull(WorldMagicItems.artifactOf("RuneCore_Rune_Tempest"));
         assertNull(WorldMagicItems.worldRuneOf(null));
-        assertNull(WorldMagicItems.worldRuneOf("RuneCore_Armor_Arcane_Chest"));
+        assertNull(WorldMagicItems.worldRuneOf("RuneCore_Weapon_Arcane_Staff"));
         assertNull(WorldMagicItems.worldRuneOf("RuneCore_WorldRune_Unknown"));
     }
 

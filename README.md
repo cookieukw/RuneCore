@@ -16,7 +16,7 @@ Extensible magic system engine and framework for Hytale mods.
 
 > **Project Status: In Development — version 2.0.0**
 >
-> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
+> - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (enchantable Arcane Staff, 8 affixes, 3 tiers, affix pools, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
 > - **API:** Testing phase.
 > - **Visuals:** Custom logo, essence icons, vector icons for all 46 runes, icons/emblems for the 9 themed grimoires, RuneAlchemy equipment/augment/bench icons, artifact/world rune/altar icons, custom 3D models/textures for runes, grimoires, equipment, projectiles and blocks, and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requirements:** Hytale **0.9.0** (pre-release; supported from **0.9.0-pre.2+** with Java **27**).
@@ -30,7 +30,7 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 
 ## 1.1 What's New in Version 2.0
 
-- **Complete RuneAlchemy using 0.9 native Itemization:** Arcane and Ember sets, Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, pools, 2 gear sets, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
+- **RuneAlchemy using 0.9 native Itemization:** enchantable Arcane Staff, Tiers I–III, 8 affixes across 3 ranks, affix pools, 5 augments and the Enchanting Bench (`OpenItemizationBench`).
 - **Expanded grimoire with 25 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) launch real native projectiles, 13 expansion spells were added (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) and 8 fantasy spells (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) bring persistent fields, cones, summons and teleportation. `/grimoire list` opens a native visual selector (with `--text`/`--chat` for the chat list), `/grimoire select` without an id opens the same selector, and `/grimoire select <id>` or `--query=<id>` selects directly with autocomplete and localized EN/PT feedback.
 - **46 runes and nine themed grimoires:** 27 core runes, 11 support runes and 8 passive runes; nine Workbench-crafted themed grimoires partition all 25 spells without overlap.
 - **World magic and crafting stations:** 4 artifacts, 4 world runes and the placeable Rune Altar, plus recipes at the Alchemy Bench, Workbench, Ability Bench and custom Enchanting Bench.
@@ -112,16 +112,14 @@ The nine craftable themed grimoires (the legacy `RuneCore_Grimoire` keeps the va
 Gallery PNGs live in `icons/grimoires/` (copies of the icons in `Common/Icons/ItemsGenerated/`), the 64×64 textures in `Common/Items/Grimoires/` and vector emblems in `icons/grimoires/*.svg`; a combined contact sheet is generated at `icons/gallery/gallery_grimoires.png`.
 
 ### RuneAlchemy: Equipment, Augments and Bench
-Icons for the 9 enchantable equipment pieces (8 armor pieces + Arcane Staff), 5 augments and the Enchanting Bench. Gallery files live in `icons/runealchemy/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
+Icons for the remaining enchantable equipment (Arcane Staff), 5 augments and the Enchanting Bench. Gallery files live in `icons/runealchemy/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="icons/runealchemy/RuneCore_Armor_Arcane_Head.png" height="48" alt="Arcane Hood"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Chest.png" height="48" alt="Arcane Robe"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Hands.png" height="48" alt="Arcane Gloves"> | <img src="icons/runealchemy/RuneCore_Armor_Arcane_Legs.png" height="48" alt="Arcane Leggings"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Head.png" height="48" alt="Ember Hood"> |
-| **Arcane Hood** | **Arcane Robe** | **Arcane Gloves** | **Arcane Leggings** | **Ember Hood** |
-| <img src="icons/runealchemy/RuneCore_Armor_Ember_Chest.png" height="48" alt="Ember Robe"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Hands.png" height="48" alt="Ember Gloves"> | <img src="icons/runealchemy/RuneCore_Armor_Ember_Legs.png" height="48" alt="Ember Leggings"> | <img src="icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Arcane Staff"> | <img src="icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Add Affix Augment"> |
-| **Ember Robe** | **Ember Gloves** | **Ember Leggings** | **Arcane Staff** | **Add Affix Augment** |
-| <img src="icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Reroll Affix Augment"> | <img src="icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Reroll Affix Values Augment"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Upgrade Affix Rank Augment"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Upgrade Item Tier Augment"> | <img src="icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Enchanting Bench"> |
-| **Reroll Affix Augment** | **Reroll Affix Values Augment** | **Upgrade Affix Rank Augment** | **Upgrade Item Tier Augment** | **Enchanting Bench** |
+| <img src="icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Arcane Staff"> | <img src="icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Add Affix Augment"> | <img src="icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Reroll Affix Augment"> | <img src="icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Reroll Affix Values Augment"> | <img src="icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Upgrade Affix Rank Augment"> |
+| **Arcane Staff** | **Add Affix Augment** | **Reroll Affix Augment** | **Reroll Affix Values Augment** | **Upgrade Affix Rank Augment** |
+| <img src="icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Upgrade Item Tier Augment"> | <img src="icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Enchanting Bench"> |  |  |  |
+| **Upgrade Item Tier Augment** | **Enchanting Bench** |  |  |  |
 
 ### World Magic: Artifacts, World Runes and Altar
 Icons for the 4 artifacts, 4 world runes and the Rune Altar. Gallery files live in `icons/worldmagic/` (copies of the real PNGs in `Common/Icons/ItemsGenerated/`).
@@ -362,7 +360,7 @@ Creatures drop elemental essences when defeated by a player (default base drop r
 - **Persistent Status Effects:** Ticking buff/debuff system (Poison, Regeneration, Frozen, Bleeding, etc.) supporting custom world logic.
 - **Resource Management:** Player stat trackers for mana, stamina, and custom attributes.
 - **Grimoire and runes:** 25 spells, 9 craftable themed grimoires + legacy grimoire, 46 runes (27 core, 11 support and 8 passive) and the admin `/grimoire demo [stop]` command.
-- **RuneAlchemy/Itemization:** 9 equipment pieces (8 armor pieces + Arcane Staff), 8 affixes across 3 ranks, Tiers I–III, 2 gear sets, 5 augments and the Enchanting Bench.
+- **RuneAlchemy/Itemization:** enchantable Arcane Staff, 8 affixes across 3 ranks, Tiers I–III, affix pools, 5 augments and the Enchanting Bench.
 - **World magic:** 4 artifacts, 4 world runes and the Rune Altar with rituals and artifact cooldown refresh.
 - **Crafting stations:** Alchemy Bench, Workbench, Ability Bench, Enchanting Bench and Rune Altar (details and recipes in section 8.0).
 
@@ -558,7 +556,7 @@ if (poison != null) {
 | Station | Type / access | What it does / recipes |
 | :--- | :--- | :--- |
 | **Alchemy Bench** | Native Hytale station | Brews the potions from section 6 (bottle + essence + secondary material; 4s base). |
-| **Workbench** (`Workbench` / `Workbench_Crafting`) | Native Hytale station | 9 themed grimoires (3s), 46 runes (2s), 8 armor pieces + Arcane Staff (3s), 5 augments (2s), 4 artifacts + 4 world runes (2s), Enchanting Bench (4s) and Rune Altar (4s); no knowledge required. |
+| **Workbench** (`Workbench` / `Workbench_Crafting`) | Native Hytale station | 9 themed grimoires (3s), 46 runes (2s), Arcane Staff (3s), 5 augments (2s), 4 artifacts + 4 world runes (2s), Enchanting Bench (4s) and Rune Altar (4s); no knowledge required. |
 | **Ability Bench** (`Bench_Abilities`) | Native Hytale station | Sockets core/support runes; passives also stay active from the `RuneBag` up to `maxPassiveRunes`. |
 | **Enchanting Bench** (`RuneCore_Enchanting_Bench`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Mind | Custom block (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + texture + icon) that opens the native Itemization UI (`OpenItemizationBench`) for affixes, augments and tier upgrades. |
 | **Rune Altar** (`RuneCore_RuneAltar`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Earth | Custom block (`Blocks/RuneAltar.blockymodel` + texture + icon): consumes World Runes in rituals (4s cooldown per altar) or refreshes an Artifact cooldown. |
@@ -696,26 +694,18 @@ For testing, the native `/abilities give` command grants the available ability r
 RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and `Server/Item/Items/Custom/Itemization/`).
 
 ### Enchantable equipment
-| Item | Item ID | Set | Recipe (`Workbench`, 3s) |
-| :--- | :--- | :--- | :--- |
-| **Arcane Hood** | `RuneCore_Armor_Arcane_Head` | Arcane | 2 Mind + 1 Crystal + 3 Bolt of Silk |
-| **Arcane Robe** | `RuneCore_Armor_Arcane_Chest` | Arcane | 3 Mind + 2 Crystal + 6 Bolt of Silk |
-| **Arcane Gloves** | `RuneCore_Armor_Arcane_Hands` | Arcane | 2 Mind + 1 Crystal + 2 Bolt of Silk |
-| **Arcane Leggings** | `RuneCore_Armor_Arcane_Legs` | Arcane | 3 Mind + 1 Crystal + 4 Bolt of Silk |
-| **Ember Hood** | `RuneCore_Armor_Ember_Head` | Ember | 2 Fire + 1 Crystal + 3 Bolt of Cindercloth |
-| **Ember Robe** | `RuneCore_Armor_Ember_Chest` | Ember | 3 Fire + 2 Crystal + 6 Bolt of Cindercloth |
-| **Ember Gloves** | `RuneCore_Armor_Ember_Hands` | Ember | 2 Fire + 1 Crystal + 2 Bolt of Cindercloth |
-| **Ember Leggings** | `RuneCore_Armor_Ember_Legs` | Ember | 3 Fire + 1 Crystal + 4 Bolt of Cindercloth |
-| **Arcane Staff** | `RuneCore_Weapon_Arcane_Staff` | — | 3 Mind + 2 Crystal + 2 Cobalt Bar |
+| Item | Item ID | Recipe (`Workbench`, 3s) |
+| :--- | :--- | :--- |
+| **Arcane Staff** | `RuneCore_Weapon_Arcane_Staff` | 3 Mind + 2 Crystal + 2 Cobalt Bar |
 
-All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. The 8 armor pieces and the Arcane Staff use custom models, textures and icons under `Common/Items/Itemization/` and `Common/Icons/ItemsGenerated/` (gallery in `icons/runealchemy/`). Crafting new RuneCore gear snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane/Ember_T1` profile (1 rolled affix; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected.
+The Arcane Staff is the remaining enchantable RuneCore equipment item and uses its custom model, texture and icon under `Common/Items/Itemization/` and `Common/Icons/ItemsGenerated/` (gallery in `icons/runealchemy/`). The eight Arcane/Ember armor pieces and both gear sets were removed; the staff is standalone and receives no gear-set bonus. It starts at **RuneCore Tier I** and upgrades up to **Tier III**. Crafting a new Arcane Staff snapshots slots on `CraftRecipeEvent.Post`, diffs the newly appeared output slot after `giveOutput` and runs it through the native `ItemRoller` with the matching `RuneCore_Roll_Arcane_T1/T2/T3` profile (1 rolled affix at T1; T2/T3 profiles roll 2–5 affixes), announced with localized feedback (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Pre-existing un-itemized gear is never selected. The `RuneCore_Roll_Ember_T1/T2/T3` profiles remain defined for compatibility but no current item uses them.
 
 ### Tiers and slots
 | Tier | Offense | Defense | Utility | Upgrade cost | Extra durability |
 | :--- | :---: | :---: | :---: | :--- | :---: |
 | `RuneCore_Tier_I` | 1 | 1 | 1 | — | — |
-| `RuneCore_Tier_II` | 2 | 2 | 1 | Arcane: 4 Mind; Ember: 4 Fire + `UpgradeItemTier` augment | +50 |
-| `RuneCore_Tier_III` | 2 | 2 | 2 | Arcane: 6 Mind + 3 Crystal; Ember: 6 Fire + 3 Crystal + `UpgradeItemTier` augment | +100 |
+| `RuneCore_Tier_II` | 2 | 2 | 1 | Arcane Staff: 4 Mind + `UpgradeItemTier` augment | +50 |
+| `RuneCore_Tier_III` | 2 | 2 | 2 | Arcane Staff: 6 Mind + 3 Crystal + `UpgradeItemTier` augment | +100 |
 
 ### Affixes and pools
 | Affix | Category | Effect | Rank 1 | Rank 2 | Rank 3 |
@@ -729,14 +719,11 @@ All pieces start at **RuneCore Tier I** and upgrade up to **Tier III**. The 8 ar
 | `RuneCore_Affix_Flameward` | Defense | Fire damage resistance (%) | 3–6% | 5–9% | 8–12% |
 | `RuneCore_Affix_Spellward` | Defense | Elemental damage resistance (%) | 3–6% | 5–9% | 8–12% |
 
-- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality.
-- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus.
+- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality (used by the Arcane Staff).
+- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus (compatibility pool; no current item uses it).
 
 ### Gear sets
-| Set | 2 pieces | 4 pieces |
-| :--- | :--- | :--- |
-| `RuneCore_Set_Arcane` — Arcane Attire | +20 Mana | +20 Health and +30 Mana |
-| `RuneCore_Set_Ember` — Ember Attire | +15 Health | +25 Health and +15 Mana |
+Both gear sets (`RuneCore_Set_Arcane` and `RuneCore_Set_Ember`) were removed together with the armor pieces. The Arcane Staff is standalone and has no set bonus.
 
 ### Augments
 | Item | Native action | Recipe (`Workbench`) |

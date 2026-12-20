@@ -9,7 +9,7 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 
 > **Status do Projeto: Em Desenvolvimento — versão 2.0.0**
 >
-> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
+> - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (Cajado Arcano encantável, 8 afixos, 3 tiers, pools de afixo, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
 > - **API:** Fase de testes.
 > - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das 46 runas, ícones/emblemas dos 9 grimórios temáticos, ícones de equipamentos/augments/bancada de RuneAlchemy e de artefatos/runas de mundo/altar, modelos/texturas 3D próprios para runas, grimórios, equipamentos, projéteis e blocos, e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
 > - **Requisitos:** Hytale **0.9.0** (pré-release; a partir de **0.9.0-pre.2+** e Java **27**).
@@ -30,7 +30,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 
 ## 1.1 Novidades da Versão 2.0
 
-- **RuneAlchemy completo com Itemization nativo da 0.9:** Conjuntos Arcanos e Ígneos, Cajado Arcano, Tiers I–III, 8 afixos em 3 ranks, pools, 2 gear sets, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
+- **RuneAlchemy com Itemization nativo da 0.9:** Cajado Arcano encantável, Tiers I–III, 8 afixos em 3 ranks, pools de afixo, 5 augments e Bancada de Encantamento (`OpenItemizationBench`).
 - **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list` abre um seletor visual nativo (com `--text`/`--chat` para a lista no chat), `/grimoire select` sem id abre o mesmo seletor, e `/grimoire select <id>` ou `--query=<id>` seleciona direto com autocompletar e feedback localizado EN/PT.
 - **46 runas e nove grimórios temáticos:** 27 runas de núcleo, 11 de suporte e 8 passivas; nove grimórios temáticos craftáveis na `Workbench` dividem os 25 feitiços sem sobreposição.
 - **Magia no mundo e estações de crafting:** 4 artefatos, 4 runas de mundo e o Altar Rúnico colocável, além de receitas na Mesa de Alquimia, `Workbench`, Bancada de Habilidades e Bancada de Encantamento própria.
@@ -112,16 +112,14 @@ Os nove grimórios temáticos craftáveis (o legado `RuneCore_Grimoire` mantém 
 Os PNGs da galeria ficam em `icons/grimoires/` (cópias dos ícones em `Common/Icons/ItemsGenerated/`), as texturas 64×64 em `Common/Items/Grimoires/` e os emblemas vetoriais em `icons/grimoires/*.svg`; uma folha de contato combinada é gerada em `icons/gallery/gallery_grimoires.png`.
 
 ### RuneAlchemy: Equipamentos, Augments e Bancada
-Ícones dos 9 equipamentos encantáveis (8 armaduras + Cajado Arcano), 5 augments e da Bancada de Encantamento. Os arquivos da galeria ficam em `icons/runealchemy/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
+Ícones do equipamento encantável restante (Cajado Arcano), 5 augments e da Bancada de Encantamento. Os arquivos da galeria ficam em `icons/runealchemy/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
 
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Arcane_Head.png" height="48" alt="Capuz Arcano"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Arcane_Chest.png" height="48" alt="Manto Arcano"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Arcane_Hands.png" height="48" alt="Luvas Arcanas"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Arcane_Legs.png" height="48" alt="Calças Arcanas"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Ember_Head.png" height="48" alt="Capuz Ígneo"> |
-| **Capuz Arcano** | **Manto Arcano** | **Luvas Arcanas** | **Calças Arcanas** | **Capuz Ígneo** |
-| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Ember_Chest.png" height="48" alt="Manto Ígneo"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Ember_Hands.png" height="48" alt="Luvas Ígneas"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Armor_Ember_Legs.png" height="48" alt="Calças Ígneas"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Cajado Arcano"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Augment: Adicionar Afixo"> |
-| **Manto Ígneo** | **Luvas Ígneas** | **Calças Ígneas** | **Cajado Arcano** | **Augment: Adicionar Afixo** |
-| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Augment: Trocar Afixo"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Augment: Sortear Valores"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Augment: Subir Rank"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Augment: Subir Tier"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Bancada de Encantamento"> |
-| **Augment: Trocar Afixo** | **Augment: Sortear Valores** | **Augment: Subir Rank** | **Augment: Subir Tier** | **Bancada de Encantamento** |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Weapon_Arcane_Staff.png" height="48" alt="Cajado Arcano"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_AddAffix.png" height="48" alt="Augment: Adicionar Afixo"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_RerollAffix.png" height="48" alt="Augment: Trocar Afixo"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_RerollValues.png" height="48" alt="Augment: Sortear Valores"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_UpgradeRank.png" height="48" alt="Augment: Subir Rank"> |
+| **Cajado Arcano** | **Augment: Adicionar Afixo** | **Augment: Trocar Afixo** | **Augment: Sortear Valores** | **Augment: Subir Rank** |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Augment_UpgradeTier.png" height="48" alt="Augment: Subir Tier"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/runealchemy/RuneCore_Enchanting_Bench.png" height="48" alt="Bancada de Encantamento"> |  |  |  |
+| **Augment: Subir Tier** | **Bancada de Encantamento** |  |  |  |
 
 ### Magia no Mundo: Artefatos, Runas de Mundo e Altar
 Ícones dos 4 artefatos, 4 runas de mundo e do Altar Rúnico. Os arquivos da galeria ficam em `icons/worldmagic/` (cópias dos PNGs reais em `Common/Icons/ItemsGenerated/`).
@@ -355,7 +353,7 @@ Criaturas possuem chance de dropar essências ao serem derrotadas por jogadores 
 - **Efeitos de Status Persistentes:** Sistema de ticks de buff/debuff com lógica integrada ao mundo.
 - **Gerenciamento de Recursos:** Rastreamento de mana, stamina e atributos customizados.
 - **Grimório e runas:** 25 feitiços, 9 grimórios temáticos craftáveis + grimório legado, 46 runas (27 de núcleo, 11 de suporte e 8 passivas) e comando admin `/grimoire demo [stop]`.
-- **RuneAlchemy/Itemization:** 9 equipamentos (8 armaduras + Cajado Arcano), 8 afixos em 3 ranks, Tiers I–III, 2 gear sets, 5 augments e Bancada de Encantamento.
+- **RuneAlchemy/Itemization:** Cajado Arcano encantável, 8 afixos em 3 ranks, Tiers I–III, pools de afixo, 5 augments e Bancada de Encantamento.
 - **Magia no mundo:** 4 artefatos, 4 runas de mundo e o Altar Rúnico com rituais e recarga de artefatos.
 - **Estações de crafting:** Mesa de Alquimia, `Workbench`, Bancada de Habilidades, Bancada de Encantamento e Altar Rúnico (detalhes e receitas na seção 8.0).
 
@@ -551,7 +549,7 @@ if (poison != null) {
 | Estação | Tipo / acesso | O que faz / receitas |
 | :--- | :--- | :--- |
 | **Mesa de Alquimia** (`Alchemy Bench`) | Nativa do Hytale | Cria as poções da seção 6 (frasco + essência + material secundário; 4s base). |
-| **Bancada de Trabalho** (`Workbench` / `Workbench_Crafting`) | Nativa do Hytale | 9 grimórios temáticos (3s), 46 runas (2s), 8 armaduras + Cajado Arcano (3s), 5 augments (2s), 4 artefatos + 4 runas de mundo (2s), Bancada de Encantamento (4s) e Altar Rúnico (4s); sem conhecimento. |
+| **Bancada de Trabalho** (`Workbench` / `Workbench_Crafting`) | Nativa do Hytale | 9 grimórios temáticos (3s), 46 runas (2s), Cajado Arcano (3s), 5 augments (2s), 4 artefatos + 4 runas de mundo (2s), Bancada de Encantamento (4s) e Altar Rúnico (4s); sem conhecimento. |
 | **Bancada de Habilidades** (`Bench_Abilities`) | Nativa do Hytale | Encaixe de runas de núcleo/suporte; passivas também ficam ativas na `RuneBag` até `maxPassiveRunes`. |
 | **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Mente | Bloco próprio (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + textura + ícone) que abre a interface nativa de Itemization (`OpenItemizationBench`) para afixos, augments e upgrades de tier. |
 | **Altar Rúnico** (`RuneCore_RuneAltar`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Terra | Bloco próprio (`Blocks/RuneAltar.blockymodel` + textura + ícone): consome Runas de Mundo em rituais (4s de recarga por altar) ou renova a recarga de um Artefato. |
@@ -685,26 +683,18 @@ Para testes, o comando nativo `/abilities give` entrega as runas de habilidade d
 O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemization/` e `Server/Item/Items/Custom/Itemization/`).
 
 ### Equipamentos encantáveis
-| Item | ID do item | Conjunto | Receita (`Workbench`, 3s) |
-| :--- | :--- | :--- | :--- |
-| **Capuz Arcano** | `RuneCore_Armor_Arcane_Head` | Arcano | 2 Mente + 1 Cristal + 3 Bolt of Silk |
-| **Manto Arcano** | `RuneCore_Armor_Arcane_Chest` | Arcano | 3 Mente + 2 Cristal + 6 Bolt of Silk |
-| **Luvas Arcanas** | `RuneCore_Armor_Arcane_Hands` | Arcano | 2 Mente + 1 Cristal + 2 Bolt of Silk |
-| **Calças Arcanas** | `RuneCore_Armor_Arcane_Legs` | Arcano | 3 Mente + 1 Cristal + 4 Bolt of Silk |
-| **Capuz Ígneo** | `RuneCore_Armor_Ember_Head` | Ígneo | 2 Fogo + 1 Cristal + 3 Bolt of Cindercloth |
-| **Manto Ígneo** | `RuneCore_Armor_Ember_Chest` | Ígneo | 3 Fogo + 2 Cristal + 6 Bolt of Cindercloth |
-| **Luvas Ígneas** | `RuneCore_Armor_Ember_Hands` | Ígneo | 2 Fogo + 1 Cristal + 2 Bolt of Cindercloth |
-| **Calças Ígneas** | `RuneCore_Armor_Ember_Legs` | Ígneo | 3 Fogo + 1 Cristal + 4 Bolt of Cindercloth |
-| **Cajado Arcano** | `RuneCore_Weapon_Arcane_Staff` | — | 3 Mente + 2 Cristal + 2 Cobalt Bar |
+| Item | ID do item | Receita (`Workbench`, 3s) |
+| :--- | :--- | :--- |
+| **Cajado Arcano** | `RuneCore_Weapon_Arcane_Staff` | 3 Mente + 2 Cristal + 2 Cobalt Bar |
 
-Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. As 8 armaduras e o Cajado Arcano usam modelos, texturas e ícones próprios em `Common/Items/Itemization/` e `Common/Icons/ItemsGenerated/` (galeria em `icons/runealchemy/`). Ao fabricar um equipamento RuneCore novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane/Ember_T1` correspondente (1 afixo sorteado; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados.
+O Cajado Arcano é o equipamento encantável restante do RuneCore e usa modelo, textura e ícone próprios em `Common/Items/Itemization/` e `Common/Icons/ItemsGenerated/` (galeria em `icons/runealchemy/`). As 8 armaduras Arcanas/Ígneas e os dois gear sets foram removidos; o cajado é standalone e não recebe bônus de conjunto. Ele começa no **RuneCore Tier I** e sobe até o **Tier III**. Ao fabricar um Cajado Arcano novo, os slots são fotografados em `CraftRecipeEvent.Post`, o diff identifica o slot onde a saída apareceu depois de `giveOutput` e o `ItemRoller` nativo aplica o `RollProfile` `RuneCore_Roll_Arcane_T1/T2/T3` correspondente (1 afixo sorteado no T1; perfis T2/T3 sorteiam 2–5 afixos), com feedback localizado (`RuneAlchemyRolls` + `RuneAlchemyCraftingListener`). Equipamentos pré-existentes não itemizados nunca são selecionados. Os perfis `RuneCore_Roll_Ember_T1/T2/T3` permanecem definidos para compatibilidade, mas nenhum item atual os utiliza.
 
 ### Tiers e slots
 | Tier | Ofensivo | Defensivo | Utilitário | Custo de upgrade | Durabilidade extra |
 | :--- | :---: | :---: | :---: | :--- | :---: |
 | `RuneCore_Tier_I` | 1 | 1 | 1 | — | — |
-| `RuneCore_Tier_II` | 2 | 2 | 1 | Arcano: 4 Mente; Ígneo: 4 Fogo + augment `UpgradeItemTier` | +50 |
-| `RuneCore_Tier_III` | 2 | 2 | 2 | Arcano: 6 Mente + 3 Cristal; Ígneo: 6 Fogo + 3 Cristal + augment `UpgradeItemTier` | +100 |
+| `RuneCore_Tier_II` | 2 | 2 | 1 | Cajado Arcano: 4 Mente + augment `UpgradeItemTier` | +50 |
+| `RuneCore_Tier_III` | 2 | 2 | 2 | Cajado Arcano: 6 Mente + 3 Cristal + augment `UpgradeItemTier` | +100 |
 
 ### Afixos e pools
 | Afixo | Categoria | Efeito | Rank 1 | Rank 2 | Rank 3 |
@@ -718,14 +708,11 @@ Todos começam no **RuneCore Tier I** e sobem até o **Tier III**. As 8 armadura
 | `RuneCore_Affix_Flameward` | Defensivo | Resistência a dano de Fogo (%) | 3–6% | 5–9% | 8–12% |
 | `RuneCore_Affix_Spellward` | Defensivo | Resistência a dano Elemental (%) | 3–6% | 5–9% | 8–12% |
 
-- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality.
-- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus.
+- `RuneCore_Pool_Arcane`: Arcane, Elemental, Warding, Spellward, Focus, Vitality (usado pelo Cajado Arcano).
+- `RuneCore_Pool_Ember`: Ember, Elemental, Flameward, Warding, Spellward, Vitality, Focus (pool de compatibilidade; nenhum item atual o utiliza).
 
 ### Gear sets
-| Conjunto | 2 peças | 4 peças |
-| :--- | :--- | :--- |
-| `RuneCore_Set_Arcane` — Arcane Attire | +20 Mana | +20 Vida e +30 Mana |
-| `RuneCore_Set_Ember` — Ember Attire | +15 Vida | +25 Vida e +15 Mana |
+Os dois gear sets (`RuneCore_Set_Arcane` e `RuneCore_Set_Ember`) foram removidos junto com as armaduras. O Cajado Arcano é standalone e não possui bônus de conjunto.
 
 ### Augments
 | Item | Ação nativa | Receita (`Workbench`) |

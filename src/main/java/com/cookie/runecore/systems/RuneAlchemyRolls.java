@@ -31,7 +31,7 @@ public final class RuneAlchemyRolls {
 
     /**
      * Resolves the creation roll profile for an item id and tier id, e.g.
-     * {@code RuneCore_Armor_Ember_Chest + RuneCore_Tier_II -> RuneCore_Roll_Ember_T2}.
+     * {@code RuneCore_Weapon_Arcane_Staff + RuneCore_Tier_II -> RuneCore_Roll_Arcane_T2}.
      */
     public static String profileIdFor(String itemId, String tierId) {
         return PROFILE_PREFIX + setForItem(itemId) + "_" + tierSuffix(tierId);
