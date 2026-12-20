@@ -274,14 +274,23 @@ RuneCore.get().registerGrimoire("my_grimoire", List.of("fire_blast", "shield"));
 
 The built-in `MagicListener` handles right-click press on items whose id contains `grimoire` or
 `spellbook` (unknown books fall back to the default `runecore_grimoire` list) and cycles the
-active spell with `/switchspell`. RuneCore's built-in grimoire is `RuneCore_Grimoire`, crafted at
-the `Workbench`; the default list contains `fireball`, `toxic_bolt`, `frost_bolt`, `mend` and the
-expanded spells (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
-`corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
-`chain_lightning`, `frost_nova`, `purify`) and the fantasy spells (`tornado`, `blizzard`, `thorns`,
-`vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). The item uses the native `RuneCore_CastGrimoire`
-interaction (`Root_RuneCore_Grimoire_Cast`), which provides the `CommandBuffer` for
-`Spell.projectile(...)`; other grimoires keep using `MagicListener` as fallback.
+active spell with `/switchspell`. RuneCore's craftable built-ins are nine themed grimoires
+(`RuneCore_Grimoire_Fire`, `_Ice`, `_Lightning`, `_Poison`, `_Wind`, `_Earth`, `_Life`, `_Void`,
+`_Shadow`), each crafted at the `Workbench` with 2 primary essence + 1 Mind Essence + 1 thematic
+secondary essence and registered to a disjoint subset that together covers all 25 spells:
+Fire (`fireball`, `fire_trap`, `flamethrower`), Ice (`frost_bolt`, `ice_lance`, `frost_nova`,
+`blizzard`), Lightning (`lightning_shock`, `chain_lightning`), Poison (`toxic_bolt`,
+`toxic_spores`), Wind (`wind_blade`, `tornado`), Earth (`entangling_roots`, `slowness_totem`,
+`thorns`, `vine_prison`), Life (`mend`, `healing_aura`, `healing_totem`, `purify`, `summon`),
+Void (`corruption_orb`, `void_portal`) and Shadow (`vulnerable_mark`). Each uses the native
+`RuneCore_CastGrimoire` interaction (`Root_RuneCore_Grimoire_Cast`), which provides the
+`CommandBuffer` for `Spell.projectile(...)`; the legacy `RuneCore_Grimoire` ID stays registered
+with all 25 spells for existing saves, but its recipe is removed by default
+(`python3 scripts/generate_grimoires.py --global-mode uncraftable`). The generator also writes
+`GrimoireThemes.java`, icons/textures/SVGs/items and EN/PT `server.lang` keys idempotently;
+use `--global-mode craftable` to restore 2 Mind + 1 Light + 1 Shadow or `delete` to remove the
+legacy item JSON deliberately (destructive for existing saves). Other grimoires keep using
+`MagicListener` as fallback.
 
 Area and chain spells consult `CombatRelations.isAlly(casterRef, targetRef, store)` before applying
 hostile effects: players are allies of each other, NPCs owned by the caster (`NPCOwner`) and

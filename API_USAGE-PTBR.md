@@ -274,14 +274,23 @@ RuneCore.get().registerGrimoire("meu_grimorio", List.of("fire_blast", "shield"))
 
 O `MagicListener` já incluso trata clique direito pressionado em itens cujo id contenha
 `grimoire` ou `spellbook` (itens desconhecidos usam a lista padrão `runecore_grimoire`) e alterna
-o índice ativo com `/switchspell`. O grimório RuneCore nativo é `RuneCore_Grimoire`, craftável na
-`Workbench`; a lista padrão tem `fireball`, `toxic_bolt`, `frost_bolt`, `mend` e os feitiços
-expandidos (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`,
-`corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`,
-`chain_lightning`, `frost_nova`, `purify`) e os feitiços de fantasia (`tornado`, `blizzard`, `thorns`,
-`vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`). O item usa a interação nativa `RuneCore_CastGrimoire`
-(`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer` para `Spell.projectile(...)`;
-outros grimórios continuam usando `MagicListener` como fallback.
+o índice ativo com `/switchspell`. Os itens craftáveis nativos do RuneCore são nove grimórios
+temáticos (`RuneCore_Grimoire_Fire`, `_Ice`, `_Lightning`, `_Poison`, `_Wind`, `_Earth`, `_Life`,
+`_Void`, `_Shadow`), cada um craftado na `Workbench` com 2 essências do elemento + 1 Essência da
+Mente + 1 essência secundária temática e registrado a um subconjunto disjunto que cobre todos os
+25 feitiços: Fogo (`fireball`, `fire_trap`, `flamethrower`), Gelo (`frost_bolt`, `ice_lance`,
+`frost_nova`, `blizzard`), Trovão (`lightning_shock`, `chain_lightning`), Veneno (`toxic_bolt`,
+`toxic_spores`), Vento (`wind_blade`, `tornado`), Terra (`entangling_roots`, `slowness_totem`,
+`thorns`, `vine_prison`), Vida (`mend`, `healing_aura`, `healing_totem`, `purify`, `summon`),
+Vazio (`corruption_orb`, `void_portal`) e Sombras (`vulnerable_mark`). Todos usam a interação
+nativa `RuneCore_CastGrimoire` (`Root_RuneCore_Grimoire_Cast`), que fornece o `CommandBuffer`
+para `Spell.projectile(...)`; o ID legado `RuneCore_Grimoire` continua registrado com os 25
+feitiços para saves existentes, mas sua receita é removida por padrão
+(`python3 scripts/generate_grimoires.py --global-mode uncraftable`). O gerador também escreve
+`GrimoireThemes.java`, ícones/texturas/SVGs/itens e chaves EN/PT em `server.lang` de forma
+idempotente; use `--global-mode craftable` para restaurar 2 Mente + 1 Luz + 1 Sombra ou `delete`
+para remover deliberadamente o JSON legado (destrutivo para saves existentes). Outros grimórios
+continuam usando `MagicListener` como fallback.
 
 Feitiços em área e em cadeia consultam `CombatRelations.isAlly(casterRef, targetRef, store)` antes
 de aplicar efeitos hostis: jogadores são aliados entre si, NPCs com dono (`NPCOwner`) do conjurador

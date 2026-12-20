@@ -64,3 +64,24 @@ items.Ingredient_Wind_Essence.description = O sopro impalpável dos céus, veloz
 
 items.Ingredient_Voidheart.name = Coração do Vazio
 items.Ingredient_Voidheart.description = Um coração pulsante extraído das profundezas do vazio, emanando uma aura de terror.
+
+items.RuneCore_Grimoire.name = Grimório Legado RuneCore
+items.RuneCore_Grimoire.description = Grimório universal legado mantido para saves existentes. Ainda contém os 25 feitiços; novos jogadores devem criar grimórios temáticos.
+items.RuneCore_Grimoire_Fire.name = Grimório de Fogo
+items.RuneCore_Grimoire_Fire.description = Grimório temático craftado na Workbench com 2x Essência do Fogo, 1x Essência da Mente e 1x Essência do Caos. Feitiços: fireball, fire_trap, flamethrower.
+items.RuneCore_Grimoire_Ice.name = Grimório de Gelo
+items.RuneCore_Grimoire_Ice.description = Grimório temático craftado na Workbench com 2x Essência do Gelo, 1x Essência da Mente e 1x Essência da Água. Feitiços: frost_bolt, ice_lance, frost_nova, blizzard.
+items.RuneCore_Grimoire_Lightning.name = Grimório do Trovão
+items.RuneCore_Grimoire_Lightning.description = Grimório temático craftado na Workbench com 2x Essência do Trovão, 1x Essência da Mente e 1x Essência de Cristal. Feitiços: lightning_shock, chain_lightning.
+items.RuneCore_Grimoire_Poison.name = Grimório de Veneno
+items.RuneCore_Grimoire_Poison.description = Grimório temático craftado na Workbench com 2x Essência de Veneno, 1x Essência da Mente e 1x Essência da Morte. Feitiços: toxic_bolt, toxic_spores.
+items.RuneCore_Grimoire_Wind.name = Grimório do Vento
+items.RuneCore_Grimoire_Wind.description = Grimório temático craftado na Workbench com 2x Essência do Vento, 1x Essência da Mente e 1x Essência do Éter. Feitiços: wind_blade, tornado.
+items.RuneCore_Grimoire_Earth.name = Grimório da Terra
+items.RuneCore_Grimoire_Earth.description = Grimório temático craftado na Workbench com 2x Essência da Terra, 1x Essência da Mente e 1x Essência da Vida. Feitiços: entangling_roots, slowness_totem, thorns, vine_prison.
+items.RuneCore_Grimoire_Life.name = Grimório da Vida
+items.RuneCore_Grimoire_Life.description = Grimório temático craftado na Workbench com 2x Essência da Vida, 1x Essência da Mente e 1x Essência da Luz. Feitiços: mend, healing_aura, healing_totem, purify, summon.
+items.RuneCore_Grimoire_Void.name = Grimório do Vazio
+items.RuneCore_Grimoire_Void.description = Grimório temático craftado na Workbench com 2x Essência do Vazio, 1x Essência da Mente e 1x Essência das Sombras. Feitiços: corruption_orb, void_portal.
+items.RuneCore_Grimoire_Shadow.name = Grimório das Sombras
+items.RuneCore_Grimoire_Shadow.description = Grimório temático craftado na Workbench com 2x Essência das Sombras, 1x Essência da Mente e 1x Essência do Vazio. Feitiços: vulnerable_mark.

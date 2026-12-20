@@ -10,6 +10,7 @@ ICONS_DIR = os.path.join(PROJECT_ROOT, "icons")
 ESSENCES_DIR = os.path.join(ICONS_DIR, "essences")
 POTIONS_DIR = os.path.join(ICONS_DIR, "potions")
 EFFECTS_DIR = os.path.join(ICONS_DIR, "128x")
+GRIMOIRES_DIR = os.path.join(ICONS_DIR, "grimoires")
 OUTPUT_DIR = os.path.join(ICONS_DIR, "gallery")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -66,6 +67,10 @@ def main():
     # 3. Status Effects
     effect_files = sorted(glob.glob(os.path.join(EFFECTS_DIR, "*.png")))
     create_grid_image(effect_files, "gallery_effects.png")
+
+    # 4. Themed Grimoires
+    grimoire_files = sorted(glob.glob(os.path.join(GRIMOIRES_DIR, "*.png")))
+    create_grid_image(grimoire_files, "gallery_grimoires.png")
 
 if __name__ == "__main__":
     main()

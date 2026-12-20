@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.RuneCore_Grimoire_Void.name",
+    "Description": "server.items.RuneCore_Grimoire_Void.description"
+  },
+  "Categories": [
+    "Items.Weapons"
+  ],
+  "Icon": "Icons/ItemsGenerated/RuneCore_Grimoire_Void.png",
+  "Quality": "Rare",
+  "ItemLevel": 20,
+  "Model": "Items/Weapons/Spellbook/Grimoire.blockymodel",
+  "Texture": "Items/Grimoires/RuneCore_Grimoire_Void_Texture.png",
+  "PlayerAnimationsId": "Spellbook",
+  "IconProperties": {
+    "Scale": 0.745,
+    "Translation": [
+      -7.8,
+      -7.8
+    ],
+    "Rotation": [
+      45,
+      90,
+      0
+    ]
+  },
+  "MaxStack": 1,
+  "Scale": 1.2,
+  "ItemSoundSetId": "ISS_Weapons_Books",
+  "Weapon": {},
+  "Interactions": {
+    "Primary": "Root_RuneCore_Grimoire_Cast",
+    "Secondary": "Root_RuneCore_Grimoire_Cast"
+  },
+  "Recipe": {
+    "TimeSeconds": 3.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Void_Essence",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Mind_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Shadow_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Crafting"
+        ]
+      }
+    ]
+  }
+}

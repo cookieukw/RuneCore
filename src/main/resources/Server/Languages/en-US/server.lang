@@ -64,3 +64,24 @@ items.Ingredient_Wind_Essence.description = The impalpable breath of the heavens
 
 items.Ingredient_Voidheart.name = Voidheart
 items.Ingredient_Voidheart.description = A pulsating heart extracted from the depths of the void, emanating an aura of terror.
+
+items.RuneCore_Grimoire.name = RuneCore Legacy Grimoire
+items.RuneCore_Grimoire.description = Legacy omni-grimoire kept for existing saves. It still holds all 25 spells; new players should craft themed grimoires instead.
+items.RuneCore_Grimoire_Fire.name = Fire Grimoire
+items.RuneCore_Grimoire_Fire.description = Themed grimoire crafted at the Workbench with 2x Fire Essence, 1x Mind Essence and 1x Chaos Essence. Spells: fireball, fire_trap, flamethrower.
+items.RuneCore_Grimoire_Ice.name = Ice Grimoire
+items.RuneCore_Grimoire_Ice.description = Themed grimoire crafted at the Workbench with 2x Ice Essence, 1x Mind Essence and 1x Water Essence. Spells: frost_bolt, ice_lance, frost_nova, blizzard.
+items.RuneCore_Grimoire_Lightning.name = Lightning Grimoire
+items.RuneCore_Grimoire_Lightning.description = Themed grimoire crafted at the Workbench with 2x Lightning Essence, 1x Mind Essence and 1x Crystal Essence. Spells: lightning_shock, chain_lightning.
+items.RuneCore_Grimoire_Poison.name = Poison Grimoire
+items.RuneCore_Grimoire_Poison.description = Themed grimoire crafted at the Workbench with 2x Poison Essence, 1x Mind Essence and 1x Death Essence. Spells: toxic_bolt, toxic_spores.
+items.RuneCore_Grimoire_Wind.name = Wind Grimoire
+items.RuneCore_Grimoire_Wind.description = Themed grimoire crafted at the Workbench with 2x Wind Essence, 1x Mind Essence and 1x Aether Essence. Spells: wind_blade, tornado.
+items.RuneCore_Grimoire_Earth.name = Earth Grimoire
+items.RuneCore_Grimoire_Earth.description = Themed grimoire crafted at the Workbench with 2x Earth Essence, 1x Mind Essence and 1x Life Essence. Spells: entangling_roots, slowness_totem, thorns, vine_prison.
+items.RuneCore_Grimoire_Life.name = Life Grimoire
+items.RuneCore_Grimoire_Life.description = Themed grimoire crafted at the Workbench with 2x Life Essence, 1x Mind Essence and 1x Light Essence. Spells: mend, healing_aura, healing_totem, purify, summon.
+items.RuneCore_Grimoire_Void.name = Void Grimoire
+items.RuneCore_Grimoire_Void.description = Themed grimoire crafted at the Workbench with 2x Void Essence, 1x Mind Essence and 1x Shadow Essence. Spells: corruption_orb, void_portal.
+items.RuneCore_Grimoire_Shadow.name = Shadow Grimoire
+items.RuneCore_Grimoire_Shadow.description = Themed grimoire crafted at the Workbench with 2x Shadow Essence, 1x Mind Essence and 1x Void Essence. Spells: vulnerable_mark.

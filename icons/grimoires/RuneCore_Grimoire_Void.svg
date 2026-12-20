@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2d0ff"/>
+      <stop offset="0.45" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#24103f"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="7" width="38" height="50" rx="3" fill="#24103f" opacity="0.55"/>
+  <rect x="11" y="8" width="38" height="48" rx="3" fill="#e9e1cf" stroke="#24103f" stroke-width="1.5"/>
+  <rect x="12" y="9" width="35" height="46" rx="2.5" fill="url(#cover)" stroke="#e2d0ff" stroke-width="1"/>
+  <rect x="12" y="9" width="7" height="46" rx="2" fill="#24103f" opacity="0.5"/>
+  <line x1="20" y1="10" x2="20" y2="54" stroke="#e2d0ff" stroke-width="1" opacity="0.6"/>
+  <ellipse cx="33" cy="31" rx="11" ry="7.5" fill="#e2d0ff" stroke="#24103f" stroke-width="1.1" stroke-linejoin="round"/><circle cx="33" cy="31" r="4.2" fill="#24103f"/><circle cx="33" cy="31" r="1.9" fill="#e2d0ff"/><circle cx="35" cy="29.5" r="0.8" fill="#e2d0ff" opacity="0.8"/>
+  <rect x="42" y="12" width="3" height="9" rx="1" fill="#e2d0ff" opacity="0.6"/>
+</svg>

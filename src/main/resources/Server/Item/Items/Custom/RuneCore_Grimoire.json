@@ -1,7 +1,7 @@
 {
   "TranslationProperties": {
-    "Name": "RuneCore Grimoire",
-    "Description": "A spellbook bound with elemental essence. Right-click to cast the active spell; use /switchspell to change it."
+    "Name": "server.items.RuneCore_Grimoire.name",
+    "Description": "server.items.RuneCore_Grimoire.description"
   },
   "Categories": [
     "Items.Weapons"
@@ -31,32 +31,5 @@
   "Interactions": {
     "Primary": "Root_RuneCore_Grimoire_Cast",
     "Secondary": "Root_RuneCore_Grimoire_Cast"
-  },
-  "Recipe": {
-    "TimeSeconds": 3.0,
-    "KnowledgeRequired": false,
-    "Input": [
-      {
-        "ItemId": "Ingredient_Mind_Essence",
-        "Quantity": 2
-      },
-      {
-        "ItemId": "Ingredient_Light_Essence",
-        "Quantity": 1
-      },
-      {
-        "ItemId": "Ingredient_Shadow_Essence",
-        "Quantity": 1
-      }
-    ],
-    "BenchRequirement": [
-      {
-        "Type": "Crafting",
-        "Id": "Workbench",
-        "Categories": [
-          "Workbench_Crafting"
-        ]
-      }
-    ]
   }
 }
