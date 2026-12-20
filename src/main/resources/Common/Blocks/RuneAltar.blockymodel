@@ -3,12 +3,29 @@
     {
       "id": "1",
       "name": "altar_root",
-      "position": {"x": 0, "y": 0, "z": 0},
-      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
       "shape": {
         "type": "none",
-        "offset": {"x": 0, "y": 0, "z": 0},
-        "stretch": {"x": 1, "y": 1, "z": 1},
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "stretch": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
         "settings": {
           "isPiece": false
         },
@@ -21,46 +38,103 @@
       "children": [
         {
           "id": "2",
-          "name": "altar_base",
-          "position": {"x": 0, "y": 4, "z": 0},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "Dais",
+          "position": {
+            "x": 0,
+            "y": 3.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 28, "y": 2, "z": 18}
+              "size": {
+                "x": 112,
+                "y": 6,
+                "z": 72
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 46, "y": 18},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 156
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 28, "y": 18},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 260,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 18, "y": 18},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 114,
+                  "y": 156
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 18},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 187,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 18, "y": 0},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 114,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 46, "y": 0},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -68,50 +142,108 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "3",
-          "name": "pillar_fl",
-          "position": {"x": -44, "y": 28, "z": 24},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "Tier",
+          "position": {
+            "x": 0,
+            "y": 9.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 4, "y": 10, "z": 4}
+              "size": {
+                "x": 96,
+                "y": 6,
+                "z": 56
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 12, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 227,
+                  "y": 156
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 8, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 4, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 324,
+                  "y": 156
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 447,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 4, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 324,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 8, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 227,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -119,50 +251,108 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "4",
-          "name": "pillar_fr",
-          "position": {"x": 44, "y": 28, "z": 24},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "FrontStep",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 39.0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 4, "y": 10, "z": 4}
+              "size": {
+                "x": 40,
+                "y": 4,
+                "z": 10
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 12, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 92,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 8, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 237,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 4, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 133,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 226,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 4, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 333,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 8, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 292,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -170,50 +360,108 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "5",
-          "name": "pillar_bl",
-          "position": {"x": -44, "y": 28, "z": -24},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "Body",
+          "position": {
+            "x": 0,
+            "y": 24.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 4, "y": 10, "z": 4}
+              "size": {
+                "x": 68,
+                "y": 24,
+                "z": 40
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 12, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 439,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 8, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 111,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 4, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 70,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 4, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 256,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 8, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 187,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -221,50 +469,108 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "6",
-          "name": "pillar_br",
-          "position": {"x": 44, "y": 28, "z": -24},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "Tabletop",
+          "position": {
+            "x": 0,
+            "y": 39.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 4, "y": 10, "z": 4}
+              "size": {
+                "x": 92,
+                "y": 6,
+                "z": 56
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 12, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 8, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 390,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 4, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 94,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 333,
+                  "y": 163
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 4, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 94,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 8, "y": 84},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 1,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -272,50 +578,108 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "7",
-          "name": "altar_top",
-          "position": {"x": 0, "y": 52, "z": 0},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "RunicSlab",
+          "position": {
+            "x": 0,
+            "y": 43.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 30, "y": 2, "z": 20}
+              "size": {
+                "x": 56,
+                "y": 2,
+                "z": 32
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 50, "y": 56},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 258,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 30, "y": 56},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 405,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 20, "y": 56},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 315,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 56},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 372,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 20, "y": 36},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 382,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 50, "y": 36},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 325,
+                  "y": 74
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
@@ -323,164 +687,1645 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "8",
-          "name": "runic_slab",
-          "position": {"x": 0, "y": 58, "z": 0},
-          "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+          "name": "Pillar_FL",
+          "position": {
+            "x": -40,
+            "y": 54.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 16, "y": 1, "z": 12}
+              "size": {
+                "x": 8,
+                "y": 24,
+                "z": 8
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 28, "y": 111},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 152,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 24, "y": 111},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 179,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 12, "y": 111},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 161,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 0, "y": 111},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 170,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 12, "y": 99},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 383,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 28, "y": 99},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 374,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
             "unwrapMode": "custom",
             "visible": true,
             "doubleSided": false,
-            "shadingMode": "fullbright"
-          }
+            "shadingMode": "standard"
+          },
+          "children": []
         },
         {
           "id": "9",
-          "name": "float_crystal_left",
-          "position": {"x": -40, "y": 72, "z": 0},
-          "orientation": {"x": 0.19979, "y": 0.39958, "z": 0.09989, "w": 0.88907},
+          "name": "Pillar_FR",
+          "position": {
+            "x": 40,
+            "y": 54.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 3, "y": 5, "z": 3}
+              "size": {
+                "x": 8,
+                "y": 24,
+                "z": 8
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 54, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 152,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 51, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 179,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 48, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 161,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 42, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 170,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 48, "y": 85},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 383,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 51, "y": 85},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 374,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
             "unwrapMode": "custom",
             "visible": true,
             "doubleSided": false,
-            "shadingMode": "fullbright"
-          }
+            "shadingMode": "standard"
+          },
+          "children": []
         },
         {
           "id": "10",
-          "name": "float_crystal_right",
-          "position": {"x": 40, "y": 72, "z": 0},
-          "orientation": {"x": -0.19979, "y": 0.39958, "z": -0.09989, "w": 0.88907},
+          "name": "Pillar_BL",
+          "position": {
+            "x": -40,
+            "y": 54.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
           "shape": {
             "type": "box",
-            "offset": {"x": 0, "y": 0, "z": 0},
-            "stretch": {"x": 4, "y": 4, "z": 4},
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
             "settings": {
               "isPiece": false,
-              "size": {"x": 3, "y": 5, "z": 3}
+              "size": {
+                "x": 8,
+                "y": 24,
+                "z": 8
+              }
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 54, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 152,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "right": {
-                "offset": {"x": 51, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 179,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "front": {
-                "offset": {"x": 48, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 161,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "left": {
-                "offset": {"x": 42, "y": 88},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 170,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
                 "angle": 0
               },
               "top": {
-                "offset": {"x": 48, "y": 85},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 383,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
                 "angle": 0
               },
               "bottom": {
-                "offset": {"x": 51, "y": 85},
-                "mirror": {"x": false, "y": false},
+                "offset": {
+                  "x": 374,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
                 "angle": 0
               }
             },
             "unwrapMode": "custom",
             "visible": true,
             "doubleSided": false,
-            "shadingMode": "fullbright"
-          }
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "11",
+          "name": "Pillar_BR",
+          "position": {
+            "x": 40,
+            "y": 54.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 8,
+                "y": 24,
+                "z": 8
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 152,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 179,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 161,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 170,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 383,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 374,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "12",
+          "name": "PillarCap_FL",
+          "position": {
+            "x": -40,
+            "y": 68.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 4,
+                "z": 12
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 174,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 213,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 187,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 200,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 279,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 266,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "13",
+          "name": "PillarCap_FR",
+          "position": {
+            "x": 40,
+            "y": 68.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 4,
+                "z": 12
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 174,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 213,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 187,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 200,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 279,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 266,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "14",
+          "name": "PillarCap_BL",
+          "position": {
+            "x": -40,
+            "y": 68.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 4,
+                "z": 12
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 174,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 213,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 187,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 200,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 279,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 266,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "15",
+          "name": "PillarCap_BR",
+          "position": {
+            "x": 40,
+            "y": 68.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 4,
+                "z": 12
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 174,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 213,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 187,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 200,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 279,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 266,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "16",
+          "name": "CapCrystal_FL",
+          "position": {
+            "x": -40,
+            "y": 74.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.38268,
+            "z": 0.0,
+            "w": 0.92388
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 6,
+                "y": 8,
+                "z": 6
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 392,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 413,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 399,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 406,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 65,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 58,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "17",
+          "name": "CapCrystal_FR",
+          "position": {
+            "x": 40,
+            "y": 74.0,
+            "z": -20
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.38268,
+            "z": 0.0,
+            "w": 0.92388
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 6,
+                "y": 8,
+                "z": 6
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 392,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 413,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 399,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 406,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 65,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 58,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "18",
+          "name": "CapCrystal_BL",
+          "position": {
+            "x": -40,
+            "y": 74.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.38268,
+            "z": 0.0,
+            "w": 0.92388
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 6,
+                "y": 8,
+                "z": 6
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 392,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 413,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 399,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 406,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 65,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 58,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "19",
+          "name": "CapCrystal_BR",
+          "position": {
+            "x": 40,
+            "y": 74.0,
+            "z": 20
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.38268,
+            "z": 0.0,
+            "w": 0.92388
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 6,
+                "y": 8,
+                "z": 6
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 392,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 413,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 399,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 406,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 65,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 58,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "20",
+          "name": "AltarCrystal",
+          "position": {
+            "x": 0,
+            "y": 59.0,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.38268,
+            "z": 0.0,
+            "w": 0.92388
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 16,
+                "z": 12
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 188,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 227,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 201,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 214,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 253,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 240,
+                  "y": 131
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "21",
+          "name": "OrbitShard_L",
+          "position": {
+            "x": -22.0,
+            "y": 59.0,
+            "z": 4.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.21644,
+            "w": 0.9763
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 4,
+                "y": 6,
+                "z": 4
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 72,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 87,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 77,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 82,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 253,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 248,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
+        },
+        {
+          "id": "22",
+          "name": "OrbitShard_R",
+          "position": {
+            "x": 22.0,
+            "y": 59.0,
+            "z": -4.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.21644,
+            "w": 0.9763
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 4,
+                "y": 6,
+                "z": 4
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 72,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 87,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 77,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 82,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 253,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 248,
+                  "y": 170
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
         }
       ]
     }
-  ],
-  "format": "character",
-  "lod": "auto"
+  ]
 }

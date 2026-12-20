@@ -38,6 +38,7 @@
     "DrawType": "Model",
     "Opacity": "Transparent",
     "CustomModel": "Blocks/RuneAltar.blockymodel",
+    "CustomModelScale": 0.5,
     "CustomModelTexture": [
       {
         "Texture": "Blocks/RuneAltar_texture.png",

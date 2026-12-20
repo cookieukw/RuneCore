@@ -2,7 +2,7 @@
   "nodes": [
     {
       "id": "1",
-      "name": "artifact_root",
+      "name": "storm_rune_root",
       "position": {
         "x": 0,
         "y": 0,
@@ -38,10 +38,10 @@
       "children": [
         {
           "id": "2",
-          "name": "core",
+          "name": "Tablet",
           "position": {
             "x": 0,
-            "y": 0,
+            "y": -1.2,
             "z": 0
           },
           "orientation": {
@@ -65,38 +65,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 6,
-                "y": 8,
-                "z": 6
+                "x": 28,
+                "y": 36,
+                "z": 12
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 6,
-                  "y": 10
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
                 "offset": {
-                  "x": 18,
-                  "y": 10
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 0,
-                  "y": 10
+                  "x": 1,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -106,8 +84,30 @@
               },
               "right": {
                 "offset": {
-                  "x": 12,
-                  "y": 10
+                  "x": 72,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 30,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 59,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -117,22 +117,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 6,
-                  "y": 2
+                  "x": 30,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
-                  "y": false
+                  "x": true,
+                  "y": true
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 12,
-                  "y": 2
+                  "x": 1,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
+                  "x": true,
                   "y": false
                 },
                 "angle": 0
@@ -142,14 +142,15 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "3",
-          "name": "band",
+          "name": "Cap_Top",
           "position": {
             "x": 0,
-            "y": -4.5,
+            "y": 18.8,
             "z": 0
           },
           "orientation": {
@@ -173,38 +174,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 10,
-                "y": 2,
-                "z": 10
+                "x": 32,
+                "y": 8,
+                "z": 16
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 10,
-                  "y": 26
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
                 "offset": {
-                  "x": 30,
-                  "y": 26
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 0,
-                  "y": 26
+                  "x": 59,
+                  "y": 38
                 },
                 "mirror": {
                   "x": false,
@@ -214,8 +193,30 @@
               },
               "right": {
                 "offset": {
-                  "x": 20,
-                  "y": 26
+                  "x": 142,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 92,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 125,
+                  "y": 38
                 },
                 "mirror": {
                   "x": false,
@@ -225,22 +226,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 0,
-                  "y": 30
+                  "x": 162,
+                  "y": 1
                 },
                 "mirror": {
-                  "x": false,
-                  "y": false
+                  "x": true,
+                  "y": true
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 10,
-                  "y": 30
+                  "x": 129,
+                  "y": 1
                 },
                 "mirror": {
-                  "x": false,
+                  "x": true,
                   "y": false
                 },
                 "angle": 0
@@ -250,14 +251,15 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "4",
-          "name": "shard_top",
+          "name": "Cap_Bottom",
           "position": {
             "x": 0,
-            "y": 5,
+            "y": -21.2,
             "z": 0
           },
           "orientation": {
@@ -281,38 +283,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 4,
-                "y": 5,
-                "z": 4
+                "x": 32,
+                "y": 8,
+                "z": 16
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 28,
-                  "y": 26
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
                 "offset": {
-                  "x": 36,
-                  "y": 26
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 24,
-                  "y": 26
+                  "x": 59,
+                  "y": 38
                 },
                 "mirror": {
                   "x": false,
@@ -322,8 +302,30 @@
               },
               "right": {
                 "offset": {
-                  "x": 32,
-                  "y": 26
+                  "x": 142,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 92,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 125,
+                  "y": 38
                 },
                 "mirror": {
                   "x": false,
@@ -333,22 +335,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 24,
-                  "y": 34
+                  "x": 162,
+                  "y": 1
                 },
                 "mirror": {
-                  "x": false,
-                  "y": false
+                  "x": true,
+                  "y": true
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 28,
-                  "y": 34
+                  "x": 129,
+                  "y": 1
                 },
                 "mirror": {
-                  "x": false,
+                  "x": true,
                   "y": false
                 },
                 "angle": 0
@@ -358,21 +360,22 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "5",
-          "name": "shard_left",
+          "name": "Storm_Gem",
           "position": {
-            "x": -5.5,
-            "y": -1,
-            "z": 0
+            "x": 0,
+            "y": 1.0,
+            "z": 7.0
           },
           "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.38268,
+            "w": 0.92388
           },
           "shape": {
             "type": "box",
@@ -389,38 +392,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 3,
-                "y": 4,
-                "z": 3
+                "x": 16,
+                "y": 16,
+                "z": 8
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 3,
-                  "y": 44
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
                 "offset": {
-                  "x": 9,
-                  "y": 44
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 0,
-                  "y": 44
+                  "x": 195,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -430,8 +411,30 @@
               },
               "right": {
                 "offset": {
-                  "x": 6,
-                  "y": 44
+                  "x": 238,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 212,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 229,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -441,22 +444,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 0,
-                  "y": 50
+                  "x": 176,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
-                  "y": false
+                  "x": true,
+                  "y": true
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 3,
-                  "y": 50
+                  "x": 159,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
+                  "x": true,
                   "y": false
                 },
                 "angle": 0
@@ -466,21 +469,22 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
         },
         {
           "id": "6",
-          "name": "shard_right",
+          "name": "Storm_Wing_L",
           "position": {
-            "x": 5.5,
-            "y": -1,
+            "x": -18.4,
+            "y": 6.8,
             "z": 0
           },
           "orientation": {
-            "x": 0,
-            "y": 0,
-            "z": 0,
-            "w": 1
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.20791,
+            "w": 0.97815
           },
           "shape": {
             "type": "box",
@@ -497,38 +501,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 3,
-                "y": 4,
-                "z": 3
+                "x": 12,
+                "y": 24,
+                "z": 8
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 19,
-                  "y": 44
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "back": {
                 "offset": {
-                  "x": 25,
-                  "y": 44
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "left": {
-                "offset": {
-                  "x": 16,
-                  "y": 44
+                  "x": 85,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -538,8 +520,30 @@
               },
               "right": {
                 "offset": {
-                  "x": 22,
-                  "y": 44
+                  "x": 120,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 98,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 111,
+                  "y": 1
                 },
                 "mirror": {
                   "x": false,
@@ -549,22 +553,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 16,
-                  "y": 50
+                  "x": 206,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
-                  "y": false
+                  "x": true,
+                  "y": true
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 19,
-                  "y": 50
+                  "x": 193,
+                  "y": 38
                 },
                 "mirror": {
-                  "x": false,
+                  "x": true,
                   "y": false
                 },
                 "angle": 0
@@ -574,7 +578,117 @@
             "visible": true,
             "doubleSided": false,
             "shadingMode": "standard"
-          }
+          },
+          "children": []
+        },
+        {
+          "id": "7",
+          "name": "Storm_Wing_R",
+          "position": {
+            "x": 18.4,
+            "y": 6.8,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.20791,
+            "w": 0.97815
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 24,
+                "z": 8
+              }
+            },
+            "textureLayout": {
+              "back": {
+                "offset": {
+                  "x": 85,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 120,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 98,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "left": {
+                "offset": {
+                  "x": 111,
+                  "y": 1
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 206,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": true,
+                  "y": true
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 193,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": true,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          },
+          "children": []
         }
       ]
     }

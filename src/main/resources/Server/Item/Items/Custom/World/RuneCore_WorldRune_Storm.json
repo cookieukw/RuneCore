@@ -9,7 +9,7 @@
   "Icon": "Icons/ItemsGenerated/RuneCore_WorldRune_Storm.png",
   "Quality": "Epic",
   "ItemLevel": 25,
-  "Model": "Items/RuneStone.blockymodel",
+  "Model": "Items/World/RuneCore_WorldRune_Storm.blockymodel",
   "Texture": "Items/World/RuneCore_WorldRune_Storm_Texture.png",
   "PlayerAnimationsId": "Item",
   "IconProperties": {
@@ -25,7 +25,7 @@
     ]
   },
   "MaxStack": 5,
-  "Scale": 0.8,
+  "Scale": 0.2,
   "ItemSoundSetId": "ISS_Items_Gems",
   "Interactions": {
     "Primary": "RuneCore_GenericItemUse",
