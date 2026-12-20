@@ -3,22 +3,22 @@
   "Texture": "VFX/Projectiles/RuneCore_Wind_Blade.png",
   "HitBox": {
     "Max": {
-      "X": 0.4375,
-      "Y": 0.4375,
-      "Z": 0.75
+      "X": 1.75,
+      "Y": 1.75,
+      "Z": 3.0
     },
     "Min": {
-      "X": -0.4375,
-      "Y": -0.4375,
-      "Z": -0.375
+      "X": -1.75,
+      "Y": -1.75,
+      "Z": -1.5
     }
   },
-  "MinScale": 1,
-  "MaxScale": 1,
+  "MinScale": 0.25,
+  "MaxScale": 0.25,
   "Particles": [
     {
       "SystemId": "Ability_Windstrikes",
-      "Scale": 0.2
+      "Scale": 0.8
     }
   ]
 }

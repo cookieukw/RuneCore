@@ -1138,10 +1138,17 @@ grimoire fallback).
 
 Projectile configs live in `Server/ProjectileConfigs/RuneCore/`:
 `RuneCore_Fireball`, `RuneCore_Toxic_Bolt`, `RuneCore_Frost_Bolt`, `RuneCore_Ice_Lance`,
-`RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`, each backed by a custom model/texture under
-`Common/VFX/Projectiles/` and `Server/Models/Projectiles/RuneCore/`. Totem spells deploy persistent
-`TotemEffects` fields directly (`healing_totem` / `slowness_totem`) instead of relying on the
-native deploy projectile chain.
+`RuneCore_Wind_Blade`, `RuneCore_Corruption_Orb`, each backed by a custom 3D multi-box model and
+512×512 per-face UV atlas under `Common/VFX/Projectiles/` and `Server/Models/Projectiles/RuneCore/`.
+Models are authored at 4× model units (1 atlas pixel per model pixel) and rendered at native 0.25
+scale with `UseModelScale: true` and wrapper `MinScale`/`MaxScale` `0.25`; wrapper `HitBox` values
+and particle `Scale` values are compensated 4× so effective world hitboxes and particles stay
+unchanged. Every projectile points forward along `-Z`, uses explicit `SpawnOffset`
+`(0, -0.2, -0.5)` and zero `SpawnRotationOffset`, and keeps its damage/effects/impact payloads.
+The deterministic generator `scripts/generate_projectile_assets.py` writes the models, atlases,
+192×192 previews (`icons/projectiles/`) and `icons/gallery/gallery_projectiles.png`; verify drift
+with `--check`. Totem spells deploy persistent `TotemEffects` fields directly
+(`healing_totem` / `slowness_totem`) instead of relying on the native deploy projectile chain.
 
 ### Area, chain and cleanse helpers
 
@@ -1228,7 +1235,7 @@ first `maxPassiveRunes` distinct passives are active.
 `RuneCoreHudManager` reads native effects from `EffectControllerComponent` and resolves each asset id/icon through `HudStatusResolver` to a canonical status id rendered by `RuneCoreHud.slotViews()` using `StatusEffects.ui` icons. It maps equivalent native statuses (for example `RuneCore_FrostNova`, `Freeze`, `Freezing` and `Ability_Frost_Freeze` -> `frozen`; `Ability_Frost_Slow`/`Slow` -> `slowness`; `Flame_Staff_Burn` -> `burn`; `Hazard_Electric_Stun` -> `electrified`; `RuneCore_HealingAura` -> `regeneration`; `RuneCore_SporeBlight`/`RuneCore_Corruption` -> `poison`) and suppresses internal/unknown markers (`RuneCore_Purify`, `RuneCore_Mark`, `RuneCore_Windstrike`, `Root`, unknown effects) instead of showing plain spell names or fallback text. Duplicate icons are deduplicated, full panels stay within eight slots, missing selectors are never emitted, and saved effects resolve identically after reload/re-entry because resolution is based on persistent native effect ids/icon paths. Demo/cast feedback remains in the separate HUD banner/chat.
 
 ### Spell presentation and status stability
-`SpellArt` stores approved per-spell VFX/audio cast and tick cues (and aliases `rune_*` payload ids to their base spell art); `FantasySpellEffects`, `TotemEffects`, `CoreEffects` and the six custom projectile configs/models under `Common/VFX/Projectiles/` + `Server/Models/Projectiles/RuneCore/` own the remaining presentation without changing costs, damage, cooldown or targeting. One-shot world cues avoid looping/stereo assets. `RuneCoreApplyEffectInteraction` ensures a native `EffectControllerComponent` before applying projectile status effects; `RuneCore_Corruption` and `RuneCore_SporeBlight` are custom DoT assets; `rooted` uses a real movement lock and `entangling_roots` has a 32m range; totems are persistent `TotemEffects` fields with pulse and despawn cleanup.
+`SpellArt` stores approved per-spell VFX/audio cast and tick cues (and aliases `rune_*` payload ids to their base spell art); `FantasySpellEffects`, `TotemEffects`, `CoreEffects` and the six custom projectile configs/models under `Common/VFX/Projectiles/` + `Server/Models/Projectiles/RuneCore/` own the remaining presentation without changing costs, damage, cooldown or targeting. `ProjectileAssetContractTest` guards the packed 3D box UV atlases, hitbox/bounds/scale compensation, `-Z` forward orientation and spawn offsets, approved elemental palettes and preserved damage/effect/impact payloads. One-shot world cues avoid looping/stereo assets. `RuneCoreApplyEffectInteraction` ensures a native `EffectControllerComponent` before applying projectile status effects; `RuneCore_Corruption` and `RuneCore_SporeBlight` are custom DoT assets; `rooted` uses a real movement lock and `entangling_roots` has a 32m range; totems are persistent `TotemEffects` fields with pulse and despawn cleanup.
 
 ### Fantasy spells
 `FantasySpellEffects` implements `tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon` and `void_portal`; persistent fields tick via `ActiveBuff`/`EffectTickSystem` on captured positions, respecting `durationMultiplier` and `aoeScale`. `summon` uses `NPCPlugin.spawnNPC` + `SummonRoster` deterministic rotation (starting with `Spirit_Root` + `Wraith`, covering `Skeleton`/`Zombie` undead and beast/nature/elemental roles) + `NPCOwner.setOwner`/friendly `WorldSupport` override; `void_portal` uses `Teleport.createForPlayer` with a transform fallback, flattening travel horizontally to avoid underground/void destinations and not stacking a teleport already pending. Projectile core runes receive the interaction `CommandBuffer`.

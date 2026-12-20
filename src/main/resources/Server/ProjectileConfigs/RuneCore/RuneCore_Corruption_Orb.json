@@ -1,5 +1,16 @@
 {
   "Model": "RuneCore_Corruption_Orb",
+  "UseModelScale": true,
+  "SpawnRotationOffset": {
+    "Pitch": 0,
+    "Yaw": 0,
+    "Roll": 0
+  },
+  "SpawnOffset": {
+    "X": 0.0,
+    "Y": -0.2,
+    "Z": -0.5
+  },
   "LaunchForce": 30,
   "Physics": {
     "Type": "Standard",
@@ -9,11 +20,6 @@
     "RotationMode": "VelocityDamped",
     "Bounciness": 0.0,
     "SticksVertically": true
-  },
-  "SpawnOffset": {
-    "X": 0.0,
-    "Y": 0.0,
-    "Z": 0.5
   },
   "LaunchWorldSoundEventId": "SFX_Skeleton_Mage_Spellbook_Impact",
   "LaunchLocalSoundEventId": "SFX_Skeleton_Mage_Spellbook_Charge",

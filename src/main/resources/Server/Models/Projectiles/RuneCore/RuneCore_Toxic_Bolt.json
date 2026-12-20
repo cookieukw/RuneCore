@@ -3,22 +3,22 @@
   "Texture": "VFX/Projectiles/RuneCore_Toxic_Bolt.png",
   "HitBox": {
     "Max": {
-      "X": 0.3675,
-      "Y": 0.3675,
-      "Z": 0.63
+      "X": 1.47,
+      "Y": 1.47,
+      "Z": 2.52
     },
     "Min": {
-      "X": -0.3675,
-      "Y": -0.3675,
-      "Z": -0.315
+      "X": -1.47,
+      "Y": -1.47,
+      "Z": -1.26
     }
   },
-  "MinScale": 1,
-  "MaxScale": 1,
+  "MinScale": 0.25,
+  "MaxScale": 0.25,
   "Particles": [
     {
       "SystemId": "Effect_Poison",
-      "Scale": 0.28
+      "Scale": 1.12
     }
   ]
 }

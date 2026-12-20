@@ -3,22 +3,22 @@
   "Texture": "VFX/Projectiles/RuneCore_Frost_Bolt.png",
   "HitBox": {
     "Max": {
-      "X": 0.40249999999999997,
-      "Y": 0.40249999999999997,
-      "Z": 0.69
+      "X": 1.61,
+      "Y": 1.61,
+      "Z": 2.76
     },
     "Min": {
-      "X": -0.40249999999999997,
-      "Y": -0.40249999999999997,
-      "Z": -0.345
+      "X": -1.61,
+      "Y": -1.61,
+      "Z": -1.38
     }
   },
-  "MinScale": 1,
-  "MaxScale": 1,
+  "MinScale": 0.25,
+  "MaxScale": 0.25,
   "Particles": [
     {
       "SystemId": "Effect_Snow",
-      "Scale": 0.35
+      "Scale": 1.4
     }
   ]
 }

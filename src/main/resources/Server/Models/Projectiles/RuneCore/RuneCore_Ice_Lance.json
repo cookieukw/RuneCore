@@ -3,22 +3,22 @@
   "Texture": "VFX/Projectiles/RuneCore_Ice_Lance.png",
   "HitBox": {
     "Max": {
-      "X": 0.5425,
-      "Y": 0.5425,
-      "Z": 0.9299999999999999
+      "X": 2.17,
+      "Y": 2.17,
+      "Z": 3.72
     },
     "Min": {
-      "X": -0.5425,
-      "Y": -0.5425,
-      "Z": -0.46499999999999997
+      "X": -2.17,
+      "Y": -2.17,
+      "Z": -1.86
     }
   },
-  "MinScale": 1,
-  "MaxScale": 1,
+  "MinScale": 0.25,
+  "MaxScale": 0.25,
   "Particles": [
     {
       "SystemId": "Impact_Ice",
-      "Scale": 0.22
+      "Scale": 0.88
     }
   ]
 }
