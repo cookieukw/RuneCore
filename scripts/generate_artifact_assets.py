@@ -684,41 +684,77 @@ S_ALTAR = 2
 ALTAR_ATLAS_SIZE = 512
 # Proportions matched to native Hytale benches (ArcaneTable ~75x68x32; Alchemy ~64x53x32).
 ALTAR_REGIONS = {
-    "dais": (70, 4, 36),
-    "tier": (60, 4, 28),
-    "step": (24, 2, 5),
-    "body": (44, 16, 20),
-    "tabletop": (60, 4, 28),
-    "runic": (36, 1, 16),
+    "dais": (70, 6, 36),
+    "tier": (60, 7, 28),
+    "step": (24, 4, 5),
+    "body": (44, 19, 22),
+    "tabletop": (60, 6, 28),
+    "runic": (36, 2, 16),
     "pillar": (6, 24, 6),
-    "pcap": (8, 3, 8),
-    "pcrystal": (4, 7, 4),
-    "crystal": (10, 16, 10),
+    "pcap": (9, 4, 9),
+    "pcrystal": (5, 7, 5),
+    "crystal": (12, 16, 12),
     "shard": (3, 5, 3),
 }
+# Solid volumes: thick plinth/tiers/tabletop, every stacked piece overlaps 1 unit
+# into its support (so no two face planes coincide and there is no z-fighting),
+# and the front step sits 0.25 units ahead of the plinth face (adjacent faces do
+# not share a plane). Crystal/pillar ornaments are separated by at least 1 unit.
 ALTAR_BOXES = [
-    ("Dais", "dais", (70, 4, 36), (0, 2.0, 0), None),
-    ("Tier", "tier", (60, 4, 28), (0, 6.0, 0), None),
-    ("FrontStep", "step", (24, 2, 5), (0, 1.0, 19.0), None),
-    ("Body", "body", (44, 16, 20), (0, 16.0, 0), None),
-    ("Tabletop", "tabletop", (60, 4, 28), (0, 26.0, 0), None),
-    ("RunicSlab", "runic", (36, 1, 16), (0, 28.5, 0), None),
-    ("Pillar_FL", "pillar", (6, 24, 6), (-26, 40.0, -11), None),
-    ("Pillar_FR", "pillar", (6, 24, 6), (26, 40.0, -11), None),
-    ("Pillar_BL", "pillar", (6, 24, 6), (-26, 40.0, 11), None),
-    ("Pillar_BR", "pillar", (6, 24, 6), (26, 40.0, 11), None),
-    ("PillarCap_FL", "pcap", (8, 3, 8), (-26, 53.5, -11), None),
-    ("PillarCap_FR", "pcap", (8, 3, 8), (26, 53.5, -11), None),
-    ("PillarCap_BL", "pcap", (8, 3, 8), (-26, 53.5, 11), None),
-    ("PillarCap_BR", "pcap", (8, 3, 8), (26, 53.5, 11), None),
-    ("CapCrystal_FL", "pcrystal", (4, 7, 4), (-26, 58.5, -11), (0, 45, 0)),
-    ("CapCrystal_FR", "pcrystal", (4, 7, 4), (26, 58.5, -11), (0, 45, 0)),
-    ("CapCrystal_BL", "pcrystal", (4, 7, 4), (-26, 58.5, 11), (0, 45, 0)),
-    ("CapCrystal_BR", "pcrystal", (4, 7, 4), (26, 58.5, 11), (0, 45, 0)),
-    ("AltarCrystal", "crystal", (10, 16, 10), (0, 42.0, 0), (0, 45, 0)),
-    ("OrbitShard_L", "shard", (3, 5, 3), (-17.0, 42.0, 3.0), (0, 0, 25)),
-    ("OrbitShard_R", "shard", (3, 5, 3), (17.0, 42.0, -3.0), (0, 0, -25)),
+    ("Dais", "dais", (70, 6, 36), (0, 3.0, 0), None),
+    ("Tier", "tier", (60, 7, 28), (0, 8.5, 0), None),
+    ("FrontStep", "step", (24, 4, 5), (0, 2.0, 20.75), None),
+    ("Body", "body", (44, 19, 22), (0, 20.5, 0), None),
+    ("Tabletop", "tabletop", (60, 6, 28), (0, 32.0, 0), None),
+    ("RunicSlab", "runic", (36, 2, 16), (0, 35.0, 0), None),
+    ("Pillar_FL", "pillar", (6, 24, 6), (-25, 46.0, -9), None),
+    ("Pillar_FR", "pillar", (6, 24, 6), (25, 46.0, -9), None),
+    ("Pillar_BL", "pillar", (6, 24, 6), (-25, 46.0, 9), None),
+    ("Pillar_BR", "pillar", (6, 24, 6), (25, 46.0, 9), None),
+    ("PillarCap_FL", "pcap", (9, 4, 9), (-25, 59.0, -9), None),
+    ("PillarCap_FR", "pcap", (9, 4, 9), (25, 59.0, -9), None),
+    ("PillarCap_BL", "pcap", (9, 4, 9), (-25, 59.0, 9), None),
+    ("PillarCap_BR", "pcap", (9, 4, 9), (25, 59.0, 9), None),
+    ("CapCrystal_FL", "pcrystal", (5, 7, 5), (-25, 63.5, -9), (0, 45, 0)),
+    ("CapCrystal_FR", "pcrystal", (5, 7, 5), (25, 63.5, -9), (0, 45, 0)),
+    ("CapCrystal_BL", "pcrystal", (5, 7, 5), (-25, 63.5, 9), (0, 45, 0)),
+    ("CapCrystal_BR", "pcrystal", (5, 7, 5), (25, 63.5, 9), (0, 45, 0)),
+    ("AltarCrystal", "crystal", (12, 16, 12), (0, 48.0, 0), (0, 45, 0)),
+    ("OrbitShard_L", "shard", (3, 5, 3), (-17.0, 48.0, 3.0), (0, 0, 25)),
+    ("OrbitShard_R", "shard", (3, 5, 3), (17.0, 48.0, -3.0), (0, 0, -25)),
 ]
+
+
+def validate_altar_geometry():
+    """Reject coincident/coplanar overlapping faces in the solid altar block."""
+    axis_boxes = []
+    for name, _, size, pos, rot in ALTAR_BOXES:
+        if min(size) < 2:
+            raise RuntimeError(f"altar {name} is thinner than 2 units: {size}")
+        lo = [pos[i] - size[i] / 2 for i in range(3)]
+        hi = [pos[i] + size[i] / 2 for i in range(3)]
+        if lo[1] < -1e-9:
+            raise RuntimeError(f"altar {name} extends below ground: {lo[1]}")
+        if rot is None:
+            axis_boxes.append((name, lo, hi))
+    eps = 1e-9
+    for i in range(len(axis_boxes)):
+        n1, lo1, hi1 = axis_boxes[i]
+        for j in range(i + 1, len(axis_boxes)):
+            n2, lo2, hi2 = axis_boxes[j]
+            for axis in range(3):
+                others = [a for a in range(3) if a != axis]
+                for c1 in (lo1[axis], hi1[axis]):
+                    for c2 in (lo2[axis], hi2[axis]):
+                        if abs(c1 - c2) > eps:
+                            continue
+                        overlap = all(min(hi1[a], hi2[a]) - max(lo1[a], lo2[a]) > eps for a in others)
+                        equal = all(abs(lo1[a] - lo2[a]) <= eps and abs(hi1[a] - hi2[a]) <= eps for a in others)
+                        if overlap or equal:
+                            raise RuntimeError(f"altar coplanar overlapping faces: {n1} and {n2} on axis {axis}")
+    full_lo = [min((pos[k] - size[k] / 2) for _, _, size, pos, _ in ALTAR_BOXES) for k in range(3)]
+    full_hi = [max((pos[k] + size[k] / 2) for _, _, size, pos, _ in ALTAR_BOXES) for k in range(3)]
+    return full_lo, full_hi
 
 
 def paint_altar(s):
@@ -1610,6 +1646,7 @@ def main():
     for name in WORLD_RUNES:
         verify_world_rune_contract(name)
     verify_altar_contract()
+    validate_altar_geometry()
     changed = 0
     total = 0
 

@@ -41,7 +41,7 @@
           "name": "Dais",
           "position": {
             "x": 0,
-            "y": 4.0,
+            "y": 6.0,
             "z": 0
           },
           "orientation": {
@@ -66,15 +66,15 @@
               "isPiece": false,
               "size": {
                 "x": 140,
-                "y": 8,
+                "y": 12,
                 "z": 72
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 349,
-                  "y": 172
+                  "x": 102,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -85,7 +85,7 @@
               "right": {
                 "offset": {
                   "x": 195,
-                  "y": 214
+                  "y": 224
                 },
                 "mirror": {
                   "x": false,
@@ -95,8 +95,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 1,
-                  "y": 205
+                  "x": 243,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -107,7 +107,7 @@
               "left": {
                 "offset": {
                   "x": 122,
-                  "y": 214
+                  "y": 224
                 },
                 "mirror": {
                   "x": false,
@@ -121,8 +121,8 @@
                   "y": 1
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -132,7 +132,7 @@
                   "y": 1
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -150,7 +150,7 @@
           "name": "Tier",
           "position": {
             "x": 0,
-            "y": 12.0,
+            "y": 17.0,
             "z": 0
           },
           "orientation": {
@@ -175,15 +175,15 @@
               "isPiece": false,
               "size": {
                 "x": 120,
-                "y": 8,
+                "y": 14,
                 "z": 56
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 384,
-                  "y": 205
+                  "x": 189,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -193,8 +193,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 439,
-                  "y": 214
+                  "x": 1,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -204,8 +204,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 1,
-                  "y": 214
+                  "x": 310,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -215,8 +215,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 382,
-                  "y": 214
+                  "x": 431,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -230,8 +230,8 @@
                   "y": 74
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -241,7 +241,7 @@
                   "y": 74
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -259,8 +259,8 @@
           "name": "FrontStep",
           "position": {
             "x": 0,
-            "y": 2.0,
-            "z": 38.0
+            "y": 4.0,
+            "z": 41.5
           },
           "orientation": {
             "x": 0,
@@ -284,15 +284,15 @@
               "isPiece": false,
               "size": {
                 "x": 48,
-                "y": 4,
+                "y": 8,
                 "z": 10
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 92,
-                  "y": 223
+                  "x": 51,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -302,8 +302,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 201,
-                  "y": 223
+                  "x": 236,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -313,8 +313,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 141,
-                  "y": 223
+                  "x": 100,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -324,8 +324,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 190,
-                  "y": 223
+                  "x": 225,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -335,22 +335,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 272,
-                  "y": 172
+                  "x": 457,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 223,
-                  "y": 172
+                  "x": 408,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -368,7 +368,7 @@
           "name": "Body",
           "position": {
             "x": 0,
-            "y": 32.0,
+            "y": 41.0,
             "z": 0
           },
           "orientation": {
@@ -393,8 +393,8 @@
               "isPiece": false,
               "size": {
                 "x": 88,
-                "y": 32,
-                "z": 40
+                "y": 38,
+                "z": 44
               }
             },
             "textureLayout": {
@@ -411,7 +411,7 @@
               },
               "right": {
                 "offset": {
-                  "x": 455,
+                  "x": 313,
                   "y": 131
                 },
                 "mirror": {
@@ -433,7 +433,7 @@
               },
               "left": {
                 "offset": {
-                  "x": 414,
+                  "x": 268,
                   "y": 131
                 },
                 "mirror": {
@@ -448,8 +448,8 @@
                   "y": 131
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -459,7 +459,7 @@
                   "y": 74
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -477,7 +477,7 @@
           "name": "Tabletop",
           "position": {
             "x": 0,
-            "y": 52.0,
+            "y": 64.0,
             "z": 0
           },
           "orientation": {
@@ -502,15 +502,15 @@
               "isPiece": false,
               "size": {
                 "x": 120,
-                "y": 8,
+                "y": 12,
                 "z": 56
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 142,
-                  "y": 205
+                  "x": 384,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -521,7 +521,7 @@
               "right": {
                 "offset": {
                   "x": 325,
-                  "y": 214
+                  "y": 224
                 },
                 "mirror": {
                   "x": false,
@@ -531,8 +531,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 263,
-                  "y": 205
+                  "x": 1,
+                  "y": 224
                 },
                 "mirror": {
                   "x": false,
@@ -543,7 +543,7 @@
               "left": {
                 "offset": {
                   "x": 268,
-                  "y": 214
+                  "y": 224
                 },
                 "mirror": {
                   "x": false,
@@ -557,8 +557,8 @@
                   "y": 74
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -568,7 +568,7 @@
                   "y": 1
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -586,7 +586,7 @@
           "name": "RunicSlab",
           "position": {
             "x": 0,
-            "y": 57.0,
+            "y": 70.0,
             "z": 0
           },
           "orientation": {
@@ -611,15 +611,15 @@
               "isPiece": false,
               "size": {
                 "x": 72,
-                "y": 2,
+                "y": 4,
                 "z": 32
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 212,
-                  "y": 223
+                  "x": 261,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -629,8 +629,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 391,
-                  "y": 223
+                  "x": 440,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -640,8 +640,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 285,
-                  "y": 223
+                  "x": 334,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -651,8 +651,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 358,
-                  "y": 223
+                  "x": 407,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -662,22 +662,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 341,
+                  "x": 431,
                   "y": 131
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 268,
+                  "x": 358,
                   "y": 131
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -694,9 +694,9 @@
           "id": "8",
           "name": "Pillar_FL",
           "position": {
-            "x": -52,
-            "y": 80.0,
-            "z": -22
+            "x": -50,
+            "y": 92.0,
+            "z": -18
           },
           "orientation": {
             "x": 0,
@@ -771,22 +771,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 210,
-                  "y": 172
+                  "x": 395,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 197,
-                  "y": 172
+                  "x": 382,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -803,9 +803,9 @@
           "id": "9",
           "name": "Pillar_FR",
           "position": {
-            "x": 52,
-            "y": 80.0,
-            "z": -22
+            "x": 50,
+            "y": 92.0,
+            "z": -18
           },
           "orientation": {
             "x": 0,
@@ -880,22 +880,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 210,
-                  "y": 172
+                  "x": 395,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 197,
-                  "y": 172
+                  "x": 382,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -912,9 +912,9 @@
           "id": "10",
           "name": "Pillar_BL",
           "position": {
-            "x": -52,
-            "y": 80.0,
-            "z": 22
+            "x": -50,
+            "y": 92.0,
+            "z": 18
           },
           "orientation": {
             "x": 0,
@@ -989,22 +989,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 210,
-                  "y": 172
+                  "x": 395,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 197,
-                  "y": 172
+                  "x": 382,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1021,9 +1021,9 @@
           "id": "11",
           "name": "Pillar_BR",
           "position": {
-            "x": 52,
-            "y": 80.0,
-            "z": 22
+            "x": 50,
+            "y": 92.0,
+            "z": 18
           },
           "orientation": {
             "x": 0,
@@ -1098,22 +1098,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 210,
-                  "y": 172
+                  "x": 395,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 197,
-                  "y": 172
+                  "x": 382,
+                  "y": 224
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1130,9 +1130,9 @@
           "id": "12",
           "name": "PillarCap_FL",
           "position": {
-            "x": -52,
-            "y": 107.0,
-            "z": -22
+            "x": -50,
+            "y": 118.0,
+            "z": -18
           },
           "orientation": {
             "x": 0,
@@ -1155,16 +1155,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 6,
-                "z": 16
+                "x": 18,
+                "y": 8,
+                "z": 18
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 10,
-                  "y": 223
+                  "x": 149,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1174,8 +1174,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 61,
-                  "y": 223
+                  "x": 206,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1185,8 +1185,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 27,
-                  "y": 223
+                  "x": 168,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1196,8 +1196,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 44,
-                  "y": 223
+                  "x": 187,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1207,22 +1207,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 144,
-                  "y": 172
+                  "x": 170,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 127,
-                  "y": 172
+                  "x": 151,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1239,9 +1239,9 @@
           "id": "13",
           "name": "PillarCap_FR",
           "position": {
-            "x": 52,
-            "y": 107.0,
-            "z": -22
+            "x": 50,
+            "y": 118.0,
+            "z": -18
           },
           "orientation": {
             "x": 0,
@@ -1264,16 +1264,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 6,
-                "z": 16
+                "x": 18,
+                "y": 8,
+                "z": 18
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 10,
-                  "y": 223
+                  "x": 149,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1283,8 +1283,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 61,
-                  "y": 223
+                  "x": 206,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1294,8 +1294,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 27,
-                  "y": 223
+                  "x": 168,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1305,8 +1305,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 44,
-                  "y": 223
+                  "x": 187,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1316,22 +1316,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 144,
-                  "y": 172
+                  "x": 170,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 127,
-                  "y": 172
+                  "x": 151,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1348,9 +1348,9 @@
           "id": "14",
           "name": "PillarCap_BL",
           "position": {
-            "x": -52,
-            "y": 107.0,
-            "z": 22
+            "x": -50,
+            "y": 118.0,
+            "z": 18
           },
           "orientation": {
             "x": 0,
@@ -1373,16 +1373,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 6,
-                "z": 16
+                "x": 18,
+                "y": 8,
+                "z": 18
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 10,
-                  "y": 223
+                  "x": 149,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1392,8 +1392,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 61,
-                  "y": 223
+                  "x": 206,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1403,8 +1403,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 27,
-                  "y": 223
+                  "x": 168,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1414,8 +1414,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 44,
-                  "y": 223
+                  "x": 187,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1425,22 +1425,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 144,
-                  "y": 172
+                  "x": 170,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 127,
-                  "y": 172
+                  "x": 151,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1457,9 +1457,9 @@
           "id": "15",
           "name": "PillarCap_BR",
           "position": {
-            "x": 52,
-            "y": 107.0,
-            "z": 22
+            "x": 50,
+            "y": 118.0,
+            "z": 18
           },
           "orientation": {
             "x": 0,
@@ -1482,16 +1482,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 6,
-                "z": 16
+                "x": 18,
+                "y": 8,
+                "z": 18
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 10,
-                  "y": 223
+                  "x": 149,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1501,8 +1501,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 61,
-                  "y": 223
+                  "x": 206,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1512,8 +1512,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 27,
-                  "y": 223
+                  "x": 168,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1523,8 +1523,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 44,
-                  "y": 223
+                  "x": 187,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -1534,22 +1534,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 144,
-                  "y": 172
+                  "x": 170,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 127,
-                  "y": 172
+                  "x": 151,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1566,9 +1566,9 @@
           "id": "16",
           "name": "CapCrystal_FL",
           "position": {
-            "x": -52,
-            "y": 117.0,
-            "z": -22
+            "x": -50,
+            "y": 127.0,
+            "z": -18
           },
           "orientation": {
             "x": 0.0,
@@ -1591,16 +1591,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 8,
+                "x": 10,
                 "y": 14,
-                "z": 8
+                "z": 10
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 161,
-                  "y": 172
+                  "x": 58,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1610,8 +1610,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 188,
-                  "y": 172
+                  "x": 91,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1621,8 +1621,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 170,
-                  "y": 172
+                  "x": 69,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1632,8 +1632,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 179,
-                  "y": 172
+                  "x": 80,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1643,22 +1643,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 1,
-                  "y": 223
+                  "x": 12,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 496,
-                  "y": 214
+                  "x": 1,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1675,9 +1675,9 @@
           "id": "17",
           "name": "CapCrystal_FR",
           "position": {
-            "x": 52,
-            "y": 117.0,
-            "z": -22
+            "x": 50,
+            "y": 127.0,
+            "z": -18
           },
           "orientation": {
             "x": 0.0,
@@ -1700,16 +1700,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 8,
+                "x": 10,
                 "y": 14,
-                "z": 8
+                "z": 10
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 161,
-                  "y": 172
+                  "x": 58,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1719,8 +1719,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 188,
-                  "y": 172
+                  "x": 91,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1730,8 +1730,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 170,
-                  "y": 172
+                  "x": 69,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1741,8 +1741,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 179,
-                  "y": 172
+                  "x": 80,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1752,22 +1752,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 1,
-                  "y": 223
+                  "x": 12,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 496,
-                  "y": 214
+                  "x": 1,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1784,9 +1784,9 @@
           "id": "18",
           "name": "CapCrystal_BL",
           "position": {
-            "x": -52,
-            "y": 117.0,
-            "z": 22
+            "x": -50,
+            "y": 127.0,
+            "z": 18
           },
           "orientation": {
             "x": 0.0,
@@ -1809,16 +1809,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 8,
+                "x": 10,
                 "y": 14,
-                "z": 8
+                "z": 10
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 161,
-                  "y": 172
+                  "x": 58,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1828,8 +1828,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 188,
-                  "y": 172
+                  "x": 91,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1839,8 +1839,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 170,
-                  "y": 172
+                  "x": 69,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1850,8 +1850,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 179,
-                  "y": 172
+                  "x": 80,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1861,22 +1861,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 1,
-                  "y": 223
+                  "x": 12,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 496,
-                  "y": 214
+                  "x": 1,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1893,9 +1893,9 @@
           "id": "19",
           "name": "CapCrystal_BR",
           "position": {
-            "x": 52,
-            "y": 117.0,
-            "z": 22
+            "x": 50,
+            "y": 127.0,
+            "z": 18
           },
           "orientation": {
             "x": 0.0,
@@ -1918,16 +1918,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 8,
+                "x": 10,
                 "y": 14,
-                "z": 8
+                "z": 10
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 161,
-                  "y": 172
+                  "x": 58,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1937,8 +1937,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 188,
-                  "y": 172
+                  "x": 91,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1948,8 +1948,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 170,
-                  "y": 172
+                  "x": 69,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1959,8 +1959,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 179,
-                  "y": 172
+                  "x": 80,
+                  "y": 209
                 },
                 "mirror": {
                   "x": false,
@@ -1970,22 +1970,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 1,
-                  "y": 223
+                  "x": 12,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 496,
-                  "y": 214
+                  "x": 1,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -2003,7 +2003,7 @@
           "name": "AltarCrystal",
           "position": {
             "x": 0,
-            "y": 84.0,
+            "y": 96.0,
             "z": 0
           },
           "orientation": {
@@ -2027,16 +2027,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 20,
+                "x": 24,
                 "y": 32,
-                "z": 20
+                "z": 24
               }
             },
             "textureLayout": {
               "back": {
                 "offset": {
                   "x": 1,
-                  "y": 172
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -2046,8 +2046,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 64,
-                  "y": 172
+                  "x": 76,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -2057,8 +2057,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 22,
-                  "y": 172
+                  "x": 26,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -2068,8 +2068,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 43,
-                  "y": 172
+                  "x": 51,
+                  "y": 176
                 },
                 "mirror": {
                   "x": false,
@@ -2079,22 +2079,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 106,
-                  "y": 172
+                  "x": 126,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 85,
-                  "y": 172
+                  "x": 101,
+                  "y": 176
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -2112,7 +2112,7 @@
           "name": "OrbitShard_L",
           "position": {
             "x": -34.0,
-            "y": 84.0,
+            "y": 96.0,
             "z": 6.0
           },
           "orientation": {
@@ -2144,8 +2144,8 @@
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 321,
-                  "y": 172
+                  "x": 23,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2155,8 +2155,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 342,
-                  "y": 172
+                  "x": 44,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2166,8 +2166,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 328,
-                  "y": 172
+                  "x": 30,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2177,8 +2177,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 335,
-                  "y": 172
+                  "x": 37,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2188,22 +2188,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 85,
-                  "y": 223
+                  "x": 254,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 78,
-                  "y": 223
+                  "x": 247,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -2221,7 +2221,7 @@
           "name": "OrbitShard_R",
           "position": {
             "x": 34.0,
-            "y": 84.0,
+            "y": 96.0,
             "z": -6.0
           },
           "orientation": {
@@ -2253,8 +2253,8 @@
             "textureLayout": {
               "back": {
                 "offset": {
-                  "x": 321,
-                  "y": 172
+                  "x": 23,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2264,8 +2264,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 342,
-                  "y": 172
+                  "x": 44,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2275,8 +2275,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 328,
-                  "y": 172
+                  "x": 30,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2286,8 +2286,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 335,
-                  "y": 172
+                  "x": 37,
+                  "y": 237
                 },
                 "mirror": {
                   "x": false,
@@ -2297,22 +2297,22 @@
               },
               "top": {
                 "offset": {
-                  "x": 85,
-                  "y": 223
+                  "x": 254,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
               "bottom": {
                 "offset": {
-                  "x": 78,
-                  "y": 223
+                  "x": 247,
+                  "y": 237
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0

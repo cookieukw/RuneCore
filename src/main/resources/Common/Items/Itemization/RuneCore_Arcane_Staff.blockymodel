@@ -195,8 +195,8 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -206,7 +206,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -304,8 +304,8 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -315,7 +315,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -413,8 +413,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -424,7 +424,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -522,8 +522,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -533,7 +533,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -631,8 +631,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -642,7 +642,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -740,8 +740,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -751,7 +751,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -849,8 +849,8 @@
                   "y": 1
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -860,7 +860,7 @@
                   "y": 1
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -958,8 +958,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -969,7 +969,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1067,8 +1067,8 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1078,7 +1078,7 @@
                   "y": 202
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1176,8 +1176,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1187,7 +1187,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1285,8 +1285,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1296,7 +1296,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1394,8 +1394,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1405,7 +1405,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1503,8 +1503,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1514,7 +1514,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1612,8 +1612,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1623,7 +1623,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1721,8 +1721,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1732,7 +1732,7 @@
                   "y": 221
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1830,8 +1830,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1841,7 +1841,7 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -1939,8 +1939,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -1950,7 +1950,7 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0
@@ -2048,8 +2048,8 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
-                  "y": true
+                  "x": false,
+                  "y": false
                 },
                 "angle": 0
               },
@@ -2059,7 +2059,7 @@
                   "y": 234
                 },
                 "mirror": {
-                  "x": true,
+                  "x": false,
                   "y": false
                 },
                 "angle": 0

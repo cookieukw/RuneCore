@@ -57,7 +57,12 @@ ICON_DIR = RES / "Common/Icons/Items/RuneCore/RuneAlchemy"
 GALLERY_DIR = ROOT / "icons/runealchemy"
 
 FACES = ["back", "right", "front", "left", "top", "bottom"]
-MIRROR = {"top": (True, True), "bottom": (True, False)}
+# Hytale's textureLayout mirror flags are edge selectors, not just a UV flip:
+# when mirror.x/y is true, the offset is the right/bottom edge of the sampled
+# rectangle and the rectangle grows left/up from it. Our packed atlases always
+# store each face rectangle top-left at offset and already paint every face in
+# its final orientation, so all generated faces must keep mirror false.
+MIRROR = {face: (False, False) for face in FACES}
 
 AUGMENTS = [
     # id suffix, symbol, crystal dark/mid/light/highlight/glyph, trim high/mid/dark
