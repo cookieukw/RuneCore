@@ -12,7 +12,7 @@ Extensible magic system engine and framework for Hytale mods.
 > - **Functional:** Core commands, player status management, essence drops, combat, grimoire with 25 spells (native projectiles, totems, area heal, chain lightning, frost nova, cleansing and fantasy fields/cones/summons/void portal), expanded native runes (core/support/passive), passive rune configuration, **RuneAlchemy/Itemization** (9 equipment pieces, 8 affixes, 3 tiers, 2 gear sets, 5 augments, creation roll profiles, custom visuals and Enchanting Bench) and **world magic** (4 artifacts, 4 world runes and the Rune Altar).
 > - **API:** Testing phase.
 > - **Visuals:** Custom logo, essence icons, vector rune icons, custom 3D textures for the rune models and custom visual effects (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
-> - **Requirements:** Hytale **0.9.0-pre.2+** (pre-release) and Java **27**.
+> - **Requirements:** Hytale **0.9.0** (pre-release; supported from **0.9.0-pre.2+** with Java **27**).
 > - **Next Steps:** Balance pass, in-game tuning of the new fantasy/world magic and additional localization polish.
 
 ---
@@ -33,7 +33,7 @@ RuneCore expands Hytale's native foundation into a modular engine for elemental 
 - **Expanded grimoire with 25 spells:** the 4 original spells (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) launch real native projectiles, 13 expansion spells were added and 8 fantasy spells (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) add persistent fields, cones, summons and teleportation. `/grimoire list` opens a native visual selector (with `--text`/`--chat` for the chat list), `/grimoire select` without an id opens the same selector, and `/grimoire select <id>` or `--query=<id>` selects directly with autocomplete and localized EN/PT feedback.
 - **Native grimoire interaction:** `RuneCore_CastGrimoire` receives the interaction `CommandBuffer` and calls `ProjectileModule.spawnProjectile`; other grimoires keep using the `MagicListener` fallback.
 - **New effects and mechanics:** self-centred AOE, chained lightning jumps, harmful-effect cleansing, configurable projectiles (`Server/ProjectileConfigs/RuneCore/`) and deployable totems.
-- **Updated base:** Hytale `0.9.0-pre.2+` (pre-release) and Java 27.
+- **Updated base:** Hytale `0.9.0` (pre-release; supported from `0.9.0-pre.2+`) and Java 27.
 
 ---
 
@@ -607,7 +607,7 @@ For testing, the native `/abilities give` command grants the available ability r
 
 ## 8.2 RuneAlchemy and Enchanting
 
-> **Requires Hytale 0.9.0-pre.2+ (pre-release) and Java 27.** Full recipe, affix and value-range tables in [docs/RUNEALCHEMY.md](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/RUNEALCHEMY.md).
+> **Requires Hytale 0.9.0 (pre-release; supported from 0.9.0-pre.2+) and Java 27.** Full recipe, affix and value-range tables in [docs/RUNEALCHEMY.md](https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/RUNEALCHEMY.md).
 
 RuneCore uses Hytale's native **Itemization** system (`Server/Itemization/` and `Server/Item/Items/Custom/Itemization/`).
 
@@ -699,7 +699,7 @@ hytale.mods.dest=/path/to/Hytale/UserData/Mods/
 hytale.server.jar=/path/to/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-The project uses **Hytale 0.9.0-pre.2+** (pre-release) and the Gradle **Java 27** toolchain. Avoid setting `org.gradle.java.home` to a machine-specific path; install JDK 27 and Gradle will select it. If Gradle does not auto-detect JDK 27, pass its path:
+The project targets **Hytale 0.9.0** (pre-release; supported from **0.9.0-pre.2+**) and the Gradle **Java 27** toolchain. Avoid setting `org.gradle.java.home` to a machine-specific path; install JDK 27 and Gradle will select it. If Gradle does not auto-detect JDK 27, pass its path:
 `./gradlew build deploy -Porg.gradle.java.installations.paths=/path/to/jdk27`.
 
 ### Build Commands

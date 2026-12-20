@@ -19,7 +19,7 @@ Motor e framework extensível de sistemas de magia para mods de Hytale.
 > - **Funcional:** Comandos base, gerenciamento de status, drops de essências, combate, grimório com 25 feitiços (projéteis nativos, totens, cura em área, raio em cadeia, nova de gelo, purificação e feitiços de fantasia com campos/cones/invocações/portal do vazio), runas nativas expandidas (núcleo/suporte/passivas), configuração de passivas, **RuneAlchemy/Itemization** (9 equipamentos, 8 afixos, 3 tiers, 2 gear sets, 5 augments, roll profiles de criação, visuais próprios e Bancada de Encantamento) e **magia no mundo** (4 artefatos, 4 runas de mundo e o Altar Rúnico).
 > - **API:** Fase de testes.
 > - **Visuais:** Logo própria, ícones de essência, ícones vetoriais das runas, texturas 3D próprias para os modelos de runa e efeitos visuais próprios (`RuneCore_Windstrike`, `RuneCore_Corruption`, `RuneCore_HealingAura`, `RuneCore_Mark`, `RuneCore_FrostNova`, `RuneCore_Purify`).
-> - **Requisitos:** Hytale **0.9.0-pre.2+** (pre-release) e Java **27**.
+> - **Requisitos:** Hytale **0.9.0** (pré-release; a partir de **0.9.0-pre.2+** e Java **27**).
 > - **Próximos Passos:** Passe de balanceamento, ajustes in-game dos novos feitiços/magia no mundo e polimento extra de localização.
 
 ---
@@ -34,7 +34,7 @@ O RuneCore expande a base nativa do Hytale em um motor modular para interações
 - **Grimório expandido para 25 feitiços:** os 4 originais (`fireball`, `toxic_bolt`, `frost_bolt`, `mend`) disparam projéteis nativos de verdade, 13 feitiços da expansão foram adicionados (`entangling_roots`, `toxic_spores`, `lightning_shock`, `ice_lance`, `wind_blade`, `corruption_orb`, `healing_aura`, `vulnerable_mark`, `healing_totem`, `slowness_totem`, `chain_lightning`, `frost_nova`, `purify`) e 8 feitiços de fantasia (`tornado`, `blizzard`, `thorns`, `vine_prison`, `fire_trap`, `flamethrower`, `summon`, `void_portal`) trazem campos persistentes, cones, invocações e teleporte. `/grimoire list` abre um seletor visual nativo (com `--text`/`--chat` para a lista no chat), `/grimoire select` sem id abre o mesmo seletor, e `/grimoire select <id>` ou `--query=<id>` seleciona direto com autocompletar e feedback localizado EN/PT.
 - **Interação nativa do grimório:** `RuneCore_CastGrimoire` recebe o `CommandBuffer` da interação e dispara `ProjectileModule.spawnProjectile`; outros grimórios continuam usando o fallback `MagicListener`.
 - **Novos efeitos e mecânicas:** AOE ao redor do conjurador, salto de raio entre alvos, limpeza de efeitos negativos, projéteis configuráveis (`Server/ProjectileConfigs/RuneCore/`) e totens implantáveis.
-- **Base atualizada:** Hytale `0.9.0-pre.2+` (pre-release) e Java 27.
+- **Base atualizada:** Hytale `0.9.0` (pré-release; a partir de `0.9.0-pre.2+`) e Java 27.
 
 ---
 
@@ -612,7 +612,7 @@ Para testes, o comando nativo `/abilities give` entrega as runas de habilidade d
 
 ## 8.2 RuneAlchemy e Encantamento
 
-> **Requer Hytale 0.9.0-pre.2+ (pre-release) e Java 27.** Tabelas completas de receitas, afixos e faixas de valores em [docs/RUNEALCHEMY-PTBR.md](docs/RUNEALCHEMY-PTBR.md).
+> **Requer Hytale 0.9.0 (pré-release; a partir de 0.9.0-pre.2+) e Java 27.** Tabelas completas de receitas, afixos e faixas de valores em [docs/RUNEALCHEMY-PTBR.md](docs/RUNEALCHEMY-PTBR.md).
 
 O RuneCore usa o sistema nativo de **Itemization** do Hytale (`Server/Itemization/` e `Server/Item/Items/Custom/Itemization/`).
 
@@ -703,7 +703,7 @@ hytale.mods.dest=/caminho/para/Hytale/UserData/Mods/
 hytale.server.jar=/caminho/para/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
 ```
 
-O projeto usa **Hytale 0.9.0-pre.2+** (pre-release) e o toolchain **Java 27** do Gradle. Evite fixar `org.gradle.java.home` em um caminho específico da máquina; instale o JDK 27 e o Gradle o selecionará. Se o Gradle não detectar o JDK 27 automaticamente, informe o caminho:
+O projeto usa **Hytale 0.9.0** (pré-release; a partir de **0.9.0-pre.2+**) e o toolchain **Java 27** do Gradle. Evite fixar `org.gradle.java.home` em um caminho específico da máquina; instale o JDK 27 e o Gradle o selecionará. Se o Gradle não detectar o JDK 27 automaticamente, informe o caminho:
 `./gradlew build deploy -Porg.gradle.java.installations.paths=/caminho/para/jdk27`.
 
 ### Comandos de Build

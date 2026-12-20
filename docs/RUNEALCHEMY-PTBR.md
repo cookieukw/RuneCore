@@ -1,6 +1,6 @@
 # RuneAlchemy — Encantamento e Itemization
 
-> **Requisito:** Hytale **0.9.0-pre.2** ou superior (pre-release) e Java 27.
+> **Requisito:** Hytale **0.9.0** (pré-release; a partir de **0.9.0-pre.2+**) e Java 27.
 > O RuneCore usa o sistema nativo de **Itemization** do Hytale: tiers de item, categorias e slots de afixo, pools, gear sets, 9 equipamentos, 5 augments e a Bancada de Encantamento.
 
 Os assets ficam em `Server/Itemization/` (definições) e os itens em `Server/Item/Items/Custom/Itemization/`.
@@ -133,4 +133,4 @@ Fluxo:
 - Todos os itens de equipamento pertencem a `RuneCore_Set_Arcane`, `RuneCore_Set_Ember` ou ao Cajado Arcano; o cajado não conta para bônus de conjunto.
 - O cálculo usa os assets nativos de `Itemization` (`ItemRoller`, `ItemizationBenchWindow`), portanto os valores de rank, compatibilidade de tier, custos e consumo de materiais são validados pelo Hytale.
 
-> **Compatibilidade:** este sistema depende da pre-release 0.9.0-pre.2+. No release 0.8.x os assets de Itemization não são carregados pelo servidor; use a branch/tag compatível com release apenas se precisar rodar sem pre-release.
+> **Compatibilidade:** este sistema depende do Hytale 0.9.0 (pré-release; a partir de 0.9.0-pre.2+). No release 0.8.x os assets de Itemization não são carregados pelo servidor; use a branch/tag compatível com release apenas se precisar rodar sem pre-release.
