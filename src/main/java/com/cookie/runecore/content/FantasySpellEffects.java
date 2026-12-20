@@ -434,6 +434,7 @@ public final class FantasySpellEffects {
                             store, role, role, position, new Rotation3f(0f, 0f, 0f));
                     if (spawned == null || spawned.first() == null) continue;
                     Ref<EntityStore> summonRef = spawned.first();
+                    CoreEffects.trackDemoEntity(ctx, summonRef);
                     if (ownerUuid != null) {
                         try {
                             NPCOwner.setOwner(summonRef, ownerUuid, store);

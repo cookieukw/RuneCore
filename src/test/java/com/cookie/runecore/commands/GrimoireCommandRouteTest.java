@@ -130,6 +130,14 @@ class GrimoireCommandRouteTest {
     }
 
     @Test
+    void demoStartAndStopAreRoutedSeparately() throws Exception {
+        assertRoute("grimoire demo", "demo", null);
+        assertRoute("grimoire demo stop", "demo", "stop");
+        assertRoute("grimoire demo stop:", "demo", "stop:");
+        assertRoute("spellbook demo stop", "demo", "stop");
+    }
+
+    @Test
     void navigationActionsArePreserved() throws Exception {
         assertRoute("grimoire current", "current", null);
         assertRoute("grimoire next", "next", null);

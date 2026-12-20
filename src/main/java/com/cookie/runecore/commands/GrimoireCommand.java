@@ -2,6 +2,7 @@ package com.cookie.runecore.commands;
 
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
+import com.cookie.runecore.systems.GrimoireDemoService;
 import com.cookie.runecore.pages.GrimoireSelectionPage;
 import com.cookie.runecore.system.RuneCore;
 import com.cookie.runemagic.GrimoireFeedback;
@@ -27,6 +28,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 /**
  * Direct grimoire spell selection with searchable arguments, list/search output and cast feedback.
@@ -66,6 +68,16 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                             @Nonnull World world) {
         ItemStack held = InventoryComponent.getItemInHand(store, ref);
         String itemId = held != null && !held.isEmpty() ? held.getItemId() : null;
+
+        Route route = resolveRoute(ctx);
+        String action = route.action();
+        String query = route.query();
+
+        if ("demo".equals(action)) {
+            handleDemo(ctx, store, ref, playerRef, world, itemId, query);
+            return;
+        }
+
         List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
         if (spells.isEmpty()) {
             playerRef.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
@@ -77,10 +89,6 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             data = store.ensureAndGetComponent(ref, PlayerDataComponent.TYPE);
         }
         if (itemId != null) data.setActiveGrimoireId(itemId);
-
-        Route route = resolveRoute(ctx);
-        String action = route.action();
-        String query = route.query();
 
         boolean hasSelection = GrimoireSpellState.hasSelection(data);
         int activeIndex = GrimoireSpellState.selectedIndex(data, spells.size());
@@ -135,6 +143,50 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                 select(playerRef, data, spells, action);
             }
         }
+    }
+
+    private void handleDemo(CommandContext ctx, Store<EntityStore> store, Ref<EntityStore> ref,
+                            PlayerRef playerRef, World world, String itemId, String query) {
+        if (!GrimoireDemoAccess.isAdmin(ctx.sender())) {
+            playerRef.sendMessage(Message.translation("runecore.grimoire.demo.no_permission"));
+            return;
+        }
+        String argument = demoArgument(query);
+        GrimoireDemoService demos = GrimoireDemoService.getInstance();
+        if ("stop".equals(argument)) {
+            if (demos.stop(playerRef.getUuid())) {
+                demos.announceStop(playerRef);
+            } else {
+                playerRef.sendMessage(Message.translation("runecore.grimoire.demo.no_active"));
+            }
+            return;
+        }
+        if (!argument.isEmpty()) {
+            playerRef.sendMessage(Message.translation("runecore.grimoire.demo.usage"));
+            return;
+        }
+        List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
+        if (spells.isEmpty()) {
+            playerRef.sendMessage(Message.translation("runecore.grimoire.demo.no_grimoire"));
+            return;
+        }
+        UUID uuid = playerRef.getUuid();
+        GrimoireDemoService.StartResult result = demos.start(uuid, ref, world, spells);
+        switch (result) {
+            case STARTED -> demos.announceStart(playerRef, uuid);
+            case ALREADY_ACTIVE -> playerRef.sendMessage(
+                    Message.translation("runecore.grimoire.demo.already_active"));
+            case NO_SPELLS -> playerRef.sendMessage(
+                    Message.translation("runecore.grimoire.demo.no_grimoire"));
+        }
+    }
+
+    private static String demoArgument(String query) {
+        String value = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        while (value.endsWith(":")) {
+            value = value.substring(0, value.length() - 1).trim();
+        }
+        return value;
     }
 
     private void openSelector(PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store,
@@ -265,7 +317,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
 
     private static boolean isKnownAction(String action) {
         return switch (action) {
-            case "list", "search", "select", "current", "next", "prev", "previous" -> true;
+            case "list", "search", "select", "current", "next", "prev", "previous", "demo" -> true;
             default -> false;
         };
     }

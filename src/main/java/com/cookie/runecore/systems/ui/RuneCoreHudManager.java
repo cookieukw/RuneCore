@@ -26,6 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.system.RuneCore;
 import com.cookie.runecore.systems.EffectTickSystem;
+import com.cookie.runecore.systems.GrimoireDemoService;
 import java.util.logging.Logger;
 
 public class RuneCoreHudManager {
@@ -144,6 +145,14 @@ public class RuneCoreHudManager {
                     }
                 }
                 hud.setBuffs(buffs);
+
+                GrimoireDemoService.HudView demo =
+                        GrimoireDemoService.getInstance().hudView(playerRef.getUuid());
+                if (demo != null && demo.spellId() != null) {
+                    hud.setDemoState(true, demo.spellId(), demo.index(), demo.total());
+                } else {
+                    hud.setDemoState(false, "", 0, 0);
+                }
             });
         }
     }

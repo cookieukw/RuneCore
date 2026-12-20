@@ -1,0 +1,19 @@
+Group {
+  Group #DemoBanner {
+    Visible: false;
+    Anchor: (Left: 60, Top: 78, Width: 520, Height: 30);
+    Background: (Color: #10141ce0);
+
+    Label #DemoText {
+      Anchor: (Left: 8, Right: 8, Top: 2, Bottom: 2);
+      Text: "";
+      Style: (
+        FontSize: 13,
+        RenderBold: true,
+        TextColor: #ffd27a,
+        HorizontalAlignment: Center,
+        VerticalAlignment: Center
+      );
+    }
+  }
+}

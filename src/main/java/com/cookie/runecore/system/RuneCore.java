@@ -161,11 +161,11 @@ public class RuneCore {
                     "Spell conditions not met.");
         }
 
-        boolean nativeAbilityCast = Boolean.TRUE.equals(ctx.metadata.get("nativeAbility"));
+        boolean freeCast = isFreeCast(ctx);
         Ref<EntityStore> casterRef = ctx.source != null ? ctx.source.getReference() : null;
         UUID casterId = ctx.source != null ? ctx.source.getUuid() : null;
 
-        if (!nativeAbilityCast && ctx.source != null) {
+        if (!freeCast && ctx.source != null) {
             CastResult resourceFailure = validateAndConsumeResources(spell, casterRef, casterId);
             if (resourceFailure != null) {
                 return resourceFailure;
@@ -195,7 +195,7 @@ public class RuneCore {
             }
         }
 
-        if (!nativeAbilityCast && casterId != null && spell.getCooldownTicks() > 0) {
+        if (!freeCast && casterId != null && spell.getCooldownTicks() > 0) {
             long readyAt = System.currentTimeMillis() + spell.getCooldownTicks() * 50L;
             spellCooldowns.computeIfAbsent(casterId, k -> new ConcurrentHashMap<>())
                     .put(spellId, readyAt);
@@ -203,6 +203,16 @@ public class RuneCore {
 
         emit("spell:post_cast", ctx);
         return CastResult.ok("Cast " + spellId);
+    }
+
+    /**
+     * Free casts bypass RuneCore resource validation and cooldown bookkeeping. Native ability
+     * runes are paid by Hytale's ability chain; grimoire demo casts are explicitly flagged by the
+     * temporary admin test cycle. Neither touches normal cooldown entries.
+     */
+    static boolean isFreeCast(CastContext ctx) {
+        return ctx != null && (Boolean.TRUE.equals(ctx.metadata.get("nativeAbility"))
+                || Boolean.TRUE.equals(ctx.metadata.get("demoCast")));
     }
 
     /** Remaining cooldown in ticks, for commands/UIs. */

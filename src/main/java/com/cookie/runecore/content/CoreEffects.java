@@ -71,11 +71,32 @@ public class CoreEffects {
             Vector3d direction = new Vector3d(look.getDirection());
             if (direction.lengthSquared() < 1.0e-6) return false;
             direction.normalize();
-            ProjectileModule.get().spawnProjectile(casterRef, commandBuffer, config, position, direction);
+            Ref<EntityStore> projectileRef = ProjectileModule.get().spawnProjectile(
+                    casterRef, commandBuffer, config, position, direction);
+            trackDemoEntity(ctx, projectileRef);
             return true;
         } catch (RuntimeException e) {
             LOG.warning("[RuneCore] Failed to launch projectile '" + configId + "': " + e.getMessage());
             return false;
+        }
+    }
+
+    /**
+     * Lets a grimoire demo own entities spawned from its temporary free casts so they can be
+     * cleaned up on stop/finish/logout or immediately when the demo has already ended.
+     */
+    static void trackDemoEntity(CastContext ctx, Ref<EntityStore> entityRef) {
+        if (ctx == null || entityRef == null) return;
+        Object sink = ctx.metadata.get("demoEntitySink");
+        if (sink instanceof java.util.function.Consumer<?> consumer) {
+            try {
+                @SuppressWarnings("unchecked")
+                java.util.function.Consumer<Ref<EntityStore>> typed =
+                        (java.util.function.Consumer<Ref<EntityStore>>) consumer;
+                typed.accept(entityRef);
+            } catch (RuntimeException ignored) {
+                // Demo bookkeeping must never abort the spell.
+            }
         }
     }
 

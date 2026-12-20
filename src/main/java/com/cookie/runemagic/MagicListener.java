@@ -6,6 +6,7 @@ import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
 import com.cookie.runecore.api.SpellTargeting;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runecore.systems.GrimoireDemoService;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.EventRegistry;
@@ -19,6 +20,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.List;
+import java.util.UUID;
 
 public class MagicListener {
 
@@ -53,7 +55,15 @@ public class MagicListener {
         if (store == null) return;
 
         PlayerDataComponent data = store.getComponent(entityRef, PlayerDataComponent.TYPE);
-        String spellId = GrimoireSpellState.selectedSpellId(data, spells);
+        UUID playerId = playerRef.getUuid();
+        GrimoireDemoService demos = GrimoireDemoService.getInstance();
+        String demoSpellId = demos.currentSpellId(playerId);
+        boolean demoCast = demoSpellId != null;
+        if (demoCast && !demos.canCast(playerId)) {
+            demos.sendCastLimit(playerRef, playerId);
+            return;
+        }
+        String spellId = demoCast ? demoSpellId : GrimoireSpellState.selectedSpellId(data, spells);
         if (spellId == null) {
             playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
             return;
@@ -74,10 +84,16 @@ public class MagicListener {
 
         World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
         CastContext ctx = new CastContext(playerRef, targetRef, world, 1.0);
+        if (demoCast && !demos.beginCast(playerId, ctx)) {
+            demos.sendCastLimit(playerRef, playerId);
+            return;
+        }
         CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
         if (result.success()) {
-            playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
+            if (demoCast) demos.sendCastFeedback(playerRef, playerId);
+            else playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
         } else {
+            if (demoCast) demos.rollbackCast(playerId);
             playerRef.sendMessage(result.toMessage());
         }
     }

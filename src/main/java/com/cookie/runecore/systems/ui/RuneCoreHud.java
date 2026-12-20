@@ -2,6 +2,7 @@ package com.cookie.runecore.systems.ui;
 
 import com.hypixel.hytale.server.core.entity.entities.player.hud.CustomUIHud;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.cookie.runecore.api.ActiveBuff;
 import javax.annotation.Nonnull;
@@ -21,6 +22,10 @@ public class RuneCoreHud extends CustomUIHud {
     private boolean isBlinded = false;
     private boolean isNightVision = false;
     private boolean isGlowing = false;
+    private boolean demoActive = false;
+    private String demoSpell = "";
+    private int demoIndex = 0;
+    private int demoTotal = 0;
     private List<ActiveBuff> activeBuffsList = new ArrayList<>();
 
     public RuneCoreHud(@Nonnull PlayerRef playerRef) {
@@ -32,6 +37,17 @@ public class RuneCoreHud extends CustomUIHud {
         builder.append("MANA/Mana.ui");
         builder.set("#ManaBar.Value", this.manaValue);
         builder.set("#ManaText.Text", getFormattedManaText());
+
+        builder.append("Demo/DemoBanner.ui");
+        builder.set("#DemoBanner.Visible", this.demoActive);
+        if (this.demoActive) {
+            builder.set("#DemoText.Text", Message.translation("runecore.grimoire.demo.hud")
+                    .param("spell", this.demoSpell)
+                    .param("index", this.demoIndex)
+                    .param("total", this.demoTotal));
+        } else {
+            builder.set("#DemoText.Text", "");
+        }
 
         if (isFrozen) {
             builder.append("Effects/FrozenOverlay.ui");
@@ -181,6 +197,20 @@ public class RuneCoreHud extends CustomUIHud {
 
     public void setBuffs(List<ActiveBuff> buffs) {
         this.activeBuffsList = new ArrayList<>(buffs);
+        refreshHud();
+    }
+
+    /** Updates the temporary admin demo banner shown below the mana bar. */
+    public void setDemoState(boolean active, String spell, int index, int total) {
+        String safeSpell = spell == null ? "" : spell;
+        if (this.demoActive == active && this.demoSpell.equals(safeSpell)
+                && this.demoIndex == index && this.demoTotal == total) {
+            return;
+        }
+        this.demoActive = active;
+        this.demoSpell = safeSpell;
+        this.demoIndex = active ? index : 0;
+        this.demoTotal = active ? total : 0;
         refreshHud();
     }
 

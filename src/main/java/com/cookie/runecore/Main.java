@@ -33,14 +33,17 @@ import com.cookie.runecore.systems.RuneCoreGrimoireCastInteraction;
 import com.cookie.runecore.systems.ui.RuneCoreHudManager;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
+import com.hypixel.hytale.server.core.permissions.PermissionsModule;
 import com.cookie.runemagic.MagicListener;
 import com.cookie.runemagic.SwitchSpellCommand;
 import com.cookie.runecore.commands.CustomTimeCommand;
 import com.cookie.runecore.commands.GrimoireCommand;
+import com.cookie.runecore.commands.GrimoireDemoAccess;
 import com.cookie.runecore.commands.RuneCommand;
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.system.RuneCore;
 import com.cookie.runecore.systems.EffectTickSystemBridge;
+import com.cookie.runecore.systems.GrimoireDemoService;
 import com.cookie.runecore.world.RuneCoreAltarInteraction;
 import com.cookie.runecore.world.WorldMagicService;
 
@@ -56,6 +59,11 @@ public class Main extends JavaPlugin {
     @Override
     protected void setup() {
         PassiveRuneConfig.load(getDataDirectory());
+        try {
+            PermissionsModule.registerPermission(GrimoireDemoAccess.DEMO_PERMISSION);
+        } catch (RuntimeException | LinkageError ignored) {
+            // Admin group check still works even if permission registration is unavailable.
+        }
 
         // Register custom interaction codecs
         Interaction.CODEC.register(
@@ -159,6 +167,7 @@ public class Main extends JavaPlugin {
         this.getEventRegistry().registerGlobal(PlayerDisconnectEvent.class, event -> {
             if (event.getPlayerRef() != null) {
                 RuneCore.get().clearCooldowns(event.getPlayerRef().getUuid());
+                GrimoireDemoService.getInstance().handleDisconnect(event.getPlayerRef().getUuid());
             }
         });
         new EffectTimerListener(this.getEventRegistry());
