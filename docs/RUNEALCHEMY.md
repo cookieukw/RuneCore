@@ -10,7 +10,7 @@ Definitions live under `Server/Itemization/`; items live under `Server/Item/Item
 ## 1. Enchantable equipment
 
 ### Arcane Staff
-`RuneCore_Weapon_Arcane_Staff` is the remaining RuneCore enchantable equipment item. It uses the custom `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel`, its own texture and icon.
+`RuneCore_Weapon_Arcane_Staff` is the remaining RuneCore enchantable equipment item. It uses the custom `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel`, its own texture and icon. The staff model is built at native staff proportions (~139 units tall, `R-Attachment` root with `Origin_Projectile`/`Origin_Item` sockets), packed on a 256×256 per-face procedural atlas with a matching 64×64 diagonal icon, by `scripts/generate_arcane_staff_assets.py` (`--check` validates drift).
 Recipe: 3 Mind + 2 Crystal + 2 Cobalt Bar. It can roll Arcane pool affixes and is standalone: the former eight Arcane/Ember armor pieces and both gear sets were removed, so no gear-set bonus applies.
 
 The Arcane Staff starts at **RuneCore Tier I** and can upgrade to **Tier III** using the tier-upgrade augment plus the listed materials.

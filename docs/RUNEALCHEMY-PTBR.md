@@ -10,7 +10,7 @@ Os assets ficam em `Server/Itemization/` (definições) e os itens em `Server/It
 ## 1. Equipamentos encantáveis
 
 ### Cajado Arcano
-`RuneCore_Weapon_Arcane_Staff` é o equipamento encantável restante do RuneCore. Usa o modelo próprio `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel`, com textura e ícone próprios.
+`RuneCore_Weapon_Arcane_Staff` é o equipamento encantável restante do RuneCore. Usa o modelo próprio `Common/Items/Itemization/RuneCore_Arcane_Staff.blockymodel`, com textura e ícone próprios. O modelo do cajado é gerado em proporções nativas (~139 unidades de altura, raiz `R-Attachment` com sockets `Origin_Projectile`/`Origin_Item`), em atlas procedural por face 256×256 e ícone diagonal 64×64, por `scripts/generate_arcane_staff_assets.py` (`--check` valida divergências).
 Receita: 3 Mente + 2 Cristal + 2 Cobalt Bar. Pode receber afixos do pool Arcano e é standalone: as 8 armaduras Arcanas/Ígneas e os dois gear sets foram removidos, portanto não há bônus de conjunto.
 
 O Cajado Arcano começa no **RuneCore Tier I** e pode subir até o **Tier III** usando o augment de upgrade de tier mais os materiais da tabela.
