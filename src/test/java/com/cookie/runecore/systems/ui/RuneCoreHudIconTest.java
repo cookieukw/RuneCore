@@ -5,10 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RuneCoreHudIconTest {
 
@@ -22,25 +19,22 @@ class RuneCoreHudIconTest {
     }
 
     @Test
-    void unregisteredEffectIconsReturnNullForFallback() {
+    void unregisteredEffectIconsReturnNullSoHudSuppressesThemInsteadOfShowingNames() {
         Set<String> unregistered = Set.of(
                 "healing_aura", "spore_blight", "rooted", "lightning_shock",
                 "vulnerable_mark", "corruption_orb", "ice_lance", "ventania");
         for (String id : unregistered) {
             assertNull(RuneCoreHud.iconNameFor(id), id);
-            String label = RuneCoreHud.fallbackLabel(id);
-            assertNotNull(label);
-            assertFalse(label.isBlank(), id);
         }
         assertNull(RuneCoreHud.iconNameFor(null));
         assertNull(RuneCoreHud.iconNameFor(""));
     }
 
     @Test
-    void fallbackLabelIsReadable() {
-        assertEquals("Healing Aura", RuneCoreHud.fallbackLabel("healing_aura"));
-        assertEquals("Spore Blight", RuneCoreHud.fallbackLabel("spore_blight"));
-        assertEquals("?", RuneCoreHud.fallbackLabel(""));
-        assertTrue(RuneCoreHud.iconNameFor("haste").equals("Haste"));
+    void canonicalNativeStatusIdsMapToIcons() {
+        assertEquals("Haste", RuneCoreHud.iconNameFor("haste"));
+        assertEquals("Frozen", RuneCoreHud.iconNameFor("frozen"));
+        assertEquals("SlowFalling", RuneCoreHud.iconNameFor("slow_falling"));
+        assertEquals("Regeneration", RuneCoreHud.iconNameFor("regeneration"));
     }
 }

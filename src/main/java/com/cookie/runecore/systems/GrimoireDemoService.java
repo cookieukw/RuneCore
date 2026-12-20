@@ -1,17 +1,28 @@
 package com.cookie.runecore.systems;
 
+import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.api.CastContext;
 import com.cookie.runemagic.GrimoireDemoSession;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.entity.effect.ActiveEntityEffect;
+import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
+import com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent;
+import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -25,13 +36,15 @@ import java.util.logging.Logger;
  * allows at most one active cycle per player. Demo casts attach {@code demoCast} metadata so
  * {@code RuneCore.castSpellResult} skips mana/essence costs and normal cooldown bookkeeping; no
  * persisted cooldown entries are touched. Spawned demo projectiles/summons are tracked and
- * removed on stop/finish/logout, and each 1s spell phase has its own bounded cast budget.
+ * removed on stop/finish/logout, pre-demo snapshots restore model/effects/buffs/visibility/teleport
+ * state, and each 1s spell phase has its own bounded cast budget.
  */
 public final class GrimoireDemoService {
 
     private static final Logger LOG = Logger.getLogger("RuneCore");
     private static final GrimoireDemoService INSTANCE = new GrimoireDemoService();
     public static final int MAX_TRACKED_ENTITIES = 32;
+    private static final int MAX_TRACKED_TARGETS = 16;
 
     private final ConcurrentHashMap<UUID, DemoRuntime> active = new ConcurrentHashMap<>();
 
@@ -48,11 +61,40 @@ public final class GrimoireDemoService {
 
     public record CastSnapshot(String spellId, int casts, int limit, int remainingSeconds, int index, int total) {}
 
+    /** Pre-demo visual/effect snapshot used to repair the entity on stop/finish/logout. */
+    private static final class EntitySnapshot {
+        final Ref<EntityStore> ref;
+        final Model originalModel;
+        final Set<Integer> initialEffects;
+        final Set<String> initialBuffs;
+        final String tickId;
+        final boolean player;
+        final UUID playerId;
+        final boolean wasInvisible;
+        final boolean hadTeleport;
+
+        EntitySnapshot(Ref<EntityStore> ref, Model originalModel, Set<Integer> initialEffects,
+                       Set<String> initialBuffs, String tickId, boolean player, UUID playerId,
+                       boolean wasInvisible, boolean hadTeleport) {
+            this.ref = ref;
+            this.originalModel = originalModel;
+            this.initialEffects = initialEffects;
+            this.initialBuffs = initialBuffs;
+            this.tickId = tickId;
+            this.player = player;
+            this.playerId = playerId;
+            this.wasInvisible = wasInvisible;
+            this.hadTeleport = hadTeleport;
+        }
+    }
+
     private static final class DemoRuntime {
         final World world;
         final Ref<EntityStore> playerRef;
         final GrimoireDemoSession session;
         final List<Ref<EntityStore>> trackedEntities = new ArrayList<>();
+        final Map<Ref<EntityStore>, EntitySnapshot> targetSnapshots = new LinkedHashMap<>();
+        EntitySnapshot playerSnapshot;
 
         DemoRuntime(World world, Ref<EntityStore> playerRef, GrimoireDemoSession session) {
             this.world = world;
@@ -70,8 +112,14 @@ public final class GrimoireDemoService {
         } catch (IllegalArgumentException ignored) {
             return StartResult.NO_SPELLS;
         }
+        // Capture before publishing the runtime so a concurrent stop/start can never observe an
+        // active demo without its baseline snapshot.
+        if (playerRef != null && playerRef.isValid()) {
+            runtime.playerSnapshot = captureSnapshot(playerRef, true, playerId);
+        }
         DemoRuntime existing = active.putIfAbsent(playerId, runtime);
-        return existing == null ? StartResult.STARTED : StartResult.ALREADY_ACTIVE;
+        if (existing != null) return StartResult.ALREADY_ACTIVE;
+        return StartResult.STARTED;
     }
 
     public boolean isActive(UUID playerId) {
@@ -130,6 +178,7 @@ public final class GrimoireDemoService {
         synchronized (runtime) {
             if (!runtime.session.tryConsumeCast()) return false;
             if (ctx != null) {
+                captureTargetSnapshot(runtime, ctx);
                 ctx.metadata.put("demoCast", Boolean.TRUE);
                 ctx.metadata.put("demoEntitySink",
                         (Consumer<Ref<EntityStore>>) entity -> trackEntity(playerId, entity));
@@ -152,6 +201,7 @@ public final class GrimoireDemoService {
         DemoRuntime removed = active.remove(playerId);
         if (removed == null) return false;
         cleanupEntities(removed);
+        restoreSnapshots(removed);
         return true;
     }
 
@@ -174,16 +224,23 @@ public final class GrimoireDemoService {
 
             Ref<EntityStore> playerRef = runtime.playerRef;
             if (playerRef == null || !playerRef.isValid()) {
-                if (active.remove(playerId, runtime)) cleanupEntities(runtime);
+                if (active.remove(playerId, runtime)) {
+                    cleanupEntities(runtime);
+                    restoreSnapshots(runtime);
+                }
                 continue;
             }
             Store<EntityStore> store = playerRef.getStore();
             if (store == null) continue;
             PlayerRef player = store.getComponent(playerRef, PlayerRef.getComponentType());
             if (player == null) {
-                if (active.remove(playerId, runtime)) cleanupEntities(runtime);
+                if (active.remove(playerId, runtime)) {
+                    cleanupEntities(runtime);
+                    restoreSnapshots(runtime);
+                }
                 continue;
             }
+            guardPlayerModel(runtime);
 
             boolean changed;
             boolean finished;
@@ -202,6 +259,7 @@ public final class GrimoireDemoService {
             if (finished) {
                 if (!active.remove(playerId, runtime)) continue;
                 cleanupEntities(runtime);
+                restoreSnapshots(runtime);
                 player.sendMessage(Message.translation("runecore.grimoire.demo.finished")
                         .param("total", total));
                 continue;
@@ -250,7 +308,7 @@ public final class GrimoireDemoService {
             if (store == null) return;
             World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
             if (world == null) return;
-            world.execute(() -> {
+            runOnWorld(world, () -> {
                 try {
                     if (entityRef.isValid()) {
                         store.removeEntity(entityRef, RemoveReason.REMOVE);
@@ -261,6 +319,249 @@ public final class GrimoireDemoService {
             });
         } catch (RuntimeException ignored) {
             // Cleanup must never abort command/tick flow.
+        }
+    }
+
+    private static void runOnWorld(World world, Runnable task) {
+        if (world == null || task == null) return;
+        try {
+            if (world.isInThread()) {
+                task.run();
+                return;
+            }
+        } catch (RuntimeException ignored) {
+            // Fall through to queued execution.
+        }
+        try {
+            world.execute(task);
+        } catch (RuntimeException ignored) {
+            // World may already be stopping.
+        }
+    }
+
+    private static EntitySnapshot captureSnapshot(Ref<EntityStore> ref, boolean player, UUID playerId) {
+        if (ref == null || !ref.isValid()) return null;
+        Store<EntityStore> store = ref.getStore();
+        if (store == null) return null;
+        Model originalModel = null;
+        try {
+            ModelComponent modelComponent = store.getComponent(ref, ModelComponent.getComponentType());
+            if (modelComponent != null) originalModel = modelComponent.getModel();
+        } catch (RuntimeException ignored) {
+            // Model snapshot is best-effort; cleanup still removes temporary effects.
+        }
+        Set<Integer> initialEffects = new HashSet<>();
+        try {
+            EffectControllerComponent controller = store.getComponent(
+                    ref, EffectControllerComponent.getComponentType());
+            if (controller != null) {
+                ActiveEntityEffect[] active = controller.getAllActiveEntityEffects();
+                if (active != null) {
+                    for (ActiveEntityEffect effect : active) {
+                        if (effect != null) initialEffects.add(effect.getEntityEffectIndex());
+                    }
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Ignore heterogeneous/non-living entities.
+        }
+        String tickId;
+        if (player && playerId != null) {
+            tickId = playerId.toString();
+        } else {
+            tickId = null;
+            try {
+                PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
+                if (playerRef != null && playerRef.getUuid() != null) {
+                    tickId = playerRef.getUuid().toString();
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to entity identity key.
+            }
+            if (tickId == null) tickId = "entity_" + System.identityHashCode(ref);
+        }
+        Set<String> initialBuffs = new HashSet<>();
+        try {
+            List<ActiveBuff> buffs = EffectTickSystem.getInstance().getBuffsForPlayer(tickId);
+            if (buffs != null) {
+                for (ActiveBuff buff : buffs) {
+                    if (buff != null && buff.effectId != null) initialBuffs.add(buff.effectId);
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Buff cleanup is best-effort.
+        }
+        boolean wasInvisible = false;
+        if (player && playerId != null) {
+            try {
+                InvisibilityManager manager = InvisibilityManager.get();
+                wasInvisible = manager != null && manager.isInvisible(playerId);
+            } catch (RuntimeException ignored) {
+                // Treat as visible if manager unavailable.
+            }
+        }
+        boolean hadTeleport = false;
+        if (player) {
+            try {
+                hadTeleport = store.getComponent(ref, Teleport.getComponentType()) != null;
+            } catch (RuntimeException ignored) {
+                // Ignore.
+            }
+        }
+        return new EntitySnapshot(ref, originalModel, initialEffects, initialBuffs, tickId,
+                player, playerId, wasInvisible, hadTeleport);
+    }
+
+    private static void captureTargetSnapshot(DemoRuntime runtime, CastContext ctx) {
+        if (runtime == null || ctx == null || !(ctx.target instanceof Ref<?> raw) || !raw.isValid()) return;
+        @SuppressWarnings("unchecked")
+        Ref<EntityStore> targetRef = (Ref<EntityStore>) raw;
+        if (targetRef.equals(runtime.playerRef) || runtime.targetSnapshots.containsKey(targetRef)
+                || runtime.targetSnapshots.size() >= MAX_TRACKED_TARGETS) {
+            return;
+        }
+        EntitySnapshot snapshot = captureSnapshot(targetRef, false, null);
+        if (snapshot != null) runtime.targetSnapshots.put(targetRef, snapshot);
+    }
+
+    /** Lightweight safety net during the 1s cycle: repairs a lost/changed player model or visibility. */
+    private static void guardPlayerModel(DemoRuntime runtime) {
+        if (runtime == null || runtime.playerSnapshot == null) return;
+        EntitySnapshot snapshot = runtime.playerSnapshot;
+        if (!snapshot.ref.isValid()) return;
+        Store<EntityStore> store = snapshot.ref.getStore();
+        if (store == null) return;
+        try {
+            if (snapshot.originalModel != null) {
+                ModelComponent current = store.getComponent(snapshot.ref, ModelComponent.getComponentType());
+                if (current == null || current.getModel() == null
+                        || !snapshot.originalModel.equals(current.getModel())) {
+                    store.putComponent(snapshot.ref, ModelComponent.getComponentType(),
+                            new ModelComponent(snapshot.originalModel));
+                    PlayerSkinComponent skin = store.getComponent(
+                            snapshot.ref, PlayerSkinComponent.getComponentType());
+                    if (skin != null) skin.setNetworkOutdated();
+                }
+            }
+            if (!snapshot.wasInvisible && snapshot.playerId != null) {
+                InvisibilityManager manager = InvisibilityManager.get();
+                if (manager != null && manager.isInvisible(snapshot.playerId)) {
+                    manager.show(snapshot.playerId);
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Never abort demo ticking because a repair read failed.
+        }
+    }
+
+    private static void restoreSnapshots(DemoRuntime runtime) {
+        if (runtime == null) return;
+        List<EntitySnapshot> snapshots = new ArrayList<>();
+        synchronized (runtime) {
+            if (runtime.playerSnapshot != null) snapshots.add(runtime.playerSnapshot);
+            snapshots.addAll(runtime.targetSnapshots.values());
+            runtime.targetSnapshots.clear();
+        }
+        for (EntitySnapshot snapshot : snapshots) {
+            restoreSnapshotSafely(snapshot);
+        }
+    }
+
+    private static void restoreSnapshotSafely(EntitySnapshot snapshot) {
+        if (snapshot == null || snapshot.ref == null) return;
+        try {
+            if (!snapshot.ref.isValid()) return;
+            Store<EntityStore> store = snapshot.ref.getStore();
+            if (store == null) return;
+            World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+            if (world == null) return;
+            runOnWorld(world, () -> restoreSnapshotNow(snapshot, store));
+        } catch (RuntimeException ignored) {
+            // Cleanup must never abort stop/finish/disconnect flow.
+        }
+    }
+
+    private static void restoreSnapshotNow(EntitySnapshot snapshot, Store<EntityStore> store) {
+        if (!snapshot.ref.isValid() || store == null) return;
+
+        // Remove RuneCore tick buffs/fields created during the demo for this entity.
+        try {
+            List<ActiveBuff> currentBuffs = EffectTickSystem.getInstance()
+                    .getBuffsForPlayer(snapshot.tickId);
+            if (currentBuffs != null) {
+                List<String> newBuffIds = new ArrayList<>();
+                for (ActiveBuff buff : currentBuffs) {
+                    if (buff == null || buff.effectId == null) continue;
+                    if (!snapshot.initialBuffs.contains(buff.effectId)) newBuffIds.add(buff.effectId);
+                }
+                for (String effectId : newBuffIds) {
+                    EffectTickSystem.getInstance().cancelBuffAndExpire(snapshot.tickId, effectId);
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Best-effort cleanup.
+        }
+
+        // Remove native effects that were added during the demo (model VFX/overrides, statuses).
+        try {
+            EffectControllerComponent controller = store.getComponent(
+                    snapshot.ref, EffectControllerComponent.getComponentType());
+            if (controller != null) {
+                ActiveEntityEffect[] active = controller.getAllActiveEntityEffects();
+                if (active != null) {
+                    List<Integer> toRemove = new ArrayList<>();
+                    for (ActiveEntityEffect effect : active) {
+                        if (effect == null) continue;
+                        int index = effect.getEntityEffectIndex();
+                        if (!snapshot.initialEffects.contains(index)) toRemove.add(index);
+                    }
+                    for (int index : toRemove) {
+                        try {
+                            controller.removeEffect(snapshot.ref, index, store);
+                        } catch (RuntimeException ignored) {
+                            // Effect may have expired concurrently.
+                        }
+                    }
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // Best-effort cleanup.
+        }
+
+        // Always restore the captured model and force a skin/model refresh to the client.
+        if (snapshot.originalModel != null) {
+            try {
+                store.putComponent(snapshot.ref, ModelComponent.getComponentType(),
+                        new ModelComponent(snapshot.originalModel));
+                PlayerSkinComponent skin = store.getComponent(
+                        snapshot.ref, PlayerSkinComponent.getComponentType());
+                if (skin != null) skin.setNetworkOutdated();
+            } catch (RuntimeException ignored) {
+                // Entity may be unloading.
+            }
+        }
+
+        // Restore visibility if demo activity introduced invisibility that was not present before.
+        if (snapshot.player && !snapshot.wasInvisible && snapshot.playerId != null) {
+            try {
+                InvisibilityManager manager = InvisibilityManager.get();
+                if (manager != null && manager.isInvisible(snapshot.playerId)) {
+                    manager.show(snapshot.playerId);
+                }
+            } catch (RuntimeException ignored) {
+                // Best-effort cleanup.
+            }
+        }
+
+        // Cancel a teleport still queued by the last demo void_portal.
+        if (snapshot.player && !snapshot.hadTeleport) {
+            try {
+                if (store.getComponent(snapshot.ref, Teleport.getComponentType()) != null) {
+                    store.removeComponent(snapshot.ref, Teleport.getComponentType());
+                }
+            } catch (RuntimeException ignored) {
+                // Best-effort cleanup.
+            }
         }
     }
 

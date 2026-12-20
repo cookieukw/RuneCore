@@ -1,5 +1,5 @@
 {
-  "StatusEffectIcon": "Icons/ItemsGenerated/Weapon_Staff_Frost.png",
+  "StatusEffectIcon": "UI/StatusEffects/Frozen.png",
   "ApplicationEffects": {
     "EntityBottomTint": "#80ecff",
     "EntityTopTint": "#e3fbff",

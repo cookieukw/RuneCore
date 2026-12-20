@@ -43,6 +43,19 @@ public class EffectTickSystem {
         entityRefs.remove(key);
     }
 
+    /** Removes one buff and runs its expiry/revert callback (used by demo cleanup). */
+    public void cancelBuffAndExpire(String playerId, String effectId) {
+        String key = buffKey(playerId, effectId);
+        ActiveBuff buff = activeBuffs.remove(key);
+        Ref<EntityStore> ref = entityRefs.remove(key);
+        if (buff == null) return;
+        try {
+            buff.expire(ref);
+        } catch (RuntimeException e) {
+            LOG.warning("expiry callback failed while cancelling '" + key + "': " + e);
+        }
+    }
+
     public void cancelAllBuffs(String playerId) {
         String prefix = playerId + "|";
         for (Map.Entry<String, ActiveBuff> entry : activeBuffs.entrySet()) {

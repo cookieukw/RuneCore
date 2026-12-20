@@ -71,9 +71,10 @@ public class RuneCoreHud extends CustomUIHud {
             builder.append("Effects/BlindnessOverlay.ui");
         }
 
-        // Status Effects List. Every slot is rendered through the pure slot contract so an
-        // effect without a StatusEffects.ui icon node (including effects restored after a world
-        // reload) always uses the generic fallback and never sends a missing selector to the client.
+        // Status Effects List. Only recognised native/equivalent statuses with a real
+        // StatusEffects.ui icon are shown. Internal RuneCore visual markers and unknown effects
+        // are suppressed instead of rendering plain spell names; this also applies to effects
+        // restored from EffectControllerComponent after a world reload.
         builder.append("StatusEffects.ui");
         List<SlotView> slots = slotViews(activeBuffsList, MAX_SLOT_COUNT);
         for (int i = 0; i < slots.size(); i++) {
@@ -81,13 +82,9 @@ public class RuneCoreHud extends CustomUIHud {
             String prefix = "#Effect" + (i + 1);
             builder.set(prefix + ".Visible", slot.visible());
             if (!slot.visible()) continue;
-            if (slot.iconName() != null) {
-                builder.set(prefix + " #" + slot.iconName() + "Icon.Visible", true);
-                builder.set(prefix + " #FallbackText.Visible", false);
-            } else {
-                builder.set(prefix + " #FallbackText.Visible", true);
-                builder.set(prefix + " #FallbackText.Text", slot.fallbackText());
-            }
+            builder.set(prefix + " #" + slot.iconName() + "Icon.Visible", true);
+            builder.set(prefix + " #FallbackText.Visible", false);
+            builder.set(prefix + " #FallbackText.Text", "");
             builder.set(prefix + " #Time.Text", slot.timeText());
         }
     }
@@ -95,22 +92,21 @@ public class RuneCoreHud extends CustomUIHud {
     static final int MAX_SLOT_COUNT = 8;
 
     /** Rendered state for one StatusEffects.ui slot, independent of the Hytale UI builder. */
-    record SlotView(boolean visible, String iconName, String fallbackText, String timeText) {}
+    record SlotView(boolean visible, String iconName, String timeText) {}
 
     static List<SlotView> slotViews(List<ActiveBuff> buffs, int maxSlots) {
         List<SlotView> views = new ArrayList<>(Math.max(0, maxSlots));
-        int count = buffs == null ? 0 : buffs.size();
-        for (int i = 0; i < maxSlots; i++) {
-            if (i >= count) {
-                views.add(new SlotView(false, null, "", ""));
-                continue;
+        java.util.Set<String> seenIcons = new java.util.HashSet<>();
+        if (buffs != null) {
+            for (ActiveBuff buff : buffs) {
+                if (buff == null || views.size() >= maxSlots) continue;
+                String icon = iconNameFor(buff.effectId);
+                if (icon == null || !seenIcons.add(icon)) continue;
+                views.add(new SlotView(true, icon, formatTicksToTime(buff.remainingTicks)));
             }
-            ActiveBuff buff = buffs.get(i);
-            String id = buff == null ? null : buff.effectId;
-            String icon = iconNameFor(id);
-            String fallback = icon == null ? fallbackLabel(id) : "";
-            views.add(new SlotView(true, icon, fallback,
-                    formatTicksToTime(buff == null ? 0 : buff.remainingTicks)));
+        }
+        while (views.size() < Math.max(0, maxSlots)) {
+            views.add(new SlotView(false, null, ""));
         }
         return views;
     }
@@ -260,18 +256,6 @@ public class RuneCoreHud extends CustomUIHud {
             icon = id.substring(0, 1).toUpperCase() + id.substring(1).toLowerCase();
         }
         return KNOWN_SLOT_ICONS.contains(icon) ? icon : null;
-    }
-
-    static String fallbackLabel(String id) {
-        if (id == null || id.isBlank()) return "?";
-        String[] parts = id.trim().toLowerCase(java.util.Locale.ROOT).split("[_\\s-]+");
-        StringBuilder label = new StringBuilder();
-        for (String part : parts) {
-            if (part.isEmpty()) continue;
-            if (!label.isEmpty()) label.append(' ');
-            label.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
-        }
-        return label.isEmpty() ? "?" : label.toString();
     }
 
     /** Must match the icon nodes declared in Common/UI/Custom/StatusEffects.ui. */

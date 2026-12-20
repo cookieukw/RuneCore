@@ -517,10 +517,28 @@ public final class FantasySpellEffects {
             if (transform != null && transform.getRotation() != null) {
                 rotation = new Rotation3f(transform.getRotation());
             }
+            // Flatten the travel vector so looking down/up cannot teleport the caster under the
+            // terrain or into the void (which makes the character model disappear from view).
+            double flatX = direction.x;
+            double flatZ = direction.z;
+            double flatLength = Math.sqrt(flatX * flatX + flatZ * flatZ);
+            if (flatLength < 1.0e-4) {
+                double yaw = rotation.y();
+                flatX = -Math.sin(yaw);
+                flatZ = Math.cos(yaw);
+                flatLength = Math.sqrt(flatX * flatX + flatZ * flatZ);
+                if (flatLength < 1.0e-4) {
+                    flatX = 0.0;
+                    flatZ = 1.0;
+                    flatLength = 1.0;
+                }
+            }
+            flatX /= flatLength;
+            flatZ /= flatLength;
             Vector3d destination = new Vector3d(
-                    origin.x + direction.x * distance,
-                    origin.y + direction.y * distance + 0.15,
-                    origin.z + direction.z * distance);
+                    origin.x + flatX * distance,
+                    origin.y + 0.05,
+                    origin.z + flatZ * distance);
 
             SpellVisuals.spawnParticleNow(store, "Teleport", origin);
             SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", origin);
@@ -536,6 +554,11 @@ public final class FantasySpellEffects {
 
             boolean teleported = false;
             try {
+                // Do not replace a teleport that is already pending; rapid demo clicks must not
+                // stack teleport components or leave the client model in transit.
+                if (store.getComponent(casterRef, Teleport.getComponentType()) != null) {
+                    return;
+                }
                 Teleport teleport = Teleport.createForPlayer(world, destination, rotation);
                 store.addComponent(casterRef, Teleport.getComponentType(), teleport);
                 teleported = true;

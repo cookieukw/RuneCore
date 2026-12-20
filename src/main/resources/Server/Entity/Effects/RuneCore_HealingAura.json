@@ -1,5 +1,5 @@
 {
-  "StatusEffectIcon": "UI/StatusEffects/HealthRegen.png",
+  "StatusEffectIcon": "UI/StatusEffects/Regeneration.png",
   "ApplicationEffects": {
     "EntityTopTint": "#c8ffe0",
     "EntityBottomTint": "#7dffb0",

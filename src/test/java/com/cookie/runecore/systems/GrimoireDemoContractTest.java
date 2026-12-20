@@ -37,6 +37,40 @@ class GrimoireDemoContractTest {
         assertTrue(core.contains("trackDemoEntity(ctx, projectileRef)"));
         String fantasy = source("content/FantasySpellEffects.java");
         assertTrue(fantasy.contains("CoreEffects.trackDemoEntity(ctx, summonRef)"));
+        assertTrue(fantasy.contains("flatLength"));
+        assertTrue(fantasy.contains("store.getComponent(casterRef, Teleport.getComponentType()) != null"));
+    }
+
+    @Test
+    void demoRestoresModelEffectsBuffsVisibilityAndTeleportStateOnCleanup() throws Exception {
+        String service = source("systems/GrimoireDemoService.java");
+        assertTrue(service.contains("restoreSnapshots("));
+        assertTrue(service.contains("captureSnapshot("));
+        assertTrue(service.contains("guardPlayerModel("));
+        assertTrue(service.contains("new ModelComponent(snapshot.originalModel)"));
+        assertTrue(service.contains("PlayerSkinComponent"));
+        assertTrue(service.contains("setNetworkOutdated()"));
+        assertTrue(service.contains("cancelBuffAndExpire("));
+        assertTrue(service.contains("InvisibilityManager"));
+        assertTrue(service.contains("Teleport.getComponentType()"));
+        assertTrue(service.contains("initialEffects"));
+        assertTrue(service.contains("targetSnapshots"));
+        String bridge = source("systems/EffectTickSystem.java");
+        assertTrue(bridge.contains("cancelBuffAndExpire("));
+    }
+
+    @Test
+    void hudManagerUsesNativeStatusMappingAndSuppressesInternalPlainNames() throws Exception {
+        String manager = source("systems/ui/RuneCoreHudManager.java");
+        assertTrue(manager.contains("HudStatusResolver.resolve("));
+        assertFalse(manager.contains("toSnakeCase("));
+        String hud = source("systems/ui/RuneCoreHud.java");
+        assertFalse(hud.contains("fallbackLabel("));
+        assertTrue(hud.contains("#FallbackText.Visible\", false"));
+        String resolver = source("systems/ui/HudStatusResolver.java");
+        assertTrue(resolver.contains("\"runecore_frostnova\""));
+        assertTrue(resolver.contains("\"frozen\""));
+        assertTrue(resolver.contains("\"runecore_purify\""));
     }
 
     @Test
