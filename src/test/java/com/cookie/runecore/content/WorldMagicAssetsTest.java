@@ -16,6 +16,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -167,6 +168,8 @@ class WorldMagicAssetsTest {
     private static void validateModelAndAtlas(String modelPath, int expectedBoxes, int atlasW, int atlasH,
                                                boolean expectPiece) throws Exception {
         JsonObject doc = JsonParser.parseString(Files.readString(Path.of(modelPath))).getAsJsonObject();
+        assertFalse(Pattern.compile(":\\s*-0\\.0\\s*[,}\\n]").matcher(Files.readString(Path.of(modelPath))).find(),
+                modelPath + " must not serialize negative zero coordinates");
         JsonArray roots = doc.getAsJsonArray("nodes");
         assertEquals(1, roots.size(), modelPath);
         JsonObject root = roots.get(0).getAsJsonObject();

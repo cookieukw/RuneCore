@@ -1524,6 +1524,17 @@ ARTIFACTS = {
 }
 
 
+def clean_negative_zero(value):
+    """Normalize IEEE negative zero so generated JSON never serializes ``-0.0``."""
+    if isinstance(value, float) and value == 0.0:
+        return 0.0
+    if isinstance(value, dict):
+        return {k: clean_negative_zero(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [clean_negative_zero(v) for v in value]
+    return value
+
+
 def png_bytes(img):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
@@ -1608,7 +1619,7 @@ def main():
                     for i, (n, key, size, pos, rot) in enumerate(boxes, start=2)]
         model = {"nodes": [G.root_node(f"{name.lower()}_root", True, children)]}
         emit(TEX_DIR / f"RuneCore_Artifact_{name}.blockymodel",
-             (json.dumps(model, indent=2) + "\n").encode())
+             (json.dumps(clean_negative_zero(model), indent=2) + "\n").encode())
 
         tex_atlas = G.Atlas(ATLAS_SIZE, ATLAS_SIZE, S, spec["regions"])
         tex_atlas.paint(spec["paint"])
@@ -1626,7 +1637,7 @@ def main():
                     for i, (n, key, size, pos, rot) in enumerate(boxes, start=2)]
         model = {"nodes": [G.root_node(f"{name.lower()}_rune_root", True, children)]}
         emit(TEX_DIR / f"RuneCore_WorldRune_{name}.blockymodel",
-             (json.dumps(model, indent=2) + "\n").encode())
+             (json.dumps(clean_negative_zero(model), indent=2) + "\n").encode())
 
         tex_atlas = G.Atlas(WORLD_RUNE_ATLAS, WORLD_RUNE_ATLAS, S, spec["regions"])
         tex_atlas.paint(lambda s, spec=spec: paint_world_rune(s, spec))
@@ -1641,7 +1652,8 @@ def main():
     altar_children = [G.mknode(i, n, size, pos, rot, key, altar_atlas)
                       for i, (n, key, size, pos, rot) in enumerate(ALTAR_BOXES, start=2)]
     altar_model = {"nodes": [G.root_node("altar_root", False, altar_children)]}
-    emit(RES / "Common/Blocks/RuneAltar.blockymodel", (json.dumps(altar_model, indent=2) + "\n").encode())
+    emit(RES / "Common/Blocks/RuneAltar.blockymodel",
+         (json.dumps(clean_negative_zero(altar_model), indent=2) + "\n").encode())
 
     altar_tex = G.Atlas(ALTAR_ATLAS_SIZE, ALTAR_ATLAS_SIZE, S_ALTAR, ALTAR_REGIONS)
     altar_tex.paint(paint_altar)
