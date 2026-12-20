@@ -71,7 +71,7 @@ Os dois gear sets (`RuneCore_Set_Arcane` e `RuneCore_Set_Ember`) foram removidos
 
 ## 5. Itens de augment
 
-Craftáveis na `Workbench`; empilham até 25 unidades. Usam o modelo próprio `Common/Items/Itemization/RuneCore_Augment.blockymodel` com cinco texturas e ícones próprios (um por família de augment), mantendo `Ingredient_Rune_Shard` como pai para compatibilidade de receita/comportamento.
+Craftáveis na `Workbench`; empilham até 25 unidades. Usam o modelo próprio `Common/Items/Itemization/RuneCore_Augment.blockymodel` de relicário de cristal facetado (coleira/base douradas, `Scale` 0.2 sobre unidades de modelo 4×) com cinco atlas procedurais distintos de UV por face 256×256 e ícones correspondentes (um por família de augment), mantendo `Ingredient_Rune_Shard` como pai para compatibilidade de receita/comportamento. Gerados por `scripts/generate_itemization_assets.py` (`--check` valida drift).
 
 | Item | Ação nativa | Receita (`Workbench`) |
 | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ O `UpgradeItemTier` consome também os materiais definidos em `Itemization.ItemT
 
 `RuneCore_Enchanting_Bench` é uma bancada craftável na `Workbench`:
 - Receita: 2 Metal + 2 Cristal + 2 Mente.
-- Usa o modelo próprio `Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel`, textura e ícone próprios (o `Parent` `Bench_Arcane` é mantido apenas para registro de comportamento do item).
+- Usa o modelo próprio `Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel`, textura procedural 512×512 de UV por face (`CustomModelScale` 0.5) e ícone correspondente: bancada de madeira escura/ferro com pano roxo bordado com runas, orbe de cristal brilhante, velas, tomos e sigilo arcano no painel traseiro (o `Parent` `Bench_Arcane` é mantido apenas para registro de comportamento do item). Os visuais são gerados por `scripts/generate_itemization_assets.py` (`--check` valida drift).
 - A interação `Use` executa `OpenItemizationBench`, abrindo a interface nativa de Itemization do Hytale.
 
 Fluxo:

@@ -727,10 +727,10 @@ Os dois gear sets (`RuneCore_Set_Arcane` e `RuneCore_Set_Ember`) foram removidos
 | `RuneCore_Augment_UpgradeRank` | `UpgradeAffixRank` — sobe o afixo para o próximo rank | 2 Éter + 1 Mente + 1 Cristal |
 | `RuneCore_Augment_UpgradeTier` | `UpgradeItemTier` — avança para o próximo tier | 2 Metal + 1 Éter + 1 Cristal |
 
-Cada augment é craftável na `Workbench` em 2s, sem conhecimento, e usa o modelo próprio `Common/Items/Itemization/RuneCore_Augment.blockymodel` com textura e ícone por augment (galeria em `icons/runealchemy/`).
+Cada augment é craftável na `Workbench` em 2s, sem conhecimento. Os cinco usam o modelo próprio compartilhado de relicário de cristal facetado `Common/Items/Itemization/RuneCore_Augment.blockymodel` (coleira/base douradas, `Scale` 0.2 sobre unidades de modelo 4×) com cinco texturas procedurais distintas de atlas UV por face 256×256 e ícones correspondentes (galeria em `icons/runealchemy/`): Adicionar Afixo (azul/mais), Trocar Afixo (ametista/setas de troca), Sortear Valores (esmeralda/porcentagem), Subir Rank (brasa/chevrons de rank) e Subir Tier (violeta/estrela). São gerados deterministicamente por `scripts/generate_itemization_assets.py`; `--check` valida drift.
 
 ### Bancada de Encantamento
-`RuneCore_Enchanting_Bench` é craftável na `Workbench` em 4s (2 Metal + 2 Cristal + 2 Mente), usa blockymodel, textura e ícone próprios (`Common/Blocks/Itemization/RuneCore_Enchanting_Bench*`, galeria em `icons/runealchemy/`) e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Ao usar, abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
+`RuneCore_Enchanting_Bench` é craftável na `Workbench` em 4s (2 Metal + 2 Cristal + 2 Mente), usa blockymodel próprio de bancada arcana, textura procedural 512×512 de atlas UV por face e ícone correspondente (`Common/Blocks/Itemization/RuneCore_Enchanting_Bench*`, galeria em `icons/runealchemy/`; base de madeira escura/ferro, pano roxo com runas, orbe de cristal brilhante, velas, tomos e sigilo no painel traseiro, com `CustomModelScale` 0.5) e declara explicitamente `Bench` + `BlockEntity.Components.BenchBlock` + `Interactions.Use` com `OpenItemizationBench`. Os visuais são gerados por `scripts/generate_itemization_assets.py` (`--check` valida drift). Ao usar, a bancada abre a interface nativa de Itemization; o Hytale valida slots, rank compatível com o tier, custo e materiais.
 
 ---
 

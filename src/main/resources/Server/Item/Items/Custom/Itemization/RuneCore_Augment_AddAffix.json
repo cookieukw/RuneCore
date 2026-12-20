@@ -6,6 +6,7 @@
   },
   "Quality": "Rare",
   "MaxStack": 25,
+  "Scale": 0.2,
   "Recipe": {
     "TimeSeconds": 2.0,
     "KnowledgeRequired": false,

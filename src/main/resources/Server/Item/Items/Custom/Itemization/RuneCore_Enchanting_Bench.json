@@ -34,6 +34,7 @@
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Model",
+    "CustomModelScale": 0.5,
     "Opacity": "Transparent",
     "CustomModel": "Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel",
     "CustomModelTexture": [
