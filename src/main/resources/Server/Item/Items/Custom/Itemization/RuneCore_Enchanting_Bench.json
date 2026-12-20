@@ -1,5 +1,15 @@
 {
   "Parent": "Bench_Arcane",
+  "Categories": [
+    "Furniture.Benches"
+  ],
+  "PlayerAnimationsId": "Block",
+  "Tags": {
+    "Type": [
+      "Bench"
+    ]
+  },
+  "MaxStack": 1,
   "TranslationProperties": {
     "Name": "RuneCore Enchanting Bench",
     "Description": "Use this bench to add affixes, reroll affixes, upgrade affix ranks and upgrade RuneCore item tiers."

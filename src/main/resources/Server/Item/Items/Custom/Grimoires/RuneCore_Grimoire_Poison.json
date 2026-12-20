@@ -12,6 +12,7 @@
   "Model": "Items/Weapons/Spellbook/Grimoire.blockymodel",
   "Texture": "Items/Grimoires/RuneCore_Grimoire_Poison_Texture.png",
   "PlayerAnimationsId": "Spellbook",
+  "DroppedItemAnimation": "Items/Animations/Dropped/Dropped_Diagonal_Left.blockyanim",
   "IconProperties": {
     "Scale": 0.745,
     "Translation": [
@@ -27,6 +28,14 @@
   "MaxStack": 1,
   "Scale": 1.2,
   "ItemSoundSetId": "ISS_Weapons_Books",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ],
+    "Family": [
+      "Spellbook"
+    ]
+  },
   "Weapon": {},
   "Interactions": {
     "Primary": "Root_RuneCore_Grimoire_Cast",

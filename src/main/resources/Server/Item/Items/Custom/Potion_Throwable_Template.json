@@ -1,5 +1,6 @@
 {
   "Quality": "Template",
+  "PlayerAnimationsId": "Item",
   "Categories": [
     "Items.Potions"
   ],

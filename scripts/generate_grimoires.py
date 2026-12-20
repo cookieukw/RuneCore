@@ -364,6 +364,7 @@ def item_json(item_id: str, icon: str, texture: str, recipe_inputs: list | None)
         "Model": "Items/Weapons/Spellbook/Grimoire.blockymodel",
         "Texture": texture,
         "PlayerAnimationsId": "Spellbook",
+        "DroppedItemAnimation": "Items/Animations/Dropped/Dropped_Diagonal_Left.blockyanim",
         "IconProperties": {
             "Scale": 0.745,
             "Translation": [-7.8, -7.8],
@@ -372,6 +373,10 @@ def item_json(item_id: str, icon: str, texture: str, recipe_inputs: list | None)
         "MaxStack": 1,
         "Scale": 1.2,
         "ItemSoundSetId": "ISS_Weapons_Books",
+        "Tags": {
+            "Type": ["Weapon"],
+            "Family": ["Spellbook"],
+        },
         "Weapon": {},
         "Interactions": {
             "Primary": "Root_RuneCore_Grimoire_Cast",
