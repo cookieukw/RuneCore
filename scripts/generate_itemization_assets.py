@@ -482,44 +482,45 @@ def paint_augment(s, pal, symbol):
 # ---------------------------------------------------------------- bench model
 S_BENCH = 2
 BENCH_ATLAS_SIZE = 512
+# Proportions matched to native Hytale benches (~64 wide x ~53 tall x ~32 deep).
 BENCH_REGIONS = {
-    "foundation": (44, 3, 28),
-    "leg": (5, 10, 5),
-    "tabletop": (48, 3, 30),
-    "cloth": (28, 1, 18),
-    "backboard": (40, 14, 3),
-    "shelf": (34, 2, 7),
-    "apron": (34, 3, 2),
-    "orb_base": (12, 2, 12),
-    "orb_cap": (8, 1, 8),
-    "orb": (7, 7, 7),
-    "candle": (2, 6, 2),
+    "foundation": (60, 3, 32),
+    "leg": (6, 22, 6),
+    "tabletop": (64, 3, 34),
+    "cloth": (38, 1, 24),
+    "backboard": (52, 24, 3),
+    "shelf": (44, 2, 8),
+    "apron": (44, 4, 2),
+    "orb_base": (14, 2, 14),
+    "orb_cap": (10, 1, 10),
+    "orb": (8, 8, 8),
+    "candle": (3, 8, 3),
     "flame": (2, 3, 2),
-    "tome1": (9, 2, 7),
-    "tome2": (8, 2, 6),
-    "inkpot": (3, 3, 3),
+    "tome1": (11, 2, 8),
+    "tome2": (10, 2, 8),
+    "inkpot": (4, 4, 4),
 }
 BENCH_BOXES = [
-    ("Foundation", "foundation", (44, 3, 28), (0, 1.5, 0)),
-    ("Leg_FL", "leg", (5, 10, 5), (-18, 8.0, -10)),
-    ("Leg_FR", "leg", (5, 10, 5), (18, 8.0, -10)),
-    ("Leg_BL", "leg", (5, 10, 5), (-18, 8.0, 10)),
-    ("Leg_BR", "leg", (5, 10, 5), (18, 8.0, 10)),
-    ("Tabletop", "tabletop", (48, 3, 30), (0, 14.5, 0)),
-    ("RuneCloth", "cloth", (28, 1, 18), (0, 16.5, 1.0)),
-    ("Backboard", "backboard", (40, 14, 3), (0, 23.0, -12.5)),
-    ("Shelf", "shelf", (34, 2, 7), (0, 21.0, -9.0)),
-    ("Apron", "apron", (34, 3, 2), (0, 11.5, 13.5)),
-    ("OrbBase", "orb_base", (12, 2, 12), (0, 17.8, 0.5)),
-    ("OrbCap", "orb_cap", (8, 1, 8), (0, 19.6, 0.5)),
-    ("Orb", "orb", (7, 7, 7), (0, 23.6, 0.5)),
-    ("Candle_L", "candle", (2, 6, 2), (-17, 19.0, 8.0)),
-    ("Flame_L", "flame", (2, 3, 2), (-17, 23.5, 8.0)),
-    ("Candle_R", "candle", (2, 6, 2), (17, 19.0, 8.0)),
-    ("Flame_R", "flame", (2, 3, 2), (17, 23.5, 8.0)),
-    ("Tome_1", "tome1", (9, 2, 7), (-10, 18.0, -4.0)),
-    ("Tome_2", "tome2", (8, 2, 6), (10, 18.0, 1.0)),
-    ("Inkpot", "inkpot", (3, 3, 3), (-7, 18.5, 4.0)),
+    ("Foundation", "foundation", (60, 3, 32), (0, 1.5, 0)),
+    ("Leg_FL", "leg", (6, 22, 6), (-23, 14.0, -11)),
+    ("Leg_FR", "leg", (6, 22, 6), (23, 14.0, -11)),
+    ("Leg_BL", "leg", (6, 22, 6), (-23, 14.0, 11)),
+    ("Leg_BR", "leg", (6, 22, 6), (23, 14.0, 11)),
+    ("Tabletop", "tabletop", (64, 3, 34), (0, 26.5, 0)),
+    ("RuneCloth", "cloth", (38, 1, 24), (0, 28.5, 0.5)),
+    ("Backboard", "backboard", (52, 24, 3), (0, 40.0, -15.5)),
+    ("Shelf", "shelf", (44, 2, 8), (0, 38.5, -11.0)),
+    ("Apron", "apron", (44, 4, 2), (0, 23.0, 16.0)),
+    ("OrbBase", "orb_base", (14, 2, 14), (0, 30.0, 0.5)),
+    ("OrbCap", "orb_cap", (10, 1, 10), (0, 32.5, 0.5)),
+    ("Orb", "orb", (8, 8, 8), (0, 37.0, 0.5)),
+    ("Candle_L", "candle", (3, 8, 3), (-23, 33.0, 11.0)),
+    ("Flame_L", "flame", (2, 3, 2), (-23, 38.5, 11.0)),
+    ("Candle_R", "candle", (3, 8, 3), (23, 33.0, 11.0)),
+    ("Flame_R", "flame", (2, 3, 2), (23, 38.5, 11.0)),
+    ("Tome_1", "tome1", (11, 2, 8), (-13, 30.0, -5.0)),
+    ("Tome_2", "tome2", (10, 2, 8), (13, 30.0, 2.0)),
+    ("Inkpot", "inkpot", (4, 4, 4), (-8, 31.0, 5.0)),
 ]
 
 
@@ -534,18 +535,19 @@ def cloth_sigil(s):
     inner_border = s.cov(np.abs(sd_rbox(s.X, s.Y, cx, cy, W / 2 - 2.2, H / 2 - 2.2, 0.5)) - 0.10)
     s.layer(inner_border, rgb("#24133f"), hadd=-0.18)
     # central arcane circle + rays + star
-    ring = s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, 4.0)) - 0.24)
+    rad = min(W, H) * 0.24
+    ring = s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, rad)) - 0.24)
     s.layer(ring, gold, hadd=0.18, emi=gold * 0.30)
-    ring2 = s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, 2.7)) - 0.12)
+    ring2 = s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, rad * 0.68)) - 0.12)
     s.layer(ring2, teal, hadd=0.10, emi=teal * 0.55)
     for i in range(8):
         a = i * math.pi / 4
-        x0, y0 = cx + 1.2 * math.cos(a), cy + 1.2 * math.sin(a)
-        x1, y1 = cx + 4.0 * math.cos(a), cy + 4.0 * math.sin(a)
+        x0, y0 = cx + rad * 0.28 * math.cos(a), cy + rad * 0.28 * math.sin(a)
+        x1, y1 = cx + rad * 0.95 * math.cos(a), cy + rad * 0.95 * math.sin(a)
         s.layer(s.cov(sd_seg(s.X, s.Y, x0, y0, x1, y1, 0.12)), gold, hadd=0.08, emi=gold * 0.2)
-    star = s.cov(np.abs(s.X - cx) + np.abs(s.Y - cy) - 1.35)
+    star = s.cov(np.abs(s.X - cx) + np.abs(s.Y - cy) - rad * 0.34)
     s.layer(star, teal, hadd=0.22, emi=teal * 1.0)
-    s.layer(s.cov(sd_circ(s.X, s.Y, cx, cy, 0.55)), rgb("#ffffff"), hadd=0.22, emi=rgb("#ffffff") * 0.9)
+    s.layer(s.cov(sd_circ(s.X, s.Y, cx, cy, rad * 0.14)), rgb("#ffffff"), hadd=0.22, emi=rgb("#ffffff") * 0.9)
 
 
 def paint_bench(s):
@@ -631,13 +633,14 @@ def paint_bench(s):
                 s.layer(border2, gold[0] * 0.9, hadd=0.15)
                 cx, cy = s.W / 2, s.H / 2
                 teal = rgb("#78f2ff")
-                s.layer(s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, 4.2)) - 0.22), gold[1], hadd=0.18, emi=gold[1] * 0.15)
-                s.layer(s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, 2.9)) - 0.14), teal, hadd=0.12, emi=teal * 0.65)
+                rad = min(s.W, s.H) * 0.25
+                s.layer(s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, rad)) - 0.22), gold[1], hadd=0.18, emi=gold[1] * 0.15)
+                s.layer(s.cov(np.abs(sd_circ(s.X, s.Y, cx, cy, rad * 0.68)) - 0.14), teal, hadd=0.12, emi=teal * 0.65)
                 for i in range(6):
                     a = i * math.pi / 3 + math.pi / 6
-                    s.rune(cx + 3.55 * math.cos(a), cy + 3.55 * math.sin(a), 1.5, i, gold[0], 0.25)
-                s.layer(s.cov(np.abs(s.X - cx) + np.abs(s.Y - cy) - 1.55), teal, hadd=0.16, emi=teal * 0.85)
-                s.layer(s.cov(sd_circ(s.X, s.Y, cx, cy, 0.62)), rgb("#ffffff"), hadd=0.16, emi=rgb("#ffffff") * 0.8)
+                    s.rune(cx + rad * 0.85 * math.cos(a), cy + rad * 0.85 * math.sin(a), rad * 0.34, i, gold[0], 0.25)
+                s.layer(s.cov(np.abs(s.X - cx) + np.abs(s.Y - cy) - rad * 0.37), teal, hadd=0.16, emi=teal * 0.85)
+                s.layer(s.cov(sd_circ(s.X, s.Y, cx, cy, rad * 0.15)), rgb("#ffffff"), hadd=0.16, emi=rgb("#ffffff") * 0.8)
             else:
                 s.inset_line(2.0, 0.8, 0.55)
         else:

@@ -554,7 +554,7 @@ if (poison != null) {
 | **Bancada de Encantamento** (`RuneCore_Enchanting_Bench`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Mente | Bloco próprio (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + textura + ícone) que abre a interface nativa de Itemization (`OpenItemizationBench`) para afixos, augments e upgrades de tier. |
 | **Altar Rúnico** (`RuneCore_RuneAltar`) | Craftável na `Workbench` (4s): 2 Metal + 2 Cristal + 2 Terra | Bloco próprio (`Blocks/RuneAltar.blockymodel` + textura + ícone): consome Runas de Mundo em rituais (4s de recarga por altar) ou renova a recarga de um Artefato. |
 
-Os ícones de RuneAlchemy e magia no mundo estão nas galerias acima (`icons/runealchemy/` e `icons/worldmagic/`). Os modelos/texturas próprios ficam em `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` e `Common/Blocks/` (além dos configs/modelos de projétil em `Server/Models/Projectiles/RuneCore/`).
+Os ícones de RuneAlchemy e magia no mundo estão nas galerias acima (`icons/runealchemy/` e `icons/worldmagic/`). Os modelos da Bancada de Encantamento e do Altar Rúnico usam atlas procedurais por face 512×512 em proporções de bancadas nativas (~64×52×34 e ~70×62×39,5 unidades efetivas com `CustomModelScale: 0.5`), mantendo o hitbox `Bench_Alchemy` e as interações. Os modelos/texturas próprios ficam em `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` e `Common/Blocks/` (além dos configs/modelos de projétil em `Server/Models/Projectiles/RuneCore/`).
 
 ---
 

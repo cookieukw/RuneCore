@@ -99,6 +99,8 @@ Flow:
 4. For `UpgradeItemTier`, also carry the upgrade materials in the inventory.
 5. Apply. Hytale validates slots, rank compatibility with the tier, costs and materials.
 
+The Enchanting Bench model is generated on a packed 512×512 per-face procedural atlas at native bench proportions (~64×52×34 effective units with `CustomModelScale: 0.5`) while preserving the `Bench_Alchemy` hitbox and `OpenItemizationBench` interaction (`scripts/generate_itemization_assets.py --check`).
+
 ## 7. Quality and compatibility notes
 
 - `RuneCore_Pool_Arcane` has enough affixes in every category to fill all Tier III slots (2 Offense, 2 Defense, 2 Utility).

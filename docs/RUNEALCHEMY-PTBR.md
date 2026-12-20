@@ -99,6 +99,8 @@ Fluxo:
 4. Para `UpgradeItemTier`, tenha também os materiais de upgrade no inventário.
 5. Aplique. O Hytale valida slots, rank compatível com o tier, custo e materiais.
 
+O modelo da Bancada de Encantamento é gerado em atlas procedural por face 512×512 nas proporções de bancadas nativas (~64×52×34 unidades efetivas com `CustomModelScale: 0.5`), mantendo o hitbox `Bench_Alchemy` e a interação `OpenItemizationBench` (`scripts/generate_itemization_assets.py --check`).
+
 ## 7. Notas de qualidade e compatibilidade
 
 - O `RuneCore_Pool_Arcane` tem afixos suficientes em cada categoria para preencher todos os slots do Tier III (2 Ofensivo, 2 Defensivo, 2 Utilitário).

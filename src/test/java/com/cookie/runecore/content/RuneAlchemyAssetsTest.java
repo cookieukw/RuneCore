@@ -100,6 +100,12 @@ class RuneAlchemyAssetsTest {
         assertEquals("OpenItemizationBench", block.getAsJsonObject("Interactions").getAsJsonObject("Use")
                 .getAsJsonArray("Interactions").get(0).getAsJsonObject().get("Type").getAsString());
         assertIconAndGalleryMatch(json, "Enchanting_Bench");
+        double[] bounds = effectiveModelBounds(
+                "src/main/resources/Common/Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel",
+                block.get("CustomModelScale").getAsDouble());
+        assertTrue(bounds[0] >= 60 && bounds[0] <= 68, "bench width should match native benches (~64): " + bounds[0]);
+        assertTrue(bounds[1] >= 48 && bounds[1] <= 56, "bench height should match native benches (~53): " + bounds[1]);
+        assertTrue(bounds[2] >= 30 && bounds[2] <= 38, "bench depth should match native benches (~32): " + bounds[2]);
     }
 
     private static void validateModelAndAtlas(String modelPath, int expectedBoxes, int atlasW, int atlasH)
@@ -150,6 +156,31 @@ class RuneAlchemyAssetsTest {
 
     private static JsonObject parse(String path) throws Exception {
         return JsonParser.parseString(Files.readString(Path.of(path))).getAsJsonObject();
+    }
+
+    static double[] effectiveModelBounds(String modelPath, double modelScale) throws Exception {
+        JsonObject doc = parse(modelPath);
+        JsonArray boxes = doc.getAsJsonArray("nodes").get(0).getAsJsonObject().getAsJsonArray("children");
+        double minX = Double.MAX_VALUE, maxX = -Double.MAX_VALUE;
+        double minY = Double.MAX_VALUE, maxY = -Double.MAX_VALUE;
+        double minZ = Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
+        for (JsonElement element : boxes) {
+            JsonObject node = element.getAsJsonObject();
+            JsonObject shape = node.getAsJsonObject("shape");
+            if (!"box".equals(shape.get("type").getAsString())) continue;
+            JsonObject pos = node.getAsJsonObject("position");
+            JsonObject size = shape.getAsJsonObject("settings").getAsJsonObject("size");
+            double x = pos.get("x").getAsDouble();
+            double y = pos.get("y").getAsDouble();
+            double z = pos.get("z").getAsDouble();
+            double sx = size.get("x").getAsDouble();
+            double sy = size.get("y").getAsDouble();
+            double sz = size.get("z").getAsDouble();
+            minX = Math.min(minX, x - sx / 2); maxX = Math.max(maxX, x + sx / 2);
+            minY = Math.min(minY, y - sy / 2); maxY = Math.max(maxY, y + sy / 2);
+            minZ = Math.min(minZ, z - sz / 2); maxZ = Math.max(maxZ, z + sz / 2);
+        }
+        return new double[]{(maxX - minX) * modelScale, (maxY - minY) * modelScale, (maxZ - minZ) * modelScale};
     }
 
     private static long opaquePixels(BufferedImage image) {

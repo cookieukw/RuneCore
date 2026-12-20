@@ -561,7 +561,7 @@ if (poison != null) {
 | **Enchanting Bench** (`RuneCore_Enchanting_Bench`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Mind | Custom block (`Blocks/Itemization/RuneCore_Enchanting_Bench.blockymodel` + texture + icon) that opens the native Itemization UI (`OpenItemizationBench`) for affixes, augments and tier upgrades. |
 | **Rune Altar** (`RuneCore_RuneAltar`) | Crafted at the `Workbench` (4s): 2 Metal + 2 Crystal + 2 Earth | Custom block (`Blocks/RuneAltar.blockymodel` + texture + icon): consumes World Runes in rituals (4s cooldown per altar) or refreshes an Artifact cooldown. |
 
-RuneAlchemy and world magic icons are shown in the galleries above (`icons/runealchemy/` and `icons/worldmagic/`). Custom models/textures live under `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` and `Common/Blocks/` (with projectile configs/models under `Server/Models/Projectiles/RuneCore/`).
+RuneAlchemy and world magic icons are shown in the galleries above (`icons/runealchemy/` and `icons/worldmagic/`). The Enchanting Bench and Rune Altar models are packed per-face procedural 512×512 atlases scaled to native bench proportions (~64×52×34 and ~70×62×39.5 effective units with `CustomModelScale: 0.5`), keeping the `Bench_Alchemy` hitbox and their interactions. Custom models/textures live under `Common/Items/Itemization/`, `Common/Items/World/`, `Common/Items/Grimoires/`, `Common/Items/Runes/`, `Common/VFX/Projectiles/` and `Common/Blocks/` (with projectile configs/models under `Server/Models/Projectiles/RuneCore/`).
 
 ---
 
