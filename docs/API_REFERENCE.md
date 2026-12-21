@@ -37,6 +37,8 @@ This document covers every public class, method, parameter, and return type of t
 25. [SpellTargeting](#25-spelltargeting)
 26. [Native Ability Runes & Grimoire](#26-native-ability-runes--grimoire)
 27. [PassiveRuneConfig & PassiveRuneSystem](#27-passiveruneconfig--passiverunesystem)
+28. [World Magic, Fantasy Spells and RuneAlchemy Extensions](#28-world-magic-fantasy-spells-and-runealchemy-extensions)
+29. [Server Commands, Build and Asset Tools](#29-server-commands-build-and-asset-tools)
 
 ---
 
@@ -1275,3 +1277,68 @@ All 145 local RuneCore item icons live under `Common/Icons/Items/RuneCore/`: `Es
 
 ### World magic
 `WorldMagicItems` defines `Artifact` and `WorldRune` ids/cooldowns; `WorldMagicService` registers generic item-use handlers, runs artifact effects and altar rituals, and manages per-player/per-altar cooldowns; `RuneCoreAltarInteraction` is the `RuneCore_UseAltar` block interaction consuming one world rune on activation. Items live in `Server/Item/Items/Custom/World/` and feedback keys under `runecore.world.*` (en-US and pt-BR).
+
+## 29. Server Commands, Build and Asset Tools
+
+### Commands for server testing
+
+| Command | Purpose |
+| :--- | :--- |
+| `/grimoire demo` / `/grimoire demo stop` | Start or stop the admin-only demo while holding a grimoire. Manually cast each preview spell with right-click; the saved selection stays intact. See [demo permissions and cleanup](#admin-grimoire-demo). |
+| `/combatstats view` | Inspect the combat stat sheet. |
+| `/combatstats set <stat> <value>` / `/combatstats add <stat> <value>` | Set or adjust a combat stat. |
+| `/combatstats reset [all\|modifiers\|<stat>]` | Reset the selected stat or group. |
+| `/rune effect <id>` | Test a registered status effect. See the [status reference](STATUS_EFFECTS.md). |
+| `/abilities give` | Grant ability runes through Hytale’s native command. |
+
+Combat stat IDs: `armor`, `magicresist` (`mr`), `reduction` (`dr`), `physdmg` (`phys`),
+`magdmg` (`mag`), `truedmg` (`true`), `armorpen` (`apen`), `magicpen` (`mpen`), `shield`.
+
+### Combat tuning reference
+
+`CreatureCombatRegistry` supplies physical, magical and hybrid attack profiles. An
+unregistered creature falls back to its native `DamageCause`. Armor stats are weighted
+by equipment slot: chest 100%, legs 85%, head 70% and hands 50%. Weapon attack stats
+apply on hit.
+
+| Tier | Armor materials | Chest armor | Chest magic resistance |
+| :--- | :--- | ---: | ---: |
+| 1 | Cloth, wood | 4–8 | 10–20 |
+| 2 | Light leather, copper | 10–14 | 8–10 |
+| 3 | Heavy leather, bronze, iron | 18–25 | 5–8 |
+| 4 | Steel, cobalt | 30–35 | 5–7 |
+| 5 | Mithril, thorium | 42–45 | 12–14 |
+| 6 | Adamantite, onyxium, prisma | 50–58 | 18–22 |
+
+| Weapon material | Sword | Longsword | Axe | Battleaxe | Dagger |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Wood | 6–8 | 12 | 10 | 14 | 6 |
+| Copper | 14 | 20 | 16 | 22 | 10 |
+| Iron | 22 | 30 | 24 | 32 | 18 |
+| Steel | 28 | — | — | 34 | — |
+| Mithril | 38 | 50 | 40 | 52 | 30 |
+| Adamantite | 50 | 65 | 52 | 68 | 40 |
+
+### Build and deploy from source
+
+Gradle targets Java 27 and Hytale 0.9.0 pre-release. Set these paths in the repository’s `local.properties`:
+
+```properties
+hytale.assets.path=/path/to/Hytale/install/pre-release/package/game/latest/Assets.zip
+hytale.mods.dest=/path/to/Hytale/UserData/Mods/
+# Optional: use the installed server API instead of the bundled API JAR.
+hytale.server.jar=/path/to/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar
+```
+
+- `./gradlew build deploy` builds and installs the JAR. Close Hytale first; although deployment copies atomically, Hytale watches the `Mods` folder and may reload the mod during deployment.
+- `./gradlew jar` builds the JAR; `./gradlew test` runs the tests.
+- `./gradlew hytaleVersion` reports the server API version; `./gradlew generateSchemas` extracts schemas; `./gradlew validateAssets` and `./gradlew validatePrefabs` validate assets and prefabs.
+- If Gradle cannot find JDK 27, pass `-Porg.gradle.java.installations.paths=/path/to/jdk27`. To test against a different server API, pass `-Phytale.server.jar=/path/to/Server/HytaleServer.jar`.
+
+### Regenerating art and checking asset drift
+
+The asset scripts use Python 3; install Pillow and NumPy for scripts that need them.
+
+- **Grimoires:** Edit `THEMES` in `scripts/generate_grimoires.py`, then run `python3 scripts/generate_grimoires.py`. The base artwork is under `scripts/assets/grimoires/`; `--source-icon` and `--source-texture` override it. The script generates the themed PNGs and SVG emblems. See [grimoire registration](#grimoire-registration) for the legacy-item modes.
+- **Runes:** The vector sources are under `icons/runes/`. Inventory icons come from the item JSON `Icon` paths; `scripts/generate_rune_textures.py` uses the PNGs to generate the 3D textures separately.
+- **Validation:** Run the grimoire, rune texture or projectile generator with `--check` to detect drift. See [grimoire projectiles](#grimoire-cast-interaction--projectiles) and [RuneAlchemy creation rolls and visuals](#runealchemy-creation-rolls-and-visuals) for the remaining generators.
