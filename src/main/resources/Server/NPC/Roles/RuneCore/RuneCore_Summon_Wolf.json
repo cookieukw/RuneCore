@@ -1,0 +1,64 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Summoned_Ally",
+  "Modify": {
+    "Appearance": "Wolf_White",
+    "MaxHealth": 103,
+    "FlockArray": [
+      "RuneCore_Summon_Wolf"
+    ],
+    "Attack": "Root_NPC_Wolf_Attack",
+    "AttackDistance": 2.5,
+    "DesiredAttackDistanceRange": [
+      1.5,
+      2.2
+    ],
+    "CombatBehaviorDistance": 6,
+    "TargetRange": 4,
+    "MaxSpeed": 10,
+    "RunThreshold": 0.3,
+    "ViewRange": 12,
+    "HearingRange": 12,
+    "AlertedRange": 18,
+    "BreathesInWater": true,
+    "Weapons": [],
+    "OffHand": [],
+    "NameTranslationKey": "server.npcRoles.Wolf_White.name",
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "Wolf_Bite",
+            "$Comment": "Summoned-ally wolf bite animation and delay",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Wolf_Black_Default",
+              "ItemAnimationId": "Bite"
+            },
+            "RunTime": 0.167
+          }
+        ]
+      },
+      "Bite_Damage": {
+        "Interactions": [
+          {
+            "Parent": "Wolf_Bite_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 22
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "Force": 1,
+                "Angle": 180
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

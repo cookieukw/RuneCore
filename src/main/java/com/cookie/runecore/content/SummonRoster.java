@@ -5,22 +5,25 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Deterministic familiar roster for the {@code summon} spell. It explicitly includes the native
- * {@code Spirit_Root} spirit and undead roles ({@code Wraith}, {@code Skeleton}, {@code Zombie})
- * alongside beast/nature/elemental familiars, and rotates two distinct roles per cast so a player
- * sees both spirit and undead summons without needing a separate spell.
+ * Deterministic familiar roster for the {@code summon} spell and the Beast rune.
+ * <p>
+ * Every entry must be a summoned-ally role: either a native role or a RuneCore role built on
+ * {@code Template_Summoned_Ally}. Those roles join the caster's flock (follow the owner), react
+ * to damage taken by the owner and only turn hostile toward whoever attacked the owner. Using
+ * ordinary world roles here (Wraith, Skeleton, Zombie, Wolf_White...) made passive familiars
+ * stand idle and hostile ones attack friendly NPCs.
  */
 public final class SummonRoster {
 
-    public static final String SPIRIT_ROOT = "Spirit_Root";
-    public static final String WRAITH = "Wraith";
-    public static final String SKELETON = "Skeleton";
-    public static final String ZOMBIE = "Zombie";
+    public static final String WOLF = "RuneCore_Summon_Wolf";
+    public static final String KWEEBEC = "RuneCore_Summon_Kweebec";
+    public static final String RISEN_KNIGHT = "Risen_Knight";
+    public static final String RISEN_GUNNER = "Risen_Gunner";
 
-    /** Preferred rotation order: spirit and undead first, then beast/nature/elemental. */
+    /** Preferred rotation order: nature familiar then undead guardian, two per cast. */
     public static final List<String> CANDIDATE_ROLES = List.of(
-            SPIRIT_ROOT, WRAITH, "Wolf_White", "Kweebec_Razorleaf",
-            "Golem_Crystal_Thunder", SKELETON, ZOMBIE);
+            WOLF, RISEN_KNIGHT,
+            KWEEBEC, RISEN_GUNNER);
 
     private SummonRoster() {}
 
@@ -35,7 +38,8 @@ public final class SummonRoster {
         String lower = role.toLowerCase(Locale.ROOT);
         return lower.contains("wraith") || lower.contains("skeleton")
                 || lower.contains("zombie") || lower.contains("undead")
-                || lower.contains("ghoul") || lower.contains("revenant");
+                || lower.contains("ghoul") || lower.contains("revenant")
+                || lower.contains("risen");
     }
 
     /**

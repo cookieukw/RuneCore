@@ -430,8 +430,10 @@ public final class FantasySpellEffects {
                         origin.y + 0.1,
                         origin.z + Math.sin(angle) * 1.8);
                 try {
+                    // Roster roles inherit Template_Summoned_Ally: they join the caster's flock,
+                    // follow the owner and only turn hostile on whoever damages the owner.
                     Pair<Ref<EntityStore>, INonPlayerCharacter> spawned = plugin.spawnNPC(
-                            store, role, role, position, new Rotation3f(0f, 0f, 0f));
+                            store, role, null, position, new Rotation3f(0f, 0f, 0f));
                     if (spawned == null || spawned.first() == null) continue;
                     Ref<EntityStore> summonRef = spawned.first();
                     CoreEffects.trackDemoEntity(ctx, summonRef);

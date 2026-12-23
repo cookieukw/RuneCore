@@ -1,0 +1,32 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Summoned_Ally",
+  "Modify": {
+    "Appearance": "Kweebec_Sapling_Razorleaf",
+    "MaxHealth": 105,
+    "FlockArray": [
+      "RuneCore_Summon_Kweebec"
+    ],
+    "Attack": "Root_NPC_Attack_Melee",
+    "AttackDistance": 3.0,
+    "DesiredAttackDistanceRange": [
+      1.8,
+      2.5
+    ],
+    "CombatBehaviorDistance": 5,
+    "TargetRange": 4,
+    "MaxSpeed": 8,
+    "RunThreshold": 0.3,
+    "ViewRange": 12,
+    "HearingRange": 10,
+    "AlertedRange": 18,
+    "BreathesInWater": true,
+    "Weapons": [
+      "Weapon_Spear_Leaf"
+    ],
+    "OffHand": [],
+    "DefaultHotbarSlot": 0,
+    "DefaultOffHandSlot": -1,
+    "NameTranslationKey": "server.npcRoles.Kweebec_Razorleaf.name"
+  }
+}
