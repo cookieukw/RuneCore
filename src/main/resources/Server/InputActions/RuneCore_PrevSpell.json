@@ -1,0 +1,5 @@
+{
+  "Name": "server.runecore.input.prevSpell.name",
+  "Description": "server.runecore.input.prevSpell.description",
+  "Keycode": "LeftBracket"
+}

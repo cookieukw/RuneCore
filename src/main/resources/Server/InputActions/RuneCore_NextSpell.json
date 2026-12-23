@@ -1,0 +1,5 @@
+{
+  "Name": "server.runecore.input.nextSpell.name",
+  "Description": "server.runecore.input.nextSpell.description",
+  "Keycode": "RightBracket"
+}

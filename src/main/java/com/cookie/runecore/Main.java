@@ -40,6 +40,10 @@ import com.cookie.runemagic.SwitchSpellCommand;
 import com.cookie.runecore.commands.CustomTimeCommand;
 import com.cookie.runecore.commands.GrimoireCommand;
 import com.cookie.runecore.commands.GrimoireDemoAccess;
+import com.cookie.runecore.commands.HudStatusCommand;
+import com.cookie.runecore.commands.InventoryCommand;
+import com.cookie.runecore.commands.UiModeCommand;
+import com.cookie.runecore.systems.InventoryInputListener;
 import com.cookie.runecore.commands.RuneCommand;
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.system.RuneCore;
@@ -143,6 +147,9 @@ public class Main extends JavaPlugin {
         this.getCommandRegistry().registerCommand(new SwitchSpellCommand());
         this.getCommandRegistry().registerCommand(new GrimoireCommand());
         this.getCommandRegistry().registerCommand(new RuneCommand());
+        this.getCommandRegistry().registerCommand(new HudStatusCommand());
+        this.getCommandRegistry().registerCommand(new InventoryCommand());
+        this.getCommandRegistry().registerCommand(new UiModeCommand());
 
         // Register custom player data component
         PlayerDataComponent.TYPE = this.getEntityStoreRegistry().registerComponent(
@@ -158,6 +165,7 @@ public class Main extends JavaPlugin {
         this.getEntityStoreRegistry().registerSystem(new PassiveRuneSystem());
         new PotionListener(this.getEventRegistry(), potionHitSystem.getPlayerPotions());
         new RuneCoreHudManager(this.getEventRegistry());
+        new InventoryInputListener(this.getEventRegistry());
         new CastListener(this.getEventRegistry());
         this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, event -> {
             com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> playerEntity =
