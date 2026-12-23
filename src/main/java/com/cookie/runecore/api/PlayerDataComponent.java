@@ -32,6 +32,7 @@ public class PlayerDataComponent implements Component<EntityStore> {
     private boolean glowing = false;
     private boolean nightVision = false;
     private boolean customUiEnabled = true;
+    private boolean customUiChosen = false;
 
     public PlayerDataComponent() {
     }
@@ -81,6 +82,10 @@ public class PlayerDataComponent implements Component<EntityStore> {
             .append(new KeyedCodec<Boolean>("CustomUiEnabled", Codec.BOOLEAN),
                     (c, v) -> c.customUiEnabled = v == null || v,
                     c -> c.customUiEnabled)
+            .add()
+            .append(new KeyedCodec<Boolean>("CustomUiChosen", Codec.BOOLEAN),
+                    (c, v) -> c.customUiChosen = Boolean.TRUE.equals(v),
+                    c -> c.customUiChosen)
             .add()
             .afterDecode(PlayerDataComponent::migrateLegacySelection)
             .build();
@@ -196,6 +201,10 @@ public class PlayerDataComponent implements Component<EntityStore> {
     public boolean isCustomUiEnabled() { return customUiEnabled; }
     public void setCustomUiEnabled(boolean customUiEnabled) { this.customUiEnabled = customUiEnabled; }
 
+    /** Whether the player already answered the UI choice prompt at least once. */
+    public boolean isCustomUiChosen() { return customUiChosen; }
+    public void setCustomUiChosen(boolean customUiChosen) { this.customUiChosen = customUiChosen; }
+
     @Nonnull
     @Override
     public Component<EntityStore> clone() {
@@ -217,6 +226,7 @@ public class PlayerDataComponent implements Component<EntityStore> {
         clone.glowing = this.glowing;
         clone.nightVision = this.nightVision;
         clone.customUiEnabled = this.customUiEnabled;
+        clone.customUiChosen = this.customUiChosen;
         return clone;
     }
 }

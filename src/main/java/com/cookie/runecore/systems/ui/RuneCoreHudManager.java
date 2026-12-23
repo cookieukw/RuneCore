@@ -45,6 +45,7 @@ import com.cookie.runecore.system.RuneCore;
 import com.cookie.runemagic.GrimoireUnlocks;
 import com.cookie.runecore.systems.GrimoireDemoService;
 import com.cookie.runecore.pages.InventoryConceptPage;
+import com.cookie.runecore.pages.UiChoicePage;
 import java.util.logging.Logger;
 
 public class RuneCoreHudManager {
@@ -127,6 +128,7 @@ public class RuneCoreHudManager {
         if (!customUiEnabled) {
             LOG.info("[RuneCore-HUD] Base game UI saved for " + playerRef.getUuid() + "; custom HUD not started");
             sendWelcomeNotice(playerRef, false);
+            maybeShowUiChoice(entityRef, store, playerRef, pref);
             return;
         }
 
@@ -141,6 +143,29 @@ public class RuneCoreHudManager {
         hud.show();
         LOG.info("[RuneCore-HUD] Custom HUD sent for " + playerRef.getUuid());
         sendWelcomeNotice(playerRef, true);
+        maybeShowUiChoice(entityRef, store, playerRef, pref);
+    }
+
+    /** Opens the first-join UI choice prompt until the player picks an option (ESC asks again later). */
+    private static void maybeShowUiChoice(Ref<EntityStore> ref, Store<EntityStore> store,
+                                          PlayerRef playerRef, PlayerDataComponent pref) {
+        if (pref != null && pref.isCustomUiChosen()) return;
+        try {
+            World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+            if (world == null) return;
+            world.execute(() -> {
+                try {
+                    if (ref == null || !ref.isValid()) return;
+                    Player player = store.getComponent(ref, Player.getComponentType());
+                    if (player == null || player.getPageManager() == null) return;
+                    player.getPageManager().openCustomPage(ref, store, new UiChoicePage(playerRef));
+                } catch (RuntimeException | LinkageError e) {
+                    LOG.fine("[RuneCore-HUD] UI choice prompt failed: " + e);
+                }
+            });
+        } catch (RuntimeException | LinkageError e) {
+            LOG.fine("[RuneCore-HUD] could not schedule UI choice prompt: " + e);
+        }
     }
 
     private static final HudComponent[] REPLACED_HUD_COMPONENTS = {

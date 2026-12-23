@@ -185,3 +185,13 @@ ui.mode.status.base = Current UI: base game (saved). Use /rcui mod to enable Run
 ui.mode.status.mod = Current UI: RuneCore (saved). Use /rcui base to restore the base game UI.
 ui.mode.inventory_disabled = RuneCore inventory disabled (base UI active). Use /rcui mod to enable it.
 ui.mode.unknown = Usage: /rcui <base|mod|status>
+
+# Prompt de escolha de UI na entrada do mundo
+ui.choice.title = RuneCore — Choose your UI
+ui.choice.body = You can use the RuneCore custom UI (new HUD and concept inventory) or keep the base Hytale UI.
+
+Notice: the RuneCore inventory is an experiment and does NOT replace the common inventory — TAB still opens the game inventory. To test it use /rcinv or rebind the RuneCore_OpenInventory key in Controls settings.
+
+You can change this later with /rcui base or /rcui mod.
+ui.choice.use_mod = Use RuneCore UI
+ui.choice.use_base = Keep base Hytale UI

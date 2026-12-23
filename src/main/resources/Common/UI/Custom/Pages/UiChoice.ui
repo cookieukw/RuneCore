@@ -1,0 +1,79 @@
+// Prompt exibido ao entrar no mundo quando o jogador ainda não escolheu entre a UI do RuneCore e a padrão.
+@ChoiceTitle = LabelStyle(
+  FontName: "Secondary",
+  FontSize: 22,
+  RenderBold: true,
+  RenderUppercase: true,
+  LetterSpacing: 1.5,
+  TextColor: #FFE08A,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@ChoiceBody = LabelStyle(
+  FontSize: 14,
+  TextColor: #E8E4DC,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  Wrap: true
+);
+
+@ChoiceButton = ButtonStyle(
+  Default: (Background: #1D1E23(0.88)),
+  Hovered: (Background: #3A3220(0.95)),
+  Pressed: (Background: #15161A(0.95))
+);
+
+@ChoiceButtonLabel = LabelStyle(
+  FontSize: 14,
+  RenderBold: true,
+  RenderUppercase: true,
+  TextColor: #E8E4DC,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+Group {
+  Anchor: (Full: 0);
+  Background: #08090B(0.45);
+  LayoutMode: CenterMiddle;
+
+  Group #ChoicePanel {
+    Anchor: (Width: 700, Height: 390);
+    Background: (TexturePath: "Inventory/InvPanelPatch.png", Border: 16);
+
+    Label #ChoiceTitle {
+      Anchor: (Left: 28, Right: 28, Top: 22, Height: 36);
+      Style: @ChoiceTitle;
+      Text: "";
+    }
+
+    Label #ChoiceBody {
+      Anchor: (Left: 36, Right: 36, Top: 74, Height: 168);
+      Style: @ChoiceBody;
+      Text: "";
+    }
+
+    Button #UseModButton {
+      Anchor: (Left: 40, Bottom: 44, Width: 296, Height: 48);
+      Style: @ChoiceButton;
+      Label #UseModLabel {
+        HitTestVisible: false;
+        Anchor: (Full: 0);
+        Style: @ChoiceButtonLabel;
+        Text: "";
+      }
+    }
+
+    Button #UseBaseButton {
+      Anchor: (Right: 40, Bottom: 44, Width: 296, Height: 48);
+      Style: @ChoiceButton;
+      Label #UseBaseLabel {
+        HitTestVisible: false;
+        Anchor: (Full: 0);
+        Style: @ChoiceButtonLabel;
+        Text: "";
+      }
+    }
+  }
+}
