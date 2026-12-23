@@ -41,16 +41,15 @@ public class SwitchSpellCommand extends AbstractCommand {
         PlayerDataComponent data = store.getComponent(playerEntityRef, PlayerDataComponent.TYPE);
         if (player == null || data == null) return CompletableFuture.completedFuture(null);
 
-        ItemStack held = InventoryComponent.getItemInHand(store, playerEntityRef);
-        String itemId = held != null && !held.isEmpty() ? held.getItemId() : null;
-        List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
+        List<String> spells = GrimoireUnlocks.availableSpells(store, playerEntityRef, data);
         if (spells.isEmpty()) {
-            player.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
+            player.sendMessage(Message.translation("runecore.grimoire.no_unlocked"));
             return CompletableFuture.completedFuture(null);
         }
 
         int newIndex = GrimoireSpellState.selectNext(data, spells.size());
         if (newIndex < 0) return CompletableFuture.completedFuture(null);
+        data.setSelectedSpellId(spells.get(newIndex));
         GrimoireFeedback.sendSelected(player, spells, newIndex);
 
         return CompletableFuture.completedFuture(null);

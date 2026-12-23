@@ -8,6 +8,7 @@ import com.cookie.runecore.system.RuneCore;
 import com.cookie.runemagic.GrimoireFeedback;
 import com.cookie.runemagic.GrimoireSelection;
 import com.cookie.runemagic.GrimoireSpellState;
+import com.cookie.runemagic.GrimoireUnlocks;
 import com.cookie.runemagic.SpellArgumentTypes;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -78,27 +79,38 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             return;
         }
 
-        List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
-        if (spells.isEmpty()) {
-            playerRef.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
-            return;
-        }
-
         PlayerDataComponent data = store.getComponent(ref, PlayerDataComponent.TYPE);
         if (data == null) {
             data = store.ensureAndGetComponent(ref, PlayerDataComponent.TYPE);
         }
-        if (itemId != null) data.setActiveGrimoireId(itemId);
 
-        boolean hasSelection = GrimoireSpellState.hasSelection(data);
-        int activeIndex = GrimoireSpellState.selectedIndex(data, spells.size());
+        if ("absorb".equals(action)) {
+            handleAbsorb(playerRef, store, ref, data);
+            return;
+        }
+
+        List<String> heldSpells = RuneCore.get().getGrimoireSpells(itemId);
+        List<String> spells = !heldSpells.isEmpty() ? heldSpells : GrimoireUnlocks.unlockedSpells(data);
+        if (spells.isEmpty()) {
+            playerRef.sendMessage(Message.translation(heldSpells.isEmpty()
+                    ? "runecore.grimoire.no_unlocked"
+                    : "runecore.grimoire.no_grimoire"));
+            return;
+        }
+        String bookItemId = heldSpells.isEmpty() ? null : itemId;
+        if (bookItemId != null) data.setActiveGrimoireId(bookItemId);
+
+        int activeIndex = spells.indexOf(data.getSelectedSpellId());
+        if (activeIndex < 0) activeIndex = GrimoireSpellState.selectedIndex(data, spells.size());
+        if (activeIndex >= spells.size()) activeIndex = -1;
+        boolean hasSelection = activeIndex >= 0;
 
         switch (action) {
             case "list" -> {
                 if (route.textOnly()) {
                     showList(playerRef, spells, activeIndex, query);
                 } else {
-                    openSelector(playerRef, ref, store, itemId, spells);
+                    openSelector(playerRef, ref, store, bookItemId, spells);
                 }
             }
             case "search" -> {
@@ -110,7 +122,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             }
             case "select" -> {
                 if (query == null || query.isBlank()) {
-                    openSelector(playerRef, ref, store, itemId, spells);
+                    openSelector(playerRef, ref, store, bookItemId, spells);
                     return;
                 }
                 select(playerRef, data, spells, query);
@@ -128,6 +140,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                     playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
                     return;
                 }
+                data.setSelectedSpellId(spells.get(next));
                 sendSelected(playerRef, spells, next);
             }
             case "prev", "previous" -> {
@@ -136,6 +149,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
                     playerRef.sendMessage(Message.translation(GrimoireSpellState.NO_SELECTION_KEY));
                     return;
                 }
+                data.setSelectedSpellId(spells.get(prev));
                 sendSelected(playerRef, spells, prev);
             }
             default -> {
@@ -187,6 +201,26 @@ public class GrimoireCommand extends AbstractPlayerCommand {
             value = value.substring(0, value.length() - 1).trim();
         }
         return value;
+    }
+
+    private void handleAbsorb(PlayerRef playerRef, Store<EntityStore> store, Ref<EntityStore> ref,
+                              PlayerDataComponent data) {
+        GrimoireUnlocks.AbsorbResult result = GrimoireUnlocks.absorbHeld(store, ref, data);
+        switch (result.status()) {
+            case ABSORBED -> {
+                playerRef.sendMessage(Message.translation("runecore.grimoire.absorbed")
+                        .param("grimoire", result.itemId() == null ? "" : result.itemId()));
+                if (result.spellId() != null) {
+                    List<String> unlocked = GrimoireUnlocks.unlockedSpells(data);
+                    int index = unlocked.indexOf(result.spellId());
+                    if (index >= 0) GrimoireFeedback.sendSelected(playerRef, unlocked, index);
+                }
+            }
+            case ALREADY_UNLOCKED -> playerRef.sendMessage(Message.translation("runecore.grimoire.already_unlocked")
+                    .param("grimoire", result.itemId() == null ? "" : result.itemId()));
+            case NO_GRIMOIRE -> playerRef.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
+            case EMPTY -> sendUsage(playerRef);
+        }
     }
 
     private void openSelector(PlayerRef playerRef, Ref<EntityStore> ref, Store<EntityStore> store,
@@ -317,7 +351,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
 
     private static boolean isKnownAction(String action) {
         return switch (action) {
-            case "list", "search", "select", "current", "next", "prev", "previous", "demo" -> true;
+            case "list", "search", "select", "current", "next", "prev", "previous", "demo", "absorb" -> true;
             default -> false;
         };
     }
@@ -354,7 +388,7 @@ public class GrimoireCommand extends AbstractPlayerCommand {
         GrimoireSelection.Result result = GrimoireSelection.resolve(spells, input);
         switch (result.status()) {
             case OK -> {
-                data.setActiveSpellIndex(result.index());
+                GrimoireSpellState.selectSpell(data, spells, result.index());
                 sendSelected(playerRef, spells, result.index());
             }
             case EMPTY_QUERY -> sendUsage(playerRef);

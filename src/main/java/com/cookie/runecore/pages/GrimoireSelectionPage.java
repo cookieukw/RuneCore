@@ -3,6 +3,7 @@ package com.cookie.runecore.pages;
 import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runemagic.GrimoireFeedback;
 import com.cookie.runemagic.GrimoireSpellState;
+import com.cookie.runemagic.GrimoireUnlocks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -51,11 +52,18 @@ public class GrimoireSelectionPage extends InteractiveCustomUIPage<GrimoireSelec
                       @Nonnull UIEventBuilder events,
                       @Nonnull Store<EntityStore> store) {
         builder.append(PAGE_UI);
-        builder.set("#PageTitle.Text", tr("runecore.grimoire.ui.title"));
-        builder.set("#Hint.Text", tr("runecore.grimoire.ui.hint"));
-        builder.set("#DoneButton.Text", tr("runecore.grimoire.ui.close"));
+        builder.set("#PageTitle.Text", UiText.tr(playerRef, "runecore.grimoire.ui.title"));
+        builder.set("#Hint.Text", UiText.tr(playerRef, "runecore.grimoire.ui.hint"));
+        builder.set("#DoneButton.Text", UiText.tr(playerRef, "runecore.grimoire.ui.close"));
         events.addEventBinding(CustomUIEventBindingType.Activating, "#DoneButton",
                 EventData.of("Action", "close"));
+        boolean canAbsorb = itemId != null;
+        builder.set("#AbsorbButton.Visible", canAbsorb);
+        builder.set("#AbsorbButton.Text", UiText.tr(playerRef, "runecore.grimoire.ui.absorb"));
+        if (canAbsorb) {
+            events.addEventBinding(CustomUIEventBindingType.Activating, "#AbsorbButton",
+                    EventData.of("Action", "absorb"));
+        }
 
         PlayerDataComponent data = store.getComponent(ref, PlayerDataComponent.TYPE);
         int selectedIndex = GrimoireSpellState.selectedIndex(data, spells.size());
@@ -65,14 +73,13 @@ public class GrimoireSelectionPage extends InteractiveCustomUIPage<GrimoireSelec
             String spellId = spells.get(i);
             String row = "#SpellList[" + i + "]";
             builder.append("#SpellList", ROW_UI);
-            builder.set(row + " #Index.Text", Message.translation("runecore.grimoire.ui.index")
-                    .param("index", i + 1));
-            builder.set(row + " #SpellName.Text", Message.raw(spellId));
+            builder.set(row + " #Index.Text", UiText.tr(playerRef, "runecore.grimoire.ui.index", "index", i + 1));
+            builder.set(row + " #SpellName.Text", spellId);
             var spell = com.cookie.runecore.system.RuneCore.get().getSpell(spellId);
-            builder.set(row + " #Mana.Text", Message.translation("runecore.grimoire.ui.mana")
-                    .param("mana", GrimoireFeedback.manaCost(spell)));
-            builder.set(row + " #Cooldown.Text", Message.translation("runecore.grimoire.ui.cooldown")
-                    .param("cooldown", GrimoireFeedback.cooldownText(spell)));
+            builder.set(row + " #Mana.Text", UiText.tr(playerRef, "runecore.grimoire.ui.mana",
+                    "mana", GrimoireFeedback.manaCost(spell)));
+            builder.set(row + " #Cooldown.Text", UiText.tr(playerRef, "runecore.grimoire.ui.cooldown",
+                    "cooldown", GrimoireFeedback.cooldownText(spell)));
             events.addEventBinding(CustomUIEventBindingType.Activating, row,
                     EventData.of("Index", String.valueOf(i)));
         }
@@ -89,6 +96,23 @@ public class GrimoireSelectionPage extends InteractiveCustomUIPage<GrimoireSelec
                 close();
                 return;
             }
+            if ("absorb".equalsIgnoreCase(event.action)) {
+                PlayerDataComponent data = store.getComponent(ref, PlayerDataComponent.TYPE);
+                if (data == null) data = store.ensureAndGetComponent(ref, PlayerDataComponent.TYPE);
+                GrimoireUnlocks.AbsorbResult result = GrimoireUnlocks.absorbHeld(store, ref, data);
+                switch (result.status()) {
+                    case ABSORBED -> {
+                        playerRef.sendMessage(Message.translation("runecore.grimoire.absorbed")
+                                .param("grimoire", result.itemId() == null ? "" : result.itemId()));
+                        close();
+                    }
+                    case ALREADY_UNLOCKED -> playerRef.sendMessage(Message.translation("runecore.grimoire.already_unlocked")
+                            .param("grimoire", result.itemId() == null ? "" : result.itemId()));
+                    case NO_GRIMOIRE -> playerRef.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
+                    case EMPTY -> playerRef.sendMessage(Message.translation("runecore.grimoire.usage"));
+                }
+                return;
+            }
         }
         if (event.index == null || event.index.isBlank()) return;
         int index;
@@ -101,7 +125,7 @@ public class GrimoireSelectionPage extends InteractiveCustomUIPage<GrimoireSelec
         if (data == null) {
             data = store.ensureAndGetComponent(ref, PlayerDataComponent.TYPE);
         }
-        if (!GrimoireSpellState.selectIndex(data, index, spells.size())) return;
+        if (!GrimoireSpellState.selectSpell(data, spells, index)) return;
         if (itemId != null) data.setActiveGrimoireId(itemId);
         GrimoireFeedback.sendSelected(playerRef, spells, index);
 
@@ -113,26 +137,23 @@ public class GrimoireSelectionPage extends InteractiveCustomUIPage<GrimoireSelec
 
     private void applySelectionState(UICommandBuilder builder, int selectedIndex) {
         if (selectedIndex >= 0 && selectedIndex < spells.size()) {
-            builder.set("#CurrentSelection.Text", Message.translation("runecore.grimoire.ui.current_selected")
-                    .param("spell", spells.get(selectedIndex))
-                    .param("index", selectedIndex + 1)
-                    .param("total", spells.size()));
+            builder.set("#CurrentSelection.Text", UiText.tr(playerRef, "runecore.grimoire.ui.current_selected",
+                    "spell", spells.get(selectedIndex),
+                    "index", selectedIndex + 1,
+                    "total", spells.size()));
         } else {
-            builder.set("#CurrentSelection.Text", tr("runecore.grimoire.ui.current_none"));
+            builder.set("#CurrentSelection.Text", UiText.tr(playerRef, "runecore.grimoire.ui.current_none"));
         }
         for (int i = 0; i < spells.size(); i++) {
             String row = "#SpellList[" + i + "]";
             boolean selected = i == selectedIndex;
             builder.set(row + ".Style", selected ? SELECTED_ROW_STYLE : DEFAULT_ROW_STYLE);
-            builder.set(row + " #Action.Text", tr(selected
+            builder.set(row + " #Action.Text", UiText.tr(playerRef, selected
                     ? "runecore.grimoire.ui.selected"
                     : "runecore.grimoire.ui.select"));
         }
     }
 
-    private static Message tr(String key) {
-        return Message.translation(key);
-    }
 
     /** Event payload sent by the selector's row and close button bindings. */
     public static final class PageEvent {

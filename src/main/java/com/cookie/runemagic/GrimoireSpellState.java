@@ -27,9 +27,21 @@ public final class GrimoireSpellState {
 
     /** Selected spell id or null when this player has not chosen a spell yet. */
     public static String selectedSpellId(PlayerDataComponent data, List<String> spells) {
-        if (spells == null || spells.isEmpty()) return null;
+        if (data == null || spells == null || spells.isEmpty()) return null;
+        String explicitId = data.getSelectedSpellId();
+        if (explicitId != null && spells.contains(explicitId)) {
+            return explicitId;
+        }
         int index = selectedIndex(data, spells.size());
         return index < 0 ? null : spells.get(index);
+    }
+
+    /** Persists both the index (legacy/selector) and the canonical spell id. */
+    public static boolean selectSpell(PlayerDataComponent data, List<String> spells, int index) {
+        if (data == null || spells == null || index < 0 || index >= spells.size()) return false;
+        data.setActiveSpellIndex(index);
+        data.setSelectedSpellId(spells.get(index));
+        return true;
     }
 
     /** Validates and persists an explicit selection, used by commands and the visual selector. */

@@ -20,6 +20,8 @@ public class PlayerDataComponent implements Component<EntityStore> {
     private String activeGrimoireId = null;
     private int activeSpellIndex = 0;
     private boolean explicitSpellSelection = false;
+    private String selectedSpellId = null;
+    private String[] unlockedGrimoires = new String[0];
     private boolean frozen = false;
     private float frozenRotX = 0.0f;
     private float frozenRotY = 0.0f;
@@ -29,6 +31,7 @@ public class PlayerDataComponent implements Component<EntityStore> {
     private boolean blinded = false;
     private boolean glowing = false;
     private boolean nightVision = false;
+    private boolean customUiEnabled = true;
 
     public PlayerDataComponent() {
     }
@@ -49,6 +52,14 @@ public class PlayerDataComponent implements Component<EntityStore> {
                     (c, v) -> c.explicitSpellSelection = Boolean.TRUE.equals(v),
                     c -> c.explicitSpellSelection)
             .add()
+            .append(new KeyedCodec<String>("SelectedSpellId", Codec.STRING),
+                    (c, v) -> c.selectedSpellId = v,
+                    c -> c.selectedSpellId)
+            .add()
+            .append(new KeyedCodec<String[]>("UnlockedGrimoires", Codec.STRING_ARRAY),
+                    (c, v) -> c.unlockedGrimoires = v == null ? new String[0] : v,
+                    c -> c.unlockedGrimoires)
+            .add()
             .append(new KeyedCodec<Boolean>("Frozen", Codec.BOOLEAN), (c, v) -> c.frozen = v, c -> c.frozen)
             .add()
             .append(new KeyedCodec<Float>("FrozenRotX", Codec.FLOAT), (c, v) -> c.frozenRotX = v, c -> c.frozenRotX)
@@ -66,6 +77,10 @@ public class PlayerDataComponent implements Component<EntityStore> {
             .append(new KeyedCodec<Boolean>("Glowing", Codec.BOOLEAN), (c, v) -> c.glowing = v, c -> c.glowing)
             .add()
             .append(new KeyedCodec<Boolean>("NightVision", Codec.BOOLEAN), (c, v) -> c.nightVision = v, c -> c.nightVision)
+            .add()
+            .append(new KeyedCodec<Boolean>("CustomUiEnabled", Codec.BOOLEAN),
+                    (c, v) -> c.customUiEnabled = v == null || v,
+                    c -> c.customUiEnabled)
             .add()
             .afterDecode(PlayerDataComponent::migrateLegacySelection)
             .build();
@@ -117,6 +132,24 @@ public class PlayerDataComponent implements Component<EntityStore> {
         return explicitSpellSelection;
     }
 
+    /** Last explicitly selected spell id (shared between held grimoires and unlocked spellbooks). */
+    public String getSelectedSpellId() {
+        return selectedSpellId;
+    }
+
+    public void setSelectedSpellId(String selectedSpellId) {
+        this.selectedSpellId = selectedSpellId;
+    }
+
+    /** Item ids of grimoires permanently absorbed by the player. */
+    public String[] getUnlockedGrimoires() {
+        return unlockedGrimoires == null ? new String[0] : unlockedGrimoires;
+    }
+
+    public void setUnlockedGrimoires(String[] unlockedGrimoires) {
+        this.unlockedGrimoires = unlockedGrimoires == null ? new String[0] : unlockedGrimoires;
+    }
+
     public void setActiveSpellIndex(int index) {
         this.activeSpellIndex = index;
         this.explicitSpellSelection = index >= 0;
@@ -159,6 +192,10 @@ public class PlayerDataComponent implements Component<EntityStore> {
     public boolean isNightVision() { return nightVision; }
     public void setNightVision(boolean nightVision) { this.nightVision = nightVision; }
 
+    /** Whether the player wants the RuneCore custom HUD/inventory UI instead of the base game UI. */
+    public boolean isCustomUiEnabled() { return customUiEnabled; }
+    public void setCustomUiEnabled(boolean customUiEnabled) { this.customUiEnabled = customUiEnabled; }
+
     @Nonnull
     @Override
     public Component<EntityStore> clone() {
@@ -168,6 +205,8 @@ public class PlayerDataComponent implements Component<EntityStore> {
         clone.activeGrimoireId = this.activeGrimoireId;
         clone.activeSpellIndex = this.activeSpellIndex;
         clone.explicitSpellSelection = this.explicitSpellSelection;
+        clone.selectedSpellId = this.selectedSpellId;
+        clone.unlockedGrimoires = this.unlockedGrimoires == null ? new String[0] : this.unlockedGrimoires.clone();
         clone.frozen = this.frozen;
         clone.frozenRotX = this.frozenRotX;
         clone.frozenRotY = this.frozenRotY;
@@ -177,6 +216,7 @@ public class PlayerDataComponent implements Component<EntityStore> {
         clone.blinded = this.blinded;
         clone.glowing = this.glowing;
         clone.nightVision = this.nightVision;
+        clone.customUiEnabled = this.customUiEnabled;
         return clone;
     }
 }

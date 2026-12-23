@@ -6,7 +6,9 @@ import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
 import com.cookie.runecore.api.SpellTargeting;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runemagic.GrimoireFeedback;
 import com.cookie.runemagic.GrimoireSpellState;
+import com.cookie.runemagic.GrimoireUnlocks;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -26,9 +28,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Native interaction used by {@code RuneCore_Grimoire}. Mirrors the MagicListener cast flow but
- * runs inside an InteractionContext, which gives projectile spells access to the world
- * CommandBuffer needed by {@code ProjectileModule.spawnProjectile}.
+ * Native interaction used by every RuneCore grimoire item. Normal right-click absorbs the held
+ * grimoire into the player's unlocked spellbook. During {@code /grimoire demo} it keeps the
+ * legacy native cast path, which provides the world CommandBuffer for projectile spells.
  */
 public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
 
@@ -78,6 +80,34 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
         if (held != null && !held.isEmpty() && held.getItemId() != null) {
             itemId = held.getItemId();
         }
+        UUID playerId = playerRef.getUuid();
+        GrimoireDemoService demos = GrimoireDemoService.getInstance();
+        String demoSpellId = demos.currentSpellId(playerId);
+
+        // Normal use of a grimoire is absorption. /grimoire demo keeps the casting path so
+        // administrators can still cycle through and cast every spell with a book in hand.
+        if (demoSpellId == null) {
+            // Never mutate the Store from inside an interaction tick ("Store is currently
+            // processing!"): defer absorption to the next world task.
+            context.getState().state = InteractionState.Finished;
+            final Ref<EntityStore> absorbRef = casterRef;
+            final PlayerRef absorbPlayer = playerRef;
+            World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+            if (world != null) {
+                world.execute(() -> {
+                    if (!absorbRef.isValid()) return;
+                    Store<EntityStore> currentStore = absorbRef.getStore();
+                    if (currentStore == null) return;
+                    PlayerDataComponent currentData = currentStore.getComponent(absorbRef, PlayerDataComponent.TYPE);
+                    if (currentData == null) {
+                        currentData = currentStore.ensureAndGetComponent(absorbRef, PlayerDataComponent.TYPE);
+                    }
+                    absorbGrimoire(absorbPlayer, currentStore, absorbRef, currentData);
+                });
+            }
+            return;
+        }
+
         List<String> spells = RuneCore.get().getGrimoireSpells(itemId);
         if (spells.isEmpty()) {
             spells = RuneCore.get().getGrimoireSpells("runecore_grimoire");
@@ -87,10 +117,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        UUID playerId = playerRef.getUuid();
-        GrimoireDemoService demos = GrimoireDemoService.getInstance();
-        String demoSpellId = demos.currentSpellId(playerId);
-        boolean demoCast = demoSpellId != null;
+        boolean demoCast = true;
         if (demoCast && !demos.canCast(playerId)) {
             demos.sendCastLimit(playerRef, playerId);
             context.getState().state = InteractionState.Failed;
@@ -149,6 +176,28 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             demos.sendCastFeedback(playerRef, playerId);
         } else {
             playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
+        }
+    }
+
+    private static void absorbGrimoire(@Nonnull PlayerRef playerRef,
+                                       @Nonnull Store<EntityStore> store,
+                                       @Nonnull Ref<EntityStore> casterRef,
+                                       @Nonnull PlayerDataComponent data) {
+        GrimoireUnlocks.AbsorbResult absorb = GrimoireUnlocks.absorbHeld(store, casterRef, data);
+        switch (absorb.status()) {
+            case ABSORBED -> {
+                playerRef.sendMessage(Message.translation("runecore.grimoire.absorbed")
+                        .param("grimoire", absorb.itemId() == null ? "" : absorb.itemId()));
+                if (absorb.spellId() != null) {
+                    List<String> unlocked = GrimoireUnlocks.unlockedSpells(data);
+                    int index = unlocked.indexOf(absorb.spellId());
+                    if (index >= 0) GrimoireFeedback.sendSelected(playerRef, unlocked, index);
+                }
+            }
+            case ALREADY_UNLOCKED -> playerRef.sendMessage(Message.translation("runecore.grimoire.already_unlocked")
+                    .param("grimoire", absorb.itemId() == null ? "" : absorb.itemId()));
+            case NO_GRIMOIRE -> playerRef.sendMessage(Message.translation("runecore.grimoire.no_grimoire"));
+            case EMPTY -> playerRef.sendMessage(Message.translation("runecore.grimoire.usage"));
         }
     }
 }

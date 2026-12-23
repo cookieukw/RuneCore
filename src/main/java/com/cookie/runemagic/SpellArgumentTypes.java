@@ -54,7 +54,7 @@ public final class SpellArgumentTypes {
 
     /** Action picker for {@code /grimoire <action> [query]}. */
     public static final class GrimoireAction extends ArgumentType<String> {
-        private static final String[] ACTIONS = {"list", "search", "select", "current", "next", "prev", "demo"};
+        private static final String[] ACTIONS = {"list", "search", "select", "current", "next", "prev", "absorb", "demo"};
 
         public GrimoireAction() {
             super(Message.translation("runecore.grimoire.arg.action.name"),

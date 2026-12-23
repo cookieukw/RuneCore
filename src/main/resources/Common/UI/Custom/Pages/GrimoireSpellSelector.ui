@@ -37,7 +37,17 @@ $C.@Container {
 
     Group {
       LayoutMode: Center;
-      Anchor: (Top: 10);
+      Anchor: (Top: 8);
+
+      $C.@SecondaryTextButton #AbsorbButton {
+        Anchor: (Width: 260, Height: 34);
+        Text: "";
+      }
+    }
+
+    Group {
+      LayoutMode: Center;
+      Anchor: (Top: 6);
 
       $C.@SecondaryTextButton #DoneButton {
         Anchor: (Width: 220, Height: 34);
