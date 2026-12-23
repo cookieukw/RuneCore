@@ -1,7 +1,7 @@
 # HUD conceitual do RuneCore
 
-> **Crédito de arte:** a HUD/inventário do RuneCore foi baseada no concept art do artista em
-> https://www.artstation.com/artwork/obK2dO. Não é uma cópia 100% idêntica — seguimos os conceitos
+> **Crédito de arte:** a HUD/inventário do RuneCore foi baseada no concept art de **DJ Ostrander**
+> (https://www.artstation.com/artwork/obK2dO). Não é uma cópia 100% idêntica — seguimos os conceitos
 > e dicas deixados nas referências. Todos os assets são feitos do zero (sem recorte, traço ou reuso
 > de pixels da referência).
 
