@@ -41,6 +41,7 @@ NAVY = (18, 32, 51)          # #122033
 NAVY_LIGHT = (28, 48, 72)
 STEEL = (78, 107, 143)       # #4E6B8F
 STEEL_LIGHT = (143, 176, 212)  # #8FB0D4
+ICE = (195, 208, 222)        # #C3D0DE
 GOLD_DARK = (184, 137, 58)   # #B8893A
 GOLD = (230, 180, 80)        # #E6B450
 GOLD_LIGHT = (255, 224, 138)  # #FFE08A
