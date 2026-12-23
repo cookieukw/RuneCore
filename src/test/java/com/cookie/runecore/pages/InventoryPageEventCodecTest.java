@@ -35,4 +35,23 @@ class InventoryPageEventCodecTest {
         assertEquals("SimTale_Calhambeque", field(release, "dragItemStackId"));
         assertEquals(Integer.valueOf(1), field(release, "dragItemStackQuantity"));
     }
+
+    @Test
+    void decodesDroppedAndDragPressPayloadsFromClient() throws Exception {
+        InventoryConceptPage.PageEvent dropped = decode("{\"Action\":\"dropped\",\"Container\":\"storage\",\"Index\":\"\",\"SlotIndex\":6,\"SourceItemGridIndex\":33,\"SourceSlotId\":33,\"SourceInventorySectionId\":-2,\"ItemStackId\":\"SimTale_Calhambeque\",\"ItemStackQuantity\":1,\"PressedMouseButton\":1}");
+        assertEquals("dropped", field(dropped, "action"));
+        assertEquals(Integer.valueOf(6), field(dropped, "slotIndex"));
+        assertEquals(Integer.valueOf(33), field(dropped, "sourceSlotId"));
+        assertEquals(Integer.valueOf(-2), field(dropped, "sourceInventorySectionId"));
+        assertEquals(Integer.valueOf(33), field(dropped, "sourceItemGridIndex"));
+        assertEquals("SimTale_Calhambeque", field(dropped, "itemStackId"));
+        assertEquals(Integer.valueOf(1), field(dropped, "itemStackQuantity"));
+
+        InventoryConceptPage.PageEvent dragPress = decode("{\"Action\":\"dragpress\",\"Container\":\"hotbar\",\"Index\":\"5\",\"SlotIndex\":0,\"DragSourceItemGridIndex\":0,\"DragSourceSlotId\":0,\"DragSourceInventorySectionId\":-1,\"DragItemStackId\":\"Weapon_Sword_Iron\",\"DragItemStackQuantity\":1,\"DragPressedMouseButton\":1}");
+        assertEquals("dragpress", field(dragPress, "action"));
+        assertEquals("5", field(dragPress, "fixedIndex"));
+        assertEquals(Integer.valueOf(-1), field(dragPress, "dragSourceInventorySectionId"));
+        assertEquals(Integer.valueOf(0), field(dragPress, "dragSourceSlotId"));
+        assertEquals(Integer.valueOf(0), field(dragPress, "dragSourceItemGridIndex"));
+    }
 }

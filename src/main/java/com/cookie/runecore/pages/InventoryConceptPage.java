@@ -104,14 +104,26 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     public static final int HOTBAR_SLOTS = 9;
     public static final int ARMOR_SLOTS = 4;
     public static final int UTILITY_SLOTS = 4;
+    /** Synthetic section ids for 1x1 card grids so a native drag identifies its exact slot. */
+    public static final int HOTBAR_CARD_SECTION_BASE = -1001;
+    public static final int UTILITY_ACTIVE_CARD_SECTION = -1100;
+    public static final int TOOL_ACTIVE_CARD_SECTION = -1200;
+
+    /** Section id used by HotbarGrid(1..9) (slot0 0..8). */
+    public static int hotbarCardSection(int slot0) {
+        return HOTBAR_CARD_SECTION_BASE - slot0;
+    }
 
     private ItemStack inspected = ItemStack.EMPTY;
     /** Click-selected slot (for click-to-move/swap), empty when none. */
     private String selectedKey = null;
     private int selectedIndex = -1;
-    /** Origin of an in-progress drag gesture (press on a slot). */
+    /** Origin of an in-progress drag gesture (SlotClickPressWhileDragging). */
     private String dragOriginKey = null;
     private int dragOriginIndex = -1;
+    /** Deduplicates Dropped + SlotClickReleaseWhileDragging emitted for the same drop. */
+    private String lastDropSignature = "";
+    private long lastDropHandledAt = 0L;
     /** Last slot lists sent to the client, keyed by grid selector (command reduction). */
     private final Map<String, String> lastGridState = new HashMap<>();
     private String activeTab = "craft";
@@ -192,8 +204,16 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     private static void bindGrid(UIEventBuilder events, String selector, String container, String fixedIndex) {
         events.addEventBinding(CustomUIEventBindingType.SlotClicking, selector,
                 gridEvent("press", container, fixedIndex), false);
+        events.addEventBinding(CustomUIEventBindingType.SlotClickPressWhileDragging, selector,
+                gridEvent("dragpress", container, fixedIndex), false);
         events.addEventBinding(CustomUIEventBindingType.SlotClickReleaseWhileDragging, selector,
                 gridEvent("release", container, fixedIndex), false);
+        // ModernStorage/CustomInventory show the native drop callback can arrive as Dropped or
+        // SlotMouseDragCompleted depending on the gesture; both must lead to the same move.
+        events.addEventBinding(CustomUIEventBindingType.Dropped, selector,
+                gridEvent("dropped", container, fixedIndex), false);
+        events.addEventBinding(CustomUIEventBindingType.SlotMouseDragCompleted, selector,
+                gridEvent("dragcomplete", container, fixedIndex), false);
         events.addEventBinding(CustomUIEventBindingType.SlotDoubleClicking, selector,
                 gridEvent("double", container, fixedIndex), false);
         events.addEventBinding(CustomUIEventBindingType.DragCancelled, selector,
@@ -266,8 +286,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             return;
         }
         if ("cancel".equals(action)) {
-            dragOriginKey = null;
-            dragOriginIndex = -1;
+            clearSelection();
             return;
         }
         if ("tab".equals(action)) {
@@ -301,12 +320,14 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         ItemContainer container = container(store, ref, key);
         if (container == null) return;
 
-        int index;
         String fixed = event.fixedIndex == null ? "" : event.fixedIndex.trim();
+        int index;
         if (!fixed.isEmpty()) {
             index = resolveIndex(store, ref, key, container, fixed);
         } else if (event.slotIndex != null) {
             index = event.slotIndex;
+        } else if (event.targetSlotIndex != null) {
+            index = event.targetSlotIndex;
         } else if (event.sourceSlotId != null) {
             index = event.sourceSlotId;
         } else if (event.dragSourceSlotId != null) {
@@ -314,11 +335,51 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         } else {
             index = resolveIndex(store, ref, key, container, "-1");
         }
-        if (index < 0 || index >= container.getCapacity()) return;
 
+        if ("dragpress".equals(action)) {
+            // The client sends the drag origin here for real drag gestures (which do not emit
+            // SlotClicking on the source). The grid binding identifies 1x1 hotbar/utility/tool
+            // slots via its fixed Index, so remember it before the drop callback arrives.
+            Integer section = dragSectionId(event);
+            Integer slot = dragSlotId(event);
+            String originKey = key;
+            int originIndex = index;
+            if (section != null && slot != null) {
+                String fromSection = keyForSection(section);
+                if (fromSection != null) {
+                    originKey = fromSection;
+                    if (!(fixed.isEmpty() && sameSectionContainer(fromSection, key))) {
+                        originIndex = slot;
+                    }
+                }
+            }
+            if (originKey != null && !originKey.isEmpty() && originIndex >= 0) {
+                dragOriginKey = originKey;
+                dragOriginIndex = originIndex;
+            }
+            return;
+        }
+        if (index < 0 || index >= container.getCapacity()) {
+            if ("release".equals(action) || "dropped".equals(action) || "dragcomplete".equals(action)) {
+                clearSelection();
+            }
+            return;
+        }
+
+        boolean refresh = true;
         switch (action) {
-            case "press" -> handlePress(store, ref, key, container, index, event);
-            case "release" -> handleRelease(store, ref, key, container, index, event);
+            case "press" -> {
+                boolean changed = handlePress(store, ref, key, container, index, event);
+                if (!changed) {
+                    // Selection-only press: do not rewrite .Slots while a drag may start.
+                    UICommandBuilder update = new UICommandBuilder();
+                    refreshSelection(update);
+                    sendUpdate(update, false);
+                    return;
+                }
+            }
+            case "release", "dropped", "dragcomplete" ->
+                    handleRelease(store, ref, key, container, index, event);
             case "double" -> {
                 handleDoubleClick(store, ref, key, container, index);
                 clearSelection();
@@ -328,14 +389,24 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             }
         }
 
-        UICommandBuilder update = new UICommandBuilder();
-        refreshAll(ref, store, update);
-        sendUpdate(update, false);
+        if (refresh) {
+            UICommandBuilder update = new UICommandBuilder();
+            refreshAll(ref, store, update);
+            sendUpdate(update, false);
+        }
+    }
+
+    private static boolean sameSectionContainer(String container, String sectionKey) {
+        // Fixed 1x1 grids (hotbar diamonds / active utility / active tool) already know the exact
+        // slot through the EventData "Index", so keep it when the section matches the grid key.
+        return sectionKey != null && sectionKey.equals(container);
     }
 
     @Override
     public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
         clearSelection();
+        dragOriginKey = null;
+        dragOriginIndex = -1;
         super.onDismiss(ref, store);
     }
 
@@ -343,76 +414,201 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     // Interactions
     // ------------------------------------------------------------------ //
 
-    private void handlePress(Store<EntityStore> store, Ref<EntityStore> ref,
-                             String key, ItemContainer container, int index, PageEvent event) {
+    /** Returns true when the press changed inventory and the full page needs a refresh. */
+    private boolean handlePress(Store<EntityStore> store, Ref<EntityStore> ref,
+                                String key, ItemContainer container, int index, PageEvent event) {
         dragOriginKey = null;
         dragOriginIndex = -1;
         if (isRightButton(event)) {
             handleRightClick(store, ref, key, container, index);
-            return;
+            return true;
         }
-        handleLeftClick(store, ref, key, container, index);
-        // If this press left the slot selected, it may become the source of a drag.
-        if (key.equals(selectedKey) && index == selectedIndex) {
-            dragOriginKey = key;
-            dragOriginIndex = index;
-        }
+        return handleLeftClick(store, ref, key, container, index);
     }
 
+    /** Resolves the handedness of the native drag gesture and moves the dragged quantity. */
     private void handleRelease(Store<EntityStore> store, Ref<EntityStore> ref,
                                String key, ItemContainer container, int index, PageEvent event) {
-        String srcKey = dragOriginKey;
-        int srcIndex = dragOriginIndex;
-        if (srcKey == null || srcIndex < 0) {
-            // Fallback: use the drag source fields injected by the client.
-            Integer section = event.dragSourceInventorySectionId != null
-                    ? event.dragSourceInventorySectionId : event.sourceInventorySectionId;
-            Integer slot = event.dragSourceSlotId != null ? event.dragSourceSlotId : event.sourceSlotId;
-            if (section != null && slot != null) {
-                srcKey = keyForSection(section);
-                srcIndex = slot;
-            }
-        }
+        String originKey = dragOriginKey;
+        int originIndex = dragOriginIndex;
         dragOriginKey = null;
         dragOriginIndex = -1;
-        if (srcKey == null || srcIndex < 0) return;
-        if (srcKey.equals(key) && srcIndex == index) return;
+        clearSelection();
+
+        Integer section = dragSectionId(event);
+        Integer slot = dragSlotId(event);
+        String srcKey = section == null ? null : keyForSection(section);
+        int srcIndex = slot == null ? -1 : slot;
+
+        // Prefer the origin captured on SlotClickPressWhileDragging for 1x1 fixed grids
+        // (hotbar diamonds, active utility/tool) where the native section slot id can collapse
+        // to 0. For ordinary grids the event's own source fields are authoritative.
+        if (originKey != null && originIndex >= 0) {
+            if (srcKey == null) {
+                srcKey = originKey;
+                srcIndex = originIndex;
+            } else if (originKey.equals(srcKey) && isFixedSlotCard(srcKey)) {
+                srcIndex = originIndex;
+            }
+        }
+        if (srcKey == null || (srcIndex < 0 && !isCardSection(section))) return;
 
         ItemContainer srcContainer = container(store, ref, srcKey);
         if (srcContainer == null) return;
+        if (section != null) {
+            int cardSlot = -1;
+            if (section <= HOTBAR_CARD_SECTION_BASE && section >= HOTBAR_CARD_SECTION_BASE - 8) {
+                cardSlot = HOTBAR_CARD_SECTION_BASE - section;
+            } else if (section == UTILITY_ACTIVE_CARD_SECTION) {
+                cardSlot = resolveIndex(store, ref, UTILITY, srcContainer, "active");
+            } else if (section == TOOL_ACTIVE_CARD_SECTION) {
+                cardSlot = resolveIndex(store, ref, TOOL, srcContainer, "active");
+            }
+            if (cardSlot >= 0 && cardSlot < srcContainer.getCapacity()) srcIndex = cardSlot;
+        }
         ItemStack currentSource = stackAt(srcContainer, srcIndex);
-        // Native ItemGrid drag-and-drop may have already moved the stack. If the source is now
-        // empty or holds a different/partial stack, do not move it a second time.
-        boolean nativeAlreadyMoved = currentSource.isEmpty()
-                || (event.dragItemStackId != null && currentSource.getItemId() != null
-                    && !event.dragItemStackId.equals(currentSource.getItemId()));
-        if (nativeAlreadyMoved) {
-            inspected = stackAt(container, index);
-            clearSelection();
+        String dragItemId = dragItemId(event);
+        int dragQuantity = dragQuantity(event);
+        String rawSignature = srcKey + ":" + srcIndex + ">" + key + ":" + index
+                + ":" + dragItemId + "x" + dragQuantity;
+        if (rawSignature.equals(lastDropSignature)
+                && System.currentTimeMillis() - lastDropHandledAt < 400L) {
             return;
         }
-        if (event.dragItemStackQuantity != null && event.dragItemStackQuantity > 0
-                && currentSource.getQuantity() < event.dragItemStackQuantity) {
+        if (currentSource.isEmpty()
+                || (dragItemId != null && currentSource.getItemId() != null
+                    && !dragItemId.equals(currentSource.getItemId()))) {
+            int matched = uniqueMatchingSlot(srcContainer, dragItemId, dragQuantity);
+            if (matched >= 0) {
+                srcIndex = matched;
+                currentSource = stackAt(srcContainer, matched);
+            }
+        }
+        if (currentSource.isEmpty()) {
+            LOG.warning("[RuneCore-Inv] drag drop ignored: source empty section=" + section
+                    + " slot=" + slot + " item=" + dragItemId);
             inspected = stackAt(container, index);
-            clearSelection();
+            return;
+        }
+        if (srcKey.equals(key) && srcIndex == index) {
+            inspected = currentSource;
             return;
         }
 
         int dstIndex = index;
         if (ARMOR.equals(key)) {
             int armorSlot = armorSlotFor(currentSource);
-            if (armorSlot < 0) {
-                clearSelection();
-                return;
-            }
+            if (armorSlot < 0) return;
             dstIndex = armorSlot;
         }
-        ItemStack result = moveOrSwap(store, ref, srcKey, srcIndex, key, dstIndex);
+
+        lastDropSignature = rawSignature;
+        lastDropHandledAt = System.currentTimeMillis();
+        ItemStack result;
+        if (dragQuantity > 0 && dragQuantity < currentSource.getQuantity()) {
+            result = moveQuantity(store, ref, srcKey, srcIndex, key, dstIndex, dragQuantity);
+        } else {
+            result = moveOrSwap(store, ref, srcKey, srcIndex, key, dstIndex);
+        }
         inspected = result == null || result.isEmpty() ? currentSource : result;
-        clearSelection();
     }
 
-    private static String keyForSection(int sectionId) {
+    private static Integer dragSectionId(PageEvent event) {
+        if (event.dragSourceInventorySectionId != null) return event.dragSourceInventorySectionId;
+        if (event.sourceInventorySectionId != null) return event.sourceInventorySectionId;
+        return null;
+    }
+
+    private static Integer dragSlotId(PageEvent event) {
+        if (event.dragSourceSlotId != null) return event.dragSourceSlotId;
+        if (event.sourceSlotId != null) return event.sourceSlotId;
+        if (event.dragSourceItemGridIndex != null) return event.dragSourceItemGridIndex;
+        if (event.sourceItemGridIndex != null) return event.sourceItemGridIndex;
+        return null;
+    }
+
+    private static String dragItemId(PageEvent event) {
+        if (event.dragItemStackId != null && !event.dragItemStackId.isBlank()) return event.dragItemStackId;
+        if (event.itemStackId != null && !event.itemStackId.isBlank()) return event.itemStackId;
+        return null;
+    }
+
+    private static int dragQuantity(PageEvent event) {
+        if (event.dragItemStackQuantity != null && event.dragItemStackQuantity > 0) {
+            return event.dragItemStackQuantity;
+        }
+        if (event.itemStackQuantity != null && event.itemStackQuantity > 0) {
+            return event.itemStackQuantity;
+        }
+        return 0;
+    }
+
+    /** Sections whose 1x1 cards can collapse DragSourceSlotId to the card-local index. */
+    private static boolean isFixedSlotCard(String container) {
+        return HOTBAR.equals(container) || UTILITY.equals(container) || TOOL.equals(container);
+    }
+
+    private static boolean isCardSection(Integer section) {
+        if (section == null) return false;
+        return (section <= HOTBAR_CARD_SECTION_BASE && section >= HOTBAR_CARD_SECTION_BASE - 8)
+                || section == UTILITY_ACTIVE_CARD_SECTION
+                || section == TOOL_ACTIVE_CARD_SECTION;
+    }
+
+    /** Finds a unique source slot when the event's slot id was ambiguous (1x1 cards). */
+    private static int uniqueMatchingSlot(ItemContainer container, String itemId, int quantity) {
+        if (container == null || itemId == null || itemId.isBlank()) return -1;
+        int found = -1;
+        for (int i = 0; i < container.getCapacity(); i++) {
+            ItemStack stack = stackAt(container, i);
+            if (stack.isEmpty() || !itemId.equals(stack.getItemId())) continue;
+            if (quantity > 0 && stack.getQuantity() < quantity) continue;
+            if (found >= 0) return -1;
+            found = i;
+        }
+        return found;
+    }
+
+    /** Moves only {@code quantity} items, merging into the destination when possible. */
+    private ItemStack moveQuantity(Store<EntityStore> store, Ref<EntityStore> ref,
+                                   String srcKey, int srcIndex, String dstKey, int dstIndex, int quantity) {
+        ItemContainer srcC = container(store, ref, srcKey);
+        ItemContainer dstC = container(store, ref, dstKey);
+        if (srcC == null || dstC == null) return ItemStack.EMPTY;
+        if (srcKey.equals(dstKey) && srcIndex == dstIndex) return stackAt(dstC, dstIndex);
+        if (srcIndex < 0 || srcIndex >= srcC.getCapacity() || dstIndex < 0 || dstIndex >= dstC.getCapacity()) {
+            return stackAt(dstC, dstIndex);
+        }
+        ItemStack source = stackAt(srcC, srcIndex);
+        if (source.isEmpty() || quantity <= 0) return source;
+        if (quantity >= source.getQuantity()) {
+            return moveOrSwap(store, ref, srcKey, srcIndex, dstKey, dstIndex);
+        }
+        ItemStack target = stackAt(dstC, dstIndex);
+        if (!target.isEmpty() && !canMerge(target, source)) return source;
+        int space = target.isEmpty()
+                ? maxStack(source)
+                : maxStack(target) - target.getQuantity();
+        int moving = Math.min(space, quantity);
+        if (moving <= 0) return source;
+        ItemStack nextTarget = target.isEmpty()
+                ? source.withQuantity(moving)
+                : target.withQuantity(target.getQuantity() + moving);
+        if (!setSlot(dstC, dstIndex, nextTarget)) return source;
+        int left = source.getQuantity() - moving;
+        if (!setSlot(srcC, srcIndex, left > 0 ? source.withQuantity(left) : ItemStack.EMPTY)) {
+            setSlot(dstC, dstIndex, target);
+            return source;
+        }
+        return stackAt(dstC, dstIndex);
+    }
+
+    static String keyForSection(int sectionId) {
+        if (sectionId <= HOTBAR_CARD_SECTION_BASE && sectionId >= HOTBAR_CARD_SECTION_BASE - 8) {
+            return HOTBAR;
+        }
+        if (sectionId == UTILITY_ACTIVE_CARD_SECTION) return UTILITY;
+        if (sectionId == TOOL_ACTIVE_CARD_SECTION) return TOOL;
         return switch (sectionId) {
             case -1 -> HOTBAR;
             case -2 -> STORAGE;
@@ -447,25 +643,25 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         return remaining.getQuantity() < before.getQuantity();
     }
 
-    private void handleLeftClick(Store<EntityStore> store, Ref<EntityStore> ref,
-                                 String key, ItemContainer container, int index) {
+    private boolean handleLeftClick(Store<EntityStore> store, Ref<EntityStore> ref,
+                                    String key, ItemContainer container, int index) {
         ItemStack slot = stackAt(container, index);
         boolean hasSelection = selectedKey != null && selectedIndex >= 0;
         if (!hasSelection) {
             if (slot.isEmpty()) {
                 clearSelection();
                 inspected = ItemStack.EMPTY;
-                return;
+                return false;
             }
             selectedKey = key;
             selectedIndex = index;
             inspected = slot;
-            return;
+            return false;
         }
         if (key.equals(selectedKey) && index == selectedIndex) {
             clearSelection();
             inspected = slot;
-            return;
+            return false;
         }
         String dstKey = key;
         int dstIndex = index;
@@ -477,6 +673,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         }
         inspected = moveOrSwap(store, ref, selectedKey, selectedIndex, dstKey, dstIndex);
         clearSelection();
+        return true;
     }
 
     /** Moves/merges/swaps the stack at (srcKey, srcIndex) into (dstKey, dstIndex). */
@@ -619,6 +816,55 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         return remaining;
     }
 
+    /** Preflights output storage on copied slots so a full inventory never consumes ingredients. */
+    private static boolean canStoreOutputs(Store<EntityStore> store, Ref<EntityStore> ref,
+                                           List<ItemStack> outputs) {
+        if (outputs == null || outputs.isEmpty()) return true;
+        Map<String, ItemStack[]> simulated = new HashMap<>();
+        for (String key : CRAFT_CONTAINERS) {
+            ItemContainer c = container(store, ref, key);
+            if (c == null) continue;
+            int capacity = c.getCapacity();
+            ItemStack[] copy = new ItemStack[capacity];
+            for (int i = 0; i < capacity; i++) copy[i] = stackAt(c, i);
+            simulated.put(key, copy);
+        }
+        for (ItemStack output : outputs) {
+            if (output == null || output.isEmpty()) continue;
+            ItemStack remaining = output;
+            for (String key : CRAFT_CONTAINERS) {
+                ItemStack[] slots = simulated.get(key);
+                if (slots == null) continue;
+                remaining = simulateMoveInto(slots, remaining);
+                if (remaining.isEmpty()) break;
+            }
+            if (!remaining.isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private static ItemStack simulateMoveInto(ItemStack[] slots, ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return ItemStack.EMPTY;
+        ItemStack remaining = stack;
+        for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
+            ItemStack existing = slots[i];
+            if (existing == null || existing.isEmpty() || !canMerge(existing, remaining)) continue;
+            int space = maxStack(existing) - existing.getQuantity();
+            if (space <= 0) continue;
+            int move = Math.min(space, remaining.getQuantity());
+            slots[i] = existing.withQuantity(existing.getQuantity() + move);
+            int left = remaining.getQuantity() - move;
+            remaining = left > 0 ? remaining.withQuantity(left) : ItemStack.EMPTY;
+        }
+        for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
+            ItemStack existing = slots[i];
+            if (existing != null && !existing.isEmpty()) continue;
+            slots[i] = remaining;
+            remaining = ItemStack.EMPTY;
+        }
+        return remaining;
+    }
+
     // ------------------------------------------------------------------ //
     // UI sync
     // ------------------------------------------------------------------ //
@@ -724,6 +970,10 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                 }
             } catch (Throwable t) {
                 LOG.warning("[RuneCore-Inv] failed to load pocket recipes: " + t);
+            }
+            if (list.isEmpty()) {
+                // Asset map may still be loading; do not poison the cache with an empty list.
+                return List.of();
             }
             list.sort(Comparator.comparing(r -> {
                 MaterialQuantity out = r.getPrimaryOutput();
@@ -954,6 +1204,21 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         }
         Player player = store.getComponent(ref, Player.getComponentType());
         boolean creative = player != null && player.getGameMode() == GameMode.Creative;
+        List<ItemStack> outputs = null;
+        try {
+            outputs = CraftingManager.getOutputItemStacks(recipe, times);
+        } catch (Throwable ignored) {
+        }
+        if (outputs == null || outputs.isEmpty()) {
+            ItemStack fallback = outputStack(recipe, times);
+            outputs = fallback == null || fallback.isEmpty() ? List.of() : List.of(fallback);
+        }
+        if (!creative && !canStoreOutputs(store, ref, outputs)) {
+            String blocked = outputs.isEmpty() ? recipe.getId() : outputs.get(0).getItemId();
+            playerRef.sendMessage(Message.raw(tr("runecore.inventory.error.inventory_full",
+                    "item", blocked == null ? recipe.getId() : blocked)));
+            return;
+        }
         if (!creative) {
             for (MaterialQuantity input : recipe.getInput()) {
                 if (input != null && input.getItemId() != null) {
@@ -961,10 +1226,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                 }
             }
         }
-        List<ItemStack> outputs = CraftingManager.getOutputItemStacks(recipe, times);
-        if (outputs != null) {
-            for (ItemStack out : outputs) giveItem(store, ref, out);
-        }
+        for (ItemStack out : outputs) giveItem(store, ref, out);
         ItemStack first = outputStack(recipe, 1);
         String name = first == null || first.isEmpty() ? recipe.getId() : itemName(playerRef, first.getItemId());
         playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.crafted", "item", name, "amount", times)));
@@ -1023,6 +1285,12 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         for (int i = 0; i < HOTBAR_SLOTS; i++) {
             builder.set("#ActiveHotbar" + (i + 1) + ".Visible", i == active);
         }
+    }
+
+    /** Selection-only refresh: safe to send while the player may be about to start a drag. */
+    private void refreshSelection(UICommandBuilder builder) {
+        updateInfo(builder);
+        builder.set("#CursorInfo.Text", selectionHint());
     }
 
     private void updateInfo(UICommandBuilder builder) {
@@ -1294,6 +1562,27 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                 .append(new KeyedCodec<Integer>("DragItemStackQuantity", Codec.INTEGER),
                         (e, v) -> e.dragItemStackQuantity = v, e -> e.dragItemStackQuantity)
                 .add()
+                .append(new KeyedCodec<Integer>("DragSourceItemGridIndex", Codec.INTEGER),
+                        (e, v) -> e.dragSourceItemGridIndex = v, e -> e.dragSourceItemGridIndex)
+                .add()
+                .append(new KeyedCodec<Integer>("SourceItemGridIndex", Codec.INTEGER),
+                        (e, v) -> e.sourceItemGridIndex = v, e -> e.sourceItemGridIndex)
+                .add()
+                .append(new KeyedCodec<String>("ItemStackId", Codec.STRING),
+                        (e, v) -> e.itemStackId = v, e -> e.itemStackId)
+                .add()
+                .append(new KeyedCodec<Integer>("ItemStackQuantity", Codec.INTEGER),
+                        (e, v) -> e.itemStackQuantity = v, e -> e.itemStackQuantity)
+                .add()
+                .append(new KeyedCodec<Integer>("TargetSlotIndex", Codec.INTEGER),
+                        (e, v) -> e.targetSlotIndex = v, e -> e.targetSlotIndex)
+                .add()
+                .append(new KeyedCodec<Integer>("MouseOverIndex", Codec.INTEGER),
+                        (e, v) -> e.mouseOverIndex = v, e -> e.mouseOverIndex)
+                .add()
+                .append(new KeyedCodec<Integer>("ClickCount", Codec.INTEGER),
+                        (e, v) -> e.clickCount = v, e -> e.clickCount)
+                .add()
                 .append(new KeyedCodec<String>("Amount", Codec.STRING),
                         (e, v) -> e.amount = v, e -> e.amount)
                 .add()
@@ -1318,6 +1607,13 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         private Integer dragSourceSlotId;
         private String dragItemStackId;
         private Integer dragItemStackQuantity;
+        private Integer dragSourceItemGridIndex;
+        private Integer sourceItemGridIndex;
+        private String itemStackId;
+        private Integer itemStackQuantity;
+        private Integer targetSlotIndex;
+        private Integer mouseOverIndex;
+        private Integer clickCount;
         private String amount;
         private String tab;
 

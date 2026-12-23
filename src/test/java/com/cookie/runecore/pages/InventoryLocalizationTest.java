@@ -32,6 +32,20 @@ class InventoryLocalizationTest {
     }
 
     @Test
+    void everyLangLineIsKeyValue() throws Exception {
+        for (String lang : new String[]{"en-US", "pt-BR"}) {
+            Path file = Path.of("src/main/resources/Server/Languages/" + lang + "/runecore.lang");
+            int lineNumber = 0;
+            for (String line : Files.readAllLines(file)) {
+                lineNumber++;
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
+                assertTrue(trimmed.contains("="), lang + ":" + lineNumber + " malformed line: " + trimmed);
+            }
+        }
+    }
+
+    @Test
     void pageUsesTranslationHelperForUiTexts() throws Exception {
         String page = Files.readString(Path.of("src/main/java/com/cookie/runecore/pages/InventoryConceptPage.java"));
         for (String key : new String[]{

@@ -177,7 +177,7 @@ ui.command.description = Alterna entre a UI base do jogo e a UI do RuneCore (bas
 ui.welcome.header = === RuneCore ===
 ui.welcome.mod_active = A UI do RuneCore está ativa. Você pode manter a UI base do jogo a qualquer momento com /rcui base (a escolha fica salva).
 ui.welcome.base_active = A UI base do jogo está ativa (salva). Use /rcui mod para ativar a UI do RuneCore.
-ui.welcome.inventory_notice = Aviso: o inventário do RuneCore é um experimento e NÃO substitui o inventário comum (TAB continua abrindo o inventário do jogo). Para testar use /rcinv ou altere a tecla RuneCore_OpenInventory nas configurações de controles.
+ui.welcome.inventory_notice = O inventário do RuneCore abre com TAB ou com a tecla RuneCore_OpenInventory (padrão I). Volte para a UI base e o inventário padrão a qualquer momento com /rcui base.
 ui.welcome.commands = Comandos: /rcui base (voltar e salvar a UI base), /rcui mod (usar a UI do RuneCore), /rcui status.
 ui.mode.base = UI base do jogo ativada e salva.
 ui.mode.mod = UI do RuneCore ativada e salva.
@@ -190,8 +190,6 @@ ui.mode.unknown = Uso: /rcui <base|mod|status>
 ui.choice.title = RuneCore — Escolha sua UI
 ui.choice.body = Você pode usar a UI do RuneCore (HUD nova e inventário concept) ou manter a UI padrão do Hytale.
 
-Aviso: o inventário do RuneCore é um experimento e NÃO substitui o inventário comum — TAB continua abrindo o inventário do jogo. Para testar use /rcinv ou altere a tecla RuneCore_OpenInventory nas configurações de controles.
 
-Você pode mudar depois com /rcui base ou /rcui mod.
 ui.choice.use_mod = Usar UI do RuneCore
 ui.choice.use_base = Manter UI padrão do Hytale

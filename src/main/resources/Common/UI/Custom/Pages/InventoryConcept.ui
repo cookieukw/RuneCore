@@ -523,7 +523,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1001;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar1 {
@@ -548,7 +548,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1003;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar3 {
@@ -573,7 +573,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1005;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar5 {
@@ -598,7 +598,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1007;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar7 {
@@ -623,7 +623,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1009;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar9 {
@@ -648,7 +648,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -5;
+      InventorySectionId: -1100;
       Style: @InvDiamondGridStyle;
     }
   Label {
@@ -667,7 +667,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1002;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar2 {
@@ -692,7 +692,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1004;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar4 {
@@ -717,7 +717,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1006;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar6 {
@@ -742,7 +742,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -1;
+      InventorySectionId: -1008;
       Style: @InvDiamondGridStyle;
     }
   Group #ActiveHotbar8 {
@@ -767,7 +767,7 @@ Group {
       RenderItemQualityBackground: false;
       InfoDisplay: None;
       AreItemsDraggable: true;
-      InventorySectionId: -8;
+      InventorySectionId: -1200;
       Style: @InvDiamondGridStyle;
     }
   Label {

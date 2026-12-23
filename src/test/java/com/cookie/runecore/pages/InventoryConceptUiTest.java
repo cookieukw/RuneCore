@@ -37,12 +37,19 @@ class InventoryConceptUiTest {
             assertTrue(ui.contains("ItemGrid #HotbarGrid" + (i + 1)), "missing hotbar grid " + (i + 1));
         }
         assertTrue(ui.contains("InventorySectionId: -2"), "storage grid must bind to section -2");
-        assertTrue(ui.contains("InventorySectionId: -1"), "hotbar grid must bind to section -1");
         assertTrue(ui.contains("InventorySectionId: -3"), "armor grid must bind to section -3");
         assertTrue(ui.contains("InventorySectionId: -5"), "utility grid must bind to section -5");
-        assertTrue(ui.contains("InventorySectionId: -8"), "tool grid must bind to section -8");
         assertTrue(ui.contains("InventorySectionId: -9"), "backpack grid must bind to section -9");
         assertTrue(ui.contains("InventorySectionId: -12"), "rune bag grid must bind to section -12");
+        for (int i = 0; i < InventoryConceptPage.HOTBAR_SLOTS; i++) {
+            assertTrue(ui.contains("InventorySectionId: " + InventoryConceptPage.hotbarCardSection(i)),
+                    "hotbar card " + i + " needs a unique synthetic section id");
+        }
+        assertTrue(ui.contains("InventorySectionId: " + InventoryConceptPage.UTILITY_ACTIVE_CARD_SECTION));
+        assertTrue(ui.contains("InventorySectionId: " + InventoryConceptPage.TOOL_ACTIVE_CARD_SECTION));
+        assertTrue(InventoryConceptPage.keyForSection(InventoryConceptPage.hotbarCardSection(4)).equals("hotbar"));
+        assertTrue(InventoryConceptPage.keyForSection(InventoryConceptPage.UTILITY_ACTIVE_CARD_SECTION).equals("utility"));
+        assertTrue(InventoryConceptPage.keyForSection(InventoryConceptPage.TOOL_ACTIVE_CARD_SECTION).equals("tool"));
         assertTrue(ui.contains("AreItemsDraggable: true"), "grids must allow native drag");
     }
 
@@ -63,10 +70,13 @@ class InventoryConceptUiTest {
         assertTrue(action.contains("\"I\""));
         String page = Files.readString(Path.of("src/main/java/com/cookie/runecore/pages/InventoryConceptPage.java"));
         assertTrue(!page.contains("CustomUIEventBindingType.MouseEntered"), "MouseEntered nos slots causa crash de hover no cliente");
-        for (String ev : new String[]{"Activating", "SlotClicking", "SlotClickReleaseWhileDragging",
+        for (String ev : new String[]{"Activating", "SlotClicking", "SlotClickPressWhileDragging",
+                "SlotClickReleaseWhileDragging", "Dropped", "SlotMouseDragCompleted",
                 "SlotDoubleClicking", "DragCancelled"}) {
             assertTrue(page.contains("CustomUIEventBindingType." + ev), "missing " + ev);
         }
+        assertTrue(!page.contains("nativeAlreadyMoved"),
+                "the client does not move custom-page containers; server must perform every drop");
         String ui = Files.readString(UI);
         assertTrue(!ui.contains("ItemSlotButton"), "não usar ItemSlotButton (bug de hover no cliente)");
     }
