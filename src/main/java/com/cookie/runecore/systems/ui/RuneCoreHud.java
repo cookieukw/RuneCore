@@ -399,7 +399,7 @@ public class RuneCoreHud extends CustomUIHud {
             anchor.setHeight(Value.of(COMPASS_MARKER_SIZE));
             b.setObject(base + ".Anchor", anchor);
             PatchStyle background = new PatchStyle().setTexturePath(
-                    Value.of("../../WorldMap/MapMarkers/" + p.icon()));
+                    Value.of("MapMarkers/" + p.icon()));
             b.setObject(base + ".Background", background);
             b.set(base + ".Visible", true);
         }
