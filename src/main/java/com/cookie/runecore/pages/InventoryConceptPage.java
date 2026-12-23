@@ -1,5 +1,6 @@
 package com.cookie.runecore.pages;
 
+import com.cookie.runecore.systems.ui.RuneCoreHud;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.ExtraInfo;
 import com.hypixel.hytale.codec.schema.SchemaContext;
@@ -909,7 +910,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         ItemGridSlot slot = new ItemGridSlot();
         slot.setActivatable(true);
         if (stack != null && !stack.isEmpty()) {
-            slot.setItemStack(stack);
+            slot.setItemStack(RuneCoreHud.displayStack(stack));
         }
         return slot;
     }

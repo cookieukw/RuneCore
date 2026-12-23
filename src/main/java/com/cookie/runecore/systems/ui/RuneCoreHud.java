@@ -457,8 +457,23 @@ public class RuneCoreHud extends CustomUIHud {
     private static List<ItemGridSlot> gridSlots(ItemStack stack) {
         ItemGridSlot slot = (stack == null || stack.isEmpty())
                 ? new ItemGridSlot()
-                : new ItemGridSlot(stack);
+                : new ItemGridSlot(displayStack(stack));
         return List.of(slot);
+    }
+
+    /**
+     * Strips item metadata before sending a stack to the client ItemGrid.
+     * Armor/other items with metadata (e.g. ClientItemMetadata) make the client fail to
+     * deserialize the CustomUI Set command ("Failed to convert JSON value (Object) to
+     * specified type (ClientItemMetadata)").
+     */
+    public static ItemStack displayStack(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return ItemStack.EMPTY;
+        try {
+            return stack.withMetadata(null);
+        } catch (RuntimeException e) {
+            return stack;
+        }
     }
 
     private static float ratio(float current, float max, float fallback) {
