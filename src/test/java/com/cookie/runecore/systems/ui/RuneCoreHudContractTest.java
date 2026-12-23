@@ -98,4 +98,66 @@ class RuneCoreHudContractTest {
         assertEquals(RuneCoreHud.MAX_SLOT_COUNT, empty.size());
         assertTrue(empty.stream().noneMatch(RuneCoreHud.SlotView::visible));
     }
+
+    @Test
+    void statusEffectSlotsDeclareExplicitSquareAnchors() throws Exception {
+        String ui = Files.readString(Path.of("src/main/resources/Common/UI/Custom/StatusEffects.ui"));
+        Matcher matcher = Pattern.compile(
+                "@StatusEffectSlot\\s+#Effect([1-8])\\s*\\{[^}]*Anchor:\\s*\\(([^)]*)\\)",
+                Pattern.DOTALL).matcher(ui);
+        int[] expectedLeft = {0, 82, 0, 82, 0, 82, 0, 82};
+        int[] expectedTop = {0, 0, 84, 84, 168, 168, 252, 252};
+        int count = 0;
+        while (matcher.find()) {
+            int index = Integer.parseInt(matcher.group(1)) - 1;
+            String anchor = matcher.group(2);
+            assertTrue(anchor.contains("Left: " + expectedLeft[index]), "Effect" + (index + 1) + ": " + anchor);
+            assertTrue(anchor.contains("Top: " + expectedTop[index]), "Effect" + (index + 1) + ": " + anchor);
+            // Overriding @StatusEffectSlot Anchor replaces the template anchor entirely; the slot
+            // must keep its 76x76 size or it stretches across the 160x328 container.
+            assertTrue(anchor.contains("Width: 76"), "Effect" + (index + 1) + ": " + anchor);
+            assertTrue(anchor.contains("Height: 76"), "Effect" + (index + 1) + ": " + anchor);
+            count++;
+        }
+        assertEquals(8, count, "expected anchors for #Effect1..#Effect8");
+    }
+
+    @Test
+    void everyNativeMapMarkerIconHasResolvableUiExpression() throws Exception {
+        Path markersDir = Path.of("src/main/resources/Common/UI/Custom/HudConcept/MapMarkers");
+        List<Path> files;
+        try (var stream = Files.list(markersDir)) {
+            files = stream.filter(path -> path.getFileName().toString().toLowerCase().endsWith(".png"))
+                    .sorted()
+                    .toList();
+        }
+        assertEquals(24, files.size(), "expected the 24 native WorldMap marker icons");
+        String ui = Files.readString(
+                Path.of("src/main/resources/Common/UI/Custom/HudConcept/HudConcept.ui"));
+        for (Path file : files) {
+            String fileName = file.getFileName().toString();
+            String expression = RuneCoreHud.markerExpressionName(fileName);
+            assertTrue(expression.matches("Marker[A-Za-z0-9]+"), expression);
+            String declaration = "@" + expression
+                    + " = PatchStyle(TexturePath: \"MapMarkers/" + fileName + "\");";
+            assertTrue(ui.contains(declaration), "missing declaration in HudConcept.ui: " + declaration);
+        }
+        assertEquals("MarkerTempleGateway", RuneCoreHud.markerExpressionName("Temple_Gateway.png"));
+        assertEquals("MarkerTempleGatewayCTA", RuneCoreHud.markerExpressionName("Temple_GatewayCTA.png"));
+        assertEquals("MarkerCoordinate", RuneCoreHud.markerExpressionName(null));
+        assertEquals("MarkerCoordinate", RuneCoreHud.markerExpressionName("Unknown.png"));
+    }
+
+    @Test
+    void cameraUnlockUsesNativeCustomReset() throws Exception {
+        String effectHelper = Files.readString(Path.of("src/main/java/com/cookie/runecore/api/EffectHelper.java"));
+        String nausea = Files.readString(Path.of("src/main/java/com/cookie/runecore/api/NauseaEffect.java"));
+        String reset = "new SetServerCamera(ClientCameraView.Custom, false, null)";
+        assertTrue(effectHelper.contains(reset), "EffectHelper camera unlock must use native reset");
+        assertFalse(effectHelper.contains("ClientCameraView.FirstPerson, false"),
+                "FirstPerson/false leaves third-person players with a hidden model");
+        assertTrue(nausea.contains(reset), "NauseaEffect revert must use native reset");
+        assertFalse(nausea.contains("ClientCameraView.FirstPerson"),
+                "NauseaEffect must not force FirstPerson on revert");
+    }
 }

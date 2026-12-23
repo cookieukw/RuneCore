@@ -343,10 +343,22 @@ public final class WorldMagicService {
             // Keep default forward direction.
         }
         direction.normalize();
+        // Keep the blink horizontal so looking down cannot place the caster under the terrain
+        // or into the void (which makes the player model disappear from view).
+        double flatLength = Math.sqrt(direction.x * direction.x + direction.z * direction.z);
+        double flatX = direction.x;
+        double flatZ = direction.z;
+        if (flatLength < 1.0e-4) {
+            flatX = 0.0;
+            flatZ = 1.0;
+            flatLength = 1.0;
+        }
+        flatX /= flatLength;
+        flatZ /= flatLength;
         return new Vector3d(
-                origin.x + direction.x * distance,
-                origin.y + direction.y * distance + 0.15,
-                origin.z + direction.z * distance);
+                origin.x + flatX * distance,
+                origin.y + 0.15,
+                origin.z + flatZ * distance);
     }
 
     private static void applyTeleport(Ref<EntityStore> ref, Store<EntityStore> store, Vector3d destination) {

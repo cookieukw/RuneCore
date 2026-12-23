@@ -35,12 +35,10 @@ final class NauseaEffect {
         EffectHelper.updateHud(ref, hud -> hud.setNausea(false));
 
         EffectTargets.withPlayerRef(ref, (store, playerRef) -> {
-            ServerCameraSettings reset = new ServerCameraSettings();
-            reset.attachedToType = AttachedToType.LocalPlayer;
-            reset.eyeOffset = true;
-            reset.isFirstPerson = true;
+            // Native reset (CameraManager.resetCamera): restore the client's own perspective
+            // instead of forcing FirstPerson/false (which hides the player model).
             playerRef.getPacketHandler().write(
-                    new SetServerCamera(ClientCameraView.FirstPerson, false, reset));
+                    new SetServerCamera(ClientCameraView.Custom, false, null));
 
             // Also drop the native effect, otherwise the client keeps its own visual running.
             EffectControllerComponent controller =

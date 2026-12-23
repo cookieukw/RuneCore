@@ -8,6 +8,33 @@
   SlotBackground: "HudSlotDiamond.png"
 );
 
+// Expressões de textura para os ícones nativos do mapa (MapMarkers/*.png).
+// Resolvidas em runtime via Value.ref("HudConcept/HudConcept.ui", "Marker<Name>").
+@MarkerCampfire = PatchStyle(TexturePath: "MapMarkers/Campfire.png");
+@MarkerCoordinate = PatchStyle(TexturePath: "MapMarkers/Coordinate.png");
+@MarkerDeath = PatchStyle(TexturePath: "MapMarkers/Death.png");
+@MarkerGoblinBreach = PatchStyle(TexturePath: "MapMarkers/GoblinBreach.png");
+@MarkerGoblinBreachCompass = PatchStyle(TexturePath: "MapMarkers/GoblinBreachCompass.png");
+@MarkerHome = PatchStyle(TexturePath: "MapMarkers/Home.png");
+@MarkerHuntSite = PatchStyle(TexturePath: "MapMarkers/HuntSite.png");
+@MarkerOutsideViewMarker = PatchStyle(TexturePath: "MapMarkers/OutsideViewMarker.png");
+@MarkerPlayer = PatchStyle(TexturePath: "MapMarkers/Player.png");
+@MarkerPlayerAbove = PatchStyle(TexturePath: "MapMarkers/PlayerAbove.png");
+@MarkerPlayerBelow = PatchStyle(TexturePath: "MapMarkers/PlayerBelow.png");
+@MarkerPortal = PatchStyle(TexturePath: "MapMarkers/Portal.png");
+@MarkerPortalInvasion = PatchStyle(TexturePath: "MapMarkers/PortalInvasion.png");
+@MarkerPrefab = PatchStyle(TexturePath: "MapMarkers/Prefab.png");
+@MarkerSpawn = PatchStyle(TexturePath: "MapMarkers/Spawn.png");
+@MarkerTempleGateway = PatchStyle(TexturePath: "MapMarkers/Temple_Gateway.png");
+@MarkerTempleGatewayCTA = PatchStyle(TexturePath: "MapMarkers/Temple_GatewayCTA.png");
+@MarkerUserA = PatchStyle(TexturePath: "MapMarkers/UserA.png");
+@MarkerUserB = PatchStyle(TexturePath: "MapMarkers/UserB.png");
+@MarkerUserC = PatchStyle(TexturePath: "MapMarkers/UserC.png");
+@MarkerUserD = PatchStyle(TexturePath: "MapMarkers/UserD.png");
+@MarkerUserE = PatchStyle(TexturePath: "MapMarkers/UserE.png");
+@MarkerUserF = PatchStyle(TexturePath: "MapMarkers/UserF.png");
+@MarkerWarp = PatchStyle(TexturePath: "MapMarkers/Warp.png");
+
 // ============================================================
 // A) Bússola — topo-centro
 // ============================================================

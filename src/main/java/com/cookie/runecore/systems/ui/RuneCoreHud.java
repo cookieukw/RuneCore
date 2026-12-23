@@ -80,6 +80,34 @@ public class RuneCoreHud extends CustomUIHud {
 
     private record MarkerPlacement(float delta, String icon) {}
 
+    /** Documento .ui que declara as expressões @Marker<Name> usadas na bússola. */
+    static final String UI_DOCUMENT = "HudConcept/HudConcept.ui";
+
+    /** Nomes canônicos (sem .png e sem underscores) dos 24 ícones nativos de MapMarkers/. */
+    private static final java.util.Set<String> MARKER_STEMS = java.util.Set.of(
+            "Campfire", "Coordinate", "Death", "GoblinBreach", "GoblinBreachCompass",
+            "Home", "HuntSite", "OutsideViewMarker", "Player", "PlayerAbove", "PlayerBelow",
+            "Portal", "PortalInvasion", "Prefab", "Spawn", "TempleGateway", "TempleGatewayCTA",
+            "UserA", "UserB", "UserC", "UserD", "UserE", "UserF", "Warp");
+
+    /** Expressão @Marker<Name> declarada em HudConcept.ui para um arquivo de MapMarkers/. */
+    static String markerExpressionName(String icon) {
+        String name = icon == null ? "" : icon.trim();
+        int slash = name.lastIndexOf('/');
+        if (slash >= 0) name = name.substring(slash + 1);
+        if (name.toLowerCase(java.util.Locale.ROOT).endsWith(".png")) {
+            name = name.substring(0, name.length() - 4);
+        }
+        String stem = name.replace("_", "").replace("-", "");
+        if (!MARKER_STEMS.contains(stem)) stem = "Coordinate";
+        return "Marker" + stem;
+    }
+
+    /** Resolve o ícone nativo dentro do documento HudConcept.ui em vez de um path solto. */
+    static Value<PatchStyle> markerBackground(String icon) {
+        return Value.ref(UI_DOCUMENT, markerExpressionName(icon));
+    }
+
     private static final int MAX_COMPASS_MARKERS = 12;
     private static final int COMPASS_MARKER_SIZE = 24;
     private static final int COMPASS_CENTER_X = 380;
@@ -398,9 +426,7 @@ public class RuneCoreHud extends CustomUIHud {
             anchor.setWidth(Value.of(COMPASS_MARKER_SIZE));
             anchor.setHeight(Value.of(COMPASS_MARKER_SIZE));
             b.setObject(base + ".Anchor", anchor);
-            PatchStyle background = new PatchStyle().setTexturePath(
-                    Value.of("MapMarkers/" + p.icon()));
-            b.setObject(base + ".Background", background);
+            b.set(base + ".Background", markerBackground(p.icon()));
             b.set(base + ".Visible", true);
         }
     }

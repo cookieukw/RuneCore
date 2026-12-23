@@ -173,34 +173,34 @@ Group #StatusEffectsContainer {
   Anchor: (Left: 30, Top: 120, Width: 160, Height: 328);
   @StatusEffectSlot #Effect1 {
     Visible: false;
-    Anchor: (Left: 0, Top: 0);
+    Anchor: (Left: 0, Top: 0, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect2 {
     Visible: false;
-    Anchor: (Left: 82, Top: 0);
+    Anchor: (Left: 82, Top: 0, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect3 {
     Visible: false;
-    Anchor: (Left: 0, Top: 84);
+    Anchor: (Left: 0, Top: 84, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect4 {
     Visible: false;
-    Anchor: (Left: 82, Top: 84);
+    Anchor: (Left: 82, Top: 84, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect5 {
     Visible: false;
-    Anchor: (Left: 0, Top: 168);
+    Anchor: (Left: 0, Top: 168, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect6 {
     Visible: false;
-    Anchor: (Left: 82, Top: 168);
+    Anchor: (Left: 82, Top: 168, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect7 {
     Visible: false;
-    Anchor: (Left: 0, Top: 252);
+    Anchor: (Left: 0, Top: 252, Width: 76, Height: 76);
   }
   @StatusEffectSlot #Effect8 {
     Visible: false;
-    Anchor: (Left: 82, Top: 252);
+    Anchor: (Left: 82, Top: 252, Width: 76, Height: 76);
   }
 }

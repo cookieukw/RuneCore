@@ -219,9 +219,17 @@ public final class EffectHelper {
 
     static void sendCameraLock(PlayerRef playerRef, boolean locked) {
         if (playerRef == null || playerRef.getPacketHandler() == null) return;
+        if (!locked) {
+            // Native reset (CameraManager.resetCamera): Custom/false/null returns camera control to
+            // the client's chosen perspective. Sending FirstPerson/false leaves a third-person
+            // player stuck in first person with their own model hidden.
+            playerRef.getPacketHandler().write(
+                    new SetServerCamera(ClientCameraView.Custom, false, null));
+            return;
+        }
         ServerCameraSettings settings = new ServerCameraSettings();
-        if (locked) settings.lookMultiplier = new Vector2f(0.0f, 0.0f);
+        settings.lookMultiplier = new Vector2f(0.0f, 0.0f);
         playerRef.getPacketHandler().write(
-                new SetServerCamera(ClientCameraView.FirstPerson, locked, settings));
+                new SetServerCamera(ClientCameraView.FirstPerson, true, settings));
     }
 }
