@@ -146,7 +146,7 @@ Group {
         Anchor: (Left: 344, Top: 196, Width: 56, Height: 60);
         Padding: 0;
         Style: @TabButtonStyle;
-        Group { HitTestVisible: false; Anchor: (Left: 8, Top: 10, Width: 40, Height: 40); Background: "Inventory/TabRuneBag.png"; }
+        Group { HitTestVisible: false; Anchor: (Left: 8, Top: 10, Width: 40, Height: 40); Background: "../HudConcept/NavSpellbook.png"; }
       }
       Button #TabMemories {
         Anchor: (Left: 344, Top: 262, Width: 56, Height: 60);

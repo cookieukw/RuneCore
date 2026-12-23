@@ -155,69 +155,6 @@ def make_diamond_slot(name, border, glow, fill_top, fill_bottom, fill_alpha=240)
         out.save(TEX / f"{name}{suffix}.png", format="PNG")
 
 
-def make_character_silhouette():
-    """Paper-doll 2D (substitui o CharacterPreviewComponent, que não renderiza em Custom UI)."""
-    w, h = 290, 250
-    for scale in (1, 2):
-        ss = 3
-        S = scale * ss
-        W, H = w * S, h * S
-        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-
-        def P(pts):
-            return [(x * S, y * S) for x, y in pts]
-
-        def shape(pts, fill, outline=None, width=1.6):
-            pp = P(pts)
-            d.polygon(pp, fill=fill)
-            if outline is not None:
-                d.line(pp + [pp[0]], fill=outline, width=max(1, int(width * S)), joint="curve")
-
-        # aro/auréola atrás do personagem
-        cx, cy, r = 145, 125, 104
-        ring = [(cx + r * np.cos(a), cy + r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 64, endpoint=False)]
-        d.line(P(ring) + [P(ring)[0]], fill=col(BORDER_STRONG, 90), width=max(1, int(2.0 * S)), joint="curve")
-        inner_ring = [(cx + (r - 7) * np.cos(a), cy + (r - 7) * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 64, endpoint=False)]
-        d.line(P(inner_ring) + [P(inner_ring)[0]], fill=col((255, 255, 255), 22), width=max(1, int(1.0 * S)), joint="curve")
-
-        body_fill = col(CHARCOAL_DARK, 210)
-        plate_fill = col(SLOT_TOP, 225)
-        edge = col(BORDER_STRONG, 235)
-        edge_light = col((96, 97, 106), 190)
-
-        # pernas
-        shape([(118, 170), (142, 170), (138, 232), (114, 232)], body_fill, edge)
-        shape([(148, 170), (172, 170), (176, 232), (152, 232)], body_fill, edge)
-        # botas
-        shape([(112, 224), (140, 224), (142, 240), (108, 240)], plate_fill, edge)
-        shape([(150, 224), (178, 224), (182, 240), (148, 240)], plate_fill, edge)
-        # braços
-        shape([(78, 84), (102, 76), (96, 160), (74, 154)], body_fill, edge)
-        shape([(188, 76), (212, 84), (216, 154), (194, 160)], body_fill, edge)
-        # ombreiras
-        shape([(72, 78), (104, 62), (112, 84), (82, 98)], plate_fill, edge)
-        shape([(186, 62), (218, 78), (208, 98), (178, 84)], plate_fill, edge)
-        # peitoral
-        shape([(104, 62), (186, 62), (176, 152), (145, 168), (114, 152)], plate_fill, edge, 2.0)
-        # detalhe dourado no peitoral
-        d.line(P([(145, 78), (145, 140)]), fill=col(GOLD, 200), width=max(1, int(1.6 * S)))
-        d.line(P([(122, 104), (168, 104)]), fill=col(GOLD, 170), width=max(1, int(1.2 * S)))
-        shape([(126, 122), (164, 122), (158, 144), (145, 152), (132, 144)], col(GOLD_DARK, 160), col(GOLD, 200), 1.0)
-        # cintura
-        shape([(112, 152), (178, 152), (176, 168), (114, 168)], body_fill, edge)
-        # capacete
-        shape([(124, 18), (166, 18), (176, 36), (172, 58), (118, 58), (114, 36)], plate_fill, edge, 2.0)
-        # viseira
-        shape([(126, 38), (164, 38), (160, 46), (130, 46)], col(CHARCOAL_DARK, 230), edge_light, 1.0)
-        # crista dourada
-        shape([(141, 8), (149, 8), (152, 24), (138, 24)], col(GOLD, 210), col(GOLD_LIGHT, 230), 1.0)
-
-        out = im.resize((w * scale, h * scale), Image.LANCZOS)
-        suffix = "@2x" if scale == 2 else ""
-        out.save(TEX / f"InvCharacterSilhouette{suffix}.png", format="PNG")
-
-
 def make_recipe_selected_overlay():
     """Overlay 56x56 transparente com borda dourada para a receita selecionada."""
     w = h = 56
@@ -237,130 +174,6 @@ def make_recipe_selected_overlay():
         out = im.resize((w * scale, h * scale), Image.LANCZOS)
         suffix = "@2x" if scale == 2 else ""
         out.save(TEX / f"InvRecipeSelected{suffix}.png", format="PNG")
-
-
-def make_tab_icons():
-    """Ícones 40x40 das abas laterais (craft, mochila, bolsa de runas, memórias)."""
-    w = h = 40
-    for scale in (1, 2):
-        ss = 4
-        S = scale * ss
-        W = H = w * S
-
-        def save(im, name):
-            out = im.resize((w * scale, h * scale), Image.LANCZOS)
-            suffix = "@2x" if scale == 2 else ""
-            out.save(TEX / f"{name}{suffix}.png", format="PNG")
-
-        def new():
-            im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            return im, ImageDraw.Draw(im)
-
-        def P(pts):
-            return [(x * S, y * S) for x, y in pts]
-
-        # Martelo (craft) — cabo diagonal + cabeça perpendicular, dourado
-        im, d = new()
-        d.line(P([(10, 30), (25, 15)]), fill=col(GOLD_DARK, 245), width=max(2, int(5.2 * S)))
-        d.line(P([(10, 30), (25, 15)]), fill=col(GOLD, 235), width=max(1, int(3.0 * S)))
-        d.polygon(P([(20, 6), (34, 20), (29, 25), (15, 11)]), fill=col(GOLD_LIGHT, 250))
-        d.line(P([(20, 6), (34, 20), (29, 25), (15, 11), (20, 6)]), fill=col(GOLD_DARK, 235), width=max(1, int(1.4 * S)), joint="curve")
-        d.line(P([(22, 9), (31, 18)]), fill=col((255, 244, 200), 200), width=max(1, int(1.0 * S)))
-        save(im, "TabCraft")
-
-        # Mochila — corpo arredondado, alça, aba e fivela
-        im, d = new()
-        d.arc([x * S for x in (12, 4, 28, 22)], 180, 360, fill=col(GOLD_LIGHT, 240), width=max(1, int(2.4 * S)))
-        d.rounded_rectangle([x * S for x in (7, 12, 33, 34)], radius=5 * S, fill=col(SLOT_TOP, 245), outline=col(GOLD, 245), width=max(1, int(1.8 * S)))
-        d.rounded_rectangle([x * S for x in (8, 13, 32, 22)], radius=4 * S, fill=col((44, 42, 36), 245), outline=col(GOLD_LIGHT, 220), width=max(1, int(1.2 * S)))
-        d.rounded_rectangle([x * S for x in (17, 20, 23, 26)], radius=1.5 * S, fill=col(GOLD_LIGHT, 250), outline=col(GOLD_DARK, 240), width=max(1, int(1.0 * S)))
-        save(im, "TabBackpack")
-
-        # Bolsa de runas — livro aberto com losango dourado
-        im, d = new()
-        d.polygon(P([(6, 8), (20, 11), (34, 8), (34, 30), (20, 34), (6, 30)]), fill=col(SLOT_TOP, 245), outline=col(GOLD, 245))
-        d.line(P([(6, 8), (20, 11), (34, 8), (34, 30), (20, 34), (6, 30), (6, 8)]), fill=col(GOLD, 245), width=max(1, int(1.4 * S)), joint="curve")
-        d.line(P([(20, 11), (20, 34)]), fill=col(GOLD_LIGHT, 230), width=max(1, int(1.2 * S)))
-        d.polygon(P([(20, 15), (24, 20), (20, 25), (16, 20)]), fill=col(GOLD_LIGHT, 245), outline=col(GOLD_DARK, 230))
-        save(im, "TabRuneBag")
-
-        # Memórias — cadeado prateado
-        im, d = new()
-        d.arc([x * S for x in (12, 5, 28, 25)], 180, 360, fill=col((168, 172, 182), 240), width=max(1, int(2.8 * S)))
-        d.rounded_rectangle([x * S for x in (8, 17, 32, 34)], radius=4 * S, fill=col((112, 116, 128), 248), outline=col((184, 188, 198), 245), width=max(1, int(1.3 * S)))
-        d.ellipse([x * S for x in (18, 22, 23, 27)], fill=col(CHARCOAL_DARK, 245))
-        d.rectangle([x * S for x in (19, 25, 22, 31)], fill=col(CHARCOAL_DARK, 235))
-        save(im, "TabMemories")
-
-
-def make_recipe_selected_overlay():
-    """Overlay 56x56 transparente com borda dourada para a receita selecionada."""
-    w = h = 56
-    for scale in (1, 2):
-        ss = 4
-        S = scale * ss
-        W = H = w * S
-        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        outer = chamfer(1.5, 1.5, w - 3, h - 3, 8)
-        pts = [(x * S, y * S) for x, y in outer]
-        d.line(pts + [pts[0]], fill=col(GOLD_LIGHT, 90), width=max(1, int(4.0 * S)), joint="curve")
-        d.line(pts + [pts[0]], fill=col(GOLD, 245), width=max(1, int(2.0 * S)), joint="curve")
-        inner = chamfer(5, 5, w - 10, h - 10, 6)
-        ipts = [(x * S, y * S) for x, y in inner]
-        d.line(ipts + [ipts[0]], fill=col(GOLD_LIGHT, 120), width=max(1, int(0.8 * S)), joint="curve")
-        out = im.resize((w * scale, h * scale), Image.LANCZOS)
-        suffix = "@2x" if scale == 2 else ""
-        out.save(TEX / f"InvRecipeSelected{suffix}.png", format="PNG")
-
-
-def make_tab_icons():
-    """Ícones 36x36 das abas laterais (craft, mochila, bolsa de runas, memórias bloqueadas)."""
-    w = h = 36
-    for scale in (1, 2):
-        ss = 4
-        S = scale * ss
-        W = H = w * S
-        def save(im, name):
-            out = im.resize((w * scale, h * scale), Image.LANCZOS)
-            suffix = "@2x" if scale == 2 else ""
-            out.save(TEX / f"{name}{suffix}.png", format="PNG")
-
-        def new():
-            im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            return im, ImageDraw.Draw(im)
-
-        def P(pts):
-            return [(x * S, y * S) for x, y in pts]
-
-        # Martelo (craft)
-        im, d = new()
-        d.polygon(P([(8, 26), (12, 30), (26, 16), (22, 12)]), fill=col(GOLD, 235))
-        d.polygon(P([(7, 9), (13, 5), (27, 13), (23, 19), (19, 17), (15, 21), (11, 17), (15, 13)]), fill=col(GOLD_LIGHT, 245))
-        d.line(P([(8, 26), (12, 30), (26, 16), (22, 12), (8, 26)]), fill=col(GOLD_DARK, 230), width=max(1, int(1.0 * S)))
-        save(im, "TabCraft")
-
-        # Mochila
-        im, d = new()
-        d.rounded_rectangle([x * S for x in (7, 11, 29, 31)], radius=4 * S, fill=col(SLOT_TOP, 240), outline=col(GOLD, 235), width=max(1, int(1.6 * S)))
-        d.arc([x * S for x in (11, 5, 25, 19)], 180, 360, fill=col(GOLD, 235), width=max(1, int(1.6 * S)))
-        d.rectangle([x * S for x in (13, 19, 23, 23)], fill=col(GOLD_LIGHT, 235))
-        save(im, "TabBackpack")
-
-        # Bolsa de runas (livro)
-        im, d = new()
-        d.polygon(P([(7, 8), (18, 11), (29, 8), (29, 28), (18, 31), (7, 28)]), fill=col(SLOT_TOP, 240), outline=col(GOLD, 235))
-        d.line(P([(18, 11), (18, 31)]), fill=col(GOLD, 220), width=max(1, int(1.2 * S)))
-        d.line(P([(10, 15), (15, 16)]), fill=col(GOLD_LIGHT, 220), width=max(1, int(1.0 * S)))
-        d.line(P([(21, 16), (26, 15)]), fill=col(GOLD_LIGHT, 220), width=max(1, int(1.0 * S)))
-        save(im, "TabRuneBag")
-
-        # Cadeado (memórias bloqueadas)
-        im, d = new()
-        d.arc([x * S for x in (11, 5, 25, 23)], 180, 360, fill=col((138, 142, 152), 235), width=max(1, int(2.2 * S)))
-        d.rounded_rectangle([x * S for x in (8, 15, 28, 31)], radius=3 * S, fill=col((96, 100, 110), 240), outline=col((160, 164, 174), 235), width=max(1, int(1.2 * S)))
-        d.ellipse([x * S for x in (16, 20, 20, 24)], fill=col(CHARCOAL_DARK, 240))
-        save(im, "TabMemories")
 
 
 def make_stat_bars():
@@ -634,7 +447,7 @@ Group {
         Anchor: (Left: 344, Top: 196, Width: 56, Height: 60);
         Padding: 0;
         Style: @TabButtonStyle;
-        Group { HitTestVisible: false; Anchor: (Left: 8, Top: 10, Width: 40, Height: 40); Background: "Inventory/TabRuneBag.png"; }
+        Group { HitTestVisible: false; Anchor: (Left: 8, Top: 10, Width: 40, Height: 40); Background: "../HudConcept/NavSpellbook.png"; }
       }
       Button #TabMemories {
         Anchor: (Left: 344, Top: 262, Width: 56, Height: 60);
@@ -969,14 +782,10 @@ Group {
 def main():
     TEX.mkdir(parents=True, exist_ok=True)
     make_panel()
+    # Apenas texturas realmente referenciadas pelo InventoryConcept.ui:
     make_slot("InvSlot", BORDER_STRONG, False, SLOT_TOP, SLOT_BOTTOM, fill_alpha=248)
-    make_slot("InvSlotHovered", GOLD, True, (44, 42, 36), SLOT_BOTTOM, fill_alpha=250)
     make_slot("InvSlotActive", GOLD_LIGHT, True, (60, 54, 40), PANEL_TOP, fill_alpha=254)
     make_diamond_slot("InvDiamondSlot", BORDER_STRONG, False, SLOT_TOP, SLOT_BOTTOM, fill_alpha=242)
-    make_diamond_slot("InvDiamondSlotHovered", GOLD, True, (44, 42, 36), SLOT_BOTTOM, fill_alpha=250)
-    make_diamond_slot("InvDiamondSlotActive", GOLD_LIGHT, True, (60, 54, 40), PANEL_TOP, fill_alpha=254)
-    make_character_silhouette()
-    make_tab_icons()
     make_recipe_selected_overlay()
     make_stat_bars()
     (DEST / "InventoryConcept.ui").write_text(build_ui(), encoding="utf-8")
