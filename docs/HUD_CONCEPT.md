@@ -15,7 +15,11 @@ A arte é própria, gerada por `scripts/generate_hud_concept_ui_assets.py` em
 
 - **Bússola (topo-centro)**: faixa `CompassBar` com 19 Labels (`#CompassLabel0..18`, passo de 10°)
   atualizados pela rotação do jogador (`TransformComponent.getRotation().yaw()`), mostrando
-  N/NE/E/SE/S/SO/O/NO com movimento mais suave.
+  N/NE/E/SE/S/SO/O/NO com movimento mais suave. Também exibe **marcadores do mapa** vindos do
+  `WorldMapTracker` do jogador (spawn, home/respawn, morte, outros jogadores e pins) na camada
+  `#CompassMarkerLayer` (`#CompassMarker0..11`), usando os **ícones nativos** do jogo
+  (`Common/UI/WorldMap/MapMarkers/*.png` — Spawn, Home, Death, Player, UserA–F, Portal, etc.)
+  posicionados pelo rumo relativo dentro da janela de ±90°.
 - **Barras HP/MP**: `#HealthBar` e `#ManaBar` lidas de `EntityStatMap`
   (`DefaultEntityStatTypes.getHealth/getMana`), com suavização por tick.
 - **Skill circular**: `#SkillCharge` usa `DefaultEntityStatTypes.getSignatureEnergy()` como carga

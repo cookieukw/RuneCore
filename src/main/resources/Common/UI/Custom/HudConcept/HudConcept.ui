@@ -235,6 +235,71 @@ Group #CompassRoot {
   }
 }
 
+// Marcadores da bússola — usa os ícones nativos de Common/UI/WorldMap/MapMarkers
+Group #CompassMarkerLayer {
+  Anchor: (Top: 0, Width: 760, Height: 26);
+  Group #CompassMarker0 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker1 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker2 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker3 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker4 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker5 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker6 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker7 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker8 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker9 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker10 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+  Group #CompassMarker11 {
+    Visible: false;
+    HitTestVisible: false;
+    Anchor: (Left: 0, Top: 0, Width: 24, Height: 24);
+  }
+}
+
 // ============================================================
 // B) Barras de HP e MP — acima da hotbar, sem emblema
 // ============================================================
@@ -302,7 +367,8 @@ Group #BarsRoot {
 // C) Skill circular de arma — à esquerda das barras
 // ============================================================
 Group #SkillRoot {
-  Anchor: (Left: 456, Bottom: 84, Width: 128, Height: 128);
+  // Subido para não ficar embaixo dos ícones de efeito nativos do jogo
+  Anchor: (Left: 456, Bottom: 122, Width: 128, Height: 128);
 
   Group #SkillCircleNormal {
     Anchor: (Full: 0);

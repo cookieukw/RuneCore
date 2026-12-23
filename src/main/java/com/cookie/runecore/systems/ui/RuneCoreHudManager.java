@@ -19,6 +19,8 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
+import com.hypixel.hytale.protocol.packets.worldmap.PlayerMarkerComponent;
 import com.hypixel.hytale.server.core.modules.entity.gamemode.GameModeTypes;
 import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
@@ -346,6 +348,7 @@ public class RuneCoreHudManager {
         boolean creative = isCreative(ref, store);
         boolean usingTool = isUsingToolsItem(store, ref);
         int activeUtilitySlot = readActiveUtilitySlot(store, ref);
+        List<RuneCoreHud.CompassMarker> compassMarkers = readCompassMarkers(playerRef, transform);
         String fingerprint = hotbarFingerprint(slots, activeSlot);
         String previousFingerprint = lastHotbarFingerprint.put(uuid, fingerprint);
         if (previousFingerprint != null && !previousFingerprint.equals(fingerprint)) {
@@ -378,7 +381,8 @@ public class RuneCoreHudManager {
                 cooldownReadiness,
                 creative,
                 usingTool,
-                activeUtilitySlot);
+                activeUtilitySlot,
+                compassMarkers);
 
         // Sync status icons from the native EffectControllerComponent. Resolve native /
         // internal effect ids to real StatusEffects.ui icons; hide internal spell markers
@@ -471,6 +475,57 @@ public class RuneCoreHudManager {
         InventoryComponent.Hotbar hotbar = store.getComponent(ref, InventoryComponent.Hotbar.getComponentType());
         if (hotbar == null) return -1;
         return HudConceptMath.clampActiveSlot(hotbar.getActiveSlot());
+    }
+
+    /** Reads markers already sent to the player's world map (spawn, home, death, players, pins). */
+    static List<RuneCoreHud.CompassMarker> readCompassMarkers(PlayerRef playerRef, TransformComponent transform) {
+        try {
+            if (playerRef == null || transform == null) return List.of();
+            var tracker = playerRef.getWorldMapTracker();
+            if (tracker == null) return List.of();
+            var sent = tracker.getSentMarkers();
+            if (sent == null || sent.isEmpty()) return List.of();
+            var pos = transform.getPosition();
+            List<RuneCoreHud.CompassMarker> result = new ArrayList<>();
+            for (MapMarker marker : sent.values().toArray(new MapMarker[0])) {
+                if (marker == null || marker.transform == null || marker.transform.position == null) continue;
+                double dx = marker.transform.position.x - pos.x;
+                double dz = marker.transform.position.z - pos.z;
+                if (Math.abs(dx) < 0.01 && Math.abs(dz) < 0.01) continue;
+                result.add(new RuneCoreHud.CompassMarker(HudConceptMath.bearingDeg(dx, dz), markerIconName(marker)));
+            }
+            return result;
+        } catch (Throwable ignored) {
+            return List.of();
+        }
+    }
+
+    private static final String[] NATIVE_MARKER_ICONS = {
+            "Campfire.png", "Coordinate.png", "Death.png", "GoblinBreach.png", "GoblinBreachCompass.png",
+            "Home.png", "HuntSite.png", "OutsideViewMarker.png", "Player.png", "PlayerAbove.png",
+            "PlayerBelow.png", "Portal.png", "PortalInvasion.png", "Prefab.png", "Spawn.png",
+            "Temple_Gateway.png", "Temple_GatewayCTA.png", "UserA.png", "UserB.png", "UserC.png",
+            "UserD.png", "UserE.png", "UserF.png", "Warp.png"
+    };
+
+    /** Resolves the marker's native WorldMap icon (compassImage first, then markerImage). */
+    static String markerIconName(MapMarker marker) {
+        if (marker == null) return "Coordinate.png";
+        String candidate = marker.compassImage != null && !marker.compassImage.isBlank()
+                ? marker.compassImage : marker.markerImage;
+        if (candidate != null) {
+            String name = candidate.replace('\\', '/');
+            int slash = name.lastIndexOf('/');
+            if (slash >= 0) name = name.substring(slash + 1);
+            name = name.trim();
+            if (!name.isEmpty()) {
+                if (!name.toLowerCase(Locale.ROOT).endsWith(".png")) name = name + ".png";
+                for (String icon : NATIVE_MARKER_ICONS) {
+                    if (icon.equalsIgnoreCase(name)) return icon;
+                }
+            }
+        }
+        return "Coordinate.png";
     }
 
     /** Active utility wheel index (Z), or -1 when the player has no utility component/slot. */

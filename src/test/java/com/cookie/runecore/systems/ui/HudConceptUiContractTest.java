@@ -50,6 +50,9 @@ class HudConceptUiContractTest {
         ids.add("NavInventory");
         ids.add("NavMap");
         // Skin dourada do modo criativo
+        ids.add("CompassMarkerLayer");
+        ids.add("CompassMarker0");
+        ids.add("CompassMarker11");
         ids.add("CompassSkinNormal");
         ids.add("CompassSkinCreative");
         ids.add("CreativeCompassLabel0");

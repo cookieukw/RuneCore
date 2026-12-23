@@ -50,6 +50,15 @@ class HudConceptMathTest {
     }
 
     @Test
+    void markerBearingPointsNorthEastSouthWest() {
+        assertEquals(0f, HudConceptMath.bearingDeg(0, -10), 0.001f);
+        assertEquals(90f, HudConceptMath.bearingDeg(10, 0), 0.001f);
+        assertEquals(180f, HudConceptMath.bearingDeg(0, 10), 0.001f);
+        assertEquals(270f, HudConceptMath.bearingDeg(-10, 0), 0.001f);
+        assertEquals(45f, HudConceptMath.bearingDeg(10, -10), 0.001f);
+    }
+
+    @Test
     void yawConvertsToCompassHeading() {
         assertEquals(0f, HudConceptMath.yawToHeadingDeg(0f), 0.001f);
         assertEquals(270f, HudConceptMath.yawToHeadingDeg((float) (Math.PI / 2)), 0.001f);

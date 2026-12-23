@@ -51,6 +51,14 @@ final class HudConceptMath {
     }
 
     /**
+     * Bearing (0 = North/-Z, 90 = East/+X) from a world-space delta to a marker.
+     */
+    static float bearingDeg(double dx, double dz) {
+        if (Math.abs(dx) < 1.0e-6 && Math.abs(dz) < 1.0e-6) return 0f;
+        return normalizeDeg((float) Math.toDegrees(Math.atan2(dx, -dz)));
+    }
+
+    /**
      * Converts the player's yaw (rotation around Y) into a compass heading where 0 = North,
      * 90 = East, 180 = South, 270 = West.
      */

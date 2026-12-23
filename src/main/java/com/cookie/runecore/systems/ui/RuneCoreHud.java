@@ -2,7 +2,10 @@ package com.cookie.runecore.systems.ui;
 
 import com.hypixel.hytale.server.core.entity.entities.player.hud.CustomUIHud;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.ui.Anchor;
 import com.hypixel.hytale.server.core.ui.ItemGridSlot;
+import com.hypixel.hytale.server.core.ui.PatchStyle;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -10,6 +13,7 @@ import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.pages.UiText;
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -70,6 +74,18 @@ public class RuneCoreHud extends CustomUIHud {
     private List<ActiveBuff> activeBuffsList = new ArrayList<>();
     private String buffsSignature = "";
     private final String[] sentBuffTimes = new String[MAX_SLOT_COUNT];
+
+    /** Bearing + native icon file name (Common/UI/WorldMap/MapMarkers) of a map marker. */
+    public record CompassMarker(float bearingDeg, String icon) {}
+
+    private record MarkerPlacement(float delta, String icon) {}
+
+    private static final int MAX_COMPASS_MARKERS = 12;
+    private static final int COMPASS_MARKER_SIZE = 24;
+    private static final int COMPASS_CENTER_X = 380;
+    private static final float COMPASS_PX_PER_DEG = 4.0f;
+    private List<CompassMarker> compassMarkers = List.of();
+    private String sentMarkerState = "";
 
     public RuneCoreHud(@Nonnull PlayerRef playerRef) {
         super(playerRef, "runecore:hud");
@@ -204,7 +220,7 @@ public class RuneCoreHud extends CustomUIHud {
                                float cooldownReadiness) {
         applyGameState(healthCurrent, healthMax, manaCurrent, manaMax,
                 signatureCurrent, signatureMax, headingDeg, slots, activeHotbarSlot,
-                idleFaded, selectedSpellId, cooldownReadiness, false, false, -1);
+                idleFaded, selectedSpellId, cooldownReadiness, false, false, -1, List.of());
     }
 
     /**
@@ -226,6 +242,26 @@ public class RuneCoreHud extends CustomUIHud {
                                boolean creative,
                                boolean usingTool,
                                int activeUtilitySlot) {
+        applyGameState(healthCurrent, healthMax, manaCurrent, manaMax,
+                signatureCurrent, signatureMax, headingDeg, slots, activeHotbarSlot,
+                idleFaded, selectedSpellId, cooldownReadiness, creative, usingTool,
+                activeUtilitySlot, List.of());
+    }
+
+    public void applyGameState(float healthCurrent, float healthMax,
+                               float manaCurrent, float manaMax,
+                               float signatureCurrent, float signatureMax,
+                               float headingDeg,
+                               ItemStack[] slots,
+                               int activeHotbarSlot,
+                               boolean idleFaded,
+                               String selectedSpellId,
+                               float cooldownReadiness,
+                               boolean creative,
+                               boolean usingTool,
+                               int activeUtilitySlot,
+                               List<CompassMarker> markers) {
+        this.compassMarkers = markers == null ? List.of() : markers;
         this.targetHealthRatio = ratio(healthCurrent, healthMax, 1.0f);
         this.targetManaRatio = ratio(manaCurrent, manaMax, 1.0f);
         this.targetSignatureRatio = ratio(signatureCurrent, signatureMax, 0.0f);
@@ -285,6 +321,7 @@ public class RuneCoreHud extends CustomUIHud {
             }
             this.sentHeading = normalizedHeading;
         }
+        applyCompassMarkers(b);
 
         if (slots != null) {
             for (int i = 0; i < HudConceptMath.TOTAL_SLOTS; i++) {
@@ -322,6 +359,49 @@ public class RuneCoreHud extends CustomUIHud {
 
         if (b.getCommands().length > 0) {
             this.update(false, b);
+        }
+    }
+
+    private void applyCompassMarkers(UICommandBuilder b) {
+        List<MarkerPlacement> placements = new ArrayList<>();
+        for (CompassMarker marker : this.compassMarkers) {
+            if (marker == null) continue;
+            float delta = HudConceptMath.normalizedDelta(marker.bearingDeg() - this.compassHeading);
+            if (delta < -90f || delta > 90f) continue;
+            String icon = marker.icon();
+            if (icon == null || icon.isBlank()) icon = "Coordinate.png";
+            placements.add(new MarkerPlacement(delta, icon));
+        }
+        placements.sort(Comparator.comparingDouble(p -> Math.abs(p.delta())));
+        if (placements.size() > MAX_COMPASS_MARKERS) {
+            placements = new ArrayList<>(placements.subList(0, MAX_COMPASS_MARKERS));
+        }
+        StringBuilder signature = new StringBuilder();
+        for (MarkerPlacement p : placements) {
+            signature.append(p.icon()).append(':').append(Math.round(p.delta() * 10f)).append(';');
+        }
+        String state = signature.toString();
+        if (state.equals(this.sentMarkerState)) return;
+        this.sentMarkerState = state;
+        for (int i = 0; i < MAX_COMPASS_MARKERS; i++) {
+            String base = "#CompassMarker" + i;
+            if (i >= placements.size()) {
+                b.set(base + ".Visible", false);
+                continue;
+            }
+            MarkerPlacement p = placements.get(i);
+            int left = Math.round(COMPASS_CENTER_X + p.delta() * COMPASS_PX_PER_DEG - COMPASS_MARKER_SIZE / 2f);
+            left = Math.max(2, Math.min(760 - COMPASS_MARKER_SIZE - 2, left));
+            Anchor anchor = new Anchor();
+            anchor.setLeft(Value.of(left));
+            anchor.setTop(Value.of(0));
+            anchor.setWidth(Value.of(COMPASS_MARKER_SIZE));
+            anchor.setHeight(Value.of(COMPASS_MARKER_SIZE));
+            b.setObject(base + ".Anchor", anchor);
+            PatchStyle background = new PatchStyle().setTexturePath(
+                    Value.of("../../WorldMap/MapMarkers/" + p.icon()));
+            b.setObject(base + ".Background", background);
+            b.set(base + ".Visible", true);
         }
     }
 
