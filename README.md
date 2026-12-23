@@ -555,6 +555,22 @@ Haste and Mining Fatigue affect damage dealt to blocks per hit. Strength and Wea
 
 ---
 
+## UI concept and art attribution
+
+The RuneCore HUD and custom inventory UI are based on the concept artwork by the artist at
+[ArtStation — artwork obK2dO](https://www.artstation.com/artwork/obK2dO). The UI is **not a 100%
+pixel-identical copy**: we followed the visual concepts and the art-direction notes the artist
+shared in the reference (palette, chamfered shapes, compass bar, honeycomb hotbar and side
+navigation) and adapted them to Hytale's UI system.
+
+**Every asset in RuneCore was made from scratch** — textures, icons, silhouettes, panels and glows
+are generated procedurally or drawn/rendered by the project (see `scripts/generate_hud_concept_ui_assets.py`
+and `scripts/generate_inventory_concept.py`), with **no cropping, tracing, collage or reuse of pixels**
+from the reference artwork or any other image. Credit for the original concept and its design notes
+belongs to the artist linked above.
+
+---
+
 ## License
 
 Licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).

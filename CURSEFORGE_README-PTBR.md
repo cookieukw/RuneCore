@@ -559,6 +559,22 @@ Pressa e Fadiga de Mineração alteram o dano causado a blocos por golpe. Força
 
 ---
 
+## Conceito da UI e créditos de arte
+
+A HUD e a interface de inventário do RuneCore foram baseadas no concept art do artista disponível em
+[ArtStation — artwork obK2dO](https://www.artstation.com/artwork/obK2dO). A UI **não é uma cópia 100%
+idêntica**: seguimos os conceitos visuais e as dicas de direção de arte que o artista deixou nas
+referências (paleta, formas chanfradas, barra de bússola, hotbar em favo e navegação lateral) e
+adaptamos para o sistema de UI do Hytale.
+
+**Todos os assets do RuneCore foram feitos do zero** — texturas, ícones, silhuetas, painéis e brilhos
+são gerados proceduralmente ou desenhados/renderizados pelo projeto (veja
+`scripts/generate_hud_concept_ui_assets.py` e `scripts/generate_inventory_concept.py`), **sem recorte,
+vetorização/traço ou reutilização de pixels** da arte de referência ou de qualquer outra imagem. O
+crédito pelo concept original e pelas notas de design é do artista linkado acima.
+
+---
+
 ## Licença
 
 Licenciado sob a [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR).
