@@ -1,0 +1,979 @@
+// HUD conceitual do RuneCore (layout de referência 1920x1080).
+// Todos os grupos são raiz, ancorados na tela; texturas ficam nesta mesma pasta.
+
+@HudSlotGridStyle = ItemGridStyle(
+  SlotSpacing: 0,
+  SlotSize: 74,
+  SlotIconSize: 46,
+  SlotBackground: "HudSlotDiamond.png"
+);
+
+// ============================================================
+// A) Bússola — topo-centro
+// ============================================================
+Group #CompassRoot {
+  Anchor: (Top: 22, Width: 760, Height: 30);
+
+  Group #CompassSkinNormal {
+    Anchor: (Full: 0);
+    Background: "CompassBar.png";
+  }
+  Group #CompassSkinCreative {
+    Visible: false;
+    Anchor: (Full: 0);
+    Background: "CreativeCompassBar.png";
+  }
+
+  Label #CompassLabel0 {
+    Anchor: (Left: 0, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel1 {
+    Anchor: (Left: 40, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel2 {
+    Anchor: (Left: 80, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel3 {
+    Anchor: (Left: 120, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel4 {
+    Anchor: (Left: 160, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel5 {
+    Anchor: (Left: 200, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel6 {
+    Anchor: (Left: 240, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel7 {
+    Anchor: (Left: 280, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel8 {
+    Anchor: (Left: 320, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel9 {
+    Anchor: (Left: 360, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel10 {
+    Anchor: (Left: 400, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel11 {
+    Anchor: (Left: 440, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel12 {
+    Anchor: (Left: 480, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel13 {
+    Anchor: (Left: 520, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel14 {
+    Anchor: (Left: 560, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel15 {
+    Anchor: (Left: 600, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel16 {
+    Anchor: (Left: 640, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel17 {
+    Anchor: (Left: 680, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CompassLabel18 {
+    Anchor: (Left: 720, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #C3D0DE, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel0 {
+    Visible: false;
+    Anchor: (Left: 0, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel1 {
+    Visible: false;
+    Anchor: (Left: 40, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel2 {
+    Visible: false;
+    Anchor: (Left: 80, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel3 {
+    Visible: false;
+    Anchor: (Left: 120, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel4 {
+    Visible: false;
+    Anchor: (Left: 160, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel5 {
+    Visible: false;
+    Anchor: (Left: 200, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel6 {
+    Visible: false;
+    Anchor: (Left: 240, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel7 {
+    Visible: false;
+    Anchor: (Left: 280, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel8 {
+    Visible: false;
+    Anchor: (Left: 320, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel9 {
+    Visible: false;
+    Anchor: (Left: 360, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel10 {
+    Visible: false;
+    Anchor: (Left: 400, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel11 {
+    Visible: false;
+    Anchor: (Left: 440, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel12 {
+    Visible: false;
+    Anchor: (Left: 480, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel13 {
+    Visible: false;
+    Anchor: (Left: 520, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel14 {
+    Visible: false;
+    Anchor: (Left: 560, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel15 {
+    Visible: false;
+    Anchor: (Left: 600, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel16 {
+    Visible: false;
+    Anchor: (Left: 640, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel17 {
+    Visible: false;
+    Anchor: (Left: 680, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+  Label #CreativeCompassLabel18 {
+    Visible: false;
+    Anchor: (Left: 720, Top: 3, Width: 40, Height: 24);
+    Text: "";
+    Style: (FontSize: 15, FontName: "Secondary", RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+  }
+}
+
+// ============================================================
+// B) Barras de HP e MP — acima da hotbar, sem emblema
+// ============================================================
+Group #BarsRoot {
+  Anchor: (Bottom: 150, Width: 740, Height: 33);
+
+  Group #BarsNormal {
+    Anchor: (Full: 0);
+
+    // HP (em cima)
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 740, Height: 15);
+      Background: "HealthBackground.png";
+
+      ProgressBar #HealthBar {
+        Anchor: (Left: 10, Top: 2, Width: 729, Height: 11);
+        BarTexturePath: "HealthBarFill.png";
+        Value: 1;
+      }
+    }
+
+    // MP (embaixo)
+    Group {
+      Anchor: (Left: 0, Top: 18, Width: 740, Height: 15);
+      Background: "ManaBackground.png";
+
+      ProgressBar #ManaBar {
+        Anchor: (Left: 10, Top: 2, Width: 729, Height: 11);
+        BarTexturePath: "ManaFill.png";
+        Value: 1;
+      }
+    }
+  }
+
+  // Skin dourada do modo criativo
+  Group #BarsCreative {
+    Visible: false;
+    Anchor: (Full: 0);
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 740, Height: 15);
+      Background: "CreativeHealthBackground.png";
+
+      ProgressBar #CreativeHealthBar {
+        Anchor: (Left: 10, Top: 2, Width: 729, Height: 11);
+        BarTexturePath: "CreativeHealthBarFill.png";
+        Value: 1;
+      }
+    }
+
+    Group {
+      Anchor: (Left: 0, Top: 18, Width: 740, Height: 15);
+      Background: "CreativeManaBackground.png";
+
+      ProgressBar #CreativeManaBar {
+        Anchor: (Left: 10, Top: 2, Width: 729, Height: 11);
+        BarTexturePath: "CreativeManaFill.png";
+        Value: 1;
+      }
+    }
+  }
+}
+
+// ============================================================
+// C) Skill circular de arma — à esquerda das barras
+// ============================================================
+Group #SkillRoot {
+  Anchor: (Left: 456, Bottom: 84, Width: 128, Height: 128);
+
+  Group #SkillCircleNormal {
+    Anchor: (Full: 0);
+    Background: "SkillCircle.png";
+  }
+  Group #SkillCircleCreative {
+    Visible: false;
+    Anchor: (Full: 0);
+    Background: "CreativeSkillCircle.png";
+  }
+
+  Group #SkillSword {
+    Anchor: (Left: 41, Top: 38, Width: 45, Height: 52);
+    Background: "SkillSword.png";
+  }
+  Group #SkillSwordCreative {
+    Visible: false;
+    Anchor: (Left: 41, Top: 38, Width: 45, Height: 52);
+    Background: "CreativeSkillSword.png";
+  }
+
+  Group #SpellFireball {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/fireball.png";
+  }
+  Group #SpellToxicBolt {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/toxic_bolt.png";
+  }
+  Group #SpellFrostBolt {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/frost_bolt.png";
+  }
+  Group #SpellMend {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/mend.png";
+  }
+  Group #SpellEntanglingRoots {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/entangling_roots.png";
+  }
+  Group #SpellToxicSpores {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/toxic_spores.png";
+  }
+  Group #SpellLightningShock {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/lightning_shock.png";
+  }
+  Group #SpellIceLance {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/ice_lance.png";
+  }
+  Group #SpellWindBlade {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/wind_blade.png";
+  }
+  Group #SpellCorruptionOrb {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/corruption_orb.png";
+  }
+  Group #SpellHealingAura {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/healing_aura.png";
+  }
+  Group #SpellVulnerableMark {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/vulnerable_mark.png";
+  }
+  Group #SpellHealingTotem {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/healing_totem.png";
+  }
+  Group #SpellSlownessTotem {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/slowness_totem.png";
+  }
+  Group #SpellChainLightning {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/chain_lightning.png";
+  }
+  Group #SpellFrostNova {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/frost_nova.png";
+  }
+  Group #SpellPurify {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/purify.png";
+  }
+  Group #SpellTornado {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/tornado.png";
+  }
+  Group #SpellBlizzard {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/blizzard.png";
+  }
+  Group #SpellThorns {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/thorns.png";
+  }
+  Group #SpellVinePrison {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/vine_prison.png";
+  }
+  Group #SpellFireTrap {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/fire_trap.png";
+  }
+  Group #SpellFlamethrower {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/flamethrower.png";
+  }
+  Group #SpellSummon {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/summon.png";
+  }
+  Group #SpellVoidPortal {
+    Visible: false;
+    Anchor: (Left: 30, Top: 30, Width: 68, Height: 68);
+    Background: "Spells/void_portal.png";
+  }
+
+  CircularProgressBar #SkillCharge {
+    Anchor: (Left: 15, Top: 15, Width: 98, Height: 98);
+    Value: 0;
+    MaskTexturePath: "SkillGaugeMask.png";
+    Color: #FFE08A;
+  }
+}
+
+// ============================================================
+// D) Hotbar em favo — 11 slots (5 em cima + 6 embaixo)
+// Ordem de desenho por slot: ItemGrid, Active (sobreposto), Key
+// ============================================================
+Group #HotbarRoot {
+  Anchor: (Bottom: 12, Width: 464, Height: 132);
+
+  // ---- Linha de cima (Top 0) ----
+  Group {
+    Anchor: (Left: 39, Top: 0, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot1 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active1 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key1 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "1";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 117, Top: 0, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot3 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active3 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key3 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "3";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 195, Top: 0, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot5 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active5 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key5 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "5";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 273, Top: 0, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot7 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active7 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key7 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "7";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 351, Top: 0, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot9 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active9 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key9 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "9";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // ---- Linha de baixo (Top 58) ----
+  Group {
+    Anchor: (Left: 0, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlotZ {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #ActiveZ {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    // Pips do utility wheel (Z): 4 espaços, o ativo fica dourado
+    Group #UtilityPips {
+      Anchor: (Left: 23, Top: 6, Width: 28, Height: 6);
+      Group #UtilityPip0 {
+        Anchor: (Left: 0, Top: 0, Width: 5, Height: 5);
+        Background: #4E6B8F;
+      }
+      Group #UtilityPip0On {
+        Visible: false;
+        Anchor: (Left: 0, Top: 0, Width: 5, Height: 5);
+        Background: #FFE08A;
+      }
+      Group #UtilityPip1 {
+        Anchor: (Left: 8, Top: 0, Width: 5, Height: 5);
+        Background: #4E6B8F;
+      }
+      Group #UtilityPip1On {
+        Visible: false;
+        Anchor: (Left: 8, Top: 0, Width: 5, Height: 5);
+        Background: #FFE08A;
+      }
+      Group #UtilityPip2 {
+        Anchor: (Left: 16, Top: 0, Width: 5, Height: 5);
+        Background: #4E6B8F;
+      }
+      Group #UtilityPip2On {
+        Visible: false;
+        Anchor: (Left: 16, Top: 0, Width: 5, Height: 5);
+        Background: #FFE08A;
+      }
+      Group #UtilityPip3 {
+        Anchor: (Left: 24, Top: 0, Width: 5, Height: 5);
+        Background: #4E6B8F;
+      }
+      Group #UtilityPip3On {
+        Visible: false;
+        Anchor: (Left: 24, Top: 0, Width: 5, Height: 5);
+        Background: #FFE08A;
+      }
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "Z";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 78, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot2 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active2 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key2 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "2";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 156, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot4 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active4 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key4 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "4";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 234, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot6 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active6 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key6 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "6";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 312, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlot8 {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #Active8 {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label #Key8 {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "8";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group {
+    Anchor: (Left: 390, Top: 58, Width: 74, Height: 74);
+    ItemGrid #HotbarSlotX {
+      Anchor: (Full: 0);
+      SlotsPerRow: 1;
+      Padding: 0;
+      RenderItemQualityBackground: false;
+      Style: @HudSlotGridStyle;
+    }
+    Group #ActiveX {
+      Visible: false;
+      Anchor: (Left: -19, Top: -19, Width: 112, Height: 112);
+      Background: "ActiveSlot.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 49, Height: 16);
+      Text: "X";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #A9BED8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Skin dourada do modo criativo: molduras + teclas douradas sobre os slots
+  Group #CreativeHotbarSkin {
+    Visible: false;
+    Anchor: (Full: 0);
+    Background: "CreativeHotbarSkin.png";
+    Label #CreativeKey1 {
+      Anchor: (Left: 39, Top: 49, Width: 74, Height: 16);
+      Text: "1";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey3 {
+      Anchor: (Left: 117, Top: 49, Width: 74, Height: 16);
+      Text: "3";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey5 {
+      Anchor: (Left: 195, Top: 49, Width: 74, Height: 16);
+      Text: "5";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey7 {
+      Anchor: (Left: 273, Top: 49, Width: 74, Height: 16);
+      Text: "7";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey9 {
+      Anchor: (Left: 351, Top: 49, Width: 74, Height: 16);
+      Text: "9";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKeyZ {
+      Anchor: (Left: 0, Top: 107, Width: 74, Height: 16);
+      Text: "Z";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey2 {
+      Anchor: (Left: 78, Top: 107, Width: 74, Height: 16);
+      Text: "2";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey4 {
+      Anchor: (Left: 156, Top: 107, Width: 74, Height: 16);
+      Text: "4";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey6 {
+      Anchor: (Left: 234, Top: 107, Width: 74, Height: 16);
+      Text: "6";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKey8 {
+      Anchor: (Left: 312, Top: 107, Width: 74, Height: 16);
+      Text: "8";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+    Label #CreativeKeyX {
+      Anchor: (Left: 390, Top: 107, Width: 74, Height: 16);
+      Text: "X";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Fade idle (imagem 2 do concept): overlay escuro suave recortado nos 11 losangos (alpha 0.35)
+  Group #HotbarDim {
+    Visible: false;
+    Anchor: (Full: 0);
+    Background: "HotbarDimOverlay.png";
+  }
+}
+
+// ============================================================
+// E) Navegação lateral — 5 tiles em zigue-zague, canto inferior direito
+// ============================================================
+Group #SideNavRoot {
+  Anchor: (Right: 36, Bottom: 23, Width: 124, Height: 344);
+
+  // Feitiço anterior ([)
+  Group #NavPrevSpell {
+    Anchor: (Left: 62, Top: 23, Width: 62, Height: 73);
+    Background: "InputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "NavPrevSpell.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "[";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Próximo feitiço (])
+  Group #NavNextSpell {
+    Anchor: (Left: 0, Top: 85, Width: 62, Height: 73);
+    Background: "InputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "NavNextSpell.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "]";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Grimório / seletor (G)
+  Group #NavSpellbook {
+    Anchor: (Left: 62, Top: 147, Width: 62, Height: 73);
+    Background: "InputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "NavSpellbook.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "G";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Inventário (E)
+  Group #NavInventory {
+    Anchor: (Left: 0, Top: 209, Width: 62, Height: 73);
+    Background: "InputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "NavInventory.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "TAB";
+      Style: (FontSize: 10, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  // Mapa (M)
+  Group #NavMap {
+    Anchor: (Left: 62, Top: 271, Width: 62, Height: 73);
+    Background: "InputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "NavMap.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "M";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+}
+
+// ============================================================
+// F) Navegação lateral — skin dourada do modo criativo
+// ============================================================
+Group #CreativeSideNav {
+  Visible: false;
+  Anchor: (Right: 36, Bottom: 23, Width: 124, Height: 344);
+
+  Group #CreativeNavPrevSpell {
+    Anchor: (Left: 62, Top: 23, Width: 62, Height: 73);
+    Background: "CreativeInputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "CreativeNavPrevSpell.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "[";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group #CreativeNavNextSpell {
+    Anchor: (Left: 0, Top: 85, Width: 62, Height: 73);
+    Background: "CreativeInputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "CreativeNavNextSpell.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "]";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group #CreativeNavSpellbook {
+    Anchor: (Left: 62, Top: 147, Width: 62, Height: 73);
+    Background: "CreativeInputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "CreativeNavSpellbook.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "G";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group #CreativeNavInventory {
+    Anchor: (Left: 0, Top: 209, Width: 62, Height: 73);
+    Background: "CreativeInputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "CreativeNavInventory.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "TAB";
+      Style: (FontSize: 10, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+
+  Group #CreativeNavMap {
+    Anchor: (Left: 62, Top: 271, Width: 62, Height: 73);
+    Background: "CreativeInputBindingBackground.png";
+
+    Group {
+      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Background: "CreativeNavMap.png";
+    }
+    Label {
+      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Text: "M";
+      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+  }
+}
