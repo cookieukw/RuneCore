@@ -85,4 +85,17 @@ class InventoryConceptUiTest {
             }
         }
     }
+    @Test
+    void sourceChangeDetectionDoesNotUseEmptyStackQuantity() throws Exception {
+        // ItemStack.EMPTY reports quantity 1 in Hytale, so comparing quantities alone missed
+        // single-item moves (armor/tools/unique items) and duplicated them. Keep the explicit
+        // emptiness-aware helper in place and prevent the old comparison from coming back.
+        String page = Files.readString(Path.of("src/main/java/com/cookie/runecore/pages/InventoryConceptPage.java"));
+        assertTrue(page.contains("sourceChanged(slot, remaining)"), "right/double click must use sourceChanged");
+        assertTrue(page.contains("static boolean sourceChanged(ItemStack before, ItemStack remaining)"));
+        assertTrue(!page.contains("remaining.getQuantity() != slot.getQuantity()"),
+                "ItemStack.EMPTY has quantity 1; this comparison duplicates single items");
+        assertTrue(page.contains("armorSlotFor("), "armor items should route to their matching armor slot");
+    }
+
 }

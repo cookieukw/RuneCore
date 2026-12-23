@@ -17,6 +17,7 @@ import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.asset.type.item.config.CraftingRecipe;
 import com.cookie.runecore.api.CombatStats;
 import com.cookie.runecore.systems.CombatStatsManager;
@@ -376,8 +377,38 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         dragOriginIndex = -1;
         if (srcKey == null || srcIndex < 0) return;
         if (srcKey.equals(key) && srcIndex == index) return;
-        ItemStack result = moveOrSwap(store, ref, srcKey, srcIndex, key, index);
-        inspected = result;
+
+        ItemContainer srcContainer = container(store, ref, srcKey);
+        if (srcContainer == null) return;
+        ItemStack currentSource = stackAt(srcContainer, srcIndex);
+        // Native ItemGrid drag-and-drop may have already moved the stack. If the source is now
+        // empty or holds a different/partial stack, do not move it a second time.
+        boolean nativeAlreadyMoved = currentSource.isEmpty()
+                || (event.dragItemStackId != null && currentSource.getItemId() != null
+                    && !event.dragItemStackId.equals(currentSource.getItemId()));
+        if (nativeAlreadyMoved) {
+            inspected = stackAt(container, index);
+            clearSelection();
+            return;
+        }
+        if (event.dragItemStackQuantity != null && event.dragItemStackQuantity > 0
+                && currentSource.getQuantity() < event.dragItemStackQuantity) {
+            inspected = stackAt(container, index);
+            clearSelection();
+            return;
+        }
+
+        int dstIndex = index;
+        if (ARMOR.equals(key)) {
+            int armorSlot = armorSlotFor(currentSource);
+            if (armorSlot < 0) {
+                clearSelection();
+                return;
+            }
+            dstIndex = armorSlot;
+        }
+        ItemStack result = moveOrSwap(store, ref, srcKey, srcIndex, key, dstIndex);
+        inspected = result == null || result.isEmpty() ? currentSource : result;
         clearSelection();
     }
 
@@ -394,12 +425,35 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         };
     }
 
+    /** Returns the native armor slot (0..3) for an armor item, or -1 for other items. */
+    private static int armorSlotFor(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return -1;
+        try {
+            Item item = stack.getItem();
+            if (item == null || item.getArmor() == null || item.getArmor().getArmorSlot() == null) {
+                return -1;
+            }
+            return item.getArmor().getArmorSlot().ordinal();
+        } catch (RuntimeException e) {
+            return -1;
+        }
+    }
+
+    /** True when a source stack was emptied or reduced by a move into another container. */
+    static boolean sourceChanged(ItemStack before, ItemStack remaining) {
+        if (before == null || before.isEmpty()) return false;
+        if (remaining == null || remaining.isEmpty()) return true;
+        if (before.getItemId() == null || !before.getItemId().equals(remaining.getItemId())) return true;
+        return remaining.getQuantity() < before.getQuantity();
+    }
+
     private void handleLeftClick(Store<EntityStore> store, Ref<EntityStore> ref,
                                  String key, ItemContainer container, int index) {
         ItemStack slot = stackAt(container, index);
         boolean hasSelection = selectedKey != null && selectedIndex >= 0;
         if (!hasSelection) {
             if (slot.isEmpty()) {
+                clearSelection();
                 inspected = ItemStack.EMPTY;
                 return;
             }
@@ -413,7 +467,15 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             inspected = slot;
             return;
         }
-        inspected = moveOrSwap(store, ref, selectedKey, selectedIndex, key, index);
+        String dstKey = key;
+        int dstIndex = index;
+        if (ARMOR.equals(dstKey)) {
+            ItemContainer selectedContainer = container(store, ref, selectedKey);
+            int armorSlot = armorSlotFor(selectedContainer == null ? ItemStack.EMPTY
+                    : stackAt(selectedContainer, selectedIndex));
+            if (armorSlot >= 0) dstIndex = armorSlot;
+        }
+        inspected = moveOrSwap(store, ref, selectedKey, selectedIndex, dstKey, dstIndex);
         clearSelection();
     }
 
@@ -425,7 +487,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         if (srcC == null || dstC == null) return ItemStack.EMPTY;
         if (srcKey.equals(dstKey) && srcIndex == dstIndex) return stackAt(dstC, dstIndex);
         if (srcIndex < 0 || srcIndex >= srcC.getCapacity() || dstIndex < 0 || dstIndex >= dstC.getCapacity()) {
-            return ItemStack.EMPTY;
+            return stackAt(dstC, dstIndex);
         }
         ItemStack source = stackAt(srcC, srcIndex);
         if (source.isEmpty()) return stackAt(dstC, dstIndex);
@@ -460,24 +522,51 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     private void handleRightClick(Store<EntityStore> store, Ref<EntityStore> ref,
                                   String key, ItemContainer container, int index) {
         ItemStack slot = stackAt(container, index);
-        if (slot.isEmpty()) return;
+        clearSelection();
+        if (slot.isEmpty()) {
+            inspected = ItemStack.EMPTY;
+            return;
+        }
+        inspected = slot;
+
+        // Right-click armor pieces to equip them into their matching armor slot.
+        if (!ARMOR.equals(key)) {
+            int armorSlot = armorSlotFor(slot);
+            if (armorSlot >= 0) {
+                ItemStack equipped = moveOrSwap(store, ref, key, index, ARMOR, armorSlot);
+                if (equipped != null && !equipped.isEmpty()) inspected = equipped;
+                return;
+            }
+        }
+
         String targetKey = STORAGE.equals(key) ? HOTBAR : STORAGE;
         ItemContainer target = container(store, ref, targetKey);
         if (target == null) return;
         ItemStack remaining = moveInto(target, slot);
-        if (remaining.getQuantity() != slot.getQuantity()) {
-            setSlot(container, index, remaining.isEmpty() ? ItemStack.EMPTY : remaining);
-            inspected = stackAt(container, index);
-            if (key.equals(selectedKey) && index == selectedIndex) {
-                clearSelection();
-            }
+        if (sourceChanged(slot, remaining)) {
+            setSlot(container, index, remaining);
         }
     }
 
     private void handleDoubleClick(Store<EntityStore> store, Ref<EntityStore> ref,
                                    String key, ItemContainer container, int index) {
         ItemStack slot = stackAt(container, index);
-        if (slot.isEmpty()) return;
+        clearSelection();
+        if (slot.isEmpty()) {
+            inspected = ItemStack.EMPTY;
+            return;
+        }
+        inspected = slot;
+
+        if (!ARMOR.equals(key)) {
+            int armorSlot = armorSlotFor(slot);
+            if (armorSlot >= 0) {
+                ItemStack equipped = moveOrSwap(store, ref, key, index, ARMOR, armorSlot);
+                if (equipped != null && !equipped.isEmpty()) inspected = equipped;
+                return;
+            }
+        }
+
         String targetKey = switch (key) {
             case STORAGE -> HOTBAR;
             case HOTBAR, ARMOR, UTILITY, TOOL -> STORAGE;
@@ -486,10 +575,9 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         ItemContainer target = container(store, ref, targetKey);
         if (target == null) return;
         ItemStack remaining = moveInto(target, slot);
-        if (remaining.getQuantity() != slot.getQuantity()) {
-            setSlot(container, index, remaining.isEmpty() ? ItemStack.EMPTY : remaining);
+        if (sourceChanged(slot, remaining)) {
+            setSlot(container, index, remaining);
         }
-        inspected = remaining.isEmpty() ? ItemStack.EMPTY : remaining;
     }
 
     private static boolean isRightButton(PageEvent event) {
@@ -946,24 +1034,69 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             builder.set("#InfoMeta.Text", "");
             return;
         }
-        builder.set("#InfoPreviewSlot.Visible", true);
-        builder.set("#InfoPreviewSlot.ItemId", inspected.getItemId());
-        builder.set("#InfoEmpty.Visible", false);
-        builder.set("#InfoName.Text", UiText.raw(inspected.getDisplayName(), playerRef));
-        builder.set("#InfoDesc.Text", UiText.raw(inspected.getDisplayDescription(), playerRef));
+        String itemId = inspected.getItemId() == null ? "" : inspected.getItemId();
+        String name = displayName(inspected);
+        String desc = displayDescription(inspected);
         StringBuilder meta = new StringBuilder();
         meta.append("x").append(inspected.getQuantity());
-        if (inspected.getMaxDurability() > 0) {
-            meta.append("  |  ").append(tr("runecore.inventory.info.durability",
-                    "value", Math.round(inspected.getDurability()),
-                    "max", Math.round(inspected.getMaxDurability())));
+        try {
+            if (inspected.getMaxDurability() > 0) {
+                meta.append("  |  ").append(tr("runecore.inventory.info.durability",
+                        "value", Math.round(inspected.getDurability()),
+                        "max", Math.round(inspected.getMaxDurability())));
+            }
+        } catch (RuntimeException ignored) {
         }
-        if (inspected.getQualityIndex() > 0) {
-            meta.append("  |  ").append(tr("runecore.inventory.info.quality",
-                    "value", inspected.getQualityIndex()));
+        try {
+            if (inspected.getQualityIndex() > 0) {
+                meta.append("  |  ").append(tr("runecore.inventory.info.quality",
+                        "value", inspected.getQualityIndex()));
+            }
+        } catch (RuntimeException ignored) {
         }
-        meta.append("  |  ").append(inspected.getItemId());
+        if (!itemId.isBlank()) {
+            meta.append("  |  ").append(itemId);
+        }
+        if (!itemId.isBlank()) {
+            builder.set("#InfoPreviewSlot.ItemId", itemId);
+        }
+        builder.set("#InfoPreviewSlot.Visible", true);
+        builder.set("#InfoEmpty.Visible", false);
+        builder.set("#InfoName.Text", name);
+        builder.set("#InfoDesc.Text", desc);
         builder.set("#InfoMeta.Text", meta.toString());
+    }
+
+    /** Resolves a safe plain-text item name (never returns null or an unresolved key). */
+    private String displayName(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return "";
+        try {
+            var message = stack.getDisplayName();
+            String raw = UiText.raw(message, playerRef);
+            if (raw != null && !raw.isBlank()) {
+                String messageId = message == null ? null : message.getMessageId();
+                if (messageId == null || !raw.equals(messageId)) return raw;
+            }
+        } catch (Throwable ignored) {
+        }
+        String id = stack.getItemId();
+        if (id == null || id.isBlank()) return "";
+        return id.replace('_', ' ');
+    }
+
+    /** Resolves a safe plain-text item description (never returns null or an unresolved key). */
+    private String displayDescription(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return "";
+        try {
+            var message = stack.getDisplayDescription();
+            String raw = UiText.raw(message, playerRef);
+            if (raw != null && !raw.isBlank()) {
+                String messageId = message == null ? null : message.getMessageId();
+                if (messageId == null || !raw.equals(messageId)) return raw;
+            }
+        } catch (Throwable ignored) {
+        }
+        return "";
     }
 
     private void updateStats(Store<EntityStore> store, Ref<EntityStore> ref, UICommandBuilder builder) {
@@ -1155,6 +1288,12 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                 .append(new KeyedCodec<Integer>("DragSourceSlotId", Codec.INTEGER),
                         (e, v) -> e.dragSourceSlotId = v, e -> e.dragSourceSlotId)
                 .add()
+                .append(new KeyedCodec<String>("DragItemStackId", Codec.STRING),
+                        (e, v) -> e.dragItemStackId = v, e -> e.dragItemStackId)
+                .add()
+                .append(new KeyedCodec<Integer>("DragItemStackQuantity", Codec.INTEGER),
+                        (e, v) -> e.dragItemStackQuantity = v, e -> e.dragItemStackQuantity)
+                .add()
                 .append(new KeyedCodec<String>("Amount", Codec.STRING),
                         (e, v) -> e.amount = v, e -> e.amount)
                 .add()
@@ -1177,6 +1316,8 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         private Integer sourceSlotId;
         private Integer dragSourceInventorySectionId;
         private Integer dragSourceSlotId;
+        private String dragItemStackId;
+        private Integer dragItemStackQuantity;
         private String amount;
         private String tab;
 
