@@ -143,6 +143,9 @@ def stone_base(width: int, height: int, rows, seed: int):
 def render_vector_glyph(stem: str, tmp: Path):
     svg = (SVG_DIR / f"{stem}.svg").read_text()
     stripped = re.sub(r"<image\b[^>]*/>", "", svg, flags=re.S)
+    # The clean circular rune icons carry a frosted disc background; strip it so
+    # only the glowing glyph reaches the model overlay.
+    stripped = re.sub(r'<circle cx="32" cy="32" r="26"[^>]*/>', "", stripped)
     if "<path" not in stripped:
         return None
     svg_path = tmp / f"{stem}_glyph.svg"

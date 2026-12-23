@@ -75,4 +75,4 @@ pasta `Game/Interface/InGame/Hud` do cliente foi restaurada para os arquivos ori
   (`RuneCore_OpenGrimoire`) abre o seletor. As teclas aparecem em Controles e podem ser reatribuídas.
 - **HUD**: o círculo mostra o ícone do feitiço selecionado (`#Spell_<id>`) e o arco `#SkillCharge`
   vira o progresso de recarga; sem feitiço selecionado volta a espada + energia de assinatura.
-  Os ícones atuais em `HudConcept/Spells/` são placeholders derivados das runas.
+  Os ícones em `HudConcept/Spells/` usam o conjunto limpo de glifos circulares (`RuneCore_Runes_Clean`), o mesmo aplicado aos ícones das runas.
