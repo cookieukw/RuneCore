@@ -13,15 +13,17 @@ Derrote criaturas para coletar essências elementais e transforme o que encontra
 ## Por onde começar
 
 1. [Instalação e requisitos](#instalação-e-requisitos)
-2. [Guia do jogador: do primeiro feitiço ao altar](#guia-do-jogador-do-primeiro-feitiço-ao-altar)
-3. [Os 25 feitiços](#os-25-feitiços)
-4. [46 runas: modele seu feitiço](#46-runas-modele-seu-feitiço)
-5. [RuneAlchemy e Encantamento](#runealchemy-e-encantamento)
-6. [Magia no mundo: artefatos, runas de mundo e o Altar Rúnico](#magia-no-mundo-artefatos-runas-de-mundo-e-o-altar-rúnico)
-7. [Essências, loot e receitas de poções](#essências-loot-e-receitas-de-poções)
-8. [Combate, atributos e efeitos de status](#combate-atributos-e-efeitos-de-status)
-9. [Por dentro: API, ferramentas e build](#por-dentro-api-ferramentas-e-build)
-10. [Identidade visual e galeria](#identidade-visual-e-galeria)
+2. [Como o RuneCore funciona](#como-o-runecore-funciona)
+3. [HUD, inventário concept e controles](#hud-inventário-concept-e-controles)
+4. [Guia do jogador: do primeiro feitiço ao altar](#guia-do-jogador-do-primeiro-feitiço-ao-altar)
+5. [Os 25 feitiços](#os-25-feitiços)
+6. [46 runas: modele seu feitiço](#46-runas-modele-seu-feitiço)
+7. [RuneAlchemy e Encantamento](#runealchemy-e-encantamento)
+8. [Magia no mundo: artefatos, runas de mundo e o Altar Rúnico](#magia-no-mundo-artefatos-runas-de-mundo-e-o-altar-rúnico)
+9. [Essências, loot e receitas de poções](#essências-loot-e-receitas-de-poções)
+10. [Combate, atributos e efeitos de status](#combate-atributos-e-efeitos-de-status)
+11. [Por dentro: API, ferramentas e build](#por-dentro-api-ferramentas-e-build)
+12. [Identidade visual e galeria](#identidade-visual-e-galeria)
 
 ## Instalação e requisitos
 
@@ -30,6 +32,122 @@ Requer **Hytale 0.9.0 pré-release (a partir da 0.9.0-pre.2)**.
 1. Coloque o JAR do RuneCore na pasta `Mods` do Hytale.
 2. Inicie o Hytale e entre em um mundo.
 3. Colete essências e fabrique seu primeiro grimório ou sua primeira runa na Bancada de Trabalho.
+
+---
+
+## Como o RuneCore funciona
+
+O RuneCore é uma expansão de magia elemental para Hytale. Cace criaturas para coletar **essências**, fabrique **poções, grimórios e runas** nas estações nativas, **absorva grimórios** para aprender feitiços permanentemente e conjure-os com uma tecla ou botão do mouse. As runas moldam as habilidades da sua arma, artefatos e Runas de Mundo adicionam magia em escala maior, e o Cajado Arcano evolui pelo encantamento de RuneAlchemy.
+
+### O ciclo principal
+
+1. **Cace essências elementais** — chance-base de 25% em criaturas do elemento correspondente.
+2. **Fabrique nas estações** — a **Mesa de Alquimia** nativa prepara poções; a **Bancada de Trabalho** fabrica grimórios temáticos, as 46 runas, o Cajado Arcano, augments, artefatos, Runas de Mundo, a Bancada de Encantamento e o Altar Rúnico.
+3. **Aprenda feitiços** — fabrique um grimório temático, segure-o e clique com o botão direito para absorvê-lo (ou pressione `G` e use **Absorver grimório**, ou `/grimoire absorb`). Absorver desbloqueia permanentemente todos os feitiços daquele grimório e consome o livro.
+4. **Selecione e conjure** — escolha um feitiço com `G` ou `/grimoire select <feitiço>`; pressione `R` (ou clique direito com qualquer item que não seja grimório) para conjurar. Alterne os feitiços desbloqueados com `[` e `]`. Os custos aparecem em mana e essências elementais; leve as essências necessárias na mochila e tenha mana suficiente.
+5. **Encaixe runas** — na **Bancada de Habilidades**, combine uma runa de núcleo com até duas de suporte por linha. Runas de núcleo concedem habilidades de arma (`Ability2` / `Ability3`); runas de suporte as modificam; runas passivas funcionam encaixadas ou na Bolsa de Runas.
+6. **Fique mais forte** — encante o Cajado Arcano, equipe artefatos, realize rituais de Runas de Mundo no Altar Rúnico e prepare poções de utilidade para a próxima caçada.
+
+### Grimórios e feitiços
+
+- **Absorva para aprender:** com um grimório na mão, o clique direito absorve o livro e desbloqueia todos os seus feitiços. `G` abre o seletor do grimório segurado e mostra o botão **Absorver grimório**; `/grimoire absorb` faz o mesmo pelo chat.
+- **Conjure a qualquer momento:** depois de aprender feitiços, você não precisa segurar um grimório. Selecione um com `G` (ou `/grimoire select`, `/grimoire next`, `/grimoire prev`, `/switchspell`, `[` / `]`) e conjure com `R` ou clique direito segurando qualquer item que não seja grimório ou de mãos vazias.
+- **Nove grimórios temáticos** cobrem 25 feitiços; a primeira seleção nunca é automática, então escolha um feitiço antes de conjurar. O antigo **Primeiro Códice** (`RuneCore_Grimoire`) continua contendo os 25 feitiços em mundos antigos.
+- **Página do seletor:** `G` abre o seletor de grimório no jogo; `/grimoire list` ou `/grimoire select` abrem a mesma página. `/grimoire list --text` imprime a lista no chat, `/grimoire search <texto>` filtra e `/grimoire current` mostra o feitiço ativo.
+- **Custos dos feitiços:** cada conjuração consome mana (da barra de mana) mais a essência elemental mostrada na tabela de feitiços, e inicia a recarga. Feitiços de projétil podem ser mirados no ar; feitiços direcionados precisam de um inimigo válido; feitiços autocentrados afetam o conjurador.
+- **Prévia de admin:** `/grimoire demo` (segurando um grimório) percorre os feitiços daquele grimório com conjurações grátis e sem recarga para prévias e capturas de tela; `/grimoire demo stop` encerra sem alterar a seleção salva.
+
+### Runas: núcleo, suporte e passivas
+
+- **Runas de núcleo (27)** concedem habilidades ativas de arma. Encaixe uma runa de núcleo em uma linha na **Bancada de Habilidades**, segure uma arma e conjure com `Ability2` ou `Ability3` (reatribuíveis em Controles).
+- **Runas de suporte (11)** modificam uma habilidade de núcleo compatível: dano, custo de mana, recarga, área, duração, efeitos elementais e mais. Até duas de suporte cabem em uma linha com uma runa de núcleo, e suportes duplicados se acumulam. Exigem palavras-chave compatíveis (por exemplo `Damage`, `Aoe`, `Duration`).
+- **Runas passivas (8)** concedem bônus fixos de combate enquanto encaixadas em um slot de suporte ou carregadas na **Bolsa de Runas** (até 8 passivas distintas por padrão, configurável em `runecore-config.json`). Passivas encaixadas têm prioridade sobre as da bolsa; duplicatas não acumulam.
+- Todas as 46 runas são fabricadas na **Bancada de Trabalho**; receitas e efeitos estão na [Referência completa das runas](#referência-completa-das-runas-46).
+
+### Artefatos, Runas de Mundo e o Altar Rúnico
+
+- **Artefatos (4):** clique com o botão direito para ativar o poder de cada artefato (nova, proteção, salto ou pulso do vazio); cada um tem sua própria recarga por jogador.
+- **Runas de Mundo (4):** coloque um **Altar Rúnico** e interaja com ele segurando uma Runa de Mundo para realizar um ritual ao redor do altar (dano/cura, congelamento, corrente de tempestade ou puxão do vazio). Cada ritual consome uma Runa de Mundo e deixa o altar em recarga curta.
+- **Renove artefatos:** use o altar segurando um Artefato para zerar a recarga dele sem gastar uma Runa de Mundo.
+- Receitas e efeitos completos estão em [Magia no mundo](#magia-no-mundo-artefatos-runas-de-mundo-e-o-altar-rúnico).
+
+### Cajado Arcano, RuneAlchemy e Encantamento
+
+O **Cajado Arcano** é o equipamento encantável. Fabrique-o na Bancada de Trabalho e use **augments** na **Bancada de Encantamento** para adicionar afixos, trocar tipos ou valores de afixos e melhorar grau e tier até o Tier III. Os rolls seguem `RuneCore_Pool_Arcane`; veja [RuneAlchemy e Encantamento](#runealchemy-e-encantamento).
+
+### Essências, poções e atributos de combate
+
+- **20 essências elementais** caem de criaturas (25% base) e alimentam feitiços, runas, poções, grimórios e magia do mundo. Essências de Tempo e Ácido são fabricadas; veja [Essências, loot e receitas de poções](#essências-loot-e-receitas-de-poções).
+- **Poções (26)** são preparadas na **Mesa de Alquimia** nativa e cobrem movimento, combate, cura e utilidade.
+- **Atributos de combate** (armadura, resistência mágica, redução de dano, dano físico/mágico/verdadeiro, penetração, escudo) e **efeitos de status** (queimadura, veneno, congelamento, sangramento, regeneração etc.) sustentam os combates; veja [Combate, atributos e efeitos de status](#combate-atributos-e-efeitos-de-status).
+
+---
+
+## HUD, inventário concept e controles
+
+O RuneCore inclui uma interface opcional: uma HUD conceitual desenhada com `CustomUIHud` e uma página de inventário concept experimental. Na primeira entrada em um mundo, um popup pergunta se você quer **Usar UI do RuneCore** ou **Manter UI padrão do Hytale**. Fechar com `ESC` mantém a configuração atual e pergunta de novo na próxima vez; você pode trocar a qualquer momento com `/rcui base`, `/rcui mod` ou `/rcui status`.
+
+### HUD customizada
+
+- **Bússola** no topo central com pontos cardeais/intercardinais e marcadores do mapa em tempo real do `WorldMapTracker` do jogador (spawn, casa/respawn, morte, outros jogadores e pins), usando os ícones nativos do jogo dentro de uma janela de ±90°.
+- **Barras de vida e mana** suavizadas a partir do `EntityStatMap` do jogador.
+- **Medidor circular de habilidade/feitiço** à esquerda das barras: mostra o ícone do feitiço selecionado, o arco de recarga, ou a espada + energia de assinatura quando não há feitiço selecionado (ou a skin dourada no modo Criativo).
+- **Hotbar em favo de 11 slots**: slots `1–9` nos losangos superiores/inferiores mais `Z` (utilitário) e `X` (ferramenta); o slot ativo fica destacado e a hotbar escurece após 15 s sem atividade enquanto vida/mana continuam visíveis.
+- **Painel de efeitos de status** mostrando buffs/debuffs ativos com temporizadores; `/hudstatus` pré-visualiza com todos os slots preenchidos.
+- **Skin criativa**: no modo Criativo a HUD muda para a variante dourada.
+
+A HUD customizada é apenas visual; as teclas nativas continuam controlando movimento, slots da hotbar e menus. Os componentes nativos `Health`, `Mana`, `Compass`, `Abilities`, `Hotbar`, `InputBindings`, `Stamina` e `StatusIcons` ficam ocultos enquanto a HUD do RuneCore está ativa.
+
+### Inventário concept
+
+Abra com `I` ou `/rcinv` com a UI do RuneCore ativada. É um **experimento**: `TAB` continua abrindo o inventário comum do jogo; reatribua `RuneCore_OpenInventory` em Controles se preferir outra tecla.
+
+- **Coluna esquerda:** prévia do personagem, armadura, slots de utilitário, hotbar e atributos de combate do RuneCore (vida, mana, vigor, armadura, resistência mágica, redução de dano, escudo, dano físico/mágico).
+- **Centro:** grade de armazenamento e losangos da hotbar; todas as grades usam `ItemGrid` nativo com arrastar e soltar, além de clicar para selecionar/mover/trocar, clique direito para transferência rápida e duplo clique para transferir.
+- **Abas:** **Fabricação de Bolso** (receitas de fieldcraft com lista de ingredientes e botões fabricar/x10/tudo), **Mochila** (desbloqueia com o upgrade de mochila), **Bolsa de Runas** (slots de runas passivas) e **Memórias** (bloqueada até o Templo Esquecido).
+- **Painel direito:** informações do item em foco/selecionado com ícone, quantidade, qualidade e durabilidade.
+
+### Controles e atalhos
+
+| Entrada | Ação |
+| :--- | :--- |
+| **`R`** | Conjura o feitiço selecionado (`RuneCore_CastSpell`). |
+| **Clique direito (item que não é grimório / mão vazia)** | Conjura o feitiço selecionado. |
+| **Clique direito (segurando um grimório)** | Absorve o grimório e desbloqueia seus feitiços permanentemente. |
+| **`G`** | Abre o seletor de grimório (`RuneCore_OpenGrimoire`); segurando um grimório também oferece **Absorver grimório**. |
+| **`[` / `]`** | Seleciona o feitiço desbloqueado anterior / próximo (`RuneCore_PrevSpell` / `RuneCore_NextSpell`). |
+| **`I`** | Abre/fecha o inventário concept do RuneCore (`RuneCore_OpenInventory`). |
+| **`Ability2` / `Ability3`** | Conjura as habilidades de arma encaixadas a partir de runas de núcleo na Bancada de Habilidades. |
+| **Clique direito com um Artefato** | Ativa o poder dele (recarga por jogador). |
+| **Interagir com o Altar Rúnico segurando Runa de Mundo / Artefato** | Realiza o ritual da Runa de Mundo / renova a recarga do Artefato. |
+| **`ESC`** | Fecha uma página do RuneCore (o popup de escolha de UI mantém o modo atual). |
+
+Todos os atalhos do RuneCore aparecem em **Controles** do Hytale e podem ser reatribuídos. Comandos úteis no chat:
+
+| Comando | Função |
+| :--- | :--- |
+| `/rcui base` · `/rcui mod` · `/rcui status` | Alterna/salva entre a UI padrão do Hytale e a UI do RuneCore, ou mostra o modo atual. |
+| `/rcinv` | Abre/fecha o inventário concept (alias `/inventoryconcept`). |
+| `/grimoire list` · `/grimoire select <feitiço>` | Abre o seletor visual ou seleciona um feitiço diretamente. |
+| `/grimoire absorb` | Absorve o grimório segurado. |
+| `/grimoire current` · `/grimoire next` · `/grimoire prev` | Mostra ou alterna o feitiço ativo. |
+| `/grimoire search <texto>` · `/grimoire list --text` | Busca/filtra ou lista os feitiços no chat. |
+| `/switchspell` | Passa para o próximo feitiço desbloqueado. |
+| `/hudstatus` | Pré-visualiza o painel de efeitos de status da HUD. |
+| `/grimoire demo` · `/grimoire demo stop` | Tour de conjuração grátis do grimório segurado, só para admins. |
+| `/combatstats view` · `/combatstats set|add|reset ...` | Inspeciona ou ajusta atributos de combate (testes). |
+| `/rune effect <id>` | Testa um efeito de status registrado. |
+
+### Capturas de tela da UI
+
+As imagens abaixo são slots reservados em `docs/assets/screenshots/ui/` (arquivos placeholder já no repositório). Substitua cada arquivo pelo seu print usando o mesmo nome; os arquivos Markdown atualizam sozinhos.
+
+| | |
+| :---: | :---: |
+| <img src="docs/assets/screenshots/ui/hud.png" width="100%" alt="HUD do RuneCore"><br>**HUD do RuneCore**<br>Visão no jogo: bússola + marcadores, barras de vida/mana, círculo de habilidade/feitiço, hotbar em favo e painel de status. | <img src="docs/assets/screenshots/ui/ui-choice.png" width="100%" alt="Escolha de UI na primeira entrada"><br>**Escolha de UI na primeira entrada**<br>O popup de boas-vindas perguntando se você quer usar a UI do RuneCore ou manter a UI padrão do Hytale. |
+| <img src="docs/assets/screenshots/ui/inventory.png" width="100%" alt="Inventário concept"><br>**Inventário concept**<br>Página principal: prévia do personagem, equipamentos, armazenamento, hotbar, atributos de combate e informações do item. | <img src="docs/assets/screenshots/ui/inventory-crafting.png" width="100%" alt="Inventário concept — Fabricação de Bolso"><br>**Inventário concept — Fabricação de Bolso**<br>Aba Fabricação de Bolso com lista de receitas, ingredientes e botões de fabricar. |
+| <img src="docs/assets/screenshots/ui/inventory-runebag.png" width="100%" alt="Inventário concept — Bolsa de Runas"><br>**Inventário concept — Bolsa de Runas**<br>Aba Bolsa de Runas mostrando os slots de runas passivas. | <img src="docs/assets/screenshots/ui/grimoire-selector.png" width="100%" alt="Seletor de grimório"><br>**Seletor de grimório**<br>Seletor de feitiços aberto com G (ou /grimoire list / select), incluindo o botão Absorver grimório. |
+| <img src="docs/assets/screenshots/ui/status-effects.png" width="100%" alt="Painel de efeitos de status da HUD"><br>**Painel de efeitos de status da HUD**<br>Painel de efeitos de status da HUD com buffs/debuffs ativos e temporizadores (ou a prévia /hudstatus). | <img src="docs/assets/screenshots/ui/creative-hud.png" width="100%" alt="HUD no modo criativo"><br>**HUD no modo criativo**<br>Skin dourada da HUD do RuneCore no modo criativo. |
 
 ---
 
@@ -45,7 +163,7 @@ Na **Mesa de Alquimia**, combine um Frasco de Vidro, essência elemental e um in
 
 ### 3. Escolha um grimório temático
 
-Fabrique um [grimório temático](#nove-grimórios-temáticos) na Bancada de Trabalho. Fogo oferece dano direto e uma armadilha; Gelo pode congelar inimigos; Vida permite curar e remover efeitos negativos.
+Fabrique um [grimório temático](#nove-grimórios-temáticos) na Bancada de Trabalho. Segure-o e clique com o botão direito para **absorvê-lo** — ou pressione `G` e clique em **Absorver grimório**, ou use `/grimoire absorb` — para desbloquear permanentemente todos os feitiços dele (o livro é consumido). Fogo oferece dano direto e uma armadilha; Gelo pode congelar inimigos; Vida permite curar e remover efeitos negativos.
 
 ### 4. Monte uma linha de runas
 
@@ -53,7 +171,7 @@ Na **Bancada de Habilidades**, encaixe uma runa de núcleo e até duas de suport
 
 ### 5. Escolha e conjure um feitiço
 
-Segure o grimório e use [`/grimoire list`](#spell-selector) para escolher um feitiço. Clique com o botão direito para conjurar e use `/switchspell` para alternar. Leve a essência exigida e reserve mana para a conjuração.
+Pressione `G` (ou use [`/grimoire list`](#spell-selector) / `/grimoire select`) para abrir o seletor e escolher um feitiço desbloqueado. Conjure com `R` ou clique direito com qualquer item que não seja grimório, e alterne com `[` / `]` ou `/switchspell`. Leve as essências exigidas e reserve mana para a conjuração.
 
 ### 6. Aprimore um Cajado Arcano
 
@@ -82,35 +200,47 @@ Coloque um **Altar Rúnico** e interaja com ele segurando uma [Runa de Mundo](#r
 
 ### Seletor de feitiços
 
-Segure um grimório e use `/grimoire list` ou `/grimoire select` para abrir o seletor no jogo. Você começa sem nenhum feitiço selecionado. A tabela cobre todos os grimórios, mas você só pode conjurar os feitiços daquele que está segurando. Os custos indicam mana e essências elementais.
+Você começa sem nenhum feitiço selecionado. Fabrique um grimório temático e **absorva-o** — clique com o botão direito segurando-o, pressione `G` e clique em **Absorver grimório**, ou use `/grimoire absorb` — para desbloquear permanentemente todos os seus feitiços (o livro é consumido). Depois de absorver, pressione `G` (ou `/grimoire list` / `/grimoire select`) para abrir o seletor no jogo e escolher qualquer feitiço desbloqueado. A tabela abaixo cobre os 25 feitiços; conjurar consome mana e as essências elementais listadas. As capturas de tela dos feitiços no fim desta seção usam os arquivos reservados em `docs/assets/screenshots/spells/`.
 
 | Ícone | Feitiço | Grimório | Custo | Recarga | Efeito |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| ![Fireball](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Ember.png) | **Fireball** `fireball` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 20 mana + 1 Fogo | 2,0s | Lança um projétil fireball cabeça de dragão (modelo próprio, som de lançamento, explosão de chamas): dano de fogo 15 + queimadura (5s). |
-| ![Toxic Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Venom.png) | **Toxic Bolt** `toxic_bolt` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="A Colmeia Pútrida" height="28"> **Veneno** | 15 mana + 1 Veneno | 1,5s | Lança um dardo tóxico de ferrão de vespa (modelo amarelo/roxo próprio, silvo/impacto): dano 6 + `Poison_T1` real (7s). |
-| ![Frost Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Frost.png) | **Frost Bolt** `frost_bolt` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 18 mana + 1 Gelo | 1,75s | Lança um projétil cometa de neve azul (modelo 3D próprio, núcleo com floco de neve e cauda de cristais de gelo): dano de gelo 8 + congelamento (1,5s) + frio (4s). |
-| ![Mend](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Vital.png) | **Mend** `mend` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 20 mana + 1 Vida | 3,0s | Autocentrado: cura instantânea + regeneração. |
-| ![Entangling Roots](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Roots.png) | **Entangling Roots** `entangling_roots` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 18 mana + 1 Terra | 3,0s | Prende o alvo no lugar por 5s com trava real de movimento a até **32m** e VFX de trança de raízes ancorada no chão (rangido e fibras estalando). |
-| ![Toxic Spores](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Spores.png) | **Toxic Spores** `toxic_spores` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="A Colmeia Pútrida" height="28"> **Veneno** | 18 mana + 1 Veneno | 2,25s | Praga de esporos (DoT) por 8s com nuvem fúngica âmbar/verde pulsante e estalos nos ticks de dano. |
-| ![Lightning Shock](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Shock.png) | **Lightning Shock** `lightning_shock` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="O Céu Partido" height="28"> **Trovão** | 20 mana + 1 Trovão | 2,5s | Dano elétrico instantâneo + atordoamento elétrico (3s). |
-| ![Ice Lance](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Lance.png) | **Ice Lance** `ice_lance` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 18 mana + 1 Gelo | 2,25s | Lança uma lança de gelo facetada longa (modelo 3D cristalino próprio com aletas de gelo): dano de gelo 10 + congelamento (3s) + frio (6s). |
-| ![Wind Blade](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Zephyr.png) | **Wind Blade** `wind_blade` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rosa dos Vendavais" height="28"> **Vento** | 15 mana + 1 Vento | 1,5s | Lança uma meia-lua cortante turquesa em camadas (modelo 3D próprio com gume brilhante): dano de vento 8 + empurrão + lentidão (6s). |
-| ![Corruption Orb](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Corruption.png) | **Corruption Orb** `corruption_orb` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="Do Outro Lado do Olho" height="28"> **Vazio** | 22 mana + 1 Vazio | 2,75s | Lança um orbe olho do vazio (modelo 3D próprio em obsidiana com pupila magenta luminosa): dano 6 + corrupção real (DoT de 8s) com ecos violetas periódicos. |
-| ![Healing Aura](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Aura.png) | **Healing Aura** `healing_aura` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 25 mana + 1 Vida | 3,5s | Autocentrado: cura instantânea + aura de cura verde/dourada respirante (10s) com anéis pulsantes e sino suave. |
-| ![Vulnerable Mark](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Hex.png) | **Vulnerable Mark** `vulnerable_mark` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Shadow.png" alt="A Sentença sem Lâmina" height="28"> **Sombras** | 16 mana + 1 Sombra | 3,0s | Marca o alvo: mais dano físico e elemental recebido (6s). |
-| ![Healing Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Sanctuary.png) | **Healing Totem** `healing_totem` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 25 mana + 1 Vida | 5,0s | Implanta um campo de totem de cura persistente do servidor por 10s: cura aliados próximos a cada pulso com santuário turquesa/dourado e sons de sino. |
-| ![Slowness Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Mire.png) | **Slowness Totem** `slowness_totem` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 20 mana + 1 Terra | 4,5s | Implanta um campo de totem de lentidão persistente do servidor por 10s: desacelera inimigos em 5m com névoa espectral roxa baixa e bolhas abafadas. |
-| ![Chain Lightning](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Arc.png) | **Chain Lightning** `chain_lightning` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="O Céu Partido" height="28"> **Trovão** | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano, atordoamento e arcos horizontais azul-violeta (sempre conjurador→alvo primário) com estalos distintos por salto; aliados são ignorados. |
-| ![Frost Nova](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Nova.png) | **Frost Nova** `frost_nova` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s), filtrada só para inimigos (aliados são ignorados). |
-| ![Purify](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Cleanse.png) | **Purify** `purify` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 20 mana + 1 Vida | 4,0s | Autocentrado: cinzas escuras se desfazendo num anel claro, limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
-| ![Tornado](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Tempest.png) | **Tornado** `tornado` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rosa dos Vendavais" height="28"> **Vento** | 28 mana + 2 Vento | 5,0s | Tornado ancorado no mundo (5,5m) por 5s: puxão/dano inicial e depois puxão, dano e fraqueza periódicos; ignora aliados. |
-| ![Blizzard](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Glacier.png) | **Blizzard** `blizzard` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 30 mana + 2 Gelo | 5,5s | Nevasca de 6,5m por 6s: dano de gelo, lentidão e pulsos de congelamento periódicos só em inimigos. |
-| ![Thorns](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Bramble.png) | **Thorns** `thorns` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 20 mana + 1 Terra | 4,5s | Aura de espinhos autocentrada por 10s: resistência, dano/raiz periódicos em inimigos a 4m e pequena cura no conjurador. |
-| ![Vine Prison](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Vine.png) | **Vine Prison** `vine_prison` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 24 mana + 2 Terra | 4,5s | Prende o alvo e inimigos próximos num campo de vinhas de 4,5m por 4s com dano inicial e periódico. |
-| ![Fire Trap](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Cinder.png) | **Fire Trap** `fire_trap` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 22 mana + 1 Fogo | 4,0s | Coloca uma armadilha armada por 8s na posição do alvo; o primeiro inimigo a 2,4m dispara explosão de 4,5m com dano alto e queimadura (6s). |
-| ![Flamethrower](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Inferno.png) | **Flamethrower** `flamethrower` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 24 mana + 1 Fogo | 4,5s | Canal autocentrado de 3s: varre um cone de 8,5m a cada 0,2s com partículas de fogo, dano e queimadura curta em inimigos. |
-| ![Summon](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Beast.png) | **Summon** `summon` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 30 mana + 1 Vida | 10,0s | Autocentrado: alterna 2 familiares nativos distintos por conjuração, começando por `Spirit_Root` + `Wraith` e cobrindo `Wolf_White`, `Kweebec_Razorleaf`, `Golem_Crystal_Thunder`, `Skeleton` e `Zombie` (atitude amigável definida para o conjurador). |
-| ![Void Portal](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Rift.png) | **Void Portal** `void_portal` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="Do Outro Lado do Olho" height="28"> **Vazio** | 26 mana + 1 Vazio | 6,0s | Autocentrado: abre VFX de portal e teleporta o conjurador ~9m na direção da mira com queda lenta (3s). |
+| ![Fireball](icons/spells/fireball.png) | **Fireball** `fireball` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 20 mana + 1 Fogo | 2,0s | Lança um projétil fireball cabeça de dragão (modelo próprio, som de lançamento, explosão de chamas): dano de fogo 15 + queimadura (5s). |
+| ![Toxic Bolt](icons/spells/toxic_bolt.png) | **Toxic Bolt** `toxic_bolt` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="A Colmeia Pútrida" height="28"> **Veneno** | 15 mana + 1 Veneno | 1,5s | Lança um dardo tóxico de ferrão de vespa (modelo amarelo/roxo próprio, silvo/impacto): dano 6 + `Poison_T1` real (7s). |
+| ![Frost Bolt](icons/spells/frost_bolt.png) | **Frost Bolt** `frost_bolt` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 18 mana + 1 Gelo | 1,75s | Lança um projétil cometa de neve azul (modelo 3D próprio, núcleo com floco de neve e cauda de cristais de gelo): dano de gelo 8 + congelamento (1,5s) + frio (4s). |
+| ![Mend](icons/spells/mend.png) | **Mend** `mend` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 20 mana + 1 Vida | 3,0s | Autocentrado: cura instantânea + regeneração. |
+| ![Entangling Roots](icons/spells/entangling_roots.png) | **Entangling Roots** `entangling_roots` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 18 mana + 1 Terra | 3,0s | Prende o alvo no lugar por 5s com trava real de movimento a até **32m** e VFX de trança de raízes ancorada no chão (rangido e fibras estalando). |
+| ![Toxic Spores](icons/spells/toxic_spores.png) | **Toxic Spores** `toxic_spores` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="A Colmeia Pútrida" height="28"> **Veneno** | 18 mana + 1 Veneno | 2,25s | Praga de esporos (DoT) por 8s com nuvem fúngica âmbar/verde pulsante e estalos nos ticks de dano. |
+| ![Lightning Shock](icons/spells/lightning_shock.png) | **Lightning Shock** `lightning_shock` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="O Céu Partido" height="28"> **Trovão** | 20 mana + 1 Trovão | 2,5s | Dano elétrico instantâneo + atordoamento elétrico (3s). |
+| ![Ice Lance](icons/spells/ice_lance.png) | **Ice Lance** `ice_lance` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 18 mana + 1 Gelo | 2,25s | Lança uma lança de gelo facetada longa (modelo 3D cristalino próprio com aletas de gelo): dano de gelo 10 + congelamento (3s) + frio (6s). |
+| ![Wind Blade](icons/spells/wind_blade.png) | **Wind Blade** `wind_blade` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rosa dos Vendavais" height="28"> **Vento** | 15 mana + 1 Vento | 1,5s | Lança uma meia-lua cortante turquesa em camadas (modelo 3D próprio com gume brilhante): dano de vento 8 + empurrão + lentidão (6s). |
+| ![Corruption Orb](icons/spells/corruption_orb.png) | **Corruption Orb** `corruption_orb` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="Do Outro Lado do Olho" height="28"> **Vazio** | 22 mana + 1 Vazio | 2,75s | Lança um orbe olho do vazio (modelo 3D próprio em obsidiana com pupila magenta luminosa): dano 6 + corrupção real (DoT de 8s) com ecos violetas periódicos. |
+| ![Healing Aura](icons/spells/healing_aura.png) | **Healing Aura** `healing_aura` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 25 mana + 1 Vida | 3,5s | Autocentrado: cura instantânea + aura de cura verde/dourada respirante (10s) com anéis pulsantes e sino suave. |
+| ![Vulnerable Mark](icons/spells/vulnerable_mark.png) | **Vulnerable Mark** `vulnerable_mark` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Shadow.png" alt="A Sentença sem Lâmina" height="28"> **Sombras** | 16 mana + 1 Sombra | 3,0s | Marca o alvo: mais dano físico e elemental recebido (6s). |
+| ![Healing Totem](icons/spells/healing_totem.png) | **Healing Totem** `healing_totem` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 25 mana + 1 Vida | 5,0s | Implanta um campo de totem de cura persistente do servidor por 10s: cura aliados próximos a cada pulso com santuário turquesa/dourado e sons de sino. |
+| ![Slowness Totem](icons/spells/slowness_totem.png) | **Slowness Totem** `slowness_totem` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 20 mana + 1 Terra | 4,5s | Implanta um campo de totem de lentidão persistente do servidor por 10s: desacelera inimigos em 5m com névoa espectral roxa baixa e bolhas abafadas. |
+| ![Chain Lightning](icons/spells/chain_lightning.png) | **Chain Lightning** `chain_lightning` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="O Céu Partido" height="28"> **Trovão** | 24 mana + 2 Trovão | 4,0s | Choque no alvo + salto para até 2 inimigos próximos (5m) com dano, atordoamento e arcos horizontais azul-violeta (sempre conjurador→alvo primário) com estalos distintos por salto; aliados são ignorados. |
+| ![Frost Nova](icons/spells/frost_nova.png) | **Frost Nova** `frost_nova` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 22 mana + 1 Gelo | 3,5s | Autocentrado: nova de 5m com dano de gelo 6 + congelamento (2s) + lentidão (5s), filtrada só para inimigos (aliados são ignorados). |
+| ![Purify](icons/spells/purify.png) | **Purify** `purify` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 20 mana + 1 Vida | 4,0s | Autocentrado: cinzas escuras se desfazendo num anel claro, limpa efeitos negativos, cura 4 e aplica regeneração (5s). |
+| ![Tornado](icons/spells/tornado.png) | **Tornado** `tornado` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rosa dos Vendavais" height="28"> **Vento** | 28 mana + 2 Vento | 5,0s | Tornado ancorado no mundo (5,5m) por 5s: puxão/dano inicial e depois puxão, dano e fraqueza periódicos; ignora aliados. |
+| ![Blizzard](icons/spells/blizzard.png) | **Blizzard** `blizzard` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="O Inverno de Vidro" height="28"> **Gelo** | 30 mana + 2 Gelo | 5,5s | Nevasca de 6,5m por 6s: dano de gelo, lentidão e pulsos de congelamento periódicos só em inimigos. |
+| ![Thorns](icons/spells/thorns.png) | **Thorns** `thorns` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 20 mana + 1 Terra | 4,5s | Aura de espinhos autocentrada por 10s: resistência, dano/raiz periódicos em inimigos a 4m e pequena cura no conjurador. |
+| ![Vine Prison](icons/spells/vine_prison.png) | **Vine Prison** `vine_prison` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="A Raiz que Não Cede" height="28"> **Terra** | 24 mana + 2 Terra | 4,5s | Prende o alvo e inimigos próximos num campo de vinhas de 4,5m por 4s com dano inicial e periódico. |
+| ![Fire Trap](icons/spells/fire_trap.png) | **Fire Trap** `fire_trap` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 22 mana + 1 Fogo | 4,0s | Coloca uma armadilha armada por 8s na posição do alvo; o primeiro inimigo a 2,4m dispara explosão de 4,5m com dano alto e queimadura (6s). |
+| ![Flamethrower](icons/spells/flamethrower.png) | **Flamethrower** `flamethrower` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 24 mana + 1 Fogo | 4,5s | Canal autocentrado de 3s: varre um cone de 8,5m a cada 0,2s com partículas de fogo, dano e queimadura curta em inimigos. |
+| ![Summon](icons/spells/summon.png) | **Summon** `summon` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="O Livro do Último Pulso" height="28"> **Vida** | 30 mana + 1 Vida | 10,0s | Autocentrado: alterna 2 familiares nativos distintos por conjuração, começando por `Spirit_Root` + `Wraith` e cobrindo `Wolf_White`, `Kweebec_Razorleaf`, `Golem_Crystal_Thunder`, `Skeleton` e `Zombie` (atitude amigável definida para o conjurador). |
+| ![Void Portal](icons/spells/void_portal.png) | **Void Portal** `void_portal` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="Do Outro Lado do Olho" height="28"> **Vazio** | 26 mana + 1 Vazio | 6,0s | Autocentrado: abre VFX de portal e teleporta o conjurador ~9m na direção da mira com queda lenta (3s). |
+
+### Vitrine dos feitiços (capturas no jogo)
+
+Os slots reservados para os 25 feitiços ficam em `docs/assets/screenshots/spells/<spell-id>.png`. Estes cartões placeholder são substituídos pelas capturas reais usando o mesmo nome de arquivo.
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/assets/screenshots/spells/fireball.png" width="100%" alt="Bola de Fogo"><br>**Bola de Fogo** `fireball` | <img src="docs/assets/screenshots/spells/toxic_bolt.png" width="100%" alt="Dardo Tóxico"><br>**Dardo Tóxico** `toxic_bolt` | <img src="docs/assets/screenshots/spells/frost_bolt.png" width="100%" alt="Dardo de Gelo"><br>**Dardo de Gelo** `frost_bolt` | <img src="docs/assets/screenshots/spells/mend.png" width="100%" alt="Restaurar"><br>**Restaurar** `mend` | <img src="docs/assets/screenshots/spells/entangling_roots.png" width="100%" alt="Raízes Prendedoras"><br>**Raízes Prendedoras** `entangling_roots` |
+| <img src="docs/assets/screenshots/spells/toxic_spores.png" width="100%" alt="Esporos Tóxicos"><br>**Esporos Tóxicos** `toxic_spores` | <img src="docs/assets/screenshots/spells/lightning_shock.png" width="100%" alt="Choque Elétrico"><br>**Choque Elétrico** `lightning_shock` | <img src="docs/assets/screenshots/spells/ice_lance.png" width="100%" alt="Lança de Gelo"><br>**Lança de Gelo** `ice_lance` | <img src="docs/assets/screenshots/spells/wind_blade.png" width="100%" alt="Lâmina de Vento"><br>**Lâmina de Vento** `wind_blade` | <img src="docs/assets/screenshots/spells/corruption_orb.png" width="100%" alt="Orbe da Corrupção"><br>**Orbe da Corrupção** `corruption_orb` |
+| <img src="docs/assets/screenshots/spells/healing_aura.png" width="100%" alt="Aura de Cura"><br>**Aura de Cura** `healing_aura` | <img src="docs/assets/screenshots/spells/vulnerable_mark.png" width="100%" alt="Marca de Vulnerabilidade"><br>**Marca de Vulnerabilidade** `vulnerable_mark` | <img src="docs/assets/screenshots/spells/healing_totem.png" width="100%" alt="Totem de Cura"><br>**Totem de Cura** `healing_totem` | <img src="docs/assets/screenshots/spells/slowness_totem.png" width="100%" alt="Totem de Lentidão"><br>**Totem de Lentidão** `slowness_totem` | <img src="docs/assets/screenshots/spells/chain_lightning.png" width="100%" alt="Relâmpago em Cadeia"><br>**Relâmpago em Cadeia** `chain_lightning` |
+| <img src="docs/assets/screenshots/spells/frost_nova.png" width="100%" alt="Nova de Gelo"><br>**Nova de Gelo** `frost_nova` | <img src="docs/assets/screenshots/spells/purify.png" width="100%" alt="Purificar"><br>**Purificar** `purify` | <img src="docs/assets/screenshots/spells/tornado.png" width="100%" alt="Tornado"><br>**Tornado** `tornado` | <img src="docs/assets/screenshots/spells/blizzard.png" width="100%" alt="Nevasca"><br>**Nevasca** `blizzard` | <img src="docs/assets/screenshots/spells/thorns.png" width="100%" alt="Espinhos"><br>**Espinhos** `thorns` |
+| <img src="docs/assets/screenshots/spells/vine_prison.png" width="100%" alt="Prisão de Vinhas"><br>**Prisão de Vinhas** `vine_prison` | <img src="docs/assets/screenshots/spells/fire_trap.png" width="100%" alt="Armadilha de Fogo"><br>**Armadilha de Fogo** `fire_trap` | <img src="docs/assets/screenshots/spells/flamethrower.png" width="100%" alt="Lança-Chamas"><br>**Lança-Chamas** `flamethrower` | <img src="docs/assets/screenshots/spells/summon.png" width="100%" alt="Invocação"><br>**Invocação** `summon` | <img src="docs/assets/screenshots/spells/void_portal.png" width="100%" alt="Portal do Vazio"><br>**Portal do Vazio** `void_portal` |
 
 ### Nove grimórios temáticos
 
@@ -132,10 +262,14 @@ O **Primeiro Códice** (`RuneCore_Grimoire`) continua funcionando em mundos exis
 
 ### Conjuração e atalhos
 
-- **Conjurar:** clique com o botão direito segurando um grimório. A maioria dos feitiços direcionados precisa de um inimigo ao alcance. Projéteis podem ser disparados no ar, e feitiços autocentrados afetam quem os conjura.
-- **Selecionar diretamente:** use `/grimoire select fireball` ou outro ID da tabela acima.
-- **Consultar pelo chat:** use `/grimoire list --text`; acrescente um filtro como `frost` para restringir a lista.
-- **Ver ou alternar:** `/grimoire current` mostra sua seleção; `/switchspell` passa para o próximo feitiço.
+- **Absorver um grimório:** clique com o botão direito segurando-o, use **Absorver grimório** no seletor (`G`) ou `/grimoire absorb`. Isso consome o livro e desbloqueia seus feitiços permanentemente.
+- **Conjurar:** pressione `R` ou clique com o botão direito com qualquer item que não seja grimório (ou de mãos vazias). É preciso ter um feitiço selecionado.
+- **Escolher um feitiço:** pressione `G` (ou `/grimoire list` / `/grimoire select`) para abrir o seletor visual; `/grimoire select fireball` seleciona direto por ID ou índice (1-based).
+- **Alternar:** `[` / `]`, `/grimoire prev` / `/grimoire next` ou `/switchspell` alternam os feitiços desbloqueados; `/grimoire current` mostra o feitiço ativo.
+- **Consultar pelo chat:** `/grimoire list --text`; `/grimoire search frost` filtra.
+- **Alvos:** a maioria dos feitiços direcionados precisa de um inimigo ao alcance; projéteis podem ser disparados no ar, e feitiços autocentrados afetam o conjurador.
+- **Custos:** conjurar gasta mana e as essências elementais listadas na tabela acima.
+- **Prévia de admin:** `/grimoire demo` (segurando um grimório) percorre os feitiços do livro para prévias/capturas; as conjurações são grátis e ignoram recarga. `/grimoire demo stop` encerra.
 
 ### Projéteis de feitiço (modelos 3D)
 Seis feitiços disparam estes projéteis próprios.
@@ -556,6 +690,9 @@ Pressa e Fadiga de Mineração alteram o dano causado a blocos por golpe. Força
 | <img src="icons/gallery/gallery_essences.png" height="120" alt="Galeria de essências"> | <img src="icons/gallery/gallery_potions.png" height="120" alt="Galeria de poções"> | <img src="icons/gallery/gallery_grimoires.png" height="120" alt="Galeria de grimórios"> |
 | **Projéteis 3D (6)** | **RuneAlchemy (7)** | **Magia no mundo (9)** |
 | <img src="icons/gallery/gallery_projectiles.png" height="120" alt="Galeria de projéteis"> | <img src="src/main/resources/Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Enchanting_Bench.png" height="64" alt="Ícone RuneAlchemy"> | <img src="src/main/resources/Common/Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png" height="64" alt="Ícone de magia no mundo"> |
+
+| **Feitiços (25)** | | |
+| <img src="icons/gallery/gallery_spells.png" height="120" alt="Galeria de feitiços"> | | |
 
 ---
 

@@ -13,15 +13,17 @@ Defeat creatures for elemental essences, then turn your loot into potions, grimo
 ## Where to start
 
 1. [Installation and requirements](https://github.com/cookieukw/RuneCore/blob/main/README.md#installation-and-requirements)
-2. [Player guide: from your first spell to the altar](https://github.com/cookieukw/RuneCore/blob/main/README.md#player-guide-from-your-first-spell-to-the-altar)
-3. [The 25 spells](https://github.com/cookieukw/RuneCore/blob/main/README.md#the-25-spells)
-4. [46 runes: shape your spell](https://github.com/cookieukw/RuneCore/blob/main/README.md#46-runes-shape-your-spell)
-5. [RuneAlchemy and Enchanting](https://github.com/cookieukw/RuneCore/blob/main/README.md#runealchemy-and-enchanting)
-6. [World magic: artifacts, world runes and the Rune Altar](https://github.com/cookieukw/RuneCore/blob/main/README.md#world-magic-artifacts-world-runes-and-the-rune-altar)
-7. [Essences, loot and potion recipes](https://github.com/cookieukw/RuneCore/blob/main/README.md#essences-loot-and-potion-recipes)
-8. [Combat, attributes and status effects](https://github.com/cookieukw/RuneCore/blob/main/README.md#combat-attributes-and-status-effects)
-9. [Under the hood: API, tools and build](https://github.com/cookieukw/RuneCore/blob/main/README.md#under-the-hood-api-tools-and-build)
-10. [Visual identity and gallery](https://github.com/cookieukw/RuneCore/blob/main/README.md#visual-identity-and-gallery)
+2. [How RuneCore works](https://github.com/cookieukw/RuneCore/blob/main/README.md#how-runecore-works)
+3. [HUD, concept inventory and controls](https://github.com/cookieukw/RuneCore/blob/main/README.md#hud-concept-inventory-and-controls)
+4. [Player guide: from your first spell to the altar](https://github.com/cookieukw/RuneCore/blob/main/README.md#player-guide-from-your-first-spell-to-the-altar)
+5. [The 25 spells](https://github.com/cookieukw/RuneCore/blob/main/README.md#the-25-spells)
+6. [46 runes: shape your spell](https://github.com/cookieukw/RuneCore/blob/main/README.md#46-runes-shape-your-spell)
+7. [RuneAlchemy and Enchanting](https://github.com/cookieukw/RuneCore/blob/main/README.md#runealchemy-and-enchanting)
+8. [World magic: artifacts, world runes and the Rune Altar](https://github.com/cookieukw/RuneCore/blob/main/README.md#world-magic-artifacts-world-runes-and-the-rune-altar)
+9. [Essences, loot and potion recipes](https://github.com/cookieukw/RuneCore/blob/main/README.md#essences-loot-and-potion-recipes)
+10. [Combat, attributes and status effects](https://github.com/cookieukw/RuneCore/blob/main/README.md#combat-attributes-and-status-effects)
+11. [Under the hood: API, tools and build](https://github.com/cookieukw/RuneCore/blob/main/README.md#under-the-hood-api-tools-and-build)
+12. [Visual identity and gallery](https://github.com/cookieukw/RuneCore/blob/main/README.md#visual-identity-and-gallery)
 
 ## Installation and requirements
 
@@ -30,6 +32,122 @@ Requires **Hytale 0.9.0 pre-release (0.9.0-pre.2 or later)**.
 1. Put the RuneCore JAR in Hytale’s `Mods` folder.
 2. Launch Hytale and enter a world.
 3. Gather essences, then craft your first grimoire or rune at the Workbench.
+
+---
+
+## How RuneCore works
+
+RuneCore is an elemental magic expansion for Hytale. You hunt creatures for **essences**, craft **potions, grimoires and runes** at the native stations, **absorb grimoires** to learn spells permanently and cast them with a key or mouse button. Runes shape your weapon abilities, artifacts and World Runes add large-scale magic, and the Arcane Staff grows through RuneAlchemy enchanting.
+
+### The core loop
+
+1. **Hunt for elemental essences** — 25% base drop chance from matching creatures.
+2. **Craft at stations** — the native **Alchemy Bench** brews potions; the **Workbench** crafts themed grimoires, the 46 runes, the Arcane Staff, augments, artifacts, World Runes, the Enchanting Bench and the Rune Altar.
+3. **Learn spells** — craft a themed grimoire, hold it and right-click to absorb it (or press `G` and use **Absorb grimoire**, or run `/grimoire absorb`). Absorbing permanently unlocks every spell in that grimoire and consumes the book.
+4. **Select and cast** — choose a spell with `G` or `/grimoire select <spell>`; press `R` (or right-click with any non-grimoire item) to cast. Cycle unlocked spells with `[` and `]`. Spell costs are listed in mana and elemental essences; keep the needed essences in your inventory and enough mana.
+5. **Socket runes** — at the **Ability Bench**, pair one core rune with up to two support runes per line. Core runes grant weapon abilities (`Ability2` / `Ability3`); support runes modify them; passive runes work socketed or from the Rune Bag.
+6. **Grow stronger** — enchant the Arcane Staff, equip artifacts, perform World Rune rituals at the Rune Altar, and brew utility potions for the next hunt.
+
+### Grimoires and spells
+
+- **Absorb to learn:** with a grimoire in hand, right-click absorbs it and unlocks all of its spells. `G` opens the selector for the held grimoire and shows the **Absorb grimoire** button; `/grimoire absorb` does the same from chat.
+- **Cast at any time:** after learning spells, you do not need to hold a grimoire. Select one with `G` (or `/grimoire select`, `/grimoire next`, `/grimoire prev`, `/switchspell`, `[` / `]`) and cast with `R` or right-click while holding any non-grimoire item or an empty hand.
+- **Nine themed grimoires** cover 25 spells; the first selection is never automatic, so choose a spell before casting. The legacy **First Codex** (`RuneCore_Grimoire`) still contains all 25 spells in old saves.
+- **Selector page:** `G` opens the in-game grimoire selector; `/grimoire list` or `/grimoire select` opens the same page. `/grimoire list --text` prints the list in chat, `/grimoire search <text>` filters, and `/grimoire current` shows your active spell.
+- **Spell costs:** every cast consumes mana (from the mana bar) plus the elemental essence shown in the spell table, and starts its cooldown. Projectile spells can be aimed at open air; targeted spells need a valid enemy; self-targeted spells affect the caster.
+- **Admin preview:** `/grimoire demo` (while holding a grimoire) cycles through that grimoire's spells for previews and screenshots with free, no-cooldown casts; `/grimoire demo stop` ends it without changing your saved selection.
+
+### Runes: core, support and passive
+
+- **Core runes (27)** grant active weapon abilities. Socket one core rune in a line at the **Ability Bench**, hold a weapon and cast with `Ability2` or `Ability3` (rebindable in Controls).
+- **Support runes (11)** modify a compatible core ability: damage, mana cost, cooldown, area, duration, elemental riders and more. Up to two supports fit in a line with a core rune, and duplicate supports stack. They need compatible keywords (for example `Damage`, `Aoe`, `Duration`).
+- **Passive runes (8)** grant flat combat bonuses while socketed in a support slot or carried in the **Rune Bag** (up to 8 distinct passives by default, configurable in `runecore-config.json`). Socketed passives take priority over bag passives; duplicates do not stack.
+- All 46 runes are crafted at the **Workbench**; recipes and effects are in [Complete rune reference](https://github.com/cookieukw/RuneCore/blob/main/README.md#complete-rune-reference-46).
+
+### Artifacts, World Runes and the Rune Altar
+
+- **Artifacts (4):** right-click to activate each artifact's power (nova, ward, blink or void pulse); each has its own per-player cooldown.
+- **World Runes (4):** place a **Rune Altar** and use it while holding a World Rune to perform a large ritual around the altar (damage/heal, freeze, storm chain or void pull). Each ritual consumes one World Rune and puts the altar on a short cooldown.
+- **Refresh artifacts:** use the altar while holding an Artifact to clear its cooldown instead of spending a World Rune.
+- Recipes and full effects are in [World magic](https://github.com/cookieukw/RuneCore/blob/main/README.md#world-magic-artifacts-world-runes-and-the-rune-altar).
+
+### Arcane Staff, RuneAlchemy and Enchanting
+
+The **Arcane Staff** is the enchantable equipment. Craft it at the Workbench, then use **augments** at the **Enchanting Bench** to add affixes, reroll affix types or values, and upgrade rank and tier up to Tier III. Equipment rolls follow `RuneCore_Pool_Arcane`; see [RuneAlchemy and Enchanting](https://github.com/cookieukw/RuneCore/blob/main/README.md#runealchemy-and-enchanting).
+
+### Essences, potions and combat stats
+
+- **20 elemental essences** drop from creatures (25% base) and fuel spells, runes, potions, grimoires and world magic. Time and Acid essences are crafted instead; see [Essences, loot and potion recipes](https://github.com/cookieukw/RuneCore/blob/main/README.md#essences-loot-and-potion-recipes).
+- **Potions (26)** are brewed at the native **Alchemy Bench** and cover movement, combat, healing and utility effects.
+- **Combat stats** (armor, magic resist, damage reduction, physical/magic/true damage, penetration, shield) and **status effects** (burn, poison, freeze, bleed, regeneration, etc.) drive the fights; see [Combat, attributes and status effects](https://github.com/cookieukw/RuneCore/blob/main/README.md#combat-attributes-and-status-effects).
+
+---
+
+## HUD, concept inventory and controls
+
+RuneCore ships an optional custom interface: a concept HUD drawn with `CustomUIHud` and an experimental concept inventory page. On your first world join a popup asks whether to **Use RuneCore UI** or **Keep base Hytale UI**. Closing it with `ESC` keeps the current setting and asks again next time; you can switch at any time with `/rcui base`, `/rcui mod` or `/rcui status`.
+
+### Custom HUD
+
+- **Compass** at the top centre with cardinal/intercardinal labels and live map markers from the player's `WorldMapTracker` (spawn, home/respawn, death, other players and pins), using the game's native marker icons inside a ±90° window.
+- **HP and mana bars** smoothed from the player's `EntityStatMap`.
+- **Circular skill/spell gauge** on the left of the bars: shows the selected spell icon, its cooldown arc, or the sword + signature energy when no spell is selected (or the golden skin in Creative mode).
+- **11-slot honeycomb hotbar**: slots `1–9` on top/bottom diamonds plus `Z` (utility) and `X` (tool); the active slot is highlighted and the hotbar dims after 15 s of inactivity while HP/MP remain visible.
+- **Status effects panel** showing active buffs/debuffs with timers; `/hudstatus` previews it with all slots filled.
+- **Creative skin**: in Creative mode the HUD switches to the golden variant.
+
+The custom HUD is display-only; native keys still control movement, hotbar slots and menus. The native `Health`, `Mana`, `Compass`, `Abilities`, `Hotbar`, `InputBindings`, `Stamina` and `StatusIcons` components are hidden while the RuneCore HUD is active.
+
+### Concept inventory
+
+Open with `I` or `/rcinv` while RuneCore UI is enabled. It is an **experiment**: `TAB` still opens the common game inventory; rebind `RuneCore_OpenInventory` in Controls if you prefer another key.
+
+- **Left column:** character preview, armor, utility slots, hotbar, and RuneCore combat attributes (HP, MP, stamina, armor, magic resist, damage reduction, shield, physical/magic damage).
+- **Centre:** storage grid and hotbar diamonds; all grids use native `ItemGrid` drag-and-drop, plus click-to-select/move/swap, right-click quick transfer and double-click transfer.
+- **Tabs:** **Pocket Crafting** (fieldcraft recipes with ingredient list and craft/x10/all), **Backpack** (unlocks with the backpack upgrade), **Rune Bag** (passive rune slots), **Memories** (locked until the Forgotten Temple).
+- **Right panel:** item info for the hovered/selected item with icon, quantity, quality and durability.
+
+### Controls and shortcuts
+
+| Input | Action |
+| :--- | :--- |
+| **`R`** | Cast the selected spell (`RuneCore_CastSpell`). |
+| **Right-click (non-grimoire item / empty hand)** | Cast the selected spell. |
+| **Right-click (with a grimoire)** | Absorb the grimoire and permanently unlock its spells. |
+| **`G`** | Open the grimoire selector (`RuneCore_OpenGrimoire`); while holding a grimoire it also offers **Absorb grimoire**. |
+| **`[` / `]`** | Select the previous / next unlocked spell (`RuneCore_PrevSpell` / `RuneCore_NextSpell`). |
+| **`I`** | Open/close the RuneCore concept inventory (`RuneCore_OpenInventory`). |
+| **`Ability2` / `Ability3`** | Cast the weapon abilities socketed from core runes at the Ability Bench. |
+| **Right-click with an Artifact** | Activate its power (per-player cooldown). |
+| **Use Rune Altar with a World Rune / Artifact** | Perform the World Rune ritual / refresh the Artifact cooldown. |
+| **`ESC`** | Close a RuneCore page (the UI choice popup keeps the current mode). |
+
+All RuneCore keybinds appear in Hytale's **Controls** settings and can be rebound. Useful chat commands:
+
+| Command | Purpose |
+| :--- | :--- |
+| `/rcui base` · `/rcui mod` · `/rcui status` | Switch/save between base Hytale UI and RuneCore UI, or show the current mode. |
+| `/rcinv` | Toggle the concept inventory (alias `/inventoryconcept`). |
+| `/grimoire list` · `/grimoire select <spell>` | Open the visual selector or select a spell directly. |
+| `/grimoire absorb` | Absorb the held grimoire. |
+| `/grimoire current` · `/grimoire next` · `/grimoire prev` | Inspect or cycle the active spell. |
+| `/grimoire search <text>` · `/grimoire list --text` | Search/filter or list spells in chat. |
+| `/switchspell` | Cycle to the next unlocked spell. |
+| `/hudstatus` | Preview the status effects HUD panel. |
+| `/grimoire demo` · `/grimoire demo stop` | Admin-only free-cast tour of the held grimoire for screenshots. |
+| `/combatstats view` · `/combatstats set|add|reset ...` | Inspect or adjust combat stats (testing). |
+| `/rune effect <id>` | Test a registered status effect. |
+
+### UI screenshots
+
+The screenshots below are reserved placeholder files in `docs/assets/screenshots/ui/`. Replace each placeholder with your own capture using the same filename and the documentation updates automatically.
+
+| | |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/hud.png" width="100%" alt="RuneCore HUD"><br>**RuneCore HUD**<br>In-game view: compass + markers, HP/MP bars, skill/spell circle, honeycomb hotbar and status panel. | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/ui-choice.png" width="100%" alt="First-join UI choice"><br>**First-join UI choice**<br>The welcome popup asking to use the RuneCore UI or keep the base Hytale UI. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/inventory.png" width="100%" alt="Concept inventory"><br>**Concept inventory**<br>Main inventory page: character preview, equipment, storage, hotbar, combat stats and item info. | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/inventory-crafting.png" width="100%" alt="Concept inventory — Pocket Crafting"><br>**Concept inventory — Pocket Crafting**<br>Pocket Crafting tab with recipe list, ingredients and craft buttons. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/inventory-runebag.png" width="100%" alt="Concept inventory — Rune Bag"><br>**Concept inventory — Rune Bag**<br>Rune Bag tab showing passive rune slots. | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/grimoire-selector.png" width="100%" alt="Grimoire selector"><br>**Grimoire selector**<br>Spell selector opened with G (or /grimoire list / select), including the Absorb grimoire button. |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/status-effects.png" width="100%" alt="Status effect HUD panel"><br>**Status effect HUD panel**<br>HUD status effect panel with active buffs/debuffs and timers (or /hudstatus preview). | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/ui/creative-hud.png" width="100%" alt="Creative mode HUD"><br>**Creative mode HUD**<br>Golden creative skin of the RuneCore HUD. |
 
 ---
 
@@ -45,7 +163,7 @@ At the **Alchemy Bench**, combine a Glass Bottle, elemental essence and a second
 
 ### 3. Pick a themed grimoire
 
-Craft a [themed grimoire](https://github.com/cookieukw/RuneCore/blob/main/README.md#nine-themed-grimoires) at the Workbench. Fire gives you direct damage and a trap; Ice can freeze enemies; Life gives you healing and cleansing.
+Craft a [themed grimoire](https://github.com/cookieukw/RuneCore/blob/main/README.md#nine-themed-grimoires) at the Workbench. Hold it and right-click to **absorb** it — or press `G` and click **Absorb grimoire**, or run `/grimoire absorb` — to permanently unlock all of its spells (the book is consumed). Fire gives you direct damage and a trap; Ice can freeze enemies; Life gives you healing and cleansing.
 
 ### 4. Build a rune line
 
@@ -53,7 +171,7 @@ At the **Ability Bench**, socket one core rune and up to two supports per line. 
 
 ### 5. Choose and cast a spell
 
-Hold your grimoire and use [`/grimoire list`](https://github.com/cookieukw/RuneCore/blob/main/README.md#spell-selector) to pick a spell. Right-click to cast and use `/switchspell` to cycle. Bring the required essence and leave enough mana for the cast.
+Press `G` (or use [`/grimoire list`](https://github.com/cookieukw/RuneCore/blob/main/README.md#spell-selector) / `/grimoire select`) to open the selector and pick an unlocked spell. Cast with `R` or right-click with any non-grimoire item, and cycle with `[` / `]` or `/switchspell`. Bring the required essences and leave enough mana for the cast.
 
 ### 6. Upgrade an Arcane Staff
 
@@ -80,35 +198,47 @@ Place a **Rune Altar** and use it while holding a [World Rune](https://github.co
 
 ### Spell selector
 
-Hold a grimoire and use `/grimoire list` or `/grimoire select` to open the in-game selector. You start with no spell selected. The table covers all grimoires; you can cast only the spells in the one you’re holding. Costs list mana and elemental essences.
+You start with no spell selected. Craft a themed grimoire and **absorb** it — right-click while holding it, press `G` and click **Absorb grimoire**, or run `/grimoire absorb` — to permanently unlock all of its spells (the book is consumed). After absorbing, press `G` (or `/grimoire list` / `/grimoire select`) to open the in-game selector and pick any unlocked spell. The table below covers all 25 spells; casting consumes mana and the listed elemental essences. The in-game spell screenshots at the end of this section use the reserved files in `docs/assets/screenshots/spells/`.
 
 | Icon | Spell | Grimoire | Cost | Cooldown | Effect |
 | :---: | :--- | :--- | :--- | :---: | :--- |
-| ![Fireball](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Ember.png) | **Fireball** `fireball` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 20 mana + 1 Fire | 2.0s | Launches a dragon-head fireball projectile (custom model, launch sound, flame burst): fire damage 15 + burn (5s). |
-| ![Toxic Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Venom.png) | **Toxic Bolt** `toxic_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="The Putrid Hive" height="28"> **Poison** | 15 mana + 1 Poison | 1.5s | Launches a wasp-stinger toxic dart projectile (custom yellow/purple model, hiss/impact): damage 6 + real `Poison_T1` (7s). |
-| ![Frost Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Frost.png) | **Frost Bolt** `frost_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 18 mana + 1 Ice | 1.75s | Launches a blue snow-comet frost bolt projectile (custom 3D model, snowflake core, trailing ice shards): ice damage 8 + freeze (1.5s) + chill (4s). |
-| ![Mend](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Vital.png) | **Mend** `mend` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 20 mana + 1 Life | 3.0s | Self-targeted: instant heal + regeneration. |
-| ![Entangling Roots](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Roots.png) | **Entangling Roots** `entangling_roots` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 18 mana + 1 Earth | 3.0s | Roots the target in place for 5s with a real movement lock at up to **32m** range and grounded root-braid VFX (creak and snapping fibers). |
-| ![Toxic Spores](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Spores.png) | **Toxic Spores** `toxic_spores` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="The Putrid Hive" height="28"> **Poison** | 18 mana + 1 Poison | 2.25s | Lingering spore blight DoT for 8s with a pulsing amber/green fungal cloud and crackles on damage ticks. |
-| ![Lightning Shock](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Shock.png) | **Lightning Shock** `lightning_shock` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="The Shattered Sky" height="28"> **Lightning** | 20 mana + 1 Lightning | 2.5s | Instant electric damage + electric stun (3s). |
-| ![Ice Lance](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Lance.png) | **Ice Lance** `ice_lance` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 18 mana + 1 Ice | 2.25s | Launches a long faceted ice-lance projectile (custom 3D crystal model with sweeping ice fins): ice damage 10 + freeze (3s) + chill (6s). |
-| ![Wind Blade](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Zephyr.png) | **Wind Blade** `wind_blade` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rose of Gales" height="28"> **Wind** | 15 mana + 1 Wind | 1.5s | Launches a layered turquoise crescent wind-blade projectile (custom 3D cutting crescent with bright crest): wind damage 8 + knockback + slow (6s). |
-| ![Corruption Orb](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Corruption.png) | **Corruption Orb** `corruption_orb` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="On the Other Side of the Eye" height="28"> **Void** | 22 mana + 1 Void | 2.75s | Launches a void-eye corruption orb (custom 3D obsidian-framed eye with a luminous magenta pupil): damage 6 + real corruption DoT (8s) with periodic violet echoes. |
-| ![Healing Aura](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Aura.png) | **Healing Aura** `healing_aura` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 25 mana + 1 Life | 3.5s | Self-targeted: instant heal + breathing green/gold healing aura (10s) with pulsing rings and soft chime. |
-| ![Vulnerable Mark](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Hex.png) | **Vulnerable Mark** `vulnerable_mark` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Shadow.png" alt="The Sentence Without a Blade" height="28"> **Shadow** | 16 mana + 1 Shadow | 3.0s | Marks the target to take increased physical and elemental damage (6s). |
-| ![Healing Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Sanctuary.png) | **Healing Totem** `healing_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 25 mana + 1 Life | 5.0s | Deploys a persistent server-owned healing totem field for 10s: heals nearby allies every pulse with a turquoise/gold sanctuary and chime-like cues. |
-| ![Slowness Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Mire.png) | **Slowness Totem** `slowness_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 20 mana + 1 Earth | 4.5s | Deploys a persistent server-owned slowness totem field for 10s: slows enemies in a 5m area with low purple spectral mist/bubbles. |
-| ![Chain Lightning](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Arc.png) | **Chain Lightning** `chain_lightning` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="The Shattered Sky" height="28"> **Lightning** | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage, stun and horizontal blue-violet arcs (always caster→primary) with distinct jump crackles; allies are skipped. |
-| ![Frost Nova](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Nova.png) | **Frost Nova** `frost_nova` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s), filtered to enemies only (allies skipped). |
-| ![Purify](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Cleanse.png) | **Purify** `purify` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects with dark ash dissolving into a clear ring, heals 4 and applies regeneration (5s). |
-| ![Tornado](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Tempest.png) | **Tornado** `tornado` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rose of Gales" height="28"> **Wind** | 28 mana + 2 Wind | 5.0s | World-anchored 5.5m whirlwind for 5s: initial pull/damage, then periodic pull, damage and weakness; allies are skipped. |
-| ![Blizzard](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Glacier.png) | **Blizzard** `blizzard` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 30 mana + 2 Ice | 5.5s | 6.5m snowstorm for 6s: periodic ice damage, slow and freeze pulses on enemies only. |
-| ![Thorns](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Bramble.png) | **Thorns** `thorns` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 20 mana + 1 Earth | 4.5s | Self-targeted thorn aura for 10s: resistance, periodic damage/root to enemies in 4m and light self-heal. |
-| ![Vine Prison](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Vine.png) | **Vine Prison** `vine_prison` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 24 mana + 2 Earth | 4.5s | Roots the target and nearby enemies in a 4.5m vine field for 4s with initial and periodic damage. |
-| ![Fire Trap](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Cinder.png) | **Fire Trap** `fire_trap` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 22 mana + 1 Fire | 4.0s | Places an armed fire trap for 8s at the target position; the first enemy in 2.4m triggers a 4.5m blast with heavy damage and burn (6s). |
-| ![Flamethrower](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Inferno.png) | **Flamethrower** `flamethrower` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 24 mana + 1 Fire | 4.5s | Self-targeted 3s channel: sweeps an 8.5m cone every 0.2s with fire particles, damage and short burn on enemies. |
-| ![Summon](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Beast.png) | **Summon** `summon` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 30 mana + 1 Life | 10.0s | Self-targeted: rotates 2 distinct owner-bound native familiars per cast, starting with `Spirit_Root` + `Wraith` and covering `Wolf_White`, `Kweebec_Razorleaf`, `Golem_Crystal_Thunder`, `Skeleton` and `Zombie` (friendly attitude set to caster). |
-| ![Void Portal](https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Runes/Core/RuneCore_Rune_Rift.png) | **Void Portal** `void_portal` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="On the Other Side of the Eye" height="28"> **Void** | 26 mana + 1 Void | 6.0s | Self-targeted: opens portal VFX and teleports the caster ~9m along the look direction with slow falling (3s). |
+| ![Fireball](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/fireball.png) | **Fireball** `fireball` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 20 mana + 1 Fire | 2.0s | Launches a dragon-head fireball projectile (custom model, launch sound, flame burst): fire damage 15 + burn (5s). |
+| ![Toxic Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/toxic_bolt.png) | **Toxic Bolt** `toxic_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="The Putrid Hive" height="28"> **Poison** | 15 mana + 1 Poison | 1.5s | Launches a wasp-stinger toxic dart projectile (custom yellow/purple model, hiss/impact): damage 6 + real `Poison_T1` (7s). |
+| ![Frost Bolt](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/frost_bolt.png) | **Frost Bolt** `frost_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 18 mana + 1 Ice | 1.75s | Launches a blue snow-comet frost bolt projectile (custom 3D model, snowflake core, trailing ice shards): ice damage 8 + freeze (1.5s) + chill (4s). |
+| ![Mend](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/mend.png) | **Mend** `mend` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 20 mana + 1 Life | 3.0s | Self-targeted: instant heal + regeneration. |
+| ![Entangling Roots](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/entangling_roots.png) | **Entangling Roots** `entangling_roots` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 18 mana + 1 Earth | 3.0s | Roots the target in place for 5s with a real movement lock at up to **32m** range and grounded root-braid VFX (creak and snapping fibers). |
+| ![Toxic Spores](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/toxic_spores.png) | **Toxic Spores** `toxic_spores` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Poison.png" alt="The Putrid Hive" height="28"> **Poison** | 18 mana + 1 Poison | 2.25s | Lingering spore blight DoT for 8s with a pulsing amber/green fungal cloud and crackles on damage ticks. |
+| ![Lightning Shock](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/lightning_shock.png) | **Lightning Shock** `lightning_shock` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="The Shattered Sky" height="28"> **Lightning** | 20 mana + 1 Lightning | 2.5s | Instant electric damage + electric stun (3s). |
+| ![Ice Lance](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/ice_lance.png) | **Ice Lance** `ice_lance` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 18 mana + 1 Ice | 2.25s | Launches a long faceted ice-lance projectile (custom 3D crystal model with sweeping ice fins): ice damage 10 + freeze (3s) + chill (6s). |
+| ![Wind Blade](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/wind_blade.png) | **Wind Blade** `wind_blade` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rose of Gales" height="28"> **Wind** | 15 mana + 1 Wind | 1.5s | Launches a layered turquoise crescent wind-blade projectile (custom 3D cutting crescent with bright crest): wind damage 8 + knockback + slow (6s). |
+| ![Corruption Orb](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/corruption_orb.png) | **Corruption Orb** `corruption_orb` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="On the Other Side of the Eye" height="28"> **Void** | 22 mana + 1 Void | 2.75s | Launches a void-eye corruption orb (custom 3D obsidian-framed eye with a luminous magenta pupil): damage 6 + real corruption DoT (8s) with periodic violet echoes. |
+| ![Healing Aura](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/healing_aura.png) | **Healing Aura** `healing_aura` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 25 mana + 1 Life | 3.5s | Self-targeted: instant heal + breathing green/gold healing aura (10s) with pulsing rings and soft chime. |
+| ![Vulnerable Mark](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/vulnerable_mark.png) | **Vulnerable Mark** `vulnerable_mark` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Shadow.png" alt="The Sentence Without a Blade" height="28"> **Shadow** | 16 mana + 1 Shadow | 3.0s | Marks the target to take increased physical and elemental damage (6s). |
+| ![Healing Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/healing_totem.png) | **Healing Totem** `healing_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 25 mana + 1 Life | 5.0s | Deploys a persistent server-owned healing totem field for 10s: heals nearby allies every pulse with a turquoise/gold sanctuary and chime-like cues. |
+| ![Slowness Totem](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/slowness_totem.png) | **Slowness Totem** `slowness_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 20 mana + 1 Earth | 4.5s | Deploys a persistent server-owned slowness totem field for 10s: slows enemies in a 5m area with low purple spectral mist/bubbles. |
+| ![Chain Lightning](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/chain_lightning.png) | **Chain Lightning** `chain_lightning` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Lightning.png" alt="The Shattered Sky" height="28"> **Lightning** | 24 mana + 2 Lightning | 4.0s | Shocks the target and jumps to up to 2 nearby enemies (5m) with damage, stun and horizontal blue-violet arcs (always caster→primary) with distinct jump crackles; allies are skipped. |
+| ![Frost Nova](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/frost_nova.png) | **Frost Nova** `frost_nova` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 22 mana + 1 Ice | 3.5s | Self-centred 5m nova: ice damage 6 + freeze (2s) + slow (5s), filtered to enemies only (allies skipped). |
+| ![Purify](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/purify.png) | **Purify** `purify` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 20 mana + 1 Life | 4.0s | Self-targeted: cleanses harmful effects with dark ash dissolving into a clear ring, heals 4 and applies regeneration (5s). |
+| ![Tornado](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/tornado.png) | **Tornado** `tornado` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Wind.png" alt="Rose of Gales" height="28"> **Wind** | 28 mana + 2 Wind | 5.0s | World-anchored 5.5m whirlwind for 5s: initial pull/damage, then periodic pull, damage and weakness; allies are skipped. |
+| ![Blizzard](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/blizzard.png) | **Blizzard** `blizzard` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Ice.png" alt="The Glass Winter" height="28"> **Ice** | 30 mana + 2 Ice | 5.5s | 6.5m snowstorm for 6s: periodic ice damage, slow and freeze pulses on enemies only. |
+| ![Thorns](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/thorns.png) | **Thorns** `thorns` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 20 mana + 1 Earth | 4.5s | Self-targeted thorn aura for 10s: resistance, periodic damage/root to enemies in 4m and light self-heal. |
+| ![Vine Prison](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/vine_prison.png) | **Vine Prison** `vine_prison` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Earth.png" alt="The Root That Won't Yield" height="28"> **Earth** | 24 mana + 2 Earth | 4.5s | Roots the target and nearby enemies in a 4.5m vine field for 4s with initial and periodic damage. |
+| ![Fire Trap](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/fire_trap.png) | **Fire Trap** `fire_trap` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 22 mana + 1 Fire | 4.0s | Places an armed fire trap for 8s at the target position; the first enemy in 2.4m triggers a 4.5m blast with heavy damage and burn (6s). |
+| ![Flamethrower](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/flamethrower.png) | **Flamethrower** `flamethrower` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 24 mana + 1 Fire | 4.5s | Self-targeted 3s channel: sweeps an 8.5m cone every 0.2s with fire particles, damage and short burn on enemies. |
+| ![Summon](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/summon.png) | **Summon** `summon` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Life.png" alt="The Book of the Last Pulse" height="28"> **Life** | 30 mana + 1 Life | 10.0s | Self-targeted: rotates 2 distinct owner-bound native familiars per cast, starting with `Spirit_Root` + `Wraith` and covering `Wolf_White`, `Kweebec_Razorleaf`, `Golem_Crystal_Thunder`, `Skeleton` and `Zombie` (friendly attitude set to caster). |
+| ![Void Portal](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/void_portal.png) | **Void Portal** `void_portal` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Void.png" alt="On the Other Side of the Eye" height="28"> **Void** | 26 mana + 1 Void | 6.0s | Self-targeted: opens portal VFX and teleports the caster ~9m along the look direction with slow falling (3s). |
+
+### Spell showcase (in-game screenshots)
+
+Reserved screenshot slots for all 25 spells live in `docs/assets/screenshots/spells/<spell-id>.png`. These placeholder cards are replaced by real captures with the same filename.
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/fireball.png" width="100%" alt="Fireball"><br>**Fireball** `fireball` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/toxic_bolt.png" width="100%" alt="Toxic Bolt"><br>**Toxic Bolt** `toxic_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/frost_bolt.png" width="100%" alt="Frost Bolt"><br>**Frost Bolt** `frost_bolt` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/mend.png" width="100%" alt="Mend"><br>**Mend** `mend` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/entangling_roots.png" width="100%" alt="Entangling Roots"><br>**Entangling Roots** `entangling_roots` |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/toxic_spores.png" width="100%" alt="Toxic Spores"><br>**Toxic Spores** `toxic_spores` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/lightning_shock.png" width="100%" alt="Lightning Shock"><br>**Lightning Shock** `lightning_shock` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/ice_lance.png" width="100%" alt="Ice Lance"><br>**Ice Lance** `ice_lance` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/wind_blade.png" width="100%" alt="Wind Blade"><br>**Wind Blade** `wind_blade` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/corruption_orb.png" width="100%" alt="Corruption Orb"><br>**Corruption Orb** `corruption_orb` |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/healing_aura.png" width="100%" alt="Healing Aura"><br>**Healing Aura** `healing_aura` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/vulnerable_mark.png" width="100%" alt="Vulnerable Mark"><br>**Vulnerable Mark** `vulnerable_mark` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/healing_totem.png" width="100%" alt="Healing Totem"><br>**Healing Totem** `healing_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/slowness_totem.png" width="100%" alt="Slowness Totem"><br>**Slowness Totem** `slowness_totem` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/chain_lightning.png" width="100%" alt="Chain Lightning"><br>**Chain Lightning** `chain_lightning` |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/frost_nova.png" width="100%" alt="Frost Nova"><br>**Frost Nova** `frost_nova` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/purify.png" width="100%" alt="Purify"><br>**Purify** `purify` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/tornado.png" width="100%" alt="Tornado"><br>**Tornado** `tornado` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/blizzard.png" width="100%" alt="Blizzard"><br>**Blizzard** `blizzard` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/thorns.png" width="100%" alt="Thorns"><br>**Thorns** `thorns` |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/vine_prison.png" width="100%" alt="Vine Prison"><br>**Vine Prison** `vine_prison` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/fire_trap.png" width="100%" alt="Fire Trap"><br>**Fire Trap** `fire_trap` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/flamethrower.png" width="100%" alt="Flamethrower"><br>**Flamethrower** `flamethrower` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/summon.png" width="100%" alt="Summon"><br>**Summon** `summon` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/docs/assets/screenshots/spells/void_portal.png" width="100%" alt="Void Portal"><br>**Void Portal** `void_portal` |
 
 ### Nine themed grimoires
 
@@ -130,10 +260,14 @@ Each grimoire takes 3 seconds to craft at the Workbench. Pick the spell you want
 
 ### Casting and shortcuts
 
-- **Cast:** Right-click with a grimoire. Most targeted spells need an enemy in range; projectiles can be fired into open air, and self-targeted spells affect you.
-- **Select directly:** `/grimoire select fireball` (or another spell ID listed above).
-- **Browse in chat:** `/grimoire list --text`; add a filter such as `frost` to narrow the list.
-- **Check or cycle:** `/grimoire current` shows your selection; `/switchspell` cycles to the next spell.
+- **Absorb a grimoire:** right-click while holding it, use **Absorb grimoire** in the `G` selector, or run `/grimoire absorb`. This consumes the book and permanently unlocks its spells.
+- **Cast:** press `R` or right-click with any non-grimoire item (or an empty hand). A spell must be selected first.
+- **Pick a spell:** press `G` (or `/grimoire list` / `/grimoire select`) to open the visual selector; `/grimoire select fireball` selects directly by ID or 1-based index.
+- **Cycle:** `[` / `]`, `/grimoire prev` / `/grimoire next`, or `/switchspell` cycle unlocked spells; `/grimoire current` shows the active spell.
+- **Browse in chat:** `/grimoire list --text`; `/grimoire search frost` filters.
+- **Targeting:** most targeted spells need an enemy in range; projectiles can be fired into open air, and self-targeted spells affect the caster.
+- **Costs:** casting spends mana and the elemental essences listed in the table above.
+- **Admin preview:** `/grimoire demo` (while holding a grimoire) cycles through the book's spells for previews/screenshots; casts are free and ignore cooldowns. `/grimoire demo stop` ends it.
 
 ### Spell projectiles (3D models)
 Six spells fire these custom projectiles.
@@ -552,6 +686,9 @@ Haste and Mining Fatigue affect damage dealt to blocks per hit. Strength and Wea
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/gallery/gallery_essences.png" height="120" alt="Essence gallery"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/gallery/gallery_potions.png" height="120" alt="Potion gallery"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/gallery/gallery_grimoires.png" height="120" alt="Grimoire gallery"> |
 | **3D projectiles (6)** | **RuneAlchemy (7)** | **World magic (9)** |
 | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/gallery/gallery_projectiles.png" height="120" alt="Projectile gallery"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/RuneAlchemy/RuneCore_Enchanting_Bench.png" height="64" alt="RuneAlchemy icon"> | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/WorldMagic/RuneCore_RuneAltar.png" height="64" alt="World magic icon"> |
+
+| **Spells (25)** | | |
+| <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/gallery/gallery_spells.png" height="120" alt="Spell gallery"> | | |
 
 ---
 
