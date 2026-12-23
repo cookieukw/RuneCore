@@ -150,7 +150,9 @@ class GrimoireThemesTest {
     }
 
     @Test
-    void localizedNamesAndDescriptionsExistForAllThemesInBothLanguages() throws Exception {
+    void localizedNamesAndDescriptionsExistForAllGrimoiresInBothLanguages() throws Exception {
+        Set<String> itemIds = new HashSet<>(EXPECTED_RECIPES.keySet());
+        itemIds.add(GrimoireThemes.LEGACY_ITEM_ID);
         Map<String, List<String>> required = new LinkedHashMap<>();
         for (String locale : List.of("en-US", "pt-BR")) {
             Map<String, String> lang = new LinkedHashMap<>();
@@ -159,17 +161,14 @@ class GrimoireThemesTest {
                 int eq = line.indexOf('=');
                 if (eq > 0) lang.put(line.substring(0, eq).trim(), line.substring(eq + 1).trim());
             }
-            for (String itemId : EXPECTED_RECIPES.keySet()) {
+            for (String itemId : itemIds) {
                 String name = lang.get("items." + itemId + ".name");
                 String description = lang.get("items." + itemId + ".description");
                 assertNotNull(name, locale + " missing name for " + itemId);
                 assertNotNull(description, locale + " missing description for " + itemId);
-                assertFalse(name.isBlank());
-                assertFalse(description.isBlank());
-                assertTrue(description.contains("Workbench") || description.contains("craftado"), description);
+                assertFalse(name.isBlank(), locale + " blank name for " + itemId);
+                assertFalse(description.isBlank(), locale + " blank description for " + itemId);
             }
-            assertNotNull(lang.get("items.RuneCore_Grimoire.name"));
-            assertNotNull(lang.get("items.RuneCore_Grimoire.description"));
             required.put(locale, List.copyOf(lang.keySet()));
         }
         assertEquals(required.get("en-US"), required.get("pt-BR"));

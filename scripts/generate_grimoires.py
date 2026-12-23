@@ -98,8 +98,10 @@ THEMES = [
     {
         "id": "Fire",
         "item_id": "RuneCore_Grimoire_Fire",
-        "name_en": "Fire Grimoire",
-        "name_pt": "Grimório de Fogo",
+        "name_en": "The Dragon's Last Breath",
+        "name_pt": "O Último Fôlego do Dragão",
+        "description_en": "The fire in this book takes the shape of a dragon, bursts out in a jet, or lies hidden in a trap until someone comes near.",
+        "description_pt": "O fogo deste livro toma a forma de um dragão, sai em jato ou fica escondido numa armadilha até alguém chegar perto.",
         "primary": "Ingredient_Fire_Essence",
         "secondary": "Ingredient_Chaos_Essence",
         "spells": ["fireball", "fire_trap", "flamethrower"],
@@ -111,8 +113,10 @@ THEMES = [
     {
         "id": "Ice",
         "item_id": "RuneCore_Grimoire_Ice",
-        "name_en": "Ice Grimoire",
-        "name_pt": "Grimório de Gelo",
+        "name_en": "The Glass Winter",
+        "name_pt": "O Inverno de Vidro",
+        "description_en": "Strike an enemy from afar with an ice lance, or freeze everything around you when the fight gets tight.",
+        "description_pt": "Dá para acertar um inimigo de longe com uma lança de gelo ou gelar tudo ao seu redor quando a luta aperta.",
         "primary": "Ingredient_Ice_Essence",
         "secondary": "Ingredient_Water_Essence",
         "spells": ["frost_bolt", "ice_lance", "frost_nova", "blizzard"],
@@ -124,8 +128,10 @@ THEMES = [
     {
         "id": "Lightning",
         "item_id": "RuneCore_Grimoire_Lightning",
-        "name_en": "Lightning Grimoire",
-        "name_pt": "Grimório do Trovão",
+        "name_en": "The Shattered Sky",
+        "name_pt": "O Céu Partido",
+        "description_en": "Lightning strikes where you point and, if enemies are close by, leaps from one to the next.",
+        "description_pt": "O raio cai onde você aponta e, se houver inimigos por perto, salta de um para o outro.",
         "primary": "Ingredient_Lightning_Essence",
         "secondary": "Ingredient_Crystal_Essence",
         "spells": ["lightning_shock", "chain_lightning"],
@@ -137,8 +143,10 @@ THEMES = [
     {
         "id": "Poison",
         "item_id": "RuneCore_Grimoire_Poison",
-        "name_en": "Poison Grimoire",
-        "name_pt": "Grimório de Veneno",
+        "name_en": "The Putrid Hive",
+        "name_pt": "A Colmeia Pútrida",
+        "description_en": "The stinger leaves poison in the wound, and the spore cloud keeps doing damage after you walk away.",
+        "description_pt": "O ferrão deixa veneno na ferida, e a nuvem de esporos continua fazendo estrago depois que você se afasta.",
         "primary": "Ingredient_Poison_Essence",
         "secondary": "Ingredient_Death_Essence",
         "spells": ["toxic_bolt", "toxic_spores"],
@@ -150,8 +158,10 @@ THEMES = [
     {
         "id": "Wind",
         "item_id": "RuneCore_Grimoire_Wind",
-        "name_en": "Wind Grimoire",
-        "name_pt": "Grimório do Vento",
+        "name_en": "Rose of Gales",
+        "name_pt": "Rosa dos Vendavais",
+        "description_en": "The same wind that slices from afar in a crescent can twist into a whirlwind and pull enemies into its center.",
+        "description_pt": "O mesmo vento que corta de longe em meia-lua pode virar um redemoinho e puxar os inimigos para o centro.",
         "primary": "Ingredient_Wind_Essence",
         "secondary": "Ingredient_Aether_Essence",
         "spells": ["wind_blade", "tornado"],
@@ -163,8 +173,10 @@ THEMES = [
     {
         "id": "Earth",
         "item_id": "RuneCore_Grimoire_Earth",
-        "name_en": "Earth Grimoire",
-        "name_pt": "Grimório da Terra",
+        "name_en": "The Root That Won't Yield",
+        "name_pt": "A Raiz que Não Cede",
+        "description_en": "Roots grab the feet of anyone who tries to advance, and vines grow until they close into a cage around the group.",
+        "description_pt": "As raízes agarram os pés de quem tenta avançar, e as vinhas crescem até fechar uma gaiola em volta do grupo.",
         "primary": "Ingredient_Earth_Essence",
         "secondary": "Ingredient_Life_Essence",
         "spells": ["entangling_roots", "slowness_totem", "thorns", "vine_prison"],
@@ -176,8 +188,10 @@ THEMES = [
     {
         "id": "Life",
         "item_id": "RuneCore_Grimoire_Life",
-        "name_en": "Life Grimoire",
-        "name_pt": "Grimório da Vida",
+        "name_en": "The Book of the Last Pulse",
+        "name_pt": "O Livro do Último Pulso",
+        "description_en": "When someone gets hurt, this book teaches you to close wounds, cleanse poisons, and raise a healing totem while two familiars help in the fight.",
+        "description_pt": "Quando alguém se machuca, este livro ensina a fechar feridas, limpar venenos e erguer um totem de cura enquanto dois familiares ajudam na luta.",
         "primary": "Ingredient_Life_Essence",
         "secondary": "Ingredient_Light_Essence",
         "spells": ["mend", "healing_aura", "healing_totem", "purify", "summon"],
@@ -189,8 +203,10 @@ THEMES = [
     {
         "id": "Void",
         "item_id": "RuneCore_Grimoire_Void",
-        "name_en": "Void Grimoire",
-        "name_pt": "Grimório do Vazio",
+        "name_en": "On the Other Side of the Eye",
+        "name_pt": "Do Outro Lado do Olho",
+        "description_en": "The eye leaves a corruption that lingers on the target after impact, and the void rift carries you a few steps forward in the blink of an eye.",
+        "description_pt": "O olho deixa no alvo uma corrupção que dura depois do impacto, e a fenda do vazio leva você alguns passos adiante num piscar.",
         "primary": "Ingredient_Void_Essence",
         "secondary": "Ingredient_Shadow_Essence",
         "spells": ["corruption_orb", "void_portal"],
@@ -202,8 +218,10 @@ THEMES = [
     {
         "id": "Shadow",
         "item_id": "RuneCore_Grimoire_Shadow",
-        "name_en": "Shadow Grimoire",
-        "name_pt": "Grimório das Sombras",
+        "name_en": "The Sentence Without a Blade",
+        "name_pt": "A Sentença sem Lâmina",
+        "description_en": "The mark does no harm on its own, but it makes the enemy feel every blow that follows more keenly.",
+        "description_pt": "A marca não fere por si só, mas faz o inimigo sentir mais forte cada golpe que vier depois.",
         "primary": "Ingredient_Shadow_Essence",
         "secondary": "Ingredient_Void_Essence",
         "spells": ["vulnerable_mark"],
@@ -397,47 +415,41 @@ def item_json(item_id: str, icon: str, texture: str, recipe_inputs: list | None)
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-def themed_description(theme: dict, locale: str) -> str:
-    primary = ESSENCE_NAMES[theme["primary"]][0 if locale == "en-US" else 1]
-    secondary = ESSENCE_NAMES[theme["secondary"]][0 if locale == "en-US" else 1]
-    spells = ", ".join(theme["spells"])
-    if locale == "en-US":
-        return (f"Themed grimoire crafted at the Workbench with 2x {primary}, 1x Mind Essence "
-                f"and 1x {secondary}. Spells: {spells}.")
-    return (f"Grimório temático craftado na Workbench com 2x {primary}, 1x Essência da Mente "
-            f"e 1x {secondary}. Feitiços: {spells}.")
-
-
 def lang_entries() -> dict[str, list[tuple[str, str]]]:
-    result: dict[str, list[tuple[str, str]]] = {"en-US": [], "pt-BR": []}
-    result["en-US"].append(("items.RuneCore_Grimoire.name", "RuneCore Legacy Grimoire"))
-    result["pt-BR"].append(("items.RuneCore_Grimoire.name", "Grimório Legado RuneCore"))
-    legacy_desc_en = ("Legacy omni-grimoire kept for existing saves. It still holds all 25 spells; "
-                      "new players should craft themed grimoires instead.")
-    legacy_desc_pt = ("Grimório universal legado mantido para saves existentes. Ainda contém os 25 feitiços; "
-                      "novos jogadores devem criar grimórios temáticos.")
-    result["en-US"].append(("items.RuneCore_Grimoire.description", legacy_desc_en))
-    result["pt-BR"].append(("items.RuneCore_Grimoire.description", legacy_desc_pt))
-    for theme in THEMES:
-        item_id = theme["item_id"]
-        result["en-US"].append((f"items.{item_id}.name", theme["name_en"]))
-        result["en-US"].append((f"items.{item_id}.description", themed_description(theme, "en-US")))
-        result["pt-BR"].append((f"items.{item_id}.name", theme["name_pt"]))
-        result["pt-BR"].append((f"items.{item_id}.description", themed_description(theme, "pt-BR")))
+    legacy = {
+        "item_id": LEGACY_ITEM_ID,
+        "name_en": "First Codex",
+        "name_pt": "Primeiro Códice",
+        "description_en": "This was RuneCore's first grimoire. It still holds in one volume all 25 spells now spread across the nine books.",
+        "description_pt": "Este foi o primeiro grimório do RuneCore e ainda guarda, num só volume, os 25 feitiços que hoje se dividem entre os nove livros.",
+    }
+    result = {}
+    for locale, suffix in (("en-US", "en"), ("pt-BR", "pt")):
+        entries = []
+        for book in (legacy, *THEMES):
+            for field in ("name", "description"):
+                entries.append((f"items.{book['item_id']}.{field}", book[f"{field}_{suffix}"]))
+        result[locale] = entries
     return result
 
 
 def updated_lang_text(path: Path, entries: list[tuple[str, str]]) -> str:
     existing = path.read_text(encoding="utf-8").splitlines()
     kept = []
+    block = [f"{key} = {value}" for key, value in entries]
+    block_start = None
     for line in existing:
         key = line.split("=", 1)[0].strip() if "=" in line else ""
         if key.startswith("items.RuneCore_Grimoire"):
+            if block_start is None:
+                block_start = len(kept)
             continue
         kept.append(line)
+    if block_start is not None:
+        kept[block_start:block_start] = block
+        return "\n".join(kept) + "\n"
     while kept and not kept[-1].strip():
         kept.pop()
-    block = [f"{key} = {value}" for key, value in entries]
     if kept:
         return "\n".join(kept) + "\n\n" + "\n".join(block) + "\n"
     return "\n".join(block) + "\n"
