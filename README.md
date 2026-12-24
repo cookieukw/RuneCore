@@ -200,7 +200,7 @@ Place a **Rune Altar** and use it while holding a [World Rune](#world-runes-and-
 
 You start with no spell selected. Craft a themed grimoire and **absorb** it — right-click while holding it, press `G` and click **Absorb grimoire**, or run `/grimoire absorb` — to permanently unlock all of its spells (the book is consumed). After absorbing, press `G` (or `/grimoire list` / `/grimoire select`) to open the in-game selector and pick any unlocked spell. The table below covers all 25 spells; casting consumes mana and the listed elemental essences. The in-game spell screenshots at the end of this section use the reserved files in `docs/assets/screenshots/spells/`.
 
-All 25 spells have a **unique first-person cast animation**: each cast (R, right-click, or demo) starts a distinct arm and hand gesture generated at `Common/Characters/Animations/RuneCore/FirstPerson/<spell>_FPS.blockyanim`, using the `RuneCore_SpellFirstPerson` animation set and a `Root_RuneCore_SpellAnim_<spell>` root interaction. Gestures start and end in the neutral pose so the hand returns to the held item; `SpellFirstPersonAnimations` starts the animation only after the cast is accepted.
+All 25 spells have a **unique cast animation**: each cast (R, right-click, or demo) sends a distinct arm and hand gesture generated at `Common/Characters/Animations/RuneCore/FirstPerson/<spell>_FPS.blockyanim` through the `RuneCore_SpellFirstPerson` animation set (`PlayAnimation` packet; stock `Cast_Hurl_Charged` third-person fallback). Gestures start and end in the neutral pose so the hand returns to the held item; `SpellFirstPersonAnimations` starts the animation only after the cast is accepted.
 
 | Icon | Spell | Grimoire | Cost | Cooldown | Effect |
 | :---: | :--- | :--- | :--- | :---: | :--- |

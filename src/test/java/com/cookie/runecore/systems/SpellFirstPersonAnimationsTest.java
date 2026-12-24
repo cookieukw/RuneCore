@@ -25,9 +25,9 @@ class SpellFirstPersonAnimationsTest {
     private static final Path ROOT_DIR = ROOT.resolve("Server/Item/RootInteractions/RuneCore/Anims");
     private static final Path ANIM_DIR = ROOT.resolve("Common/Characters/Animations/RuneCore/FirstPerson");
     private static final String THIRD_PERSON =
-            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim";
+            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim";
     private static final String THIRD_PERSON_MOVING =
-            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim";
+            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim";
 
     @Test
     void allTwentyFiveSpellsHaveUniqueFirstPersonAnimationsAndRoots() throws Exception {
@@ -55,7 +55,8 @@ class SpellFirstPersonAnimationsTest {
             String rootJson = Files.readString(root, StandardCharsets.UTF_8);
             assertTrue(rootJson.contains("\"ItemPlayerAnimationsId\": \"" + SpellFirstPersonAnimations.ANIMATION_SET_ID + "\""));
             assertTrue(rootJson.contains("\"ItemAnimationId\": \"" + spell + "\""));
-            assertTrue(rootJson.contains("\"ClearAnimationOnFinish\": false"));
+            assertTrue(rootJson.contains("\"ClearAnimationOnFinish\": true"));
+            assertFalse(rootJson.contains("\"ClearAnimationOnFinish\": false"));
         }
         assertEquals(25, SpellFirstPersonAnimations.SPELL_IDS.size());
         assertEquals(25, names.size(), "each spell must have a distinct animation file");
@@ -90,6 +91,18 @@ class SpellFirstPersonAnimationsTest {
         assertNull(SpellFirstPersonAnimations.rootInteractionId("not_a_spell"));
         assertNull(SpellFirstPersonAnimations.rootInteractionId(null));
         assertFalse(SpellFirstPersonAnimations.play(null, null, "fireball"));
+    }
+
+    @Test
+    void castAnimationsUseDirectPlayAnimationPacketNotSyntheticPrimaryChain() throws IOException {
+        String source = Files.readString(
+                Path.of("src/main/java/com/cookie/runecore/systems/SpellFirstPersonAnimations.java"));
+        assertTrue(source.contains("AnimationUtils.playAnimation("));
+        assertTrue(source.contains("AnimationSlot.Action"));
+        assertFalse(source.contains("initChain("),
+                "must not start a synthetic interaction chain that can hide the third-person player model");
+        assertFalse(source.contains("InteractionContext"));
+        assertFalse(source.contains("InteractionChain"));
     }
 
     private static String sha256(String text) throws Exception {

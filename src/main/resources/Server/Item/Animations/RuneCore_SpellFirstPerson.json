@@ -3,200 +3,200 @@
   "Animations": {
     "fireball": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/fireball_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "toxic_bolt": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/toxic_bolt_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "frost_bolt": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/frost_bolt_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "mend": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/mend_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "entangling_roots": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/entangling_roots_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "toxic_spores": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/toxic_spores_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "lightning_shock": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/lightning_shock_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "ice_lance": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/ice_lance_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "wind_blade": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/wind_blade_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "corruption_orb": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/corruption_orb_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "healing_aura": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/healing_aura_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "vulnerable_mark": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/vulnerable_mark_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "healing_totem": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/healing_totem_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "slowness_totem": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/slowness_totem_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "chain_lightning": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/chain_lightning_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "frost_nova": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/frost_nova_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "purify": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/purify_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "tornado": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/tornado_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "blizzard": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/blizzard_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "thorns": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/thorns_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "vine_prison": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/vine_prison_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "fire_trap": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/fire_trap_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "flamethrower": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/flamethrower_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "summon": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/summon_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false
     },
     "void_portal": {
       "FirstPerson": "Characters/Animations/RuneCore/FirstPerson/void_portal_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim",
-      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim",
       "Speed": 1.0,
       "BlendingDuration": 0.08,
       "Looping": false

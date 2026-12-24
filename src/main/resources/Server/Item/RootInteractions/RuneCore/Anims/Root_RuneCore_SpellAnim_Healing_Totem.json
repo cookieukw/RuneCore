@@ -11,7 +11,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
         "ItemAnimationId": "healing_totem",
-        "ClearAnimationOnFinish": false
+        "ClearAnimationOnFinish": true
       }
     }
   ]

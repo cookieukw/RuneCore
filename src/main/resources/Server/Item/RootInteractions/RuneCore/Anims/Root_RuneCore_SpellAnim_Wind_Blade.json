@@ -11,7 +11,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
         "ItemAnimationId": "wind_blade",
-        "ClearAnimationOnFinish": false
+        "ClearAnimationOnFinish": true
       }
     }
   ]

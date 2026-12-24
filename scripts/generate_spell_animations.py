@@ -24,11 +24,11 @@ ANIM_SET = RESOURCES / "Server/Item/Animations/RuneCore_SpellFirstPerson.json"
 ROOT_DIR = RESOURCES / "Server/Item/RootInteractions/RuneCore/Anims"
 ANIM_SET_ID = "RuneCore_SpellFirstPerson"
 ROOT_PREFIX = "Root_RuneCore_SpellAnim_"
-# Third-person casts keep Hytale's stock spellbook push animation. Without an explicit
-# ThirdPerson entry the client warns "Missing third person animation for item" and the
-# caster's third-person model can be left without a valid cast animation.
-THIRD_PERSON = "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim"
-THIRD_PERSON_MOVING = "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim"
+# Third-person casts use Hytale's stock player spellbook cast animation (Cast_Hurl_Charged).
+# Keep valid ThirdPerson/ThirdPersonMoving clips so the client can resolve the animation in
+# either camera perspective.
+THIRD_PERSON = "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged.blockyanim"
+THIRD_PERSON_MOVING = "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Hurl_Charged/Cast_Hurl_Charged_Moving.blockyanim"
 
 
 def pascal_spell(spell: str) -> str:
@@ -301,7 +301,7 @@ def main():
                     "Effects": {
                         "ItemPlayerAnimationsId": ANIM_SET_ID,
                         "ItemAnimationId": spell,
-                        "ClearAnimationOnFinish": False
+                        "ClearAnimationOnFinish": True
                     }
                 }
             ]

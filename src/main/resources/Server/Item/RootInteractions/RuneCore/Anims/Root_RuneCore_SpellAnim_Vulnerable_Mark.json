@@ -11,7 +11,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
         "ItemAnimationId": "vulnerable_mark",
-        "ClearAnimationOnFinish": false
+        "ClearAnimationOnFinish": true
       }
     }
   ]

@@ -2,12 +2,8 @@ package com.cookie.runecore.systems;
 
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.server.core.entity.InteractionChain;
-import com.hypixel.hytale.server.core.entity.InteractionContext;
-import com.hypixel.hytale.server.core.entity.InteractionManager;
-import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction;
+import com.hypixel.hytale.protocol.AnimationSlot;
+import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nonnull;
@@ -54,33 +50,30 @@ public final class SpellFirstPersonAnimations {
     }
 
     /**
-     * Queues a client-synced interaction chain for the spell animation. Must be called on the
-     * world thread while the player entity is valid. Failures are non-fatal: the spell cast
-     * itself is handled elsewhere.
+     * Sends the one-shot cast animation directly to clients as a PlayAnimation packet.
+     * <p>
+     * Do not start a synthetic {@code InteractionType.Primary} chain with
+     * {@code ItemPlayerAnimationsId}/{@code ItemAnimationId} here: that masquerades as the held
+     * item's Primary interaction, forces {@code requiresClient} synchronization, and leaves the
+     * client with a stale item-animation override that hides the local player's third-person
+     * body. {@link AnimationUtils#playAnimation} with {@link AnimationSlot#Action} and
+     * {@code includeSelf = true} mirrors Hytale's emote/trigger-volume animation path and never
+     * touches interaction or held-item state.
      */
     public static boolean play(@Nonnull Ref<EntityStore> playerRef,
                                @Nonnull ComponentAccessor<EntityStore> accessor,
                                @Nullable String spellId) {
         String rootId = rootInteractionId(spellId);
         if (rootId == null || accessor == null || playerRef == null || !playerRef.isValid()) return false;
-        InteractionManager manager = accessor.getComponent(playerRef, InteractionModule.get().getInteractionManagerComponent());
-        if (manager == null) {
-            LOG.warning("[RuneCore] Spell animation skipped (no interaction manager): " + rootId);
-            return false;
-        }
-        RootInteraction root = RootInteraction.getAssetMap().getAsset(rootId);
-        if (root == null) {
-            LOG.warning("[RuneCore] Spell animation root not found: " + rootId);
-            return false;
-        }
+        String animationId = spellId.trim().toLowerCase(Locale.ROOT);
         try {
-            InteractionContext context = InteractionContext.forInteraction(manager, playerRef, InteractionType.Primary, accessor);
-            InteractionChain chain = manager.initChain(InteractionType.Primary, context, root, true);
-            manager.queueExecuteChain(chain);
-            LOG.info("[RuneCore] Spell animation queued: " + spellId + " -> " + rootId);
+            AnimationUtils.playAnimation(playerRef, AnimationSlot.Action, ANIMATION_SET_ID,
+                    animationId, true, accessor);
+            LOG.info("[RuneCore] Spell animation sent: " + animationId + " -> "
+                    + ANIMATION_SET_ID);
             return true;
         } catch (RuntimeException e) {
-            LOG.warning("[RuneCore] Spell animation failed for " + rootId + ": " + e);
+            LOG.warning("[RuneCore] Spell animation failed for " + animationId + ": " + e);
             return false;
         }
     }

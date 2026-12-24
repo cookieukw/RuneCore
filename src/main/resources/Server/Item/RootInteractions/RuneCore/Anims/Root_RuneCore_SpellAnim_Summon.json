@@ -11,7 +11,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
         "ItemAnimationId": "summon",
-        "ClearAnimationOnFinish": false
+        "ClearAnimationOnFinish": true
       }
     }
   ]

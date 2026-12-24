@@ -11,7 +11,7 @@
       "Effects": {
         "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
         "ItemAnimationId": "slowness_totem",
-        "ClearAnimationOnFinish": false
+        "ClearAnimationOnFinish": true
       }
     }
   ]
