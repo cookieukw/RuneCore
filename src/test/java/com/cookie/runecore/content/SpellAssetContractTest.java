@@ -32,6 +32,27 @@ class SpellAssetContractTest {
     }
 
     @Test
+    void fireballUsesOwnerSafeBurnWithoutHurtAnimation() throws Exception {
+        String fireball = read("Server/ProjectileConfigs/RuneCore/RuneCore_Fireball.json");
+        assertTrue(fireball.contains("\"Type\": \"RuneCore_ApplyEffect\""));
+        assertTrue(fireball.contains("\"EffectId\": \"RuneCore_FlameBurn\""));
+        assertFalse(fireball.contains("Flame_Staff_Burn"));
+        assertFalse(fireball.contains("DamageEntityParent_Hit_Interrupt"));
+
+        String burn = read("Server/Entity/Effects/RuneCore_FlameBurn.json");
+        assertTrue(burn.contains("\"ModelVFXId\": \"Burn\""));
+        assertTrue(burn.contains("\"Fire\": 1"));
+        assertFalse(burn.contains("EntityAnimationId"), "burn must not force the Hurt animation");
+        assertFalse(burn.contains("Hurt"));
+
+        String interaction = Files.readString(Path.of(
+                "src/main/java/com/cookie/runecore/systems/RuneCoreApplyEffectInteraction.java"));
+        assertTrue(interaction.contains("context.getOwningEntity()"));
+        assertTrue(interaction.contains("ownerRef.equals(targetRef)"),
+                "projectile effects must never be applied back to the owner");
+    }
+
+    @Test
     void customEffectInteractionDecodesEffectAndDuration() throws Exception {
         String json = "{\"EffectId\":\"RuneCore_Corruption\",\"Duration\":8.0}";
         RuneCoreApplyEffectInteraction interaction = RuneCoreApplyEffectInteraction.CODEC.decodeJson(

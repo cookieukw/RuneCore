@@ -46,6 +46,7 @@ public class EffectTickSystemBridge extends ArchetypeTickingSystem<EntityStore> 
         EffectTickSystem.getInstance().tick(world);
         GrimoireDemoService.getInstance().tick(world);
         SpellCastQueue.getInstance().process(world, store, commandBuffer);
+        PlayerModelGuard.tick(world, store);
     }
 
     @Override

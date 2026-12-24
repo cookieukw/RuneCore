@@ -8,7 +8,7 @@
       },
       "Interactions": [
         {
-          "Parent": "DamageEntityParent_Hit_Interrupt",
+          "Parent": "DamageEntityParent",
           "DamageCalculator": {
             "BaseDamage": {
               "Wind": 8

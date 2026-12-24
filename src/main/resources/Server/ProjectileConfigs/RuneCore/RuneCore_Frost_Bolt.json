@@ -8,7 +8,7 @@
       },
       "Interactions": [
         {
-          "Parent": "DamageEntityParent_Hit_Interrupt",
+          "Parent": "DamageEntityParent",
           "DamageCalculator": {
             "Class": "Charged",
             "BaseDamage": {
@@ -73,15 +73,7 @@
           "Type": "Simple",
           "RunTime": 0,
           "Effects": {
-            "WorldSoundEventId": "SFX_Ice_Ball_Death",
-            "WorldParticles": [
-              {
-                "SystemId": "Impact_Ice"
-              },
-              {
-                "SystemId": "IceBall_Explosion"
-              }
-            ]
+            "WorldSoundEventId": "SFX_Ice_Ball_Death"
           }
         },
         {

@@ -2,9 +2,11 @@ package com.cookie.runecore.systems;
 
 import com.cookie.runecore.api.CastContext;
 import com.cookie.runecore.api.CastResult;
+import com.cookie.runecore.api.PlayerDataComponent;
 import com.cookie.runecore.api.Spell;
 import com.cookie.runecore.api.SpellTargeting;
 import com.cookie.runecore.system.RuneCore;
+import com.cookie.runemagic.GrimoireUnlocks;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.EventRegistry;
@@ -45,6 +47,15 @@ public class CastListener {
         if (entityRef == null || !entityRef.isValid()) return;
         Store<EntityStore> store = entityRef.getStore();
         if (store == null) return;
+
+        // MagicListener already casts the selected grimoire spell (including fireball) through
+        // SpellCastQueue on every right-click. Only use this legacy stick shortcut when the
+        // player has no selected spell yet, otherwise the same click casts twice (and the
+        // fallback path applies burn directly without a projectile).
+        PlayerDataComponent data = store.getComponent(entityRef, PlayerDataComponent.TYPE);
+        if (data != null && GrimoireUnlocks.selectedSpellId(store, entityRef, data) != null) {
+            return;
+        }
 
         Spell spell = RuneCore.get().getSpell("fireball");
         if (spell == null) return;

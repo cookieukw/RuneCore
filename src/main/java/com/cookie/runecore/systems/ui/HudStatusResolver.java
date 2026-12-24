@@ -95,7 +95,7 @@ final class HudStatusResolver {
                 "runecore_corruption", "corruption", "corruption_orb",
                 "dungeon_cauldron_bomb_poison", "dungeon_cauldron_goo_poison",
                 "dungeon_feastmaster_vomit_poison", "dungeon_feastmaster_shroom_damage");
-        put(map, "burn", "burn", "burn_template", "flame_staff_burn", "lava_burn");
+        put(map, "burn", "burn", "runecore_flameburn", "burn_template", "flame_staff_burn", "lava_burn");
         put(map, "bleeding", "bleeding", "rend");
         put(map, "decay", "decay", "wither");
         put(map, "electrified", "electrified", "hazard_electric_stun", "stun", "stick_stun",

@@ -238,8 +238,13 @@ class ProjectileAssetContractTest {
 
         JsonObject fireball = config("Fireball");
         assertTrue(fireball.toString().replace(" ", "").contains("\"Fire\":15"), "fireball damage");
-        assertTrue(fireball.toString().contains("Flame_Staff_Burn"), "fireball burn");
+        assertTrue(fireball.toString().contains("RuneCore_ApplyEffect"), "fireball owner-safe effect interaction");
+        assertTrue(fireball.toString().contains("RuneCore_FlameBurn"), "fireball burn");
+        assertFalse(fireball.toString().contains("Flame_Staff_Burn"),
+                "fireball must use the safe burn asset without the Hurt animation");
         assertTrue(fireball.toString().contains("SFX_Fireball_Death"), "fireball impact sound");
+        assertFalse(fireball.toString().contains("DamageEntityParent_Hit_Interrupt"),
+                "projectiles must not trigger the vanilla hit-interrupt fork chain");
 
         JsonObject toxic = config("Toxic_Bolt");
         assertTrue(toxic.toString().replace(" ", "").contains("\"Poison\":6"), "toxic damage");

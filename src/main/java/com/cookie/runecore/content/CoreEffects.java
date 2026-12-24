@@ -7,6 +7,7 @@ import com.cookie.runecore.api.MobilityLock;
 import com.cookie.runecore.api.MovementHelper;
 import com.cookie.runecore.api.RuneEffect;
 import com.cookie.runecore.systems.InvisibilityManager;
+import com.cookie.runecore.systems.PlayerModelGuard;
 import com.cookie.runecore.api.SpellArea;
 import com.cookie.runecore.api.SpellAudio;
 import com.cookie.runecore.api.SpellVisuals;
@@ -75,6 +76,12 @@ public class CoreEffects {
             Ref<EntityStore> projectileRef = ProjectileModule.get().spawnProjectile(
                     casterRef, commandBuffer, config, position, direction);
             trackDemoEntity(ctx, projectileRef);
+            if ("RuneCore_Fireball".equals(configId)) {
+                PlayerModelGuard.watch(casterRef, "Fireball");
+                LOG.info("[RuneCore] Launched RuneCore_Fireball for "
+                        + (ctx.source != null ? ctx.source.getUuid() : "?")
+                        + " at " + position.x + "," + position.y + "," + position.z);
+            }
             return true;
         } catch (RuntimeException e) {
             LOG.warning("[RuneCore] Failed to launch projectile '" + configId + "': " + e.getMessage());

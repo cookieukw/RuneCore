@@ -40,6 +40,7 @@ class HudStatusResolverTest {
         assertEquals("slowness", HudStatusResolver.resolve("Slow"));
         assertEquals("slowness", HudStatusResolver.resolve("Slowness_Totem_Slow"));
         assertEquals("burn", HudStatusResolver.resolve("Flame_Staff_Burn"));
+        assertEquals("burn", HudStatusResolver.resolve("RuneCore_FlameBurn"));
         assertEquals("burn", HudStatusResolver.resolve("Burn"));
         assertEquals("poison", HudStatusResolver.resolve("Poison_T1"));
         assertEquals("resistance", HudStatusResolver.resolve("Resistance"));

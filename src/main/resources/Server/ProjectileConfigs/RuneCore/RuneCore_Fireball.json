@@ -8,7 +8,7 @@
       },
       "Interactions": [
         {
-          "Parent": "DamageEntityParent_Hit_Interrupt",
+          "Parent": "DamageEntityParent",
           "DamageCalculator": {
             "Class": "Charged",
             "BaseDamage": {
@@ -29,22 +29,9 @@
           }
         },
         {
-          "Type": "ApplyEffect",
-          "Entity": "Target",
-          "EffectId": "Flame_Staff_Burn",
+          "Type": "RuneCore_ApplyEffect",
+          "EffectId": "RuneCore_FlameBurn",
           "Duration": 5.0
-        },
-        {
-          "Type": "Simple",
-          "RunTime": 0,
-          "Effects": {
-            "WorldParticles": [
-              {
-                "SystemId": "Explosion_Medium"
-              }
-            ],
-            "WorldSoundEventId": "SFX_Fireball_Death"
-          }
         },
         {
           "Type": "RemoveEntity",
@@ -61,11 +48,6 @@
           "Type": "Simple",
           "RunTime": 0,
           "Effects": {
-            "WorldParticles": [
-              {
-                "SystemId": "Explosion_Medium"
-              }
-            ],
             "WorldSoundEventId": "SFX_Fireball_Miss"
           }
         },

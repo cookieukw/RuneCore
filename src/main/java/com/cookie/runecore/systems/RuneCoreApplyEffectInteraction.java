@@ -68,6 +68,13 @@ public class RuneCoreApplyEffectInteraction extends SimpleInstantInteraction {
         if (effectId == null || effectId.isBlank()) return;
         Ref<EntityStore> targetRef = context.getTargetEntity();
         if (targetRef == null || !targetRef.isValid()) return;
+        Ref<EntityStore> ownerRef = context.getOwningEntity();
+        if (ownerRef != null && ownerRef.equals(targetRef)) {
+            // Projectile hit effects are meant for the struck entity only. Never let a
+            // server-owned projectile (or a point-blank hit) apply its burn/poison back to
+            // the caster.
+            return;
+        }
         Store<EntityStore> store = targetRef.getStore();
         if (store == null) return;
         World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
