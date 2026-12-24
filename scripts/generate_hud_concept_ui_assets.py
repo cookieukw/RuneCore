@@ -235,6 +235,29 @@ DIRECT_COPIES = [
 
 
 
+# Botões de navegação da HUD normal: silhueta branca pura (o criativo mantém o dourado).
+WHITE_NAV_BASES = ("NavPrevSpell", "NavNextSpell", "NavSpellbook", "NavInventory", "NavMap")
+
+
+def ensure_white_nav_icons(generated: list[Path]) -> None:
+    """Garante que os 5 ícones de atalho da HUD normal fiquem brancos preservando o alpha."""
+    for base in WHITE_NAV_BASES:
+        for suffix in ("@2x", ""):
+            path = DEST / f"{base}{suffix}.png"
+            if not path.is_file():
+                continue
+            with Image.open(path) as im:
+                src = im.convert("RGBA")
+                arr = np.asarray(src).copy()
+                mask = arr[..., 3] > 0
+                arr[mask, 0] = 255
+                arr[mask, 1] = 255
+                arr[mask, 2] = 255
+                out = Image.fromarray(arr, "RGBA")
+            out.save(path, format="PNG")
+            generated.append(path)
+
+
 # ---------------------------------------------------------------------------
 # Skin dourada do modo criativo (mesma linguagem visual, paleta GOLD)
 # ---------------------------------------------------------------------------
@@ -301,9 +324,20 @@ def make_creative_assets() -> list[Path]:
                     save(goldify(im), f"{creative_name}{suffix}.png")
 
     # Ícones/tiles: recoloridos para dourado
-    for base in ("SkillCircle", "SkillSword", "ActiveSlot", "InputBindingBackground",
-                 "NavPrevSpell", "NavNextSpell", "NavSpellbook", "NavInventory", "NavMap"):
+    for base in ("SkillCircle", "SkillSword", "ActiveSlot", "InputBindingBackground"):
         for suffix in ("@2x", ""):
+            src = DEST / f"{base}{suffix}.png"
+            if src.is_file():
+                with Image.open(src) as im:
+                    save(goldify(im), f"Creative{base}{suffix}.png")
+
+    # A navegação normal é branca pura; os ícones criativos dourados já têm arte própria e
+    # não devem ser recalculados a partir da silhueta branca (perderiam o sombreado).
+    for base in WHITE_NAV_BASES:
+        for suffix in ("@2x", ""):
+            dst = DEST / f"Creative{base}{suffix}.png"
+            if dst.is_file():
+                continue
             src = DEST / f"{base}{suffix}.png"
             if src.is_file():
                 with Image.open(src) as im:
@@ -427,6 +461,9 @@ def main():
         dst = STATUS_DEST / fname
         out.save(dst, format="PNG")
         generated.append(dst)
+
+    # Navegação normal branca (não regride ao rodar o gerador)
+    ensure_white_nav_icons(generated)
 
     # Skin dourada do modo criativo
     generated.extend(make_creative_assets())
