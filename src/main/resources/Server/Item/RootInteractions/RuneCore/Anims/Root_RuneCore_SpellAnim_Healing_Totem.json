@@ -1,0 +1,18 @@
+{
+  "RequireNewClick": false,
+  "Cooldown": {
+    "Cooldown": 0.0,
+    "SkipCooldownReset": true
+  },
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.7667,
+      "Effects": {
+        "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
+        "ItemAnimationId": "healing_totem",
+        "ClearAnimationOnFinish": false
+      }
+    }
+  ]
+}

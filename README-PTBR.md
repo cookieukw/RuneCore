@@ -202,6 +202,8 @@ Coloque um **Altar Rúnico** e interaja com ele segurando uma [Runa de Mundo](#r
 
 Você começa sem nenhum feitiço selecionado. Fabrique um grimório temático e **absorva-o** — clique com o botão direito segurando-o, pressione `G` e clique em **Absorver grimório**, ou use `/grimoire absorb` — para desbloquear permanentemente todos os seus feitiços (o livro é consumido). Depois de absorver, pressione `G` (ou `/grimoire list` / `/grimoire select`) para abrir o seletor no jogo e escolher qualquer feitiço desbloqueado. A tabela abaixo cobre os 25 feitiços; conjurar consome mana e as essências elementais listadas. As capturas de tela dos feitiços no fim desta seção usam os arquivos reservados em `docs/assets/screenshots/spells/`.
 
+Os 25 feitiços têm **animação própria em primeira pessoa**: cada conjuração (R, clique direito ou demo) inicia um gesto único de braços e mãos gerado em `Common/Characters/Animations/RuneCore/FirstPerson/<feitiço>_FPS.blockyanim`, com o conjunto `RuneCore_SpellFirstPerson` e um root interaction `Root_RuneCore_SpellAnim_<feitiço>`. Os gestos começam e terminam na pose neutra para devolver a mão ao item em uso; o gatilho é `SpellFirstPersonAnimations` após o cast ser aceito.
+
 | Ícone | Feitiço | Grimório | Custo | Recarga | Efeito |
 | :---: | :--- | :--- | :--- | :---: | :--- |
 | ![Fireball](icons/spells/fireball.png) | **Fireball** `fireball` | <img src="src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="O Último Fôlego do Dragão" height="28"> **Fogo** | 20 mana + 1 Fogo | 2,0s | Lança um projétil fireball cabeça de dragão (modelo próprio, som de lançamento, explosão de chamas): dano de fogo 15 + queimadura (5s). |

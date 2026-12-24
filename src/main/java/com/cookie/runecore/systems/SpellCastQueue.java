@@ -87,6 +87,7 @@ public final class SpellCastQueue {
         ctx.metadata.put("commandBuffer", commandBuffer);
         CastResult result = RuneCore.get().castSpellResult(spell.getId(), ctx);
         if (result.success()) {
+            SpellFirstPersonAnimations.play(ref, store, spell.getId());
             playerRef.sendMessage(Message.translation("runecore.cast.success")
                     .param("spell", spell.getId()));
         } else {

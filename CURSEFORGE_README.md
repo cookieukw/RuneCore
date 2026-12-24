@@ -200,6 +200,8 @@ Place a **Rune Altar** and use it while holding a [World Rune](https://github.co
 
 You start with no spell selected. Craft a themed grimoire and **absorb** it — right-click while holding it, press `G` and click **Absorb grimoire**, or run `/grimoire absorb` — to permanently unlock all of its spells (the book is consumed). After absorbing, press `G` (or `/grimoire list` / `/grimoire select`) to open the in-game selector and pick any unlocked spell. The table below covers all 25 spells; casting consumes mana and the listed elemental essences. The in-game spell screenshots at the end of this section use the reserved files in `docs/assets/screenshots/spells/`.
 
+All 25 spells have a **unique first-person cast animation**: each cast (R, right-click, or demo) starts a distinct arm and hand gesture generated at `Common/Characters/Animations/RuneCore/FirstPerson/<spell>_FPS.blockyanim`, using the `RuneCore_SpellFirstPerson` animation set and a `Root_RuneCore_SpellAnim_<spell>` root interaction. Gestures start and end in the neutral pose so the hand returns to the held item; `SpellFirstPersonAnimations` starts the animation only after the cast is accepted.
+
 | Icon | Spell | Grimoire | Cost | Cooldown | Effect |
 | :---: | :--- | :--- | :--- | :---: | :--- |
 | ![Fireball](https://raw.githubusercontent.com/cookieukw/RuneCore/main/icons/spells/fireball.png) | **Fireball** `fireball` | <img src="https://raw.githubusercontent.com/cookieukw/RuneCore/main/src/main/resources/Common/Icons/Items/RuneCore/Grimoires/RuneCore_Grimoire_Fire.png" alt="The Dragon's Last Breath" height="28"> **Fire** | 20 mana + 1 Fire | 2.0s | Launches a dragon-head fireball projectile (custom model, launch sound, flame burst): fire damage 15 + burn (5s). |

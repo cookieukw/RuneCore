@@ -172,6 +172,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             context.getState().state = InteractionState.Failed;
             return;
         }
+        SpellFirstPersonAnimations.play(casterRef, store, spellId);
         if (demoCast) {
             demos.sendCastFeedback(playerRef, playerId);
         } else {

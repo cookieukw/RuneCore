@@ -1,0 +1,18 @@
+{
+  "RequireNewClick": false,
+  "Cooldown": {
+    "Cooldown": 0.0,
+    "SkipCooldownReset": true
+  },
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.7333,
+      "Effects": {
+        "ItemPlayerAnimationsId": "RuneCore_SpellFirstPerson",
+        "ItemAnimationId": "vulnerable_mark",
+        "ClearAnimationOnFinish": false
+      }
+    }
+  ]
+}
