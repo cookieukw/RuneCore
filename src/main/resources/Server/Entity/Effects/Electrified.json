@@ -1,5 +1,18 @@
 {
   "StatusEffectIcon": "UI/StatusEffects/Electrified.png",
-  "Duration": 10.0,
-  "OverlapBehavior": "Extend"
+  "ApplicationEffects": {
+    "EntityBottomTint": "#ffeb00",
+    "EntityTopTint": "#ffbc00",
+    "Particles": [
+      {
+        "SystemId": "Hazard_Electric_Stun",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Chest",
+        "Scale": 0.8
+      }
+    ]
+  },
+  "Duration": 4.0,
+  "OverlapBehavior": "Extend",
+  "Debuff": true
 }

@@ -1,7 +1,7 @@
 {
   "StatusEffectIcon": "UI/StatusEffects/Invisibility.png",
   "ApplicationEffects": {
-    "ModelVFXId": "Erosion_Test"
+    "ModelVFXId": "Intangible"
   },
   "Duration": 60.0,
   "OverlapBehavior": "Overwrite",

@@ -50,6 +50,7 @@ class SpellArtContractTest {
     void runeVariantIdsMapToTheirBaseSpellArt() {
         assertEquals("entangling_roots", SpellArt.baseSpellId("rune_entangling_roots"));
         assertEquals("lightning_shock", SpellArt.baseSpellId("rune_lightning_shock"));
+        assertEquals("lightning_shock", SpellArt.baseSpellId("rune_storm"));
         assertEquals("chain_lightning", SpellArt.baseSpellId("rune_chain_lightning"));
         assertEquals("healing_totem", SpellArt.baseSpellId("rune_healing_totem"));
         assertEquals("slowness_totem", SpellArt.baseSpellId("rune_slowness_totem"));
@@ -93,7 +94,15 @@ class SpellArtContractTest {
         assertTrue(totems.contains("Aura_Heal"));
         assertTrue(totems.contains("Dungeon_Goblin_Void_Glow"));
 
+        assertFalse(fantasy.contains("applyVisualEffect(enemy, \"Root\""));
+        assertTrue(fantasy.contains("MobilityLock.root(enemy, \"thorns\""));
+        assertTrue(fantasy.contains("MobilityLock.root(enemy, \"vine_prison\""));
+
         String core = readSource("content/CoreEffects.java");
+        assertTrue(core.contains("MobilityLock.root(ref, \"rooted\""));
+        assertTrue(core.contains("MobilityLock.stun(ref, \"lightning_shock\""));
+        assertTrue(core.contains("MobilityLock.stun(ref, \"chain_lightning\""));
+        assertTrue(core.contains("applyElectrified"));
         assertTrue(core.contains("sampleArcPoints(arc.from(), arc.to(), 0.55)"));
         assertTrue(core.contains("Dungeon_Goblin_Void_Glow"));
         assertTrue(core.contains("SFX_Emit_Dungeon_Goblin_Void_Strike"));

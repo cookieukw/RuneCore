@@ -14,7 +14,6 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Helpers for movement-based status effects: speed, jump, levitation, slow falling, frozen.
@@ -158,9 +157,9 @@ public final class MovementHelper {
         }
 
         EffectHelper.updateHud(ref, hud -> hud.setFrozen(true));
-
-        PlayerRef pr = (PlayerRef) store.getComponent(ref, PlayerRef.getComponentType());
-        if (pr != null) EffectHelper.sendCameraLock(pr, true);
+        // Do not force the FirstPerson server camera here: in third person that hides the
+        // player's own model, which read as the character vanishing while frozen. Rotation and
+        // movement are already locked server-side by the frozen rotation/movement settings.
     }
 
     public static void revertFrozen(Ref<EntityStore> ref) {
@@ -204,72 +203,16 @@ public final class MovementHelper {
 
     // ── Rooted ────────────────────────────────────────────────────────────────
 
-    /** Saved movement settings so rooting can restore a player's prior speed exactly. */
-    private record RootState(float baseSpeed, float jumpForce, float acceleration) {}
-    private static final ConcurrentHashMap<Ref<EntityStore>, RootState> ROOT_STATES = new ConcurrentHashMap<>();
-
     public static void applyRooted(Ref<EntityStore> ref) {
-        if (ref == null) return;
-        Store<EntityStore> store = ref.getStore();
-        if (store == null) return;
-        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
-        Runnable task = () -> {
-            if (!ref.isValid()) return;
-            Velocity vc = store.getComponent(ref, Velocity.getComponentType());
-            if (vc != null) vc.setZero();
-            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
-            MovementSettings settings = mm != null ? mm.getSettings() : null;
-            if (settings != null) {
-                ROOT_STATES.putIfAbsent(ref, new RootState(settings.baseSpeed, settings.jumpForce, settings.acceleration));
-                settings.baseSpeed = 0f;
-                settings.jumpForce = 0f;
-                settings.acceleration = 0f;
-                EffectHelper.syncSettings(store, ref, settings);
-            }
-            clearMovementStates(store, ref);
-        };
-        if (world != null) {
-            world.execute(task);
-        } else {
-            try { task.run(); } catch (IllegalStateException ignored) { }
-        }
+        MobilityLock.root(ref, "movement_helper_rooted", 100);
     }
 
     public static void onRootedTick(Ref<EntityStore> ref) {
-        if (ref == null) return;
-        Store<EntityStore> store = ref.getStore();
-        if (store == null) return;
-        EffectHelper.worldExecute(ref, () -> {
-            Velocity vc = store.getComponent(ref, Velocity.getComponentType());
-            if (vc != null) vc.setZero();
-            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
-            MovementSettings settings = mm != null ? mm.getSettings() : null;
-            if (settings != null) {
-                settings.baseSpeed = 0f;
-                settings.jumpForce = 0f;
-                settings.acceleration = 0f;
-                EffectHelper.syncSettings(store, ref, settings);
-            }
-            clearMovementStates(store, ref);
-        });
+        // MobilityLock owns the per-tick lock enforcement now.
     }
 
     public static void revertRooted(Ref<EntityStore> ref) {
-        if (ref == null) return;
-        RootState state = ROOT_STATES.remove(ref);
-        if (state == null) return;
-        Store<EntityStore> store = ref.getStore();
-        if (store == null) return;
-        EffectHelper.worldExecute(ref, () -> {
-            MovementManager mm = store.getComponent(ref, MovementManager.getComponentType());
-            MovementSettings settings = mm != null ? mm.getSettings() : null;
-            if (settings != null) {
-                settings.baseSpeed = state.baseSpeed();
-                settings.jumpForce = state.jumpForce();
-                settings.acceleration = state.acceleration();
-                EffectHelper.syncSettings(store, ref, settings);
-            }
-        });
+        MobilityLock.releaseAll(ref);
     }
 
     // ── Internal ─────────────────────────────────────────────────────────────

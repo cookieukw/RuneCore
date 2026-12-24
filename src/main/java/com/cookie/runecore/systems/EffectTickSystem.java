@@ -31,6 +31,15 @@ public class EffectTickSystem {
 
     public void applyBuff(ActiveBuff buff, Ref<EntityStore> ref) {
         String key = buffKey(buff.playerId, buff.effectId);
+        ActiveBuff existing = activeBuffs.get(key);
+        if (existing != null && existing != buff && !existing.isExpired()) {
+            // Refreshing an active HoT/field/lock keeps the elapsed phase (so recasting Mend
+            // does not waste the regeneration timer) and never shortens a longer remaining
+            // duration. The new buff owns the callbacks from here on; the replaced one is not
+            // expired separately because its cleanup is keyed on the same effect id.
+            buff.ticksSinceLastApply = existing.ticksSinceLastApply;
+            buff.remainingTicks = Math.max(buff.remainingTicks, existing.remainingTicks);
+        }
         activeBuffs.put(key, buff);
         if (ref != null) {
             entityRefs.put(key, ref);

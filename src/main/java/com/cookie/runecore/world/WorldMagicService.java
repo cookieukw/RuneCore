@@ -2,10 +2,12 @@ package com.cookie.runecore.world;
 
 import com.cookie.runecore.api.CombatRelations;
 import com.cookie.runecore.api.EffectHelper;
+import com.cookie.runecore.api.MobilityLock;
 import com.cookie.runecore.api.RuneCoreItemManager;
 import com.cookie.runecore.api.SpellArea;
 import com.cookie.runecore.api.SpellVisuals;
 import com.cookie.runecore.api.StatHelper;
+import com.cookie.runecore.content.CoreEffects;
 import com.cookie.runecore.content.FantasySpellEffects;
 import com.cookie.runecore.world.WorldMagicItems.Artifact;
 import com.cookie.runecore.world.WorldMagicItems.WorldRune;
@@ -151,12 +153,15 @@ public final class WorldMagicService {
             case GALE_FEATHER -> {
                 Vector3d origin = new Vector3d(center);
                 Vector3d destination = blinkDestination(casterRef, store, 10.0);
+                boolean moved = destination.distanceSquared(origin) > 0.01;
                 SpellVisuals.spawnRingNow(store, origin, "Dust_Sparkles_Fine", 1.2, 8);
                 SpellVisuals.spawnParticleNow(store, "Wind_Blade", origin);
-                applyTeleport(casterRef, store, destination);
-                SpellVisuals.spawnRingNow(store, destination, "Dust_Sparkles_Fine", 1.2, 8);
-                SpellVisuals.spawnParticleNow(store, "Wind_Blade", destination);
-                EffectHelper.applyVisualEffect(casterRef, "Slow_Falling", 3.0f);
+                if (moved) {
+                    applyTeleport(casterRef, store, destination);
+                    SpellVisuals.spawnRingNow(store, destination, "Dust_Sparkles_Fine", 1.2, 8);
+                    SpellVisuals.spawnParticleNow(store, "Wind_Blade", destination);
+                    EffectHelper.applyVisualEffect(casterRef, "Slow_Falling", 3.0f);
+                }
             }
             case VOID_EYE -> {
                 double radius = 7.0;
@@ -280,18 +285,20 @@ public final class WorldMagicService {
                 }
             }
             case STORM -> {
-                SpellVisuals.spawnRingNow(store, center, "Lightning", 4.0, 12);
+                SpellVisuals.spawnRingNow(store, center, "Lightning", 6.0, 16);
                 Vector3d origin = new Vector3d(center.x, center.y + 0.8, center.z);
-                for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, center, 10.0, 4, store)) {
+                for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, center, 10.0, 8, store)) {
                     Vector3d targetPos = SpellVisuals.positionOf(enemy, store);
                     if (targetPos != null) {
                         SpellVisuals.spawnArcNow(store, origin, targetPos, "Lightning", 0.35);
                     }
-                    StatHelper.subtractHealth(enemy, 8f);
-                    EffectHelper.applyVisualEffect(enemy, "Hazard_Electric_Stun", 2.5f);
+                    StatHelper.subtractHealth(enemy, 14f);
+                    CoreEffects.applyElectrified(enemy, 1.0, 80);
+                    MobilityLock.stun(enemy, "rune_storm", 60);
+                    EffectHelper.applyVisualEffect(enemy, "Hazard_Electric_Stun", 3.0f);
                 }
                 for (Ref<EntityStore> ally : SpellArea.alliesInSphere(casterRef, center, radius, 8, store)) {
-                    EffectHelper.applyVisualEffect(ally, "Strength", 5.0f);
+                    EffectHelper.applyVisualEffect(ally, "Strength", 8.0f);
                 }
             }
             case VOID -> {
@@ -355,10 +362,12 @@ public final class WorldMagicService {
         }
         flatX /= flatLength;
         flatZ /= flatLength;
-        return new Vector3d(
+        Vector3d desired = new Vector3d(
                 origin.x + flatX * distance,
                 origin.y + 0.15,
                 origin.z + flatZ * distance);
+        World world = store.getExternalData() != null ? store.getExternalData().getWorld() : null;
+        return SpellVisuals.safeGroundDestination(world, origin, desired);
     }
 
     private static void applyTeleport(Ref<EntityStore> ref, Store<EntityStore> store, Vector3d destination) {

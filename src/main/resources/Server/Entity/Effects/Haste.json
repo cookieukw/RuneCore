@@ -3,7 +3,6 @@
   "Duration": 60.0,
   "OverlapBehavior": "Overwrite",
   "ApplicationEffects": {
-    "ModelVFXId": "Creative_Tool",
     "EntityBottomTint": "#4f40f4",
     "EntityTopTint": "#6588f8"
   }

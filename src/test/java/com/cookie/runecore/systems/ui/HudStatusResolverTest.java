@@ -24,6 +24,9 @@ class HudStatusResolverTest {
         assertNull(HudStatusResolver.resolve("RuneCore_Windstrike"));
         assertNull(HudStatusResolver.resolve("Root"));
         assertNull(HudStatusResolver.resolve("rooted"));
+        assertNull(HudStatusResolver.resolve("RuneCore_Rooted"));
+        assertNull(HudStatusResolver.resolve("mobility_rooted"));
+        assertNull(HudStatusResolver.resolve("mobility_thorns"));
         assertNull(HudStatusResolver.resolve("Some_Internal_Spell_Effect"));
 
         assertEquals("regeneration", HudStatusResolver.resolve("RuneCore_HealingAura"));

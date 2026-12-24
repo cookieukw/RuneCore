@@ -19,7 +19,7 @@ final class HudStatusResolver {
 
     private static final Map<String, String> ALIASES = buildAliases();
     private static final Set<String> HIDDEN = Set.of(
-            "root", "rooted",
+            "root", "rooted", "runecore_rooted",
             "runecore_purify", "purify", "rune_core_purify",
             "runecore_windstrike", "windstrike", "wind_blade",
             "runecore_mark", "vulnerable_mark", "mark",
@@ -44,7 +44,7 @@ final class HudStatusResolver {
 
     static String resolve(String effectId, String statusIconPath) {
         String id = normalize(effectId);
-        if (id.isEmpty() || HIDDEN.contains(id)) return null;
+        if (id.isEmpty() || id.startsWith("mobility_") || HIDDEN.contains(id)) return null;
 
         String aliased = ALIASES.get(id);
         if (aliased != null) return aliased;

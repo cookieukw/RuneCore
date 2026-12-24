@@ -29,8 +29,8 @@
   "ItemSoundSetId": "ISS_Items_Gems",
   "Ability": {
     "Slot": "Core",
-    "Cooldown": 3.5,
-    "Cost": 26,
+    "Cooldown": 3.0,
+    "Cost": 22,
     "CostType": "Mana",
     "AbilityKeywords": [
       "Damage",

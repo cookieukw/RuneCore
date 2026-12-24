@@ -3,6 +3,7 @@ package com.cookie.runecore.content;
 import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.api.CastContext;
 import com.cookie.runecore.api.EffectHelper;
+import com.cookie.runecore.api.MobilityLock;
 import com.cookie.runecore.api.SpellArea;
 import com.cookie.runecore.api.SpellAudio;
 import com.cookie.runecore.api.SpellVisuals;
@@ -167,7 +168,7 @@ public final class FantasySpellEffects {
 
         double radius = 4.0 * areaScale(ctx);
         float tickDamage = (float) (2.5 * ctx.power);
-        float selfHeal = (float) (0.5 * ctx.power);
+        float selfHeal = (float) (1.0 * ctx.power);
         int duration = effectTicks(ctx, 200);
 
         world.execute(() -> {
@@ -191,7 +192,8 @@ public final class FantasySpellEffects {
                 }
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, c, radius, 10, s)) {
                     StatHelper.subtractHealth(enemy, tickDamage);
-                    EffectHelper.applyVisualEffect(enemy, "Root", 1.5f);
+                    MobilityLock.root(enemy, "thorns", 30);
+                    EffectHelper.applyVisualEffect(enemy, "RuneCore_Rooted", 1.5f);
                 }
                 StatHelper.addHealth(anchor, selfHeal);
             });
@@ -224,9 +226,11 @@ public final class FantasySpellEffects {
             SpellVisuals.spawnParticleNow(store, "Block_Break_Leaves_Round_Light", fieldCenter);
             SpellAudio.play(store, "SFX_Emit_Tree_Creak", fieldCenter);
             SpellAudio.play(store, "SFX_Branch_Break", fieldCenter);
+            int rootTicks = Math.max(40, duration);
             for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 10, store)) {
                 StatHelper.subtractHealth(enemy, initialDamage);
-                EffectHelper.applyVisualEffect(enemy, "Root", 4.0f);
+                MobilityLock.root(enemy, "vine_prison", rootTicks);
+                EffectHelper.applyVisualEffect(enemy, "RuneCore_Rooted", rootTicks / 20.0f);
             }
 
             startField(ctx, "vine_prison", duration, 20, (anchor, tick) -> {
@@ -239,7 +243,8 @@ public final class FantasySpellEffects {
                 }
                 for (Ref<EntityStore> enemy : SpellArea.enemiesInSphere(casterRef, fieldCenter, radius, 10, s)) {
                     StatHelper.subtractHealth(enemy, tickDamage);
-                    EffectHelper.applyVisualEffect(enemy, "Root", 1.5f);
+                    MobilityLock.root(enemy, "vine_prison", 30);
+                    EffectHelper.applyVisualEffect(enemy, "RuneCore_Rooted", 1.5f);
                 }
             });
         });
@@ -537,43 +542,49 @@ public final class FantasySpellEffects {
             }
             flatX /= flatLength;
             flatZ /= flatLength;
-            Vector3d destination = new Vector3d(
+            Vector3d rawDestination = new Vector3d(
                     origin.x + flatX * distance,
                     origin.y + 0.05,
                     origin.z + flatZ * distance);
+            Vector3d destination = SpellVisuals.safeGroundDestination(world, origin, rawDestination);
+            boolean moved = destination.distanceSquared(origin) > 0.01;
 
             SpellVisuals.spawnParticleNow(store, "Teleport", origin);
             SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", origin);
             SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", origin);
-            SpellVisuals.spawnParticleNow(store, "Teleport", destination);
-            SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", destination);
-            SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", destination);
-            SpellVisuals.spawnRingNow(store, destination, "MagicPortal_VoidKeyArt", 1.4, 8);
+            if (moved) {
+                SpellVisuals.spawnParticleNow(store, "Teleport", destination);
+                SpellVisuals.spawnParticleNow(store, "MagicPortal_VoidKeyArt", destination);
+                SpellVisuals.spawnParticleNow(store, "Dungeon_Goblin_Void_Glow", destination);
+                SpellVisuals.spawnRingNow(store, destination, "MagicPortal_VoidKeyArt", 1.4, 8);
+            }
             // Eclipse tear at origin and destination: void opening, suction and inverted static.
             SpellAudio.play(store, "SFX_Dungeon_Goblin_Portal_Void_Teleport_Cinematic", origin);
-            SpellAudio.play(store, "SFX_Portal_Neutral_Open", destination);
-            SpellAudio.play(store, "SFX_Emit_Void_Whispers", destination);
+            SpellAudio.play(store, "SFX_Portal_Neutral_Open", moved ? destination : origin);
+            SpellAudio.play(store, "SFX_Emit_Void_Whispers", moved ? destination : origin);
 
-            boolean teleported = false;
-            try {
-                // Do not replace a teleport that is already pending; rapid demo clicks must not
-                // stack teleport components or leave the client model in transit.
-                if (store.getComponent(casterRef, Teleport.getComponentType()) != null) {
-                    return;
+            if (moved) {
+                boolean teleported = false;
+                try {
+                    // Do not replace a teleport that is already pending; rapid demo clicks must not
+                    // stack teleport components or leave the client model in transit.
+                    if (store.getComponent(casterRef, Teleport.getComponentType()) != null) {
+                        return;
+                    }
+                    Teleport teleport = Teleport.createForPlayer(world, destination, rotation);
+                    store.addComponent(casterRef, Teleport.getComponentType(), teleport);
+                    teleported = true;
+                } catch (RuntimeException | LinkageError ignored) {
+                    // Fall back to direct transform teleport for non-player entities or older module hooks.
                 }
-                Teleport teleport = Teleport.createForPlayer(world, destination, rotation);
-                store.addComponent(casterRef, Teleport.getComponentType(), teleport);
-                teleported = true;
-            } catch (RuntimeException | LinkageError ignored) {
-                // Fall back to direct transform teleport for non-player entities or older module hooks.
+                if (!teleported && transform != null) {
+                    transform.teleportPosition(destination);
+                    transform.teleportRotation(rotation);
+                    Velocity velocity = store.getComponent(casterRef, Velocity.getComponentType());
+                    if (velocity != null) velocity.setZero();
+                }
+                EffectHelper.applyVisualEffect(casterRef, "Slow_Falling", 3.0f);
             }
-            if (!teleported && transform != null) {
-                transform.teleportPosition(destination);
-                transform.teleportRotation(rotation);
-                Velocity velocity = store.getComponent(casterRef, Velocity.getComponentType());
-                if (velocity != null) velocity.setZero();
-            }
-            EffectHelper.applyVisualEffect(casterRef, "Slow_Falling", 3.0f);
         });
     }
 

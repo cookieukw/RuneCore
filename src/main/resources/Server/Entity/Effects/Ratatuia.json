@@ -1,6 +1,6 @@
 {
   "ApplicationEffects": {
-    "ModelVFXId": "Erosion_Test",
+    "ModelVFXId": "Intangible",
     "Particles": [
       {
         "SystemId": "Erosion_Status_Effect"

@@ -47,6 +47,42 @@ class SpellAssetContractTest {
     }
 
     @Test
+    void rootedEffectDoesNotOverrideOrFollowTheEnemyModel() throws Exception {
+        String rooted = read("Server/Entity/Effects/RuneCore_Rooted.json");
+        assertFalse(rooted.contains("ModelOverride"), "rooted must not replace the enemy model");
+        assertTrue(rooted.contains("\"HorizontalSpeedMultiplier\": 0.0"));
+        assertTrue(rooted.contains("\"DisableAll\": true"));
+        String lock = Files.readString(Path.of("src/main/java/com/cookie/runecore/api/MobilityLock.java"));
+        assertTrue(lock.contains("Frozen.getComponentType()"));
+        assertTrue(lock.contains("transform.setPosition(new Vector3d(state.anchor))"));
+        String fantasy = Files.readString(Path.of("src/main/java/com/cookie/runecore/content/FantasySpellEffects.java"));
+        assertFalse(fantasy.contains("applyVisualEffect(enemy, \"Root\""));
+    }
+
+    @Test
+    void electrifiedCarriesDotVisualsAndDisappearModelVfxIsAvoided() throws Exception {
+        String electrified = read("Server/Entity/Effects/Electrified.json");
+        assertTrue(electrified.contains("\"Debuff\": true"));
+        assertTrue(electrified.contains("Hazard_Electric_Stun"));
+        for (String effect : new String[]{"Invisibility.json", "Ratatuia.json", "Haste.json", "Levitation.json"}) {
+            String json = read("Server/Entity/Effects/" + effect);
+            assertFalse(json.contains("\"Erosion_Test\""), effect + " uses a Disappear-by-default model VFX");
+            assertFalse(json.contains("\"Creative_Tool\""), effect + " uses a Disappear model VFX");
+        }
+    }
+
+    @Test
+    void worldParticleHelpersAlwaysRequestFiniteEmitters() throws Exception {
+        String visuals = Files.readString(Path.of("src/main/java/com/cookie/runecore/api/SpellVisuals.java"));
+        assertTrue(visuals.contains("spawnParticleEffect(particleId, position.x()"));
+        assertTrue(visuals.contains("finiteParticleDuration"));
+        assertTrue(visuals.contains("safeGroundDestination"));
+        String helper = Files.readString(Path.of("src/main/java/com/cookie/runecore/api/EffectHelper.java"));
+        assertTrue(helper.contains("SpellVisuals.spawnParticleNow(store, particleId, finalPos, 1.0f)"));
+        assertFalse(helper.contains("ParticleUtil.spawnParticleEffect("));
+    }
+
+    @Test
     void sporeBlightHasDedicatedEffectAsset() throws Exception {
         String effect = read("Server/Entity/Effects/RuneCore_SporeBlight.json");
         assertTrue(effect.contains("Dungeon_Goblin_Spores_Orange"));

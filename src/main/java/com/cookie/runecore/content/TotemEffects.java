@@ -31,7 +31,7 @@ public final class TotemEffects {
     public static final int DEFAULT_DURATION_TICKS = 200; // 10 seconds
     public static final int PULSE_INTERVAL_TICKS = 20;    // one pulse per second
     public static final double BASE_RADIUS = 5.0;
-    public static final float HEAL_PER_PULSE = 2.0f;
+    public static final float HEAL_PER_PULSE = 3.0f;
 
     private TotemEffects() {}
 

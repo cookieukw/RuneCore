@@ -1,0 +1,22 @@
+{
+  "StatusEffectIcon": "UI/StatusEffects/Icon_Slow.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#3f8a2e",
+    "EntityTopTint": "#9be26a",
+    "HorizontalSpeedMultiplier": 0.0,
+    "KnockbackMultiplier": 0,
+    "MovementEffects": {
+      "DisableAll": true,
+      "DisableForward": true,
+      "DisableBackward": true,
+      "DisableLeft": true,
+      "DisableRight": true,
+      "DisableSprint": true,
+      "DisableJump": true,
+      "DisableCrouch": true
+    }
+  },
+  "Duration": 5.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true
+}

@@ -17,7 +17,6 @@ import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.cookie.runecore.systems.ui.RuneCoreHud;
@@ -202,11 +201,9 @@ public final class EffectHelper {
 
         if (pos != null) {
             Vector3d finalPos = new Vector3d(pos.x + offsetX, pos.y + offsetY, pos.z + offsetZ);
-            try {
-                ParticleUtil.spawnParticleEffect(particleId, finalPos, store);
-            } catch (Throwable ignored) {
-                // Ignore API signature mismatch on particle utility
-            }
+            // Route through the bounded helper: the plain ParticleUtil overload sends an
+            // infinite emitter (maxDuration 0), which left status particles behind forever.
+            SpellVisuals.spawnParticleNow(store, particleId, finalPos, 1.0f);
         }
     }
 

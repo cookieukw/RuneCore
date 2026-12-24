@@ -3,6 +3,7 @@ package com.cookie.runecore.content;
 import com.cookie.runecore.api.ActiveBuff;
 import com.cookie.runecore.api.CastContext;
 import com.cookie.runecore.api.EffectHelper;
+import com.cookie.runecore.api.MobilityLock;
 import com.cookie.runecore.api.MovementHelper;
 import com.cookie.runecore.api.RuneEffect;
 import com.cookie.runecore.systems.InvisibilityManager;
@@ -111,14 +112,14 @@ public class CoreEffects {
     private static final String[] HARMFUL_EFFECT_IDS = {
             "Poison", "Poison_T1", "Poison_T2", "Poison_T3",
             "Burn", "Lava_Burn", "Flame_Staff_Burn",
-            "Freeze", "Frozen", "Root", "Slow", "Stun", "Hazard_Electric_Stun",
+            "Freeze", "Frozen", "Root", "RuneCore_Rooted", "Electrified", "Slow", "Stun", "Hazard_Electric_Stun",
             "Vulnerable", "Weakness", "Decay", "Wither", "Rend", "Bleeding", "Nausea", "Mining_Fatigue",
             "RuneCore_Corruption", "RuneCore_Mark", "RuneCore_Windstrike"
     };
 
     private static final String[] HARMFUL_BUFF_IDS = {
             "poison", "decay", "burn", "bleeding", "nausea", "blindness", "mining_fatigue",
-            "frozen", "slowness", "weakness", "rooted",
+            "frozen", "slowness", "weakness", "rooted", "electrified",
             "spore_blight", "lightning_shock", "ice_lance", "frost_chill",
             "wind_blade", "corruption_orb", "vulnerable_mark"
     };
@@ -293,9 +294,10 @@ public class CoreEffects {
             .withAsset("Regeneration")
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
+                float healPerTick = (float) (2.0 * ctx.power);
                 return ActiveBuff.builder(uid, "regeneration", 400)
-                    .interval(50)
-                    .onTick(ref -> StatHelper.addHealth(ref, 1.0f))
+                    .interval(20)
+                    .onTick(ref -> StatHelper.addHealth(ref, healPerTick))
                     .build();
             })
         );
@@ -407,7 +409,7 @@ public class CoreEffects {
         core.registerEffect(new RuneEffect("instant_health", true, 0, ctx -> {
             if (ctx.target instanceof Ref<?> raw) {
                 @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                StatHelper.addHealth(ref, (float) (4.0 * ctx.power));
+                StatHelper.addHealth(ref, (float) (12.0 * ctx.power));
             }
         }));
 
@@ -554,20 +556,12 @@ public class CoreEffects {
         // assets (or the small RuneCore_* helpers), while RuneCore owns the duration override.
 
         core.registerEffect(new RuneEffect("rooted", 100)
-            .withAsset("Root")
+            .withAsset("RuneCore_Rooted")
             .withAction(ctx -> {
                 if (ctx.target instanceof Ref<?> raw) {
                     @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    MovementHelper.applyRooted(ref);
+                    MobilityLock.root(ref, "rooted", effectTicks(ctx, 100));
                 }
-            })
-            .withBuff(ctx -> {
-                String uid = getPlayerUuid(ctx);
-                return ActiveBuff.builder(uid, "rooted", 100)
-                    .interval(1)
-                    .onTick(ref -> MovementHelper.onRootedTick(ref))
-                    .onExpire(ref -> MovementHelper.revertRooted(ref))
-                    .build();
             })
         );
 
@@ -599,7 +593,9 @@ public class CoreEffects {
             .withAction(ctx -> {
                 if (ctx.target instanceof Ref<?> raw) {
                     @SuppressWarnings("unchecked") Ref<EntityStore> ref = (Ref<EntityStore>) raw;
-                    StatHelper.subtractHealth(ref, (float) (8.0 * ctx.power));
+                    StatHelper.subtractHealth(ref, (float) (14.0 * ctx.power));
+                    applyElectrified(ref, ctx.power, effectTicks(ctx, 80));
+                    MobilityLock.stun(ref, "lightning_shock", effectTicks(ctx, 60));
                 }
             })
         );
@@ -690,7 +686,11 @@ public class CoreEffects {
             if (store == null) return;
             World world = store.getExternalData() != null ? store.getExternalData().getWorld() : ctx.world;
             if (world == null) return;
-            float damage = (float) (5.0 * ctx.power);
+            float damage = (float) (9.0 * ctx.power);
+            float durationMultiplier = ctx.metadata.get("durationMultiplier") instanceof Number number
+                    ? Math.max(0.05f, number.floatValue()) : 1f;
+            int stunTicks = Math.max(1, Math.round(50f * durationMultiplier));
+            int electrifiedTicks = Math.max(1, Math.round(80f * durationMultiplier));
 
             world.execute(() -> {
                 if (!primaryTarget.isValid()) return;
@@ -699,7 +699,7 @@ public class CoreEffects {
                 Set<Ref<EntityStore>> excluded = new HashSet<>();
                 excluded.add(primaryTarget);
                 List<Ref<EntityStore>> jumps = SpellArea.enemiesInSphere(
-                        casterRef, from, 5.0, 2, store, excluded);
+                        casterRef, from, 6.5, 3, store, excluded);
                 List<Vector3d> jumpPositions = new java.util.ArrayList<>();
                 for (Ref<EntityStore> ref : jumps) {
                     Vector3d targetPos = SpellVisuals.positionOf(ref, store);
@@ -728,7 +728,9 @@ public class CoreEffects {
                 for (Ref<EntityStore> ref : jumps) {
                     if (!ref.isValid()) continue;
                     StatHelper.subtractHealth(ref, damage);
-                    EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", 2.0f);
+                    applyElectrified(ref, ctx.power, electrifiedTicks);
+                    MobilityLock.stun(ref, "chain_lightning", stunTicks);
+                    EffectHelper.applyVisualEffect(ref, "Hazard_Electric_Stun", stunTicks / 20.0f);
                 }
             });
         }));
@@ -774,7 +776,8 @@ public class CoreEffects {
                     tickSystem.cancelBuff(uid, buffId);
                 }
                 cleanseHarmfulEffects(ref);
-                StatHelper.addHealth(ref, (float) (4.0 * ctx.power));
+                MobilityLock.releaseAll(ref);
+                StatHelper.addHealth(ref, (float) (8.0 * ctx.power));
             })
         );
 
@@ -782,11 +785,12 @@ public class CoreEffects {
             .withAsset("RuneCore_HealingAura")
             .withBuff(ctx -> {
                 String uid = getPlayerUuid(ctx);
+                float healPerTick = (float) (2.5 * ctx.power);
                 int[] tickCounter = {0};
                 return ActiveBuff.builder(uid, "healing_aura", 200)
                     .interval(20)
                     .onTick(ref -> {
-                        StatHelper.addHealth(ref, 2.0f);
+                        StatHelper.addHealth(ref, healPerTick);
                         Store<EntityStore> store = ref.getStore();
                         if (store != null) {
                             Vector3d pos = SpellVisuals.positionOf(ref, store);
@@ -813,4 +817,41 @@ public class CoreEffects {
         core.registerEffect(new RuneEffect("summon", true, 0, FantasySpellEffects::summon));
         core.registerEffect(new RuneEffect("void_portal", true, 0, FantasySpellEffects::voidPortal));
     }
+
+    // ── Shared effect scaling helpers ─────────────────────────────────────────
+
+    /** Ticks for an effect respecting the spell duration override and support-rune multiplier. */
+    static int effectTicks(CastContext ctx, int defaultTicks) {
+        int ticks = defaultTicks;
+        if (ctx != null) {
+            Object override = ctx.metadata.get("durationOverrideTicks");
+            if (override instanceof Number number) ticks = number.intValue();
+            Object multiplier = ctx.metadata.get("durationMultiplier");
+            if (multiplier instanceof Number number && ticks > 0) {
+                ticks = Math.round(ticks * number.floatValue());
+            }
+        }
+        return Math.max(1, ticks);
+    }
+
+    /** Applies the Electrified damage-over-time (2 * power per second) plus its visual asset. */
+    public static void applyElectrified(Ref<EntityStore> ref, double power, int durationTicks) {
+        if (ref == null || !ref.isValid() || durationTicks <= 0) return;
+        String uid = MobilityLock.entityId(ref);
+        float tickDamage = (float) (2.0 * Math.max(0.05, power));
+        EffectHelper.applyVisualEffect(ref, "Electrified", durationTicks / 20.0f);
+        ActiveBuff buff = ActiveBuff.builder(uid, "electrified", durationTicks)
+                .interval(20)
+                .onTick(r -> {
+                    StatHelper.subtractHealth(r, tickDamage);
+                    Store<EntityStore> store = r.getStore();
+                    if (store != null) {
+                        Vector3d pos = SpellVisuals.positionOf(r, store);
+                        if (pos != null) SpellVisuals.spawnParticleNow(store, "Lightning", pos, 0.5f);
+                    }
+                })
+                .build();
+        EffectTickSystem.getInstance().applyBuff(buff, ref);
+    }
+
 }

@@ -28,6 +28,11 @@ public class ActiveBuff {
         this.onExpire = onExpire;
     }
 
+    /** True after {@link #expire(Ref)} has run or the buff counted down to zero. */
+    public boolean isExpired() {
+        return expired.get();
+    }
+
     public boolean tick(Ref<EntityStore> ref) {
         if (expired.get()) return false;
         remainingTicks--;

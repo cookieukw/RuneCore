@@ -65,6 +65,7 @@ public final class SpellArt {
             case "rune_entangling_roots" -> "entangling_roots";
             case "rune_toxic_spores" -> "toxic_spores";
             case "rune_lightning_shock" -> "lightning_shock";
+            case "rune_storm" -> "lightning_shock";
             case "rune_chain_lightning" -> "chain_lightning";
             case "rune_ice_lance" -> "ice_lance";
             case "rune_wind_blade" -> "wind_blade";

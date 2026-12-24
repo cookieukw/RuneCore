@@ -74,6 +74,21 @@ class CoreSpellsTest {
     }
 
     @Test
+    void mendAndStormBalanceUsesTheBuffedValues() {
+        Spell mend = RuneCore.get().getSpell("mend");
+        assertNotNull(mend);
+        assertEquals(List.of("instant_health", "regeneration"), mend.getEffectIds());
+        assertEquals(200, mend.getEffectDurationTicks("regeneration"));
+
+        Spell storm = RuneCore.get().getSpell("rune_storm");
+        assertNotNull(storm);
+        assertEquals(List.of("lightning_shock", "weakness", "blindness"), storm.getEffectIds());
+        assertEquals(60, storm.getEffectDurationTicks("lightning_shock"));
+        assertEquals(240, storm.getEffectDurationTicks("weakness"));
+        assertEquals(100, storm.getEffectDurationTicks("blindness"));
+    }
+
+    @Test
     void entanglingRootsHasItsSpecificLongerRange() {
         assertEquals(32.0f, RuneCore.get().getSpell("entangling_roots").getRange());
         assertEquals(32.0f, RuneCore.get().getSpell("rune_entangling_roots").getRange());

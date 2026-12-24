@@ -35,7 +35,7 @@ public class CoreSpells {
                 .addEssenceRequirement(RuneElement.LIFE, 1)
                 .cooldown(60)
                 .addEffect("instant_health")
-                .addEffect("regeneration", 160);
+                .addEffect("regeneration", 200);
 
         // First grimoire expansion: status-driven spells built from native Hytale effects.
         Spell entanglingRoots = new Spell("entangling_roots", (ctx) -> true)
@@ -202,9 +202,9 @@ public class CoreSpells {
                 .addEffect("frozen", 100);
 
         Spell stormRune = new Spell("rune_storm", (ctx) -> true)
-                .addEffect("instant_damage")
+                .addEffect("lightning_shock", 60)
                 .addEffect("weakness", 240)
-                .addEffect("blindness", 80);
+                .addEffect("blindness", 100);
 
         Spell wardRune = new Spell("rune_ward", (ctx) -> true)
                 .selfTarget()
