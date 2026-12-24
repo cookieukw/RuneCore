@@ -14,6 +14,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.Locale;
 import java.util.Set;
+import java.util.logging.Logger;
 
 /**
  * Starts the client-synced, server-owned interaction that plays a spell's unique
@@ -22,6 +23,8 @@ import java.util.Set;
  * {@code Root_RuneCore_SpellAnim_<spell>} root interactions.
  */
 public final class SpellFirstPersonAnimations {
+
+    private static final Logger LOG = Logger.getLogger("RuneCore");
 
     public static final String ANIMATION_SET_ID = "RuneCore_SpellFirstPerson";
     public static final String ROOT_PREFIX = "Root_RuneCore_SpellAnim_";
@@ -59,17 +62,25 @@ public final class SpellFirstPersonAnimations {
                                @Nonnull ComponentAccessor<EntityStore> accessor,
                                @Nullable String spellId) {
         String rootId = rootInteractionId(spellId);
-        if (rootId == null || accessor == null || !playerRef.isValid()) return false;
+        if (rootId == null || accessor == null || playerRef == null || !playerRef.isValid()) return false;
         InteractionManager manager = accessor.getComponent(playerRef, InteractionModule.get().getInteractionManagerComponent());
-        if (manager == null) return false;
+        if (manager == null) {
+            LOG.warning("[RuneCore] Spell animation skipped (no interaction manager): " + rootId);
+            return false;
+        }
         RootInteraction root = RootInteraction.getAssetMap().getAsset(rootId);
-        if (root == null) return false;
+        if (root == null) {
+            LOG.warning("[RuneCore] Spell animation root not found: " + rootId);
+            return false;
+        }
         try {
             InteractionContext context = InteractionContext.forInteraction(manager, playerRef, InteractionType.Primary, accessor);
             InteractionChain chain = manager.initChain(InteractionType.Primary, context, root, true);
             manager.queueExecuteChain(chain);
+            LOG.info("[RuneCore] Spell animation queued: " + spellId + " -> " + rootId);
             return true;
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            LOG.warning("[RuneCore] Spell animation failed for " + rootId + ": " + e);
             return false;
         }
     }
