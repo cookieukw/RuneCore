@@ -329,7 +329,7 @@ Group {
       }
 
       ItemGrid #RecipeGrid {
-        Anchor: (Left: 16, Top: 46, Width: 300, Height: 180);
+        Anchor: (Left: 16, Top: 46, Width: 300, Height: 236);
         SlotsPerRow: 5;
         Padding: 0;
         RenderItemQualityBackground: false;

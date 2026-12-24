@@ -378,8 +378,17 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                     return;
                 }
             }
-            case "release", "dropped", "dragcomplete" ->
+            case "release", "dropped" ->
                     handleRelease(store, ref, key, container, index, event);
+            case "dragcomplete" -> {
+                // SlotMouseDragCompleted is a completion notification emitted on the SOURCE
+                // grid with the SOURCE SlotIndex after Dropped already handled the target.
+                // Moving here would immediately send the item back to where it started.
+                dragOriginKey = null;
+                dragOriginIndex = -1;
+                clearSelection();
+                return;
+            }
             case "double" -> {
                 handleDoubleClick(store, ref, key, container, index);
                 clearSelection();
@@ -475,9 +484,11 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                 && System.currentTimeMillis() - lastDropHandledAt < 400L) {
             return;
         }
-        if (currentSource.isEmpty()
+        boolean ambiguousSource = isCardSection(section)
+                || (originKey != null && originIndex >= 0 && !isCardSection(section));
+        if (ambiguousSource && (currentSource.isEmpty()
                 || (dragItemId != null && currentSource.getItemId() != null
-                    && !dragItemId.equals(currentSource.getItemId()))) {
+                    && !dragItemId.equals(currentSource.getItemId())))) {
             int matched = uniqueMatchingSlot(srcContainer, dragItemId, dragQuantity);
             if (matched >= 0) {
                 srcIndex = matched;
@@ -816,55 +827,6 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         return remaining;
     }
 
-    /** Preflights output storage on copied slots so a full inventory never consumes ingredients. */
-    private static boolean canStoreOutputs(Store<EntityStore> store, Ref<EntityStore> ref,
-                                           List<ItemStack> outputs) {
-        if (outputs == null || outputs.isEmpty()) return true;
-        Map<String, ItemStack[]> simulated = new HashMap<>();
-        for (String key : CRAFT_CONTAINERS) {
-            ItemContainer c = container(store, ref, key);
-            if (c == null) continue;
-            int capacity = c.getCapacity();
-            ItemStack[] copy = new ItemStack[capacity];
-            for (int i = 0; i < capacity; i++) copy[i] = stackAt(c, i);
-            simulated.put(key, copy);
-        }
-        for (ItemStack output : outputs) {
-            if (output == null || output.isEmpty()) continue;
-            ItemStack remaining = output;
-            for (String key : CRAFT_CONTAINERS) {
-                ItemStack[] slots = simulated.get(key);
-                if (slots == null) continue;
-                remaining = simulateMoveInto(slots, remaining);
-                if (remaining.isEmpty()) break;
-            }
-            if (!remaining.isEmpty()) return false;
-        }
-        return true;
-    }
-
-    private static ItemStack simulateMoveInto(ItemStack[] slots, ItemStack stack) {
-        if (stack == null || stack.isEmpty()) return ItemStack.EMPTY;
-        ItemStack remaining = stack;
-        for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
-            ItemStack existing = slots[i];
-            if (existing == null || existing.isEmpty() || !canMerge(existing, remaining)) continue;
-            int space = maxStack(existing) - existing.getQuantity();
-            if (space <= 0) continue;
-            int move = Math.min(space, remaining.getQuantity());
-            slots[i] = existing.withQuantity(existing.getQuantity() + move);
-            int left = remaining.getQuantity() - move;
-            remaining = left > 0 ? remaining.withQuantity(left) : ItemStack.EMPTY;
-        }
-        for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
-            ItemStack existing = slots[i];
-            if (existing != null && !existing.isEmpty()) continue;
-            slots[i] = remaining;
-            remaining = ItemStack.EMPTY;
-        }
-        return remaining;
-    }
-
     // ------------------------------------------------------------------ //
     // UI sync
     // ------------------------------------------------------------------ //
@@ -964,7 +926,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
                                 }
                             }
                         }
-                        if (!fieldcraft || !hasItemInputs(recipe)) continue;
+                        if (!fieldcraft || !hasCraftableInputs(recipe)) continue;
                         list.add(recipe);
                     }
                 }
@@ -985,13 +947,25 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         }
     }
 
-    private static boolean hasItemInputs(CraftingRecipe recipe) {
+    /**
+     * True when every input can be matched and consumed from player inventory stacks.
+     * Supports exact item ids and resource type requirements (e.g. Wood_Trunk, Rock).
+     */
+    static boolean hasCraftableInputs(CraftingRecipe recipe) {
+        if (recipe == null) return false;
         MaterialQuantity[] inputs = recipe.getInput();
         if (inputs == null || inputs.length == 0) return false;
         for (MaterialQuantity input : inputs) {
-            if (input == null || input.getItemId() == null || input.getItemId().isBlank()) return false;
+            if (!isSupportedInput(input) || input.getQuantity() <= 0) return false;
         }
         return true;
+    }
+
+    static boolean isSupportedInput(MaterialQuantity input) {
+        if (input == null) return false;
+        boolean hasItem = input.getItemId() != null && !input.getItemId().isBlank();
+        boolean hasResource = input.getResourceTypeId() != null && !input.getResourceTypeId().isBlank();
+        return hasItem || hasResource;
     }
 
     private CraftingRecipe selectedRecipe() {
@@ -1009,7 +983,7 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     private void updateCrafting(UICommandBuilder builder, Store<EntityStore> store, Ref<EntityStore> ref) {
         List<CraftingRecipe> recipes = pocketRecipes();
         List<ItemGridSlot> slots = new ArrayList<>();
-        int limit = Math.min(recipes.size(), 15);
+        int limit = Math.min(recipes.size(), CRAFT_RECIPE_LIMIT);
         StringBuilder fingerprint = new StringBuilder();
         CraftingRecipe selected = selectedRecipe();
         for (int i = 0; i < limit; i++) {
@@ -1061,22 +1035,23 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             builder.set("#RecipeDesc.Text", "");
         }
         MaterialQuantity[] inputs = selected.getInput();
+        Map<String, ItemStack[]> snapshot = snapshotInventory(store, ref);
         for (int i = 0; i < 4; i++) {
-            if (inputs != null && i < inputs.length && inputs[i] != null && inputs[i].getItemId() != null) {
+            if (inputs != null && i < inputs.length && isSupportedInput(inputs[i])) {
                 MaterialQuantity input = inputs[i];
-                int have = countAvailable(store, ref, input.getItemId());
+                int have = countAvailable(snapshot, input);
                 int need = input.getQuantity();
                 boolean enough = have >= need;
                 builder.set("#Ingredient" + i + ".Text", tr("runecore.inventory.craft.ingredient_line",
-                        "item", itemName(playerRef, input.getItemId()), "have", have, "need", need));
+                        "item", materialName(playerRef, input), "have", have, "need", need));
                 builder.set("#Ingredient" + i + ".Style", enough ? INGREDIENT_OK_STYLE : INGREDIENT_MISSING_STYLE);
             } else {
                 builder.set("#Ingredient" + i + ".Text", "");
             }
         }
-        boolean can1 = canCraft(store, ref, selected, 1);
-        boolean can10 = canCraft(store, ref, selected, 10);
-        int max = maxCraftable(store, ref, selected);
+        boolean can1 = canConsume(selected, 1, snapshot);
+        boolean can10 = canConsume(selected, 10, snapshot);
+        int max = maxCraftable(selected, snapshot);
         setCraftButtonState(builder, "#CraftButton", "#CraftLabel", !can1);
         setCraftButtonState(builder, "#Craft10Button", "#Craft10Label", !can10);
         setCraftButtonState(builder, "#CraftAllButton", "#CraftAllLabel", max <= 0);
@@ -1116,15 +1091,136 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
     }
 
     private static final String[] CRAFT_CONTAINERS = {STORAGE, HOTBAR, BACKPACK, RUNEBAG};
+    private static final int CRAFT_RECIPE_LIMIT = 20;
 
-    private static int countAvailable(Store<EntityStore> store, Ref<EntityStore> ref, String itemId) {
-        int total = 0;
+    private static String materialName(PlayerRef playerRef, MaterialQuantity input) {
+        if (input == null) return "";
+        String itemId = input.getItemId();
+        if (itemId != null && !itemId.isBlank()) return itemName(playerRef, itemId);
+        String resourceId = input.getResourceTypeId();
+        if (resourceId == null || resourceId.isBlank()) return "";
+        String key = "resourceType." + resourceId + ".name";
+        String localized = UiText.tr(playerRef, key);
+        if (localized == null || localized.isBlank() || localized.equals(key)) {
+            return resourceId.replace('_', ' ');
+        }
+        return localized;
+    }
+
+    /** Copies every craftable container to a per-slot snapshot, preserving container order. */
+    private static Map<String, ItemStack[]> snapshotInventory(Store<EntityStore> store, Ref<EntityStore> ref) {
+        Map<String, ItemStack[]> snapshots = new java.util.LinkedHashMap<>();
         for (String key : CRAFT_CONTAINERS) {
             ItemContainer c = container(store, ref, key);
             if (c == null) continue;
-            for (int i = 0; i < c.getCapacity(); i++) {
-                ItemStack stack = stackAt(c, i);
-                if (!stack.isEmpty() && itemId.equals(stack.getItemId())) total += stack.getQuantity();
+            int capacity = c.getCapacity();
+            ItemStack[] slots = new ItemStack[capacity];
+            for (int i = 0; i < capacity; i++) slots[i] = stackAt(c, i);
+            snapshots.put(key, slots);
+        }
+        return snapshots;
+    }
+
+    private static Map<String, ItemStack[]> copySnapshot(Map<String, ItemStack[]> snapshot) {
+        Map<String, ItemStack[]> copy = new java.util.LinkedHashMap<>();
+        for (Map.Entry<String, ItemStack[]> entry : snapshot.entrySet()) {
+            copy.put(entry.getKey(), entry.getValue().clone());
+        }
+        return copy;
+    }
+
+    private static boolean matchesMaterial(MaterialQuantity requirement, ItemStack stack) {
+        if (requirement == null || stack == null || stack.isEmpty()) return false;
+        if (requirement.getItemId() == null && requirement.getResourceTypeId() == null) return false;
+        try {
+            return CraftingManager.matches(requirement, stack);
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    static List<MaterialQuantity> requirementsFor(CraftingRecipe recipe, int times) {
+        if (recipe == null || times <= 0) return null;
+        MaterialQuantity[] inputs = recipe.getInput();
+        if (inputs == null || inputs.length == 0) return null;
+        List<MaterialQuantity> exact = new ArrayList<>();
+        List<MaterialQuantity> generic = new ArrayList<>();
+        for (MaterialQuantity input : inputs) {
+            if (!isSupportedInput(input) || input.getQuantity() <= 0) return null;
+            MaterialQuantity scaled = input.clone(input.getQuantity() * times);
+            if (scaled.getItemId() != null && !scaled.getItemId().isBlank()) exact.add(scaled);
+            else generic.add(scaled);
+        }
+        // Consume exact item requirements before generic resource-type ones so a stack that
+        // matches both (e.g. a specific log for Wood_Trunk) is not stolen from the exact input.
+        exact.addAll(generic);
+        return exact;
+    }
+
+    /** Returns true if all inputs for {@code times} crafts can be removed from the snapshot. */
+    static boolean consumeFromSnapshot(Map<String, ItemStack[]> snapshot,
+                                       CraftingRecipe recipe, int times) {
+        List<MaterialQuantity> requirements = requirementsFor(recipe, times);
+        if (requirements == null) return false;
+        for (MaterialQuantity requirement : requirements) {
+            int remaining = requirement.getQuantity();
+            for (ItemStack[] slots : snapshot.values()) {
+                for (int i = 0; i < slots.length && remaining > 0; i++) {
+                    ItemStack stack = slots[i];
+                    if (!matchesMaterial(requirement, stack)) continue;
+                    int take = Math.min(remaining, stack.getQuantity());
+                    int left = stack.getQuantity() - take;
+                    slots[i] = left > 0 ? stack.withQuantity(left) : ItemStack.EMPTY;
+                    remaining -= take;
+                }
+                if (remaining <= 0) break;
+            }
+            if (remaining > 0) return false;
+        }
+        return true;
+    }
+
+    private static boolean canConsume(CraftingRecipe recipe, int times, Map<String, ItemStack[]> base) {
+        if (recipe == null || times <= 0) return false;
+        return consumeFromSnapshot(copySnapshot(base), recipe, times);
+    }
+
+    /** Simulates giving output stacks to the snapshot; mirrors giveItem's merge-then-empty order. */
+    private static boolean distributeOutputs(Map<String, ItemStack[]> snapshot, List<ItemStack> outputs) {
+        if (outputs == null || outputs.isEmpty()) return true;
+        for (ItemStack output : outputs) {
+            if (output == null || output.isEmpty()) continue;
+            ItemStack remaining = output;
+            for (ItemStack[] slots : snapshot.values()) {
+                for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
+                    ItemStack existing = slots[i];
+                    if (existing == null || existing.isEmpty() || !canMerge(existing, remaining)) continue;
+                    int space = maxStack(existing) - existing.getQuantity();
+                    if (space <= 0) continue;
+                    int move = Math.min(space, remaining.getQuantity());
+                    slots[i] = existing.withQuantity(existing.getQuantity() + move);
+                    int left = remaining.getQuantity() - move;
+                    remaining = left > 0 ? remaining.withQuantity(left) : ItemStack.EMPTY;
+                }
+                for (int i = 0; i < slots.length && !remaining.isEmpty(); i++) {
+                    ItemStack existing = slots[i];
+                    if (existing != null && !existing.isEmpty()) continue;
+                    slots[i] = remaining;
+                    remaining = ItemStack.EMPTY;
+                }
+                if (remaining.isEmpty()) break;
+            }
+            if (!remaining.isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private static int countAvailable(Map<String, ItemStack[]> snapshot, MaterialQuantity requirement) {
+        int total = 0;
+        if (requirement == null) return 0;
+        for (ItemStack[] slots : snapshot.values()) {
+            for (ItemStack stack : slots) {
+                if (matchesMaterial(requirement, stack)) total += stack.getQuantity();
             }
         }
         return total;
@@ -1132,78 +1228,83 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
 
     private static boolean canCraft(Store<EntityStore> store, Ref<EntityStore> ref, CraftingRecipe recipe, int times) {
         if (recipe == null || times <= 0) return false;
-        MaterialQuantity[] inputs = recipe.getInput();
-        if (inputs == null || inputs.length == 0) return false;
-        for (MaterialQuantity input : inputs) {
-            if (input == null || input.getItemId() == null) return false;
-            if (countAvailable(store, ref, input.getItemId()) < input.getQuantity() * times) return false;
-        }
-        return true;
+        return canConsume(recipe, times, snapshotInventory(store, ref));
     }
 
     private static int maxCraftable(Store<EntityStore> store, Ref<EntityStore> ref, CraftingRecipe recipe) {
         if (recipe == null) return 0;
-        MaterialQuantity[] inputs = recipe.getInput();
-        if (inputs == null || inputs.length == 0) return 0;
-        int max = 999;
-        for (MaterialQuantity input : inputs) {
-            if (input == null || input.getItemId() == null || input.getQuantity() <= 0) return 0;
-            max = Math.min(max, countAvailable(store, ref, input.getItemId()) / input.getQuantity());
-        }
-        return Math.max(0, max);
+        return maxCraftable(recipe, snapshotInventory(store, ref));
     }
 
-    private static void consumeItem(Store<EntityStore> store, Ref<EntityStore> ref, String itemId, int quantity) {
-        int remaining = quantity;
-        for (String key : CRAFT_CONTAINERS) {
-            ItemContainer c = container(store, ref, key);
-            if (c == null) continue;
-            for (int i = 0; i < c.getCapacity() && remaining > 0; i++) {
-                ItemStack stack = stackAt(c, i);
-                if (stack.isEmpty() || !itemId.equals(stack.getItemId())) continue;
-                int take = Math.min(remaining, stack.getQuantity());
-                int left = stack.getQuantity() - take;
-                if (setSlot(c, i, left > 0 ? stack.withQuantity(left) : ItemStack.EMPTY)) {
-                    remaining -= take;
+    private static int maxCraftable(CraftingRecipe recipe, Map<String, ItemStack[]> snapshot) {
+        if (recipe == null || requirementsFor(recipe, 1) == null) return 0;
+        if (!consumeFromSnapshot(copySnapshot(snapshot), recipe, 1)) return 0;
+        int lo = 1, hi = 999;
+        while (lo < hi) {
+            int mid = (lo + hi + 1) / 2;
+            if (consumeFromSnapshot(copySnapshot(snapshot), recipe, mid)) lo = mid;
+            else hi = mid - 1;
+        }
+        return lo;
+    }
+
+    private static boolean sameStack(ItemStack a, ItemStack b) {
+        boolean emptyA = a == null || a.isEmpty();
+        boolean emptyB = b == null || b.isEmpty();
+        if (emptyA || emptyB) return emptyA == emptyB;
+        if (a.getQuantity() != b.getQuantity()) return false;
+        if (a.getItemId() == null ? b.getItemId() != null : !a.getItemId().equals(b.getItemId())) return false;
+        try {
+            return a.equals(b);
+        } catch (RuntimeException ignored) {
+            return true;
+        }
+    }
+
+    /**
+     * Applies only the slots that changed between the two snapshots, rolling back on failure.
+     * Inputs and outputs are committed together so a failed craft cannot eat materials or dupe.
+     */
+    private boolean applySnapshotDiff(Store<EntityStore> store, Ref<EntityStore> ref,
+                                      Map<String, ItemStack[]> before, Map<String, ItemStack[]> after) {
+        List<String> changedKeys = new ArrayList<>();
+        List<Integer> changedSlots = new ArrayList<>();
+        List<ItemStack> oldStacks = new ArrayList<>();
+        for (Map.Entry<String, ItemStack[]> entry : after.entrySet()) {
+            String key = entry.getKey();
+            ItemContainer container = container(store, ref, key);
+            if (container == null) {
+                rollback(store, ref, changedKeys, changedSlots, oldStacks);
+                return false;
+            }
+            ItemStack[] previous = before.get(key);
+            ItemStack[] next = entry.getValue();
+            int capacity = Math.min(container.getCapacity(), next.length);
+            for (int i = 0; i < capacity; i++) {
+                ItemStack oldStack = previous != null && i < previous.length
+                        ? previous[i] : stackAt(container, i);
+                if (sameStack(oldStack, next[i])) continue;
+                if (!setSlot(container, i, next[i])) {
+                    rollback(store, ref, changedKeys, changedSlots, oldStacks);
+                    return false;
                 }
+                changedKeys.add(key);
+                changedSlots.add(i);
+                oldStacks.add(oldStack);
             }
-            if (remaining <= 0) break;
+        }
+        return true;
+    }
+
+    private void rollback(Store<EntityStore> store, Ref<EntityStore> ref,
+                          List<String> keys, List<Integer> slots, List<ItemStack> oldStacks) {
+        for (int i = keys.size() - 1; i >= 0; i--) {
+            ItemContainer c = container(store, ref, keys.get(i));
+            if (c != null) setSlot(c, slots.get(i), oldStacks.get(i));
         }
     }
 
-    private void giveItem(Store<EntityStore> store, Ref<EntityStore> ref, ItemStack stack) {
-        if (stack == null || stack.isEmpty()) return;
-        ItemStack remaining = stack;
-        for (String key : CRAFT_CONTAINERS) {
-            ItemContainer c = container(store, ref, key);
-            if (c == null) continue;
-            remaining = moveInto(c, remaining);
-            if (remaining.isEmpty()) return;
-        }
-        if (!remaining.isEmpty()) {
-            playerRef.sendMessage(Message.raw(tr("runecore.inventory.error.inventory_full", "item", remaining.getItemId())));
-        }
-    }
-
-    private void handleCraft(Store<EntityStore> store, Ref<EntityStore> ref, String amount) {
-        CraftingRecipe recipe = selectedRecipe();
-        if (recipe == null) return;
-        int times;
-        if ("all".equalsIgnoreCase(amount)) {
-            times = maxCraftable(store, ref, recipe);
-        } else {
-            try {
-                times = Integer.parseInt(amount == null ? "1" : amount.trim());
-            } catch (NumberFormatException e) {
-                times = 1;
-            }
-        }
-        if (times <= 0 || !canCraft(store, ref, recipe, times)) {
-            playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.ingredients_missing")));
-            return;
-        }
-        Player player = store.getComponent(ref, Player.getComponentType());
-        boolean creative = player != null && player.getGameMode() == GameMode.Creative;
+    private List<ItemStack> outputStacks(CraftingRecipe recipe, int times) {
         List<ItemStack> outputs = null;
         try {
             outputs = CraftingManager.getOutputItemStacks(recipe, times);
@@ -1213,21 +1314,53 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
             ItemStack fallback = outputStack(recipe, times);
             outputs = fallback == null || fallback.isEmpty() ? List.of() : List.of(fallback);
         }
-        if (!creative && !canStoreOutputs(store, ref, outputs)) {
-            String blocked = outputs.isEmpty() ? recipe.getId() : outputs.get(0).getItemId();
+        return outputs;
+    }
+
+    private void handleCraft(Store<EntityStore> store, Ref<EntityStore> ref, String amount) {
+        CraftingRecipe recipe = selectedRecipe();
+        if (recipe == null) return;
+        Map<String, ItemStack[]> before = snapshotInventory(store, ref);
+        int times;
+        if ("all".equalsIgnoreCase(amount)) {
+            times = maxCraftable(recipe, before);
+        } else {
+            try {
+                times = Integer.parseInt(amount == null ? "1" : amount.trim());
+            } catch (NumberFormatException e) {
+                times = 1;
+            }
+        }
+        if (times <= 0 || !canConsume(recipe, times, before)) {
+            playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.ingredients_missing")));
+            return;
+        }
+        List<ItemStack> outputs = outputStacks(recipe, times);
+        if (outputs.isEmpty()) {
+            playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.ingredients_missing")));
+            return;
+        }
+        Player player = store.getComponent(ref, Player.getComponentType());
+        boolean creative = player != null && player.getGameMode() == GameMode.Creative;
+        Map<String, ItemStack[]> after = copySnapshot(before);
+        if (!creative && !consumeFromSnapshot(after, recipe, times)) {
+            playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.ingredients_missing")));
+            return;
+        }
+        if (!distributeOutputs(after, outputs)) {
+            String blocked = outputs.isEmpty() || outputs.get(0) == null
+                    ? recipe.getId() : outputs.get(0).getItemId();
             playerRef.sendMessage(Message.raw(tr("runecore.inventory.error.inventory_full",
                     "item", blocked == null ? recipe.getId() : blocked)));
             return;
         }
-        if (!creative) {
-            for (MaterialQuantity input : recipe.getInput()) {
-                if (input != null && input.getItemId() != null) {
-                    consumeItem(store, ref, input.getItemId(), input.getQuantity() * times);
-                }
-            }
+        if (!applySnapshotDiff(store, ref, before, after)) {
+            playerRef.sendMessage(Message.raw(tr("runecore.inventory.error.inventory_full",
+                    "item", recipe.getId() == null ? "" : recipe.getId())));
+            return;
         }
-        for (ItemStack out : outputs) giveItem(store, ref, out);
-        ItemStack first = outputStack(recipe, 1);
+        ItemStack first = outputs.get(0);
+        if (first != null && !first.isEmpty()) inspected = first;
         String name = first == null || first.isEmpty() ? recipe.getId() : itemName(playerRef, first.getItemId());
         playerRef.sendMessage(Message.raw(tr("runecore.inventory.craft.crafted", "item", name, "amount", times)));
     }

@@ -77,6 +77,12 @@ class InventoryConceptUiTest {
         }
         assertTrue(!page.contains("nativeAlreadyMoved"),
                 "the client does not move custom-page containers; server must perform every drop");
+        assertTrue(page.contains("case \"release\", \"dropped\" ->"),
+                "only Dropped/target release may move the stack");
+        assertTrue(page.contains("case \"dragcomplete\" ->"),
+                "SlotMouseDragCompleted is a source-slot completion notification and must not move");
+        assertTrue(!page.contains("case \"release\", \"dropped\", \"dragcomplete\""),
+                "dragcomplete must not run handleRelease or it sends the item back to source");
         String ui = Files.readString(UI);
         assertTrue(!ui.contains("ItemSlotButton"), "não usar ItemSlotButton (bug de hover no cliente)");
     }
