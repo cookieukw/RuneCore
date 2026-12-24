@@ -112,6 +112,8 @@ class InventoryConceptUiTest {
         assertTrue(!page.contains("remaining.getQuantity() != slot.getQuantity()"),
                 "ItemStack.EMPTY has quantity 1; this comparison duplicates single items");
         assertTrue(page.contains("armorSlotFor("), "armor items should route to their matching armor slot");
+        assertTrue(page.contains("removeFromSlot(srcC, srcIndex, source.getQuantity())"),
+                "moving armor out must remove the native armor slot, not only replace it with EMPTY");
     }
 
 }

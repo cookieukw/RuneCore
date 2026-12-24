@@ -702,7 +702,14 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         ItemStack target = stackAt(dstC, dstIndex);
         if (target.isEmpty()) {
             if (setSlot(dstC, dstIndex, source)) {
-                setSlot(srcC, srcIndex, ItemStack.EMPTY);
+                // Armor slots are backed by a native equipment container.  Replacing that
+                // slot with ItemStack.EMPTY can be rejected by the container, leaving the
+                // newly-added storage copy in place and duplicating the equipped item.
+                // Remove the exact source stack and only keep the destination when the
+                // source really changed.
+                if (!removeFromSlot(srcC, srcIndex, source.getQuantity())) {
+                    setSlot(dstC, dstIndex, target);
+                }
             }
             return stackAt(dstC, dstIndex);
         }
@@ -1619,6 +1626,19 @@ public class InventoryConceptPage extends InteractiveCustomUIPage<InventoryConce
         try {
             return container.setItemStackForSlot((short) index,
                     stack == null ? ItemStack.EMPTY : stack).succeeded();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static boolean removeFromSlot(ItemContainer container, int index, int quantity) {
+        if (container == null || index < 0 || index >= container.getCapacity() || quantity <= 0) {
+            return false;
+        }
+        try {
+            container.removeItemStackFromSlot((short) index, quantity);
+            return stackAt(container, index).isEmpty()
+                    || stackAt(container, index).getQuantity() < quantity;
         } catch (RuntimeException e) {
             return false;
         }
