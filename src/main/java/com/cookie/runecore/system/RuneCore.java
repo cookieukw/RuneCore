@@ -6,6 +6,7 @@ import com.cookie.runecore.content.CoreEssences;
 import com.cookie.runecore.content.CoreSpells;
 import com.cookie.runecore.content.EquipmentRegistry;
 import com.cookie.runecore.content.SpellArt;
+import com.cookie.runecore.systems.PlayerModelGuard;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -172,6 +173,9 @@ public class RuneCore {
             }
         }
 
+        if (casterRef != null) {
+            PlayerModelGuard.watch(casterRef, spellId);
+        }
         SpellArt.cast(spellId, ctx);
         emit("spell:pre_cast", ctx);
         emit("resource:consume", ctx);

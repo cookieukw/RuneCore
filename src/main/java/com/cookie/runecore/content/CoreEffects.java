@@ -76,12 +76,9 @@ public class CoreEffects {
             Ref<EntityStore> projectileRef = ProjectileModule.get().spawnProjectile(
                     casterRef, commandBuffer, config, position, direction);
             trackDemoEntity(ctx, projectileRef);
-            if ("RuneCore_Fireball".equals(configId)) {
-                PlayerModelGuard.watch(casterRef, "Fireball");
-                LOG.info("[RuneCore] Launched RuneCore_Fireball for "
-                        + (ctx.source != null ? ctx.source.getUuid() : "?")
-                        + " at " + position.x + "," + position.y + "," + position.z);
-            }
+            LOG.info("[RuneCore] Launched " + configId + " for "
+                    + (ctx.source != null ? ctx.source.getUuid() : "?")
+                    + " at " + position.x + "," + position.y + "," + position.z);
             return true;
         } catch (RuntimeException e) {
             LOG.warning("[RuneCore] Failed to launch projectile '" + configId + "': " + e.getMessage());

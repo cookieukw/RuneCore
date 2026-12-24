@@ -24,6 +24,10 @@ class SpellFirstPersonAnimationsTest {
     private static final Path SET = ROOT.resolve("Server/Item/Animations/RuneCore_SpellFirstPerson.json");
     private static final Path ROOT_DIR = ROOT.resolve("Server/Item/RootInteractions/RuneCore/Anims");
     private static final Path ANIM_DIR = ROOT.resolve("Common/Characters/Animations/RuneCore/FirstPerson");
+    private static final String THIRD_PERSON =
+            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged.blockyanim";
+    private static final String THIRD_PERSON_MOVING =
+            "Characters/Animations/Items/Dual_Handed/Spellbook/Attacks/Cast_Push_Charged/Cast_Push_Charged_Moving.blockyanim";
 
     @Test
     void allTwentyFiveSpellsHaveUniqueFirstPersonAnimationsAndRoots() throws Exception {
@@ -42,6 +46,10 @@ class SpellFirstPersonAnimationsTest {
             assertTrue(json.contains("\"duration\""), spell + " missing duration");
             assertTrue(json.contains("\"holdLastKeyframe\": false"), spell + " should release into idle");
             assertTrue(setJson.contains("\"FirstPerson\": \"" + rel + "\""), "set missing " + spell);
+            assertTrue(setJson.contains("\"ThirdPerson\": \"" + THIRD_PERSON + "\""),
+                    "set missing third-person animation for " + spell);
+            assertTrue(setJson.contains("\"ThirdPersonMoving\": \"" + THIRD_PERSON_MOVING + "\""),
+                    "set missing third-person moving animation for " + spell);
             Path root = ROOT_DIR.resolve(SpellFirstPersonAnimations.rootInteractionId(spell) + ".json");
             assertTrue(Files.isRegularFile(root), "missing animation root for " + spell);
             String rootJson = Files.readString(root, StandardCharsets.UTF_8);
