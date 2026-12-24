@@ -110,6 +110,10 @@ public class RuneCoreCastSpellInteraction extends SimpleInstantInteraction imple
         }
 
         PlayerRef playerRef = store.getComponent(casterRef, PlayerRef.getComponentType());
+        if (!SpellHands.mainHandEmpty(store, casterRef)) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         Spell spell = RuneCore.get().getSpell(spellId);
         if (spell == null) {
             if (playerRef != null) {

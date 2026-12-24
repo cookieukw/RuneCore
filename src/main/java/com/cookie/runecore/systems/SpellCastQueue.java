@@ -63,6 +63,7 @@ public final class SpellCastQueue {
         Ref<EntityStore> ref = request.ref();
         PlayerRef playerRef = request.playerRef();
         if (ref == null || !ref.isValid() || playerRef == null || !playerRef.isValid()) return;
+        if (!SpellHands.mainHandEmpty(store, ref)) return;
 
         Spell spell = RuneCore.get().getSpell(request.spellId());
         if (spell == null) {

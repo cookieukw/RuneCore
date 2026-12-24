@@ -118,6 +118,10 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
         }
 
         boolean demoCast = true;
+        if (!SpellHands.mainHandEmpty(store, casterRef)) {
+            context.getState().state = InteractionState.Failed;
+            return;
+        }
         if (demoCast && !demos.canCast(playerId)) {
             demos.sendCastLimit(playerRef, playerId);
             context.getState().state = InteractionState.Failed;
