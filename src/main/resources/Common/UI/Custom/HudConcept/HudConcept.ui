@@ -916,10 +916,10 @@ Group #SideNavRoot {
       Background: "NavPrevSpell.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "[";
         Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -935,10 +935,10 @@ Group #SideNavRoot {
       Background: "NavNextSpell.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "]";
         Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -954,10 +954,10 @@ Group #SideNavRoot {
       Background: "NavSpellbook.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "G";
         Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -973,10 +973,10 @@ Group #SideNavRoot {
       Background: "NavInventory.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "TAB";
         Style: (FontSize: 10, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -992,10 +992,10 @@ Group #SideNavRoot {
       Background: "NavMap.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "M";
         Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -1020,10 +1020,10 @@ Group #CreativeSideNav {
       Background: "CreativeNavPrevSpell.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "[";
         Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -1039,10 +1039,10 @@ Group #CreativeSideNav {
       Background: "CreativeNavNextSpell.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "]";
         Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -1058,10 +1058,10 @@ Group #CreativeSideNav {
       Background: "CreativeNavSpellbook.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "G";
         Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -1077,10 +1077,10 @@ Group #CreativeSideNav {
       Background: "CreativeNavInventory.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "TAB";
         Style: (FontSize: 10, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
@@ -1096,10 +1096,10 @@ Group #CreativeSideNav {
       Background: "CreativeNavMap.png";
     }
     Group {
-      Anchor: (HorizontalCenter: 0, Top: 43, Width: 52, Height: 22);
+      Anchor: (Left: 8, Top: 43, Width: 52, Height: 22);
       Background: "NavKeycap.png";
       Label {
-        Anchor: (Full: 0);
+        Anchor: (Left: 0, Right: 0, Top: 0, Height: 22);
         Text: "M";
         Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
       }
