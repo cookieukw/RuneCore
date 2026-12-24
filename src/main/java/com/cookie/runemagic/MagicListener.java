@@ -10,6 +10,7 @@ import com.cookie.runecore.system.RuneCore;
 import com.cookie.runecore.systems.GrimoireDemoService;
 import com.cookie.runecore.systems.SpellCastQueue;
 import com.cookie.runecore.systems.SpellFirstPersonAnimations;
+import com.cookie.runecore.systems.SpellCameraImpulse;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.EventRegistry;
@@ -138,6 +139,7 @@ public class MagicListener {
         CastResult result = RuneCore.get().castSpellResult(spellId, ctx);
         if (result.success()) {
             SpellFirstPersonAnimations.play(entityRef, store, spellId);
+            SpellCameraImpulse.trigger(entityRef, spellId);
             if (demoCast) demos.sendCastFeedback(playerRef, playerId);
             else playerRef.sendMessage(Message.translation("runecore.cast.success").param("spell", spellId));
         } else {

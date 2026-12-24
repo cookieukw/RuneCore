@@ -173,6 +173,7 @@ public class RuneCoreGrimoireCastInteraction extends SimpleInstantInteraction {
             return;
         }
         SpellFirstPersonAnimations.play(casterRef, store, spellId);
+        SpellCameraImpulse.trigger(casterRef, spellId);
         if (demoCast) {
             demos.sendCastFeedback(playerRef, playerId);
         } else {

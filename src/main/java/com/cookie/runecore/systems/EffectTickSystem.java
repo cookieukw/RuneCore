@@ -96,6 +96,7 @@ public class EffectTickSystem {
     }
 
     public void tick(com.hypixel.hytale.server.core.universe.world.World world) {
+        SpellCameraImpulse.tick();
         Iterator<Map.Entry<String, ActiveBuff>> it = activeBuffs.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<String, ActiveBuff> entry = it.next();
