@@ -902,90 +902,86 @@ Group #HotbarRoot {
 }
 
 // ============================================================
-// E) Navegação lateral — 5 tiles em zigue-zague, canto inferior direito
+// E) Navegação lateral — 5 losangos em zigue-zague, canto inferior direito
 // ============================================================
 Group #SideNavRoot {
-  Anchor: (Right: 36, Bottom: 23, Width: 124, Height: 344);
+  Anchor: (Right: 20, Bottom: 30, Width: 102, Height: 228);
 
-  // Feitiço anterior ([)
   Group #NavPrevSpell {
-    Anchor: (Left: 62, Top: 23, Width: 62, Height: 73);
-    Background: "InputBindingBackground.png";
+    Anchor: (Left: 34, Top: 0, Width: 68, Height: 68);
+    Background: "NavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "NavPrevSpell.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "[";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
-  // Próximo feitiço (])
   Group #NavNextSpell {
-    Anchor: (Left: 0, Top: 85, Width: 62, Height: 73);
-    Background: "InputBindingBackground.png";
+    Anchor: (Left: 0, Top: 40, Width: 68, Height: 68);
+    Background: "NavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "NavNextSpell.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "]";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
-  // Grimório / seletor (G)
   Group #NavSpellbook {
-    Anchor: (Left: 62, Top: 147, Width: 62, Height: 73);
-    Background: "InputBindingBackground.png";
+    Anchor: (Left: 34, Top: 80, Width: 68, Height: 68);
+    Background: "NavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "NavSpellbook.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "G";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
-  // Inventário (E)
   Group #NavInventory {
-    Anchor: (Left: 0, Top: 209, Width: 62, Height: 73);
-    Background: "InputBindingBackground.png";
+    Anchor: (Left: 0, Top: 120, Width: 68, Height: 68);
+    Background: "NavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "NavInventory.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "TAB";
       Style: (FontSize: 10, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
-  // Mapa (M)
   Group #NavMap {
-    Anchor: (Left: 62, Top: 271, Width: 62, Height: 73);
-    Background: "InputBindingBackground.png";
+    Anchor: (Left: 34, Top: 160, Width: 68, Height: 68);
+    Background: "NavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "NavMap.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "M";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #E6B450, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
+
 }
 
 // ============================================================
@@ -993,80 +989,81 @@ Group #SideNavRoot {
 // ============================================================
 Group #CreativeSideNav {
   Visible: false;
-  Anchor: (Right: 36, Bottom: 23, Width: 124, Height: 344);
+  Anchor: (Right: 20, Bottom: 30, Width: 102, Height: 228);
 
   Group #CreativeNavPrevSpell {
-    Anchor: (Left: 62, Top: 23, Width: 62, Height: 73);
-    Background: "CreativeInputBindingBackground.png";
+    Anchor: (Left: 34, Top: 0, Width: 68, Height: 68);
+    Background: "CreativeNavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "CreativeNavPrevSpell.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "[";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
   Group #CreativeNavNextSpell {
-    Anchor: (Left: 0, Top: 85, Width: 62, Height: 73);
-    Background: "CreativeInputBindingBackground.png";
+    Anchor: (Left: 0, Top: 40, Width: 68, Height: 68);
+    Background: "CreativeNavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "CreativeNavNextSpell.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "]";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
   Group #CreativeNavSpellbook {
-    Anchor: (Left: 62, Top: 147, Width: 62, Height: 73);
-    Background: "CreativeInputBindingBackground.png";
+    Anchor: (Left: 34, Top: 80, Width: 68, Height: 68);
+    Background: "CreativeNavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "CreativeNavSpellbook.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "G";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
   Group #CreativeNavInventory {
-    Anchor: (Left: 0, Top: 209, Width: 62, Height: 73);
-    Background: "CreativeInputBindingBackground.png";
+    Anchor: (Left: 0, Top: 120, Width: 68, Height: 68);
+    Background: "CreativeNavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "CreativeNavInventory.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "TAB";
       Style: (FontSize: 10, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
 
   Group #CreativeNavMap {
-    Anchor: (Left: 62, Top: 271, Width: 62, Height: 73);
-    Background: "CreativeInputBindingBackground.png";
+    Anchor: (Left: 34, Top: 160, Width: 68, Height: 68);
+    Background: "CreativeNavSlotDiamond.png";
 
     Group {
-      Anchor: (Left: 0, Top: 0, Width: 62, Height: 62);
+      Anchor: (Left: 11, Top: 5, Width: 46, Height: 46);
       Background: "CreativeNavMap.png";
     }
     Label {
-      Anchor: (Left: 0, Right: 0, Top: 54, Height: 16);
+      Anchor: (Left: 0, Right: 0, Top: 45, Height: 14);
       Text: "M";
-      Style: (FontSize: 12, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Style: (FontSize: 11, RenderBold: true, TextColor: #FFE08A, HorizontalAlignment: Center, VerticalAlignment: Center);
     }
   }
+
 }

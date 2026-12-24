@@ -156,6 +156,40 @@ def make_compass(scale: int, creative: bool = False) -> Image.Image:
 
 
 
+def make_nav_slot(scale: int, creative: bool = False) -> Image.Image:
+    """Losango da navegação lateral no mesmo estilo dos slots da hotbar (68x68 lógico)."""
+    w = h = 68
+    c = w / 2.0
+    edge = GOLD if creative else STEEL
+    edge_light = GOLD_LIGHT if creative else STEEL_LIGHT
+    p = Painter(w, h, scale=scale, ss=4)
+
+    outer = [(c, 0.4), (w - 0.4, c), (c, h - 0.4), (0.4, c)]
+    p.poly(outer, fill=col((4, 8, 14), 150))
+
+    inner = [(c, 2.2), (w - 2.2, c), (c, h - 2.2), (2.2, c)]
+    p.gpoly(inner, [(0.0, col(NAVY_LIGHT, 248)),
+                    (0.48, col(NAVY, 248)),
+                    (1.0, col(NAVY_DARK, 248))], horizontal=False)
+
+    bevel = [(c, 5.0), (w - 5.0, c), (c, h - 5.0), (5.0, c)]
+    p.poly(bevel, outline=col(edge_light, 82 if creative else 68), width=0.8)
+
+    p.poly(inner, outline=col(edge, 246), width=1.5)
+    p.line([(c, 2.9), (w - 2.9, c)], col(edge_light, 138), 0.8)
+    p.line([(2.9, c), (c, 2.9)], col(edge_light, 104), 0.8)
+    return p.finish()
+
+
+def make_nav_slots(generated: list[Path]) -> None:
+    """Gera as molduras em losango da navegação normal e criativa."""
+    for scale, suffix in ((2, "@2x"), (1, "")):
+        for creative, prefix in ((False, "NavSlotDiamond"), (True, "CreativeNavSlotDiamond")):
+            dst = DEST / f"{prefix}{suffix}.png"
+            make_nav_slot(scale, creative=creative).save(dst, format="PNG")
+            generated.append(dst)
+
+
 def make_hotbar_dim_overlay(scale: int) -> Image.Image:
     """Overlay escuro suave (alpha 0.35) recortado nos 11 losangos da hotbar, para o fade idle."""
     w, h = 464, 132
@@ -464,6 +498,8 @@ def main():
 
     # Navegação normal branca (não regride ao rodar o gerador)
     ensure_white_nav_icons(generated)
+    # Molduras em losango dos botões de navegação lateral
+    make_nav_slots(generated)
 
     # Skin dourada do modo criativo
     generated.extend(make_creative_assets())

@@ -2,6 +2,8 @@ package com.cookie.runecore.systems.ui;
 
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -141,6 +143,34 @@ class HudConceptUiContractTest {
 
         if (!problems.isEmpty()) {
             fail("Texturas inválidas/ausentes no HudConcept.ui: " + problems);
+        }
+    }
+
+    @Test
+    void navegacaoLateralUsaLosangosDaHotbarComIconesEncaixados() throws Exception {
+        String ui = readUi();
+        int sideStart = ui.indexOf("Group #SideNavRoot");
+        int creativeStart = ui.indexOf("Group #CreativeSideNav");
+        assertTrue(sideStart >= 0 && creativeStart > sideStart, "blocos da navegação lateral");
+        String normalNav = ui.substring(sideStart, creativeStart);
+        String creativeNav = ui.substring(creativeStart);
+
+        for (String block : List.of(normalNav, creativeNav)) {
+            assertFalse(block.contains("InputBindingBackground"), "nav não usa mais o quadrado de input binding");
+            assertTrue(block.contains("Width: 68, Height: 68"), "cada losango da nav tem 68x68");
+            assertTrue(block.contains("Left: 11, Top: 5, Width: 46, Height: 46"), "ícone encaixado dentro do losango");
+        }
+        assertTrue(normalNav.contains("Background: \"NavSlotDiamond.png\""));
+        assertTrue(creativeNav.contains("Background: \"CreativeNavSlotDiamond.png\""));
+
+        for (String asset : List.of("NavSlotDiamond", "CreativeNavSlotDiamond")) {
+            for (int scale : List.of(1, 2)) {
+                Path p = UI_DIR.resolve(asset + (scale == 2 ? "@2x" : "") + ".png");
+                assertTrue(Files.isRegularFile(p), asset + " ausente");
+                BufferedImage img = ImageIO.read(p.toFile());
+                assertTrue(img != null && img.getWidth() == 68 * scale && img.getHeight() == 68 * scale,
+                        asset + " deve ser " + (68 * scale) + "x" + (68 * scale));
+            }
         }
     }
 
